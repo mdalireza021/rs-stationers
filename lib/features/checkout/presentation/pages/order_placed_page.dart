@@ -1,0 +1,73 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../app/router/routes.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_tokens.dart';
+import '../../../../core/widgets/layout.dart';
+import '../../../orders/domain/entities/order.dart';
+import '../../../orders/presentation/widgets/order_breakdown.dart';
+
+/// Shown once after ordering. A guest has no order history, so this is where
+/// they note the order number.
+class OrderPlacedPage extends StatelessWidget {
+  const OrderPlacedPage({super.key, required this.order});
+
+  final Order? order;
+
+  @override
+  Widget build(BuildContext context) {
+    final order = this.order;
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(Space.lg),
+          children: [
+            ContentWidth(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: Space.xxl),
+                  Icon(
+                    Icons.check_circle,
+                    size: 88,
+                    color: context.store.success,
+                  ),
+                  const SizedBox(height: Space.lg),
+                  Text(
+                    'Thank you for your order',
+                    textAlign: TextAlign.center,
+                    style: context.texts.headlineSmall,
+                  ),
+                  if (order?.customOrderNumber != null) ...[
+                    const SizedBox(height: Space.sm),
+                    SelectableText(
+                      'Order ${order!.customOrderNumber}',
+                      textAlign: TextAlign.center,
+                      style: context.texts.titleLarge?.copyWith(
+                        color: context.colors.primary,
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: Space.sm),
+                  const Text(
+                    'Pay in cash when it is delivered.',
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: Space.xl),
+                  if (order != null) OrderBreakdown(order: order),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: BottomActionBar(
+        child: FilledButton(
+          onPressed: () => context.go(Routes.home),
+          child: const Text('Continue shopping'),
+        ),
+      ),
+    );
+  }
+}

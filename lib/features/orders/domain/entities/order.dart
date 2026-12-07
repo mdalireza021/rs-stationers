@@ -1,0 +1,77 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../../../addresses/domain/entities/address.dart';
+
+part 'order.freezed.dart';
+part 'order.g.dart';
+
+/// A checkout summary, or a placed order (which also has an id and statuses).
+@freezed
+abstract class Order with _$Order {
+  const factory Order({
+    int? orderId,
+    String? customOrderNumber,
+    DateTime? createdOn,
+    String? orderStatus,
+    String? paymentStatus,
+    String? shippingStatus,
+    String? formattedSubTotal,
+    num? subTotalDiscount,
+    String? formattedSubTotalDiscount,
+    String? formattedShipping,
+    num? paymentMethodAdditionalFee,
+    String? formattedPaymentMethodAdditionalFee,
+    num? discount,
+    String? formattedDiscount,
+    required num orderTotal,
+    String? formattedOrderTotal,
+    @Default(<OrderDiscount>[]) List<OrderDiscount> discounts,
+    @Default(<OrderItem>[]) List<OrderItem> items,
+    Address? shippingAddress,
+    Address? billingAddress,
+    String? shippingMethodName,
+    String? paymentMethodName,
+    String? customerNote,
+    @Default(<OrderNote>[]) List<OrderNote> notes,
+    @Default(false) bool isCancellable,
+  }) = _Order;
+
+  factory Order.fromJson(Map<String, dynamic> json) => _$OrderFromJson(json);
+}
+
+@freezed
+abstract class OrderItem with _$OrderItem {
+  const factory OrderItem({
+    required int productId,
+    required String productName,
+    String? pictureUrl,
+    String? attributeInfo,
+    @Default(1) int quantity,
+    String? formattedUnitPrice,
+    String? formattedSubTotal,
+  }) = _OrderItem;
+
+  factory OrderItem.fromJson(Map<String, dynamic> json) =>
+      _$OrderItemFromJson(json);
+}
+
+@freezed
+abstract class OrderDiscount with _$OrderDiscount {
+  const factory OrderDiscount({
+    String? name,
+    String? couponCode,
+    String? formattedAmount,
+  }) = _OrderDiscount;
+
+  factory OrderDiscount.fromJson(Map<String, dynamic> json) =>
+      _$OrderDiscountFromJson(json);
+}
+
+@freezed
+abstract class OrderNote with _$OrderNote {
+  const factory OrderNote({required String note, DateTime? createdOn}) =
+      _OrderNote;
+
+  factory OrderNote.fromJson(Map<String, dynamic> json) =>
+      _$OrderNoteFromJson(json);
+}
