@@ -6,6 +6,7 @@ abstract final class Routes {
   static const wishlist = '/wishlist';
   static const account = '/account';
   static const search = '/search';
+  static const checkout = '/checkout';
 
   static String product(int id) => '/product/$id';
   static String category(int id) => '/category/$id';

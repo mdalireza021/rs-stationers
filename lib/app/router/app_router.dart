@@ -50,6 +50,7 @@ GoRouter appRouter(Ref ref) {
       _listing('/category/:id', ListingSource.category),
       _listing('/brand/:id', ListingSource.brand),
       _soon('/page/:seName'),
+      _soon(Routes.checkout),
     ],
   );
   ref.onDispose(router.dispose);

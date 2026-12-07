@@ -19,6 +19,7 @@ FakeApi storeApi([
         'GET /home/sliders' => FakeReply.ok({'IsEnabled': true, 'Sliders': []}),
         'GET /home/featuredproducts' => FakeReply.ok([productJson()]),
         'GET /catalog/categories' => FakeReply.ok([categoryJson()]),
+        'GET /shoppingcart' => FakeReply.ok(cartJson()),
         _ => FakeReply.error(404, ['No fake for $route']),
       },
 );
