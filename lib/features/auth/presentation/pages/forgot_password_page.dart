@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/error/failure_mapper.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/validators.dart';
+import '../../../../core/widgets/banners.dart';
+import '../../../../core/widgets/form_widgets.dart';
+import '../../../../core/widgets/layout.dart';
+import '../../auth_injection.dart';
+
+class ForgotPasswordPage extends ConsumerStatefulWidget {
+  const ForgotPasswordPage({super.key});
+
+  @override
+  ConsumerState<ForgotPasswordPage> createState() => _ForgotPasswordPageState();
+}
+
+class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
+  final _form = GlobalKey<FormState>();
+  final _email = TextEditingController();
+  var _busy = false;
+  var _sent = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _email.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (_busy || !_form.currentState!.validate()) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+      _sent = false;
+    });
+    try {
+      await ref
+          .read(authRepositoryProvider)
+          .recoverPassword(_email.text.trim());
+      if (mounted) setState(() => _sent = true);
+    } catch (error) {
+      if (mounted) setState(() => _error = mapToFailure(error).message);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: FormBody(
+        formKey: _form,
+        children: [
+          Text('Reset your password', style: context.texts.headlineSmall),
+          const Text('We will email you a link that opens our website.'),
+          // The server answers the same for unknown emails, so word it so.
+          if (_sent)
+            const NoticeBanner(
+              tone: BannerTone.success,
+              message:
+                  'If that email has an account, a reset link is on its way. '
+                  'It works for 60 minutes.',
+            ),
+          if (_error != null) NoticeBanner(message: _error!),
+          TextFormField(
+            controller: _email,
+            keyboardType: TextInputType.emailAddress,
+            autofillHints: const [AutofillHints.email],
+            autocorrect: false,
+            validator: Validators.email,
+            onFieldSubmitted: (_) => _submit(),
+            decoration: const InputDecoration(labelText: 'Email'),
+          ),
+          SubmitButton(label: 'Send link', busy: _busy, onPressed: _submit),
+        ],
+      ),
+    );
+  }
+}
