@@ -18,6 +18,8 @@ import '../../features/checkout/presentation/pages/checkout_page.dart';
 import '../../features/checkout/presentation/pages/order_placed_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/orders/domain/entities/order.dart';
+import '../../features/orders/presentation/pages/order_details_page.dart';
+import '../../features/orders/presentation/pages/order_history_page.dart';
 import '../../features/product/presentation/pages/product_page.dart';
 import '../../features/wishlist/presentation/pages/wishlist_page.dart';
 import 'main_shell.dart';
@@ -59,6 +61,13 @@ GoRouter appRouter(Ref ref) {
       _listing('/brand/:id', ListingSource.brand),
       _soon('/page/:seName'),
       _page(Routes.checkout, const CheckoutPage()),
+      _page(Routes.orders, const OrderHistoryPage()),
+      GoRoute(
+        path: '/orders/:id',
+        builder: (context, state) => OrderDetailsPage(
+          orderId: int.tryParse(state.pathParameters['id'] ?? ''),
+        ),
+      ),
       GoRoute(
         path: Routes.orderPlaced,
         builder: (context, state) {

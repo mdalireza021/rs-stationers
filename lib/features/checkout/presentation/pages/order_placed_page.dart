@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/routes.dart';
+import '../../../../core/session/session.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/layout.dart';
@@ -63,9 +65,26 @@ class OrderPlacedPage extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: BottomActionBar(
-        child: FilledButton(
-          onPressed: () => context.go(Routes.home),
-          child: const Text('Continue shopping'),
+        child: Consumer(
+          builder: (context, ref, _) {
+            final id = order?.orderId;
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: Space.sm,
+              children: [
+                FilledButton(
+                  onPressed: () => context.go(Routes.home),
+                  child: const Text('Continue shopping'),
+                ),
+                if (id != null && ref.watch(isSignedInProvider))
+                  OutlinedButton(
+                    onPressed: () => context.pushReplacement(Routes.order(id)),
+                    child: const Text('Track order'),
+                  ),
+              ],
+            );
+          },
         ),
       ),
     );
