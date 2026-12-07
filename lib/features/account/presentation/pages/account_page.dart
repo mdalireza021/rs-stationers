@@ -39,14 +39,26 @@ class AccountPage extends ConsumerWidget {
               children: [
                 if (!signedIn)
                   const _GuestCard()
-                else
+                else ...[
                   Card(
-                    child: ListTile(
-                      leading: const Icon(Icons.logout),
-                      title: const Text('Sign out'),
+                    child: Column(
+                      children: [
+                        _MenuTile(
+                          icon: Icons.location_on_outlined,
+                          title: 'Addresses',
+                          onTap: () => context.push(Routes.addresses),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Card(
+                    child: _MenuTile(
+                      icon: Icons.logout,
+                      title: 'Sign out',
                       onTap: signOut,
                     ),
                   ),
+                ],
               ],
             ),
           ),
@@ -54,6 +66,26 @@ class AccountPage extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _MenuTile extends StatelessWidget {
+  const _MenuTile({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    leading: Icon(icon, color: context.colors.primary),
+    title: Text(title),
+    trailing: const Icon(Icons.chevron_right),
+    onTap: onTap,
+  );
 }
 
 class _GuestCard extends StatelessWidget {
