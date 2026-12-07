@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rs_stationers/features/product/domain/entities/attribute_selection.dart';
@@ -10,6 +12,31 @@ import '../support/fixtures.dart';
 import '../support/pump_app.dart';
 
 void main() {
+  test('adding finishes only once the list has been read again', () async {
+    final reload = Completer<void>();
+    var reads = 0;
+    final api = FakeApi(
+      (route, _) => FakeReply.ok({
+        'Items': <Object>[],
+      }, wait: route == 'GET /wishlist' && reads++ > 0 ? reload.future : null),
+    );
+    final container = fakeContainer(api);
+    addTearDown(container.dispose);
+    container.listen(wishlistControllerProvider, (_, _) {});
+    await container.read(wishlistControllerProvider.future);
+
+    var done = false;
+    final added = container
+        .read(wishlistControllerProvider.notifier)
+        .add(1, 1, const [])
+        .then((_) => done = true);
+    await pumpEventQueue();
+    expect(done, isFalse);
+
+    reload.complete();
+    await added;
+  });
+
   test('adding succeeds even if reading the list again fails', () async {
     var reads = 0;
     final api = FakeApi(
