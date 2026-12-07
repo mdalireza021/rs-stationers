@@ -44,6 +44,11 @@ class AccountPage extends ConsumerWidget {
                     child: Column(
                       children: [
                         _MenuTile(
+                          icon: Icons.receipt_long_outlined,
+                          title: 'My orders',
+                          onTap: () => context.push(Routes.orders),
+                        ),
+                        _MenuTile(
                           icon: Icons.location_on_outlined,
                           title: 'Addresses',
                           onTap: () => context.push(Routes.addresses),
