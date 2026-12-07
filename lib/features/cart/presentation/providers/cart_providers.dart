@@ -2,6 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/session/session.dart';
 import '../../../../core/utils/serial_queue.dart';
+import '../../../../core/widgets/async_view.dart';
 import '../../../product/domain/entities/attribute_selection.dart';
 import '../../cart_injection.dart';
 import '../../domain/entities/cart.dart';
@@ -78,4 +79,4 @@ class CartController extends _$CartController {
 /// The number on the cart tab.
 @riverpod
 int cartCount(Ref ref) =>
-    ref.watch(cartControllerProvider).value?.totalShoppingCartProducts ?? 0;
+    ref.watch(cartControllerProvider).current?.totalShoppingCartProducts ?? 0;

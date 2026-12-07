@@ -25,8 +25,9 @@ class Session extends _$Session {
   String? build() => ref.watch(initialTokenProvider);
 
   Future<void> signIn(String token) async {
-    await ref.read(tokenStoreProvider).write(token);
+    // First, so a late 401 for the old token cannot sign the new one out.
     state = token;
+    await ref.read(tokenStoreProvider).write(token);
   }
 
   Future<void> signOut() async {

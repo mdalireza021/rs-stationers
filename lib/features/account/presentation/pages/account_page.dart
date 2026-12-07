@@ -18,7 +18,8 @@ class AccountPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final signedIn = ref.watch(isSignedInProvider);
     final profile = signedIn ? ref.watch(profileProvider).value : null;
-    final topics = ref.watch(topicsProvider).value ?? const [];
+    final pages = ref.watch(topicsProvider);
+    final topics = pages.value ?? const [];
 
     Future<void> signOut() async {
       final confirmed = await confirmAction(
@@ -87,7 +88,18 @@ class AccountPage extends ConsumerWidget {
                     ),
                   ),
                 ],
-                if (topics.isNotEmpty)
+                if (pages.hasError)
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.article_outlined),
+                      title: const Text('Information pages did not load'),
+                      trailing: TextButton(
+                        onPressed: () => ref.invalidate(topicsProvider),
+                        child: const Text('Retry'),
+                      ),
+                    ),
+                  )
+                else if (topics.isNotEmpty)
                   Card(
                     child: Column(
                       children: [

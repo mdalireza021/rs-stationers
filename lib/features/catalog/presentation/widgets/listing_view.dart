@@ -27,6 +27,8 @@ class ListingView extends ConsumerWidget {
 
     return AsyncView(
       value: value,
+      // The old results stay while a new sort or filter loads.
+      keepDataOnReload: true,
       onRetry: () => ref.invalidate(provider),
       loading: const CustomScrollView(
         slivers: [

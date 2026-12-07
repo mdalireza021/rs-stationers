@@ -1,8 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rs_stationers/app/app.dart';
 import 'package:rs_stationers/core/error/failures.dart';
+import 'package:rs_stationers/core/session/session.dart';
 import 'package:rs_stationers/core/widgets/quantity_stepper.dart';
 import 'package:rs_stationers/features/cart/presentation/providers/cart_providers.dart';
 
@@ -145,5 +148,35 @@ void main() {
       ],
     });
     expect(find.text('View cart'), findsOneWidget);
+  });
+
+  testWidgets('hides the old cart while another shopper loads', (tester) async {
+    final reload = Completer<void>();
+    var reads = 0;
+    await pumpApp(
+      tester,
+      storeApi(
+        (route, _) => route != 'GET /shoppingcart'
+            ? null
+            : reads++ == 0
+            ? FakeReply.ok(cartJson(items: [lineJson()]))
+            : FakeReply.ok(cartJson(), wait: reload.future),
+      ),
+      store: MemoryTokenStore('jwt'),
+    );
+    await tester.tap(find.byIcon(Icons.shopping_cart_outlined));
+    await tester.pumpAndSettle();
+    expect(find.text('Canvas Sneaker'), findsOneWidget);
+
+    final scope = ProviderScope.containerOf(tester.element(find.byType(App)));
+    await scope.read(sessionProvider.notifier).signOut();
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('Canvas Sneaker'), findsNothing);
+    expect(find.widgetWithText(Badge, '2'), findsNothing);
+    expect(find.text('Checkout'), findsNothing);
+    reload.complete();
+    await tester.pumpAndSettle();
   });
 }

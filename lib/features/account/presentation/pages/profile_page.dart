@@ -26,7 +26,8 @@ class ProfilePage extends StatelessWidget {
         builder: (context, ref, _) => AsyncView(
           value: ref.watch(profileProvider),
           onRetry: () => ref.invalidate(profileProvider),
-          data: (form) => _ProfileForm(form: form),
+          // Saving reloads the profile; the form starts again from it.
+          data: (form) => _ProfileForm(key: ObjectKey(form), form: form),
         ),
       ),
     ),
@@ -34,7 +35,7 @@ class ProfilePage extends StatelessWidget {
 }
 
 class _ProfileForm extends ConsumerStatefulWidget {
-  const _ProfileForm({required this.form});
+  const _ProfileForm({super.key, required this.form});
 
   final CustomerForm form;
 
@@ -85,8 +86,8 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
           );
       if (!mounted) return;
       _password.clear();
-      ref.invalidate(profileProvider);
       showMessage(context, 'Your profile was saved');
+      ref.invalidate(profileProvider);
     } catch (error) {
       if (mounted) setState(() => _error = mapToFailure(error).message);
     } finally {

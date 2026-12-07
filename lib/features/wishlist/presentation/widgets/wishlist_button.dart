@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/routes.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/async_view.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../product/presentation/providers/product_providers.dart';
 import '../providers/wishlist_providers.dart';
@@ -54,7 +55,7 @@ class _WishlistButtonState extends ConsumerState<WishlistButton> {
     if (!widget.state.product.wishlistEnabled) return const SizedBox.shrink();
     final line = ref
         .watch(wishlistControllerProvider)
-        .value
+        .current
         ?.find(widget.state.product.id, widget.state.selection);
     return IconButton(
       tooltip: line == null ? 'Add to wishlist' : 'Remove from wishlist',
