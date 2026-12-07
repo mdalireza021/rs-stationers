@@ -14,7 +14,10 @@ import '../../features/catalog/domain/entities/listing_query.dart';
 import '../../features/catalog/presentation/pages/categories_page.dart';
 import '../../features/catalog/presentation/pages/listing_page.dart';
 import '../../features/catalog/presentation/pages/search_page.dart';
+import '../../features/checkout/presentation/pages/checkout_page.dart';
+import '../../features/checkout/presentation/pages/order_placed_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/orders/domain/entities/order.dart';
 import '../../features/product/presentation/pages/product_page.dart';
 import '../../features/wishlist/presentation/pages/wishlist_page.dart';
 import 'main_shell.dart';
@@ -55,7 +58,14 @@ GoRouter appRouter(Ref ref) {
       _listing('/category/:id', ListingSource.category),
       _listing('/brand/:id', ListingSource.brand),
       _soon('/page/:seName'),
-      _soon(Routes.checkout),
+      _page(Routes.checkout, const CheckoutPage()),
+      GoRoute(
+        path: Routes.orderPlaced,
+        builder: (context, state) {
+          final extra = state.extra;
+          return OrderPlacedPage(order: extra is Order ? extra : null);
+        },
+      ),
       _page(Routes.addresses, const AddressBookPage()),
       _page(Routes.newAddress, const AddressEditPage()),
       GoRoute(

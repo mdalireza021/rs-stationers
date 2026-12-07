@@ -1,0 +1,1231 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'order.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$Order {
+
+ int? get orderId; String? get customOrderNumber; DateTime? get createdOn; String? get orderStatus; String? get paymentStatus; String? get shippingStatus; String? get formattedSubTotal; num? get subTotalDiscount; String? get formattedSubTotalDiscount; String? get formattedShipping; num? get paymentMethodAdditionalFee; String? get formattedPaymentMethodAdditionalFee; num? get discount; String? get formattedDiscount; num get orderTotal; String? get formattedOrderTotal; List<OrderDiscount> get discounts; List<OrderItem> get items; Address? get shippingAddress; Address? get billingAddress; String? get shippingMethodName; String? get paymentMethodName; String? get customerNote; List<OrderNote> get notes; bool get isCancellable;
+/// Create a copy of Order
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OrderCopyWith<Order> get copyWith => _$OrderCopyWithImpl<Order>(this as Order, _$identity);
+
+  /// Serializes this Order to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Order&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.customOrderNumber, customOrderNumber) || other.customOrderNumber == customOrderNumber)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn)&&(identical(other.orderStatus, orderStatus) || other.orderStatus == orderStatus)&&(identical(other.paymentStatus, paymentStatus) || other.paymentStatus == paymentStatus)&&(identical(other.shippingStatus, shippingStatus) || other.shippingStatus == shippingStatus)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.subTotalDiscount, subTotalDiscount) || other.subTotalDiscount == subTotalDiscount)&&(identical(other.formattedSubTotalDiscount, formattedSubTotalDiscount) || other.formattedSubTotalDiscount == formattedSubTotalDiscount)&&(identical(other.formattedShipping, formattedShipping) || other.formattedShipping == formattedShipping)&&(identical(other.paymentMethodAdditionalFee, paymentMethodAdditionalFee) || other.paymentMethodAdditionalFee == paymentMethodAdditionalFee)&&(identical(other.formattedPaymentMethodAdditionalFee, formattedPaymentMethodAdditionalFee) || other.formattedPaymentMethodAdditionalFee == formattedPaymentMethodAdditionalFee)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.formattedDiscount, formattedDiscount) || other.formattedDiscount == formattedDiscount)&&(identical(other.orderTotal, orderTotal) || other.orderTotal == orderTotal)&&(identical(other.formattedOrderTotal, formattedOrderTotal) || other.formattedOrderTotal == formattedOrderTotal)&&const DeepCollectionEquality().equals(other.discounts, discounts)&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.shippingAddress, shippingAddress) || other.shippingAddress == shippingAddress)&&(identical(other.billingAddress, billingAddress) || other.billingAddress == billingAddress)&&(identical(other.shippingMethodName, shippingMethodName) || other.shippingMethodName == shippingMethodName)&&(identical(other.paymentMethodName, paymentMethodName) || other.paymentMethodName == paymentMethodName)&&(identical(other.customerNote, customerNote) || other.customerNote == customerNote)&&const DeepCollectionEquality().equals(other.notes, notes)&&(identical(other.isCancellable, isCancellable) || other.isCancellable == isCancellable));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hashAll([runtimeType,orderId,customOrderNumber,createdOn,orderStatus,paymentStatus,shippingStatus,formattedSubTotal,subTotalDiscount,formattedSubTotalDiscount,formattedShipping,paymentMethodAdditionalFee,formattedPaymentMethodAdditionalFee,discount,formattedDiscount,orderTotal,formattedOrderTotal,const DeepCollectionEquality().hash(discounts),const DeepCollectionEquality().hash(items),shippingAddress,billingAddress,shippingMethodName,paymentMethodName,customerNote,const DeepCollectionEquality().hash(notes),isCancellable]);
+
+@override
+String toString() {
+  return 'Order(orderId: $orderId, customOrderNumber: $customOrderNumber, createdOn: $createdOn, orderStatus: $orderStatus, paymentStatus: $paymentStatus, shippingStatus: $shippingStatus, formattedSubTotal: $formattedSubTotal, subTotalDiscount: $subTotalDiscount, formattedSubTotalDiscount: $formattedSubTotalDiscount, formattedShipping: $formattedShipping, paymentMethodAdditionalFee: $paymentMethodAdditionalFee, formattedPaymentMethodAdditionalFee: $formattedPaymentMethodAdditionalFee, discount: $discount, formattedDiscount: $formattedDiscount, orderTotal: $orderTotal, formattedOrderTotal: $formattedOrderTotal, discounts: $discounts, items: $items, shippingAddress: $shippingAddress, billingAddress: $billingAddress, shippingMethodName: $shippingMethodName, paymentMethodName: $paymentMethodName, customerNote: $customerNote, notes: $notes, isCancellable: $isCancellable)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $OrderCopyWith<$Res>  {
+  factory $OrderCopyWith(Order value, $Res Function(Order) _then) = _$OrderCopyWithImpl;
+@useResult
+$Res call({
+ int? orderId, String? customOrderNumber, DateTime? createdOn, String? orderStatus, String? paymentStatus, String? shippingStatus, String? formattedSubTotal, num? subTotalDiscount, String? formattedSubTotalDiscount, String? formattedShipping, num? paymentMethodAdditionalFee, String? formattedPaymentMethodAdditionalFee, num? discount, String? formattedDiscount, num orderTotal, String? formattedOrderTotal, List<OrderDiscount> discounts, List<OrderItem> items, Address? shippingAddress, Address? billingAddress, String? shippingMethodName, String? paymentMethodName, String? customerNote, List<OrderNote> notes, bool isCancellable
+});
+
+
+$AddressCopyWith<$Res>? get shippingAddress;$AddressCopyWith<$Res>? get billingAddress;
+
+}
+/// @nodoc
+class _$OrderCopyWithImpl<$Res>
+    implements $OrderCopyWith<$Res> {
+  _$OrderCopyWithImpl(this._self, this._then);
+
+  final Order _self;
+  final $Res Function(Order) _then;
+
+/// Create a copy of Order
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? orderId = freezed,Object? customOrderNumber = freezed,Object? createdOn = freezed,Object? orderStatus = freezed,Object? paymentStatus = freezed,Object? shippingStatus = freezed,Object? formattedSubTotal = freezed,Object? subTotalDiscount = freezed,Object? formattedSubTotalDiscount = freezed,Object? formattedShipping = freezed,Object? paymentMethodAdditionalFee = freezed,Object? formattedPaymentMethodAdditionalFee = freezed,Object? discount = freezed,Object? formattedDiscount = freezed,Object? orderTotal = null,Object? formattedOrderTotal = freezed,Object? discounts = null,Object? items = null,Object? shippingAddress = freezed,Object? billingAddress = freezed,Object? shippingMethodName = freezed,Object? paymentMethodName = freezed,Object? customerNote = freezed,Object? notes = null,Object? isCancellable = null,}) {
+  return _then(_self.copyWith(
+orderId: freezed == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
+as int?,customOrderNumber: freezed == customOrderNumber ? _self.customOrderNumber : customOrderNumber // ignore: cast_nullable_to_non_nullable
+as String?,createdOn: freezed == createdOn ? _self.createdOn : createdOn // ignore: cast_nullable_to_non_nullable
+as DateTime?,orderStatus: freezed == orderStatus ? _self.orderStatus : orderStatus // ignore: cast_nullable_to_non_nullable
+as String?,paymentStatus: freezed == paymentStatus ? _self.paymentStatus : paymentStatus // ignore: cast_nullable_to_non_nullable
+as String?,shippingStatus: freezed == shippingStatus ? _self.shippingStatus : shippingStatus // ignore: cast_nullable_to_non_nullable
+as String?,formattedSubTotal: freezed == formattedSubTotal ? _self.formattedSubTotal : formattedSubTotal // ignore: cast_nullable_to_non_nullable
+as String?,subTotalDiscount: freezed == subTotalDiscount ? _self.subTotalDiscount : subTotalDiscount // ignore: cast_nullable_to_non_nullable
+as num?,formattedSubTotalDiscount: freezed == formattedSubTotalDiscount ? _self.formattedSubTotalDiscount : formattedSubTotalDiscount // ignore: cast_nullable_to_non_nullable
+as String?,formattedShipping: freezed == formattedShipping ? _self.formattedShipping : formattedShipping // ignore: cast_nullable_to_non_nullable
+as String?,paymentMethodAdditionalFee: freezed == paymentMethodAdditionalFee ? _self.paymentMethodAdditionalFee : paymentMethodAdditionalFee // ignore: cast_nullable_to_non_nullable
+as num?,formattedPaymentMethodAdditionalFee: freezed == formattedPaymentMethodAdditionalFee ? _self.formattedPaymentMethodAdditionalFee : formattedPaymentMethodAdditionalFee // ignore: cast_nullable_to_non_nullable
+as String?,discount: freezed == discount ? _self.discount : discount // ignore: cast_nullable_to_non_nullable
+as num?,formattedDiscount: freezed == formattedDiscount ? _self.formattedDiscount : formattedDiscount // ignore: cast_nullable_to_non_nullable
+as String?,orderTotal: null == orderTotal ? _self.orderTotal : orderTotal // ignore: cast_nullable_to_non_nullable
+as num,formattedOrderTotal: freezed == formattedOrderTotal ? _self.formattedOrderTotal : formattedOrderTotal // ignore: cast_nullable_to_non_nullable
+as String?,discounts: null == discounts ? _self.discounts : discounts // ignore: cast_nullable_to_non_nullable
+as List<OrderDiscount>,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
+as List<OrderItem>,shippingAddress: freezed == shippingAddress ? _self.shippingAddress : shippingAddress // ignore: cast_nullable_to_non_nullable
+as Address?,billingAddress: freezed == billingAddress ? _self.billingAddress : billingAddress // ignore: cast_nullable_to_non_nullable
+as Address?,shippingMethodName: freezed == shippingMethodName ? _self.shippingMethodName : shippingMethodName // ignore: cast_nullable_to_non_nullable
+as String?,paymentMethodName: freezed == paymentMethodName ? _self.paymentMethodName : paymentMethodName // ignore: cast_nullable_to_non_nullable
+as String?,customerNote: freezed == customerNote ? _self.customerNote : customerNote // ignore: cast_nullable_to_non_nullable
+as String?,notes: null == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as List<OrderNote>,isCancellable: null == isCancellable ? _self.isCancellable : isCancellable // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+/// Create a copy of Order
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AddressCopyWith<$Res>? get shippingAddress {
+    if (_self.shippingAddress == null) {
+    return null;
+  }
+
+  return $AddressCopyWith<$Res>(_self.shippingAddress!, (value) {
+    return _then(_self.copyWith(shippingAddress: value));
+  });
+}/// Create a copy of Order
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AddressCopyWith<$Res>? get billingAddress {
+    if (_self.billingAddress == null) {
+    return null;
+  }
+
+  return $AddressCopyWith<$Res>(_self.billingAddress!, (value) {
+    return _then(_self.copyWith(billingAddress: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [Order].
+extension OrderPatterns on Order {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Order value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Order() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Order value)  $default,){
+final _that = this;
+switch (_that) {
+case _Order():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Order value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Order() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? orderId,  String? customOrderNumber,  DateTime? createdOn,  String? orderStatus,  String? paymentStatus,  String? shippingStatus,  String? formattedSubTotal,  num? subTotalDiscount,  String? formattedSubTotalDiscount,  String? formattedShipping,  num? paymentMethodAdditionalFee,  String? formattedPaymentMethodAdditionalFee,  num? discount,  String? formattedDiscount,  num orderTotal,  String? formattedOrderTotal,  List<OrderDiscount> discounts,  List<OrderItem> items,  Address? shippingAddress,  Address? billingAddress,  String? shippingMethodName,  String? paymentMethodName,  String? customerNote,  List<OrderNote> notes,  bool isCancellable)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Order() when $default != null:
+return $default(_that.orderId,_that.customOrderNumber,_that.createdOn,_that.orderStatus,_that.paymentStatus,_that.shippingStatus,_that.formattedSubTotal,_that.subTotalDiscount,_that.formattedSubTotalDiscount,_that.formattedShipping,_that.paymentMethodAdditionalFee,_that.formattedPaymentMethodAdditionalFee,_that.discount,_that.formattedDiscount,_that.orderTotal,_that.formattedOrderTotal,_that.discounts,_that.items,_that.shippingAddress,_that.billingAddress,_that.shippingMethodName,_that.paymentMethodName,_that.customerNote,_that.notes,_that.isCancellable);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? orderId,  String? customOrderNumber,  DateTime? createdOn,  String? orderStatus,  String? paymentStatus,  String? shippingStatus,  String? formattedSubTotal,  num? subTotalDiscount,  String? formattedSubTotalDiscount,  String? formattedShipping,  num? paymentMethodAdditionalFee,  String? formattedPaymentMethodAdditionalFee,  num? discount,  String? formattedDiscount,  num orderTotal,  String? formattedOrderTotal,  List<OrderDiscount> discounts,  List<OrderItem> items,  Address? shippingAddress,  Address? billingAddress,  String? shippingMethodName,  String? paymentMethodName,  String? customerNote,  List<OrderNote> notes,  bool isCancellable)  $default,) {final _that = this;
+switch (_that) {
+case _Order():
+return $default(_that.orderId,_that.customOrderNumber,_that.createdOn,_that.orderStatus,_that.paymentStatus,_that.shippingStatus,_that.formattedSubTotal,_that.subTotalDiscount,_that.formattedSubTotalDiscount,_that.formattedShipping,_that.paymentMethodAdditionalFee,_that.formattedPaymentMethodAdditionalFee,_that.discount,_that.formattedDiscount,_that.orderTotal,_that.formattedOrderTotal,_that.discounts,_that.items,_that.shippingAddress,_that.billingAddress,_that.shippingMethodName,_that.paymentMethodName,_that.customerNote,_that.notes,_that.isCancellable);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? orderId,  String? customOrderNumber,  DateTime? createdOn,  String? orderStatus,  String? paymentStatus,  String? shippingStatus,  String? formattedSubTotal,  num? subTotalDiscount,  String? formattedSubTotalDiscount,  String? formattedShipping,  num? paymentMethodAdditionalFee,  String? formattedPaymentMethodAdditionalFee,  num? discount,  String? formattedDiscount,  num orderTotal,  String? formattedOrderTotal,  List<OrderDiscount> discounts,  List<OrderItem> items,  Address? shippingAddress,  Address? billingAddress,  String? shippingMethodName,  String? paymentMethodName,  String? customerNote,  List<OrderNote> notes,  bool isCancellable)?  $default,) {final _that = this;
+switch (_that) {
+case _Order() when $default != null:
+return $default(_that.orderId,_that.customOrderNumber,_that.createdOn,_that.orderStatus,_that.paymentStatus,_that.shippingStatus,_that.formattedSubTotal,_that.subTotalDiscount,_that.formattedSubTotalDiscount,_that.formattedShipping,_that.paymentMethodAdditionalFee,_that.formattedPaymentMethodAdditionalFee,_that.discount,_that.formattedDiscount,_that.orderTotal,_that.formattedOrderTotal,_that.discounts,_that.items,_that.shippingAddress,_that.billingAddress,_that.shippingMethodName,_that.paymentMethodName,_that.customerNote,_that.notes,_that.isCancellable);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _Order implements Order {
+  const _Order({this.orderId, this.customOrderNumber, this.createdOn, this.orderStatus, this.paymentStatus, this.shippingStatus, this.formattedSubTotal, this.subTotalDiscount, this.formattedSubTotalDiscount, this.formattedShipping, this.paymentMethodAdditionalFee, this.formattedPaymentMethodAdditionalFee, this.discount, this.formattedDiscount, required this.orderTotal, this.formattedOrderTotal, final  List<OrderDiscount> discounts = const <OrderDiscount>[], final  List<OrderItem> items = const <OrderItem>[], this.shippingAddress, this.billingAddress, this.shippingMethodName, this.paymentMethodName, this.customerNote, final  List<OrderNote> notes = const <OrderNote>[], this.isCancellable = false}): _discounts = discounts,_items = items,_notes = notes;
+  factory _Order.fromJson(Map<String, dynamic> json) => _$OrderFromJson(json);
+
+@override final  int? orderId;
+@override final  String? customOrderNumber;
+@override final  DateTime? createdOn;
+@override final  String? orderStatus;
+@override final  String? paymentStatus;
+@override final  String? shippingStatus;
+@override final  String? formattedSubTotal;
+@override final  num? subTotalDiscount;
+@override final  String? formattedSubTotalDiscount;
+@override final  String? formattedShipping;
+@override final  num? paymentMethodAdditionalFee;
+@override final  String? formattedPaymentMethodAdditionalFee;
+@override final  num? discount;
+@override final  String? formattedDiscount;
+@override final  num orderTotal;
+@override final  String? formattedOrderTotal;
+ final  List<OrderDiscount> _discounts;
+@override@JsonKey() List<OrderDiscount> get discounts {
+  if (_discounts is EqualUnmodifiableListView) return _discounts;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_discounts);
+}
+
+ final  List<OrderItem> _items;
+@override@JsonKey() List<OrderItem> get items {
+  if (_items is EqualUnmodifiableListView) return _items;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_items);
+}
+
+@override final  Address? shippingAddress;
+@override final  Address? billingAddress;
+@override final  String? shippingMethodName;
+@override final  String? paymentMethodName;
+@override final  String? customerNote;
+ final  List<OrderNote> _notes;
+@override@JsonKey() List<OrderNote> get notes {
+  if (_notes is EqualUnmodifiableListView) return _notes;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_notes);
+}
+
+@override@JsonKey() final  bool isCancellable;
+
+/// Create a copy of Order
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OrderCopyWith<_Order> get copyWith => __$OrderCopyWithImpl<_Order>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$OrderToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Order&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.customOrderNumber, customOrderNumber) || other.customOrderNumber == customOrderNumber)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn)&&(identical(other.orderStatus, orderStatus) || other.orderStatus == orderStatus)&&(identical(other.paymentStatus, paymentStatus) || other.paymentStatus == paymentStatus)&&(identical(other.shippingStatus, shippingStatus) || other.shippingStatus == shippingStatus)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.subTotalDiscount, subTotalDiscount) || other.subTotalDiscount == subTotalDiscount)&&(identical(other.formattedSubTotalDiscount, formattedSubTotalDiscount) || other.formattedSubTotalDiscount == formattedSubTotalDiscount)&&(identical(other.formattedShipping, formattedShipping) || other.formattedShipping == formattedShipping)&&(identical(other.paymentMethodAdditionalFee, paymentMethodAdditionalFee) || other.paymentMethodAdditionalFee == paymentMethodAdditionalFee)&&(identical(other.formattedPaymentMethodAdditionalFee, formattedPaymentMethodAdditionalFee) || other.formattedPaymentMethodAdditionalFee == formattedPaymentMethodAdditionalFee)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.formattedDiscount, formattedDiscount) || other.formattedDiscount == formattedDiscount)&&(identical(other.orderTotal, orderTotal) || other.orderTotal == orderTotal)&&(identical(other.formattedOrderTotal, formattedOrderTotal) || other.formattedOrderTotal == formattedOrderTotal)&&const DeepCollectionEquality().equals(other._discounts, _discounts)&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.shippingAddress, shippingAddress) || other.shippingAddress == shippingAddress)&&(identical(other.billingAddress, billingAddress) || other.billingAddress == billingAddress)&&(identical(other.shippingMethodName, shippingMethodName) || other.shippingMethodName == shippingMethodName)&&(identical(other.paymentMethodName, paymentMethodName) || other.paymentMethodName == paymentMethodName)&&(identical(other.customerNote, customerNote) || other.customerNote == customerNote)&&const DeepCollectionEquality().equals(other._notes, _notes)&&(identical(other.isCancellable, isCancellable) || other.isCancellable == isCancellable));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hashAll([runtimeType,orderId,customOrderNumber,createdOn,orderStatus,paymentStatus,shippingStatus,formattedSubTotal,subTotalDiscount,formattedSubTotalDiscount,formattedShipping,paymentMethodAdditionalFee,formattedPaymentMethodAdditionalFee,discount,formattedDiscount,orderTotal,formattedOrderTotal,const DeepCollectionEquality().hash(_discounts),const DeepCollectionEquality().hash(_items),shippingAddress,billingAddress,shippingMethodName,paymentMethodName,customerNote,const DeepCollectionEquality().hash(_notes),isCancellable]);
+
+@override
+String toString() {
+  return 'Order(orderId: $orderId, customOrderNumber: $customOrderNumber, createdOn: $createdOn, orderStatus: $orderStatus, paymentStatus: $paymentStatus, shippingStatus: $shippingStatus, formattedSubTotal: $formattedSubTotal, subTotalDiscount: $subTotalDiscount, formattedSubTotalDiscount: $formattedSubTotalDiscount, formattedShipping: $formattedShipping, paymentMethodAdditionalFee: $paymentMethodAdditionalFee, formattedPaymentMethodAdditionalFee: $formattedPaymentMethodAdditionalFee, discount: $discount, formattedDiscount: $formattedDiscount, orderTotal: $orderTotal, formattedOrderTotal: $formattedOrderTotal, discounts: $discounts, items: $items, shippingAddress: $shippingAddress, billingAddress: $billingAddress, shippingMethodName: $shippingMethodName, paymentMethodName: $paymentMethodName, customerNote: $customerNote, notes: $notes, isCancellable: $isCancellable)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OrderCopyWith<$Res> implements $OrderCopyWith<$Res> {
+  factory _$OrderCopyWith(_Order value, $Res Function(_Order) _then) = __$OrderCopyWithImpl;
+@override @useResult
+$Res call({
+ int? orderId, String? customOrderNumber, DateTime? createdOn, String? orderStatus, String? paymentStatus, String? shippingStatus, String? formattedSubTotal, num? subTotalDiscount, String? formattedSubTotalDiscount, String? formattedShipping, num? paymentMethodAdditionalFee, String? formattedPaymentMethodAdditionalFee, num? discount, String? formattedDiscount, num orderTotal, String? formattedOrderTotal, List<OrderDiscount> discounts, List<OrderItem> items, Address? shippingAddress, Address? billingAddress, String? shippingMethodName, String? paymentMethodName, String? customerNote, List<OrderNote> notes, bool isCancellable
+});
+
+
+@override $AddressCopyWith<$Res>? get shippingAddress;@override $AddressCopyWith<$Res>? get billingAddress;
+
+}
+/// @nodoc
+class __$OrderCopyWithImpl<$Res>
+    implements _$OrderCopyWith<$Res> {
+  __$OrderCopyWithImpl(this._self, this._then);
+
+  final _Order _self;
+  final $Res Function(_Order) _then;
+
+/// Create a copy of Order
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? orderId = freezed,Object? customOrderNumber = freezed,Object? createdOn = freezed,Object? orderStatus = freezed,Object? paymentStatus = freezed,Object? shippingStatus = freezed,Object? formattedSubTotal = freezed,Object? subTotalDiscount = freezed,Object? formattedSubTotalDiscount = freezed,Object? formattedShipping = freezed,Object? paymentMethodAdditionalFee = freezed,Object? formattedPaymentMethodAdditionalFee = freezed,Object? discount = freezed,Object? formattedDiscount = freezed,Object? orderTotal = null,Object? formattedOrderTotal = freezed,Object? discounts = null,Object? items = null,Object? shippingAddress = freezed,Object? billingAddress = freezed,Object? shippingMethodName = freezed,Object? paymentMethodName = freezed,Object? customerNote = freezed,Object? notes = null,Object? isCancellable = null,}) {
+  return _then(_Order(
+orderId: freezed == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
+as int?,customOrderNumber: freezed == customOrderNumber ? _self.customOrderNumber : customOrderNumber // ignore: cast_nullable_to_non_nullable
+as String?,createdOn: freezed == createdOn ? _self.createdOn : createdOn // ignore: cast_nullable_to_non_nullable
+as DateTime?,orderStatus: freezed == orderStatus ? _self.orderStatus : orderStatus // ignore: cast_nullable_to_non_nullable
+as String?,paymentStatus: freezed == paymentStatus ? _self.paymentStatus : paymentStatus // ignore: cast_nullable_to_non_nullable
+as String?,shippingStatus: freezed == shippingStatus ? _self.shippingStatus : shippingStatus // ignore: cast_nullable_to_non_nullable
+as String?,formattedSubTotal: freezed == formattedSubTotal ? _self.formattedSubTotal : formattedSubTotal // ignore: cast_nullable_to_non_nullable
+as String?,subTotalDiscount: freezed == subTotalDiscount ? _self.subTotalDiscount : subTotalDiscount // ignore: cast_nullable_to_non_nullable
+as num?,formattedSubTotalDiscount: freezed == formattedSubTotalDiscount ? _self.formattedSubTotalDiscount : formattedSubTotalDiscount // ignore: cast_nullable_to_non_nullable
+as String?,formattedShipping: freezed == formattedShipping ? _self.formattedShipping : formattedShipping // ignore: cast_nullable_to_non_nullable
+as String?,paymentMethodAdditionalFee: freezed == paymentMethodAdditionalFee ? _self.paymentMethodAdditionalFee : paymentMethodAdditionalFee // ignore: cast_nullable_to_non_nullable
+as num?,formattedPaymentMethodAdditionalFee: freezed == formattedPaymentMethodAdditionalFee ? _self.formattedPaymentMethodAdditionalFee : formattedPaymentMethodAdditionalFee // ignore: cast_nullable_to_non_nullable
+as String?,discount: freezed == discount ? _self.discount : discount // ignore: cast_nullable_to_non_nullable
+as num?,formattedDiscount: freezed == formattedDiscount ? _self.formattedDiscount : formattedDiscount // ignore: cast_nullable_to_non_nullable
+as String?,orderTotal: null == orderTotal ? _self.orderTotal : orderTotal // ignore: cast_nullable_to_non_nullable
+as num,formattedOrderTotal: freezed == formattedOrderTotal ? _self.formattedOrderTotal : formattedOrderTotal // ignore: cast_nullable_to_non_nullable
+as String?,discounts: null == discounts ? _self._discounts : discounts // ignore: cast_nullable_to_non_nullable
+as List<OrderDiscount>,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
+as List<OrderItem>,shippingAddress: freezed == shippingAddress ? _self.shippingAddress : shippingAddress // ignore: cast_nullable_to_non_nullable
+as Address?,billingAddress: freezed == billingAddress ? _self.billingAddress : billingAddress // ignore: cast_nullable_to_non_nullable
+as Address?,shippingMethodName: freezed == shippingMethodName ? _self.shippingMethodName : shippingMethodName // ignore: cast_nullable_to_non_nullable
+as String?,paymentMethodName: freezed == paymentMethodName ? _self.paymentMethodName : paymentMethodName // ignore: cast_nullable_to_non_nullable
+as String?,customerNote: freezed == customerNote ? _self.customerNote : customerNote // ignore: cast_nullable_to_non_nullable
+as String?,notes: null == notes ? _self._notes : notes // ignore: cast_nullable_to_non_nullable
+as List<OrderNote>,isCancellable: null == isCancellable ? _self.isCancellable : isCancellable // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+/// Create a copy of Order
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AddressCopyWith<$Res>? get shippingAddress {
+    if (_self.shippingAddress == null) {
+    return null;
+  }
+
+  return $AddressCopyWith<$Res>(_self.shippingAddress!, (value) {
+    return _then(_self.copyWith(shippingAddress: value));
+  });
+}/// Create a copy of Order
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AddressCopyWith<$Res>? get billingAddress {
+    if (_self.billingAddress == null) {
+    return null;
+  }
+
+  return $AddressCopyWith<$Res>(_self.billingAddress!, (value) {
+    return _then(_self.copyWith(billingAddress: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$OrderItem {
+
+ int get productId; String get productName; String? get pictureUrl; String? get attributeInfo; int get quantity; String? get formattedUnitPrice; String? get formattedSubTotal;
+/// Create a copy of OrderItem
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OrderItemCopyWith<OrderItem> get copyWith => _$OrderItemCopyWithImpl<OrderItem>(this as OrderItem, _$identity);
+
+  /// Serializes this OrderItem to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderItem&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.attributeInfo, attributeInfo) || other.attributeInfo == attributeInfo)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.formattedUnitPrice, formattedUnitPrice) || other.formattedUnitPrice == formattedUnitPrice)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,productId,productName,pictureUrl,attributeInfo,quantity,formattedUnitPrice,formattedSubTotal);
+
+@override
+String toString() {
+  return 'OrderItem(productId: $productId, productName: $productName, pictureUrl: $pictureUrl, attributeInfo: $attributeInfo, quantity: $quantity, formattedUnitPrice: $formattedUnitPrice, formattedSubTotal: $formattedSubTotal)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $OrderItemCopyWith<$Res>  {
+  factory $OrderItemCopyWith(OrderItem value, $Res Function(OrderItem) _then) = _$OrderItemCopyWithImpl;
+@useResult
+$Res call({
+ int productId, String productName, String? pictureUrl, String? attributeInfo, int quantity, String? formattedUnitPrice, String? formattedSubTotal
+});
+
+
+
+
+}
+/// @nodoc
+class _$OrderItemCopyWithImpl<$Res>
+    implements $OrderItemCopyWith<$Res> {
+  _$OrderItemCopyWithImpl(this._self, this._then);
+
+  final OrderItem _self;
+  final $Res Function(OrderItem) _then;
+
+/// Create a copy of OrderItem
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? productId = null,Object? productName = null,Object? pictureUrl = freezed,Object? attributeInfo = freezed,Object? quantity = null,Object? formattedUnitPrice = freezed,Object? formattedSubTotal = freezed,}) {
+  return _then(_self.copyWith(
+productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
+as int,productName: null == productName ? _self.productName : productName // ignore: cast_nullable_to_non_nullable
+as String,pictureUrl: freezed == pictureUrl ? _self.pictureUrl : pictureUrl // ignore: cast_nullable_to_non_nullable
+as String?,attributeInfo: freezed == attributeInfo ? _self.attributeInfo : attributeInfo // ignore: cast_nullable_to_non_nullable
+as String?,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as int,formattedUnitPrice: freezed == formattedUnitPrice ? _self.formattedUnitPrice : formattedUnitPrice // ignore: cast_nullable_to_non_nullable
+as String?,formattedSubTotal: freezed == formattedSubTotal ? _self.formattedSubTotal : formattedSubTotal // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [OrderItem].
+extension OrderItemPatterns on OrderItem {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OrderItem value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OrderItem() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OrderItem value)  $default,){
+final _that = this;
+switch (_that) {
+case _OrderItem():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OrderItem value)?  $default,){
+final _that = this;
+switch (_that) {
+case _OrderItem() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int productId,  String productName,  String? pictureUrl,  String? attributeInfo,  int quantity,  String? formattedUnitPrice,  String? formattedSubTotal)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OrderItem() when $default != null:
+return $default(_that.productId,_that.productName,_that.pictureUrl,_that.attributeInfo,_that.quantity,_that.formattedUnitPrice,_that.formattedSubTotal);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int productId,  String productName,  String? pictureUrl,  String? attributeInfo,  int quantity,  String? formattedUnitPrice,  String? formattedSubTotal)  $default,) {final _that = this;
+switch (_that) {
+case _OrderItem():
+return $default(_that.productId,_that.productName,_that.pictureUrl,_that.attributeInfo,_that.quantity,_that.formattedUnitPrice,_that.formattedSubTotal);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int productId,  String productName,  String? pictureUrl,  String? attributeInfo,  int quantity,  String? formattedUnitPrice,  String? formattedSubTotal)?  $default,) {final _that = this;
+switch (_that) {
+case _OrderItem() when $default != null:
+return $default(_that.productId,_that.productName,_that.pictureUrl,_that.attributeInfo,_that.quantity,_that.formattedUnitPrice,_that.formattedSubTotal);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _OrderItem implements OrderItem {
+  const _OrderItem({required this.productId, required this.productName, this.pictureUrl, this.attributeInfo, this.quantity = 1, this.formattedUnitPrice, this.formattedSubTotal});
+  factory _OrderItem.fromJson(Map<String, dynamic> json) => _$OrderItemFromJson(json);
+
+@override final  int productId;
+@override final  String productName;
+@override final  String? pictureUrl;
+@override final  String? attributeInfo;
+@override@JsonKey() final  int quantity;
+@override final  String? formattedUnitPrice;
+@override final  String? formattedSubTotal;
+
+/// Create a copy of OrderItem
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OrderItemCopyWith<_OrderItem> get copyWith => __$OrderItemCopyWithImpl<_OrderItem>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$OrderItemToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderItem&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.attributeInfo, attributeInfo) || other.attributeInfo == attributeInfo)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.formattedUnitPrice, formattedUnitPrice) || other.formattedUnitPrice == formattedUnitPrice)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,productId,productName,pictureUrl,attributeInfo,quantity,formattedUnitPrice,formattedSubTotal);
+
+@override
+String toString() {
+  return 'OrderItem(productId: $productId, productName: $productName, pictureUrl: $pictureUrl, attributeInfo: $attributeInfo, quantity: $quantity, formattedUnitPrice: $formattedUnitPrice, formattedSubTotal: $formattedSubTotal)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OrderItemCopyWith<$Res> implements $OrderItemCopyWith<$Res> {
+  factory _$OrderItemCopyWith(_OrderItem value, $Res Function(_OrderItem) _then) = __$OrderItemCopyWithImpl;
+@override @useResult
+$Res call({
+ int productId, String productName, String? pictureUrl, String? attributeInfo, int quantity, String? formattedUnitPrice, String? formattedSubTotal
+});
+
+
+
+
+}
+/// @nodoc
+class __$OrderItemCopyWithImpl<$Res>
+    implements _$OrderItemCopyWith<$Res> {
+  __$OrderItemCopyWithImpl(this._self, this._then);
+
+  final _OrderItem _self;
+  final $Res Function(_OrderItem) _then;
+
+/// Create a copy of OrderItem
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? productId = null,Object? productName = null,Object? pictureUrl = freezed,Object? attributeInfo = freezed,Object? quantity = null,Object? formattedUnitPrice = freezed,Object? formattedSubTotal = freezed,}) {
+  return _then(_OrderItem(
+productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
+as int,productName: null == productName ? _self.productName : productName // ignore: cast_nullable_to_non_nullable
+as String,pictureUrl: freezed == pictureUrl ? _self.pictureUrl : pictureUrl // ignore: cast_nullable_to_non_nullable
+as String?,attributeInfo: freezed == attributeInfo ? _self.attributeInfo : attributeInfo // ignore: cast_nullable_to_non_nullable
+as String?,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as int,formattedUnitPrice: freezed == formattedUnitPrice ? _self.formattedUnitPrice : formattedUnitPrice // ignore: cast_nullable_to_non_nullable
+as String?,formattedSubTotal: freezed == formattedSubTotal ? _self.formattedSubTotal : formattedSubTotal // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$OrderDiscount {
+
+ String? get name; String? get couponCode; String? get formattedAmount;
+/// Create a copy of OrderDiscount
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OrderDiscountCopyWith<OrderDiscount> get copyWith => _$OrderDiscountCopyWithImpl<OrderDiscount>(this as OrderDiscount, _$identity);
+
+  /// Serializes this OrderDiscount to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderDiscount&&(identical(other.name, name) || other.name == name)&&(identical(other.couponCode, couponCode) || other.couponCode == couponCode)&&(identical(other.formattedAmount, formattedAmount) || other.formattedAmount == formattedAmount));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,name,couponCode,formattedAmount);
+
+@override
+String toString() {
+  return 'OrderDiscount(name: $name, couponCode: $couponCode, formattedAmount: $formattedAmount)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $OrderDiscountCopyWith<$Res>  {
+  factory $OrderDiscountCopyWith(OrderDiscount value, $Res Function(OrderDiscount) _then) = _$OrderDiscountCopyWithImpl;
+@useResult
+$Res call({
+ String? name, String? couponCode, String? formattedAmount
+});
+
+
+
+
+}
+/// @nodoc
+class _$OrderDiscountCopyWithImpl<$Res>
+    implements $OrderDiscountCopyWith<$Res> {
+  _$OrderDiscountCopyWithImpl(this._self, this._then);
+
+  final OrderDiscount _self;
+  final $Res Function(OrderDiscount) _then;
+
+/// Create a copy of OrderDiscount
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,Object? couponCode = freezed,Object? formattedAmount = freezed,}) {
+  return _then(_self.copyWith(
+name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String?,couponCode: freezed == couponCode ? _self.couponCode : couponCode // ignore: cast_nullable_to_non_nullable
+as String?,formattedAmount: freezed == formattedAmount ? _self.formattedAmount : formattedAmount // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [OrderDiscount].
+extension OrderDiscountPatterns on OrderDiscount {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OrderDiscount value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OrderDiscount() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OrderDiscount value)  $default,){
+final _that = this;
+switch (_that) {
+case _OrderDiscount():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OrderDiscount value)?  $default,){
+final _that = this;
+switch (_that) {
+case _OrderDiscount() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? name,  String? couponCode,  String? formattedAmount)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OrderDiscount() when $default != null:
+return $default(_that.name,_that.couponCode,_that.formattedAmount);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? name,  String? couponCode,  String? formattedAmount)  $default,) {final _that = this;
+switch (_that) {
+case _OrderDiscount():
+return $default(_that.name,_that.couponCode,_that.formattedAmount);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? name,  String? couponCode,  String? formattedAmount)?  $default,) {final _that = this;
+switch (_that) {
+case _OrderDiscount() when $default != null:
+return $default(_that.name,_that.couponCode,_that.formattedAmount);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _OrderDiscount implements OrderDiscount {
+  const _OrderDiscount({this.name, this.couponCode, this.formattedAmount});
+  factory _OrderDiscount.fromJson(Map<String, dynamic> json) => _$OrderDiscountFromJson(json);
+
+@override final  String? name;
+@override final  String? couponCode;
+@override final  String? formattedAmount;
+
+/// Create a copy of OrderDiscount
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OrderDiscountCopyWith<_OrderDiscount> get copyWith => __$OrderDiscountCopyWithImpl<_OrderDiscount>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$OrderDiscountToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderDiscount&&(identical(other.name, name) || other.name == name)&&(identical(other.couponCode, couponCode) || other.couponCode == couponCode)&&(identical(other.formattedAmount, formattedAmount) || other.formattedAmount == formattedAmount));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,name,couponCode,formattedAmount);
+
+@override
+String toString() {
+  return 'OrderDiscount(name: $name, couponCode: $couponCode, formattedAmount: $formattedAmount)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OrderDiscountCopyWith<$Res> implements $OrderDiscountCopyWith<$Res> {
+  factory _$OrderDiscountCopyWith(_OrderDiscount value, $Res Function(_OrderDiscount) _then) = __$OrderDiscountCopyWithImpl;
+@override @useResult
+$Res call({
+ String? name, String? couponCode, String? formattedAmount
+});
+
+
+
+
+}
+/// @nodoc
+class __$OrderDiscountCopyWithImpl<$Res>
+    implements _$OrderDiscountCopyWith<$Res> {
+  __$OrderDiscountCopyWithImpl(this._self, this._then);
+
+  final _OrderDiscount _self;
+  final $Res Function(_OrderDiscount) _then;
+
+/// Create a copy of OrderDiscount
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? name = freezed,Object? couponCode = freezed,Object? formattedAmount = freezed,}) {
+  return _then(_OrderDiscount(
+name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String?,couponCode: freezed == couponCode ? _self.couponCode : couponCode // ignore: cast_nullable_to_non_nullable
+as String?,formattedAmount: freezed == formattedAmount ? _self.formattedAmount : formattedAmount // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$OrderNote {
+
+ String get note; DateTime? get createdOn;
+/// Create a copy of OrderNote
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OrderNoteCopyWith<OrderNote> get copyWith => _$OrderNoteCopyWithImpl<OrderNote>(this as OrderNote, _$identity);
+
+  /// Serializes this OrderNote to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderNote&&(identical(other.note, note) || other.note == note)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,note,createdOn);
+
+@override
+String toString() {
+  return 'OrderNote(note: $note, createdOn: $createdOn)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $OrderNoteCopyWith<$Res>  {
+  factory $OrderNoteCopyWith(OrderNote value, $Res Function(OrderNote) _then) = _$OrderNoteCopyWithImpl;
+@useResult
+$Res call({
+ String note, DateTime? createdOn
+});
+
+
+
+
+}
+/// @nodoc
+class _$OrderNoteCopyWithImpl<$Res>
+    implements $OrderNoteCopyWith<$Res> {
+  _$OrderNoteCopyWithImpl(this._self, this._then);
+
+  final OrderNote _self;
+  final $Res Function(OrderNote) _then;
+
+/// Create a copy of OrderNote
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? note = null,Object? createdOn = freezed,}) {
+  return _then(_self.copyWith(
+note: null == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
+as String,createdOn: freezed == createdOn ? _self.createdOn : createdOn // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [OrderNote].
+extension OrderNotePatterns on OrderNote {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OrderNote value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OrderNote() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OrderNote value)  $default,){
+final _that = this;
+switch (_that) {
+case _OrderNote():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OrderNote value)?  $default,){
+final _that = this;
+switch (_that) {
+case _OrderNote() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String note,  DateTime? createdOn)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OrderNote() when $default != null:
+return $default(_that.note,_that.createdOn);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String note,  DateTime? createdOn)  $default,) {final _that = this;
+switch (_that) {
+case _OrderNote():
+return $default(_that.note,_that.createdOn);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String note,  DateTime? createdOn)?  $default,) {final _that = this;
+switch (_that) {
+case _OrderNote() when $default != null:
+return $default(_that.note,_that.createdOn);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _OrderNote implements OrderNote {
+  const _OrderNote({required this.note, this.createdOn});
+  factory _OrderNote.fromJson(Map<String, dynamic> json) => _$OrderNoteFromJson(json);
+
+@override final  String note;
+@override final  DateTime? createdOn;
+
+/// Create a copy of OrderNote
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OrderNoteCopyWith<_OrderNote> get copyWith => __$OrderNoteCopyWithImpl<_OrderNote>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$OrderNoteToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderNote&&(identical(other.note, note) || other.note == note)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,note,createdOn);
+
+@override
+String toString() {
+  return 'OrderNote(note: $note, createdOn: $createdOn)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OrderNoteCopyWith<$Res> implements $OrderNoteCopyWith<$Res> {
+  factory _$OrderNoteCopyWith(_OrderNote value, $Res Function(_OrderNote) _then) = __$OrderNoteCopyWithImpl;
+@override @useResult
+$Res call({
+ String note, DateTime? createdOn
+});
+
+
+
+
+}
+/// @nodoc
+class __$OrderNoteCopyWithImpl<$Res>
+    implements _$OrderNoteCopyWith<$Res> {
+  __$OrderNoteCopyWithImpl(this._self, this._then);
+
+  final _OrderNote _self;
+  final $Res Function(_OrderNote) _then;
+
+/// Create a copy of OrderNote
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? note = null,Object? createdOn = freezed,}) {
+  return _then(_OrderNote(
+note: null == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
+as String,createdOn: freezed == createdOn ? _self.createdOn : createdOn // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+
+}
+
+// dart format on

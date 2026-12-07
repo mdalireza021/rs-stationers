@@ -107,3 +107,22 @@ Map<String, dynamic> addressJson({int id = 1}) => {
   'CityName': 'Mirpur',
   'StreetAddress': 'House 12, Road 5',
 };
+
+Map<String, dynamic> orderJson({num total = 2960, bool placed = false}) => {
+  'OrderTotal': total,
+  'FormattedOrderTotal': 'tk $total',
+  'FormattedSubTotal': 'tk 2,900.00',
+  'FormattedShipping': 'tk 60.00',
+  'Items': [
+    {'ProductId': 1001, 'ProductName': 'Canvas Sneaker', 'Quantity': 2},
+  ],
+  if (placed) ...{
+    'OrderId': 1,
+    'CustomOrderNumber': 'RS-000001',
+    'CreatedOn': '2026-01-01T00:00:00.000Z',
+    'OrderStatus': 'Pending',
+    'PaymentStatus': 'Pending',
+    'ShippingStatus': 'NotYetShipped',
+    'IsCancellable': true,
+  },
+};
