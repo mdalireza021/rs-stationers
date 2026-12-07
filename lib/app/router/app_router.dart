@@ -4,6 +4,9 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/widgets/state_views.dart';
 import '../../features/account/presentation/pages/account_page.dart';
+import '../../features/auth/presentation/pages/forgot_password_page.dart';
+import '../../features/auth/presentation/pages/login_page.dart';
+import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/cart/presentation/pages/cart_page.dart';
 import '../../features/catalog/domain/entities/listing_query.dart';
 import '../../features/catalog/presentation/pages/categories_page.dart';
@@ -51,6 +54,9 @@ GoRouter appRouter(Ref ref) {
       _listing('/brand/:id', ListingSource.brand),
       _soon('/page/:seName'),
       _soon(Routes.checkout),
+      _page(Routes.login, const LoginPage()),
+      _page(Routes.register, const RegisterPage()),
+      _page(Routes.forgotPassword, const ForgotPasswordPage()),
     ],
   );
   ref.onDispose(router.dispose);
@@ -72,6 +78,9 @@ GoRoute _listing(String path, ListingSource Function(int id) source) => GoRoute(
     return ListingPage(source: id == null ? null : source(id));
   },
 );
+
+GoRoute _page(String path, Widget page) =>
+    GoRoute(path: path, builder: (context, state) => page);
 
 StatefulShellBranch _tab(String path, Widget page) => StatefulShellBranch(
   routes: [GoRoute(path: path, builder: (context, state) => page)],
