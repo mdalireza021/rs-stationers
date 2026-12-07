@@ -6,13 +6,12 @@ import 'app/app.dart';
 import 'core/session/device_id.dart';
 import 'core/session/session.dart';
 import 'core/session/token_store.dart';
+import 'core/theme/theme_mode_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final session = await restoreSession(
-    await SharedPreferences.getInstance(),
-    const SecureTokenStore(),
-  );
+  final preferences = await SharedPreferences.getInstance();
+  final session = await restoreSession(preferences, const SecureTokenStore());
 
   runApp(
     ProviderScope(
@@ -22,6 +21,7 @@ Future<void> main() async {
       overrides: [
         deviceIdProvider.overrideWithValue(session.deviceId),
         initialTokenProvider.overrideWithValue(session.token),
+        initialThemeModeProvider.overrideWithValue(readThemeMode(preferences)),
       ],
       child: const App(),
     ),

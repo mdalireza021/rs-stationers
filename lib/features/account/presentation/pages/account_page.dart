@@ -6,6 +6,7 @@ import '../../../../app/router/routes.dart';
 import '../../../../core/session/session.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
+import '../../../../core/theme/theme_mode_provider.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../../auth/auth_injection.dart';
@@ -104,11 +105,43 @@ class AccountPage extends ConsumerWidget {
                       ],
                     ),
                   ),
+                const _AppearanceCard(),
                 if (signedIn) const Card(child: _SignOutTile()),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _AppearanceCard extends ConsumerWidget {
+  const _AppearanceCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Space.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: Space.md,
+          children: [
+            Text('Appearance', style: context.texts.titleMedium),
+            SegmentedButton<ThemeMode>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(value: ThemeMode.system, label: Text('System')),
+                ButtonSegment(value: ThemeMode.light, label: Text('Light')),
+                ButtonSegment(value: ThemeMode.dark, label: Text('Dark')),
+              ],
+              selected: {ref.watch(appThemeModeProvider)},
+              onSelectionChanged: (choice) =>
+                  ref.read(appThemeModeProvider.notifier).set(choice.single),
+            ),
+          ],
+        ),
       ),
     );
   }
