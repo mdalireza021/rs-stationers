@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/routes.dart';
+import '../../../../core/utils/settled.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/utils/date_format.dart';
@@ -44,7 +45,8 @@ class _History extends ConsumerWidget {
         onRetry: () => ref.invalidate(orderHistoryControllerProvider),
         loading: const ListSkeleton(rowHeight: 104),
         data: (history) => RefreshIndicator(
-          onRefresh: () async => ref.invalidate(orderHistoryControllerProvider),
+          onRefresh: () =>
+              settled(ref.refresh(orderHistoryControllerProvider.future)),
           child: history.orders.isEmpty
               ? EmptyView(
                   icon: Icons.receipt_long_outlined,

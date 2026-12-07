@@ -61,7 +61,7 @@ class _WishlistPageState extends ConsumerState<WishlistPage> {
         onRetry: () => ref.invalidate(wishlistControllerProvider),
         loading: const ListSkeleton(rows: 4, rowHeight: 120),
         data: (wishlist) => RefreshIndicator(
-          onRefresh: () async => ref.invalidate(wishlistControllerProvider),
+          onRefresh: ref.read(wishlistControllerProvider.notifier).reload,
           child: wishlist.items.isEmpty
               ? EmptyView(
                   icon: Icons.favorite_border,

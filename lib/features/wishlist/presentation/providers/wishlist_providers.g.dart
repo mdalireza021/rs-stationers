@@ -34,7 +34,7 @@ final class WishlistControllerProvider
 }
 
 String _$wishlistControllerHash() =>
-    r'1d15163a6f116084f45537caa7a60c9e84458917';
+    r'c61d3403490379cecdd752eaa290f2434172824b';
 
 abstract class _$WishlistController extends $AsyncNotifier<Wishlist> {
   FutureOr<Wishlist> build();

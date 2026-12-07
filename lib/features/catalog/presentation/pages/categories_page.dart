@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/routes.dart';
+import '../../../../core/utils/settled.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/app_network_image.dart';
@@ -47,7 +48,8 @@ class CategoriesPage extends ConsumerWidget {
               data: (categories) => categories.isEmpty
                   ? const EmptyView(title: 'No categories yet')
                   : RefreshIndicator(
-                      onRefresh: () async => ref.invalidate(categoriesProvider),
+                      onRefresh: () =>
+                          settled(ref.refresh(categoriesProvider.future)),
                       child: ListView.separated(
                         padding: const EdgeInsets.all(Space.lg),
                         itemCount: categories.length,
@@ -68,8 +70,8 @@ class CategoriesPage extends ConsumerWidget {
               data: (brands) => brands.isEmpty
                   ? const EmptyView(title: 'No brands yet')
                   : RefreshIndicator(
-                      onRefresh: () async =>
-                          ref.invalidate(manufacturersProvider),
+                      onRefresh: () =>
+                          settled(ref.refresh(manufacturersProvider.future)),
                       child: ListView.separated(
                         padding: const EdgeInsets.all(Space.lg),
                         itemCount: brands.length,

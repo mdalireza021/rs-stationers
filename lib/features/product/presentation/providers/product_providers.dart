@@ -95,10 +95,10 @@ class ProductController extends _$ProductController {
     if (attribute.isMultiple) {
       values.contains(valueId) ? values.remove(valueId) : values.add(valueId);
     } else {
-      if (values.contains(valueId) && values.length == 1) return;
-      values
-        ..clear()
-        ..add(valueId);
+      final again = values.contains(valueId) && values.length == 1;
+      if (again && attribute.isRequired) return;
+      values.clear();
+      if (!again) values.add(valueId);
     }
     state = AsyncData(
       current.copyWith(selected: {...current.selected, attribute.id: values}),

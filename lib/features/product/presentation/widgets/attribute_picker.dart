@@ -19,6 +19,8 @@ class AttributePicker extends StatelessWidget {
   final bool missing;
   final void Function(int valueId) onSelect;
 
+  static const _none = -1;
+
   static String _label(AttributeValue value) {
     final adjustment = value.formattedPriceAdjustment;
     return adjustment == null ? value.name : '${value.name} ($adjustment)';
@@ -45,11 +47,15 @@ class AttributePicker extends StatelessWidget {
         isExpanded: true,
         hint: const Text('Select'),
         items: [
+          if (!attribute.isRequired && selected.isNotEmpty)
+            const DropdownMenuItem(value: _none, child: Text('None')),
           for (final value in attribute.values)
             DropdownMenuItem(value: value.id, child: Text(_label(value))),
         ],
         onChanged: (id) {
-          if (id != null) onSelect(id);
+          if (id == null) return;
+          // Choosing the selected value again takes it back.
+          onSelect(id == _none ? selected.first : id);
         },
       ),
       'ColorSquares' => Wrap(

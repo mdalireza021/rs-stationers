@@ -50,7 +50,7 @@ final class ProductControllerProvider
   }
 }
 
-String _$productControllerHash() => r'07d399cfc274f97e5d99aafe8f52ec80fa1ca5d5';
+String _$productControllerHash() => r'57abb40dcbcfb0cf800b1278bd3b435f30f79a75';
 
 final class ProductControllerFamily extends $Family
     with

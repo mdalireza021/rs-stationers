@@ -85,7 +85,7 @@ class _CartPageState extends ConsumerState<CartPage> {
         onRetry: () => ref.invalidate(cartControllerProvider),
         loading: const ListSkeleton(rows: 4, rowHeight: 120),
         data: (cart) => RefreshIndicator(
-          onRefresh: () async => ref.invalidate(cartControllerProvider),
+          onRefresh: ref.read(cartControllerProvider.notifier).reload,
           child: cart.items.isEmpty
               ? EmptyView(
                   icon: Icons.shopping_cart_outlined,

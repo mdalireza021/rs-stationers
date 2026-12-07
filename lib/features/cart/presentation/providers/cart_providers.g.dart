@@ -33,7 +33,7 @@ final class CartControllerProvider
   CartController create() => CartController();
 }
 
-String _$cartControllerHash() => r'bc560d7d9da1c1d217a779a631bec2d67031931d';
+String _$cartControllerHash() => r'e47b3bf8e4cf4af91fe9854e54aa5298227bd447';
 
 abstract class _$CartController extends $AsyncNotifier<Cart> {
   FutureOr<Cart> build();
