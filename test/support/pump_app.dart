@@ -20,6 +20,7 @@ FakeApi storeApi([
         'GET /home/featuredproducts' => FakeReply.ok([productJson()]),
         'GET /catalog/categories' => FakeReply.ok([categoryJson()]),
         'GET /shoppingcart' => FakeReply.ok(cartJson()),
+        'GET /wishlist' => FakeReply.ok({'Items': <Object>[]}),
         _ => FakeReply.error(404, ['No fake for $route']),
       },
 );
