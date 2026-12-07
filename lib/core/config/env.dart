@@ -2,12 +2,12 @@
 abstract final class Env {
   static const apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://api.example.com',
+    defaultValue: 'https://rs-stationers-api.vercel.app/api/v1',
   );
 
-  /// Use in-memory sample data until the backend exists.
-  static const useMock = bool.fromEnvironment('USE_MOCK', defaultValue: true);
+  /// Tells the server the request comes from the shopper app.
+  static const userAgent = 'rsstationers.flutter/v1';
 
   static const connectTimeout = Duration(seconds: 15);
-  static const receiveTimeout = Duration(seconds: 20);
+  static const receiveTimeout = Duration(seconds: 30);
 }
