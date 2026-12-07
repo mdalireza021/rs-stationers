@@ -10,6 +10,7 @@ import '../../features/catalog/presentation/pages/categories_page.dart';
 import '../../features/catalog/presentation/pages/listing_page.dart';
 import '../../features/catalog/presentation/pages/search_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/product/presentation/pages/product_page.dart';
 import '../../features/wishlist/presentation/pages/wishlist_page.dart';
 import 'main_shell.dart';
 import 'routes.dart';
@@ -40,7 +41,12 @@ GoRouter appRouter(Ref ref) {
         path: Routes.search,
         builder: (context, state) => const SearchPage(),
       ),
-      _soon('/product/:id'),
+      GoRoute(
+        path: '/product/:id',
+        builder: (context, state) => ProductPage(
+          productId: int.tryParse(state.pathParameters['id'] ?? ''),
+        ),
+      ),
       _listing('/category/:id', ListingSource.category),
       _listing('/brand/:id', ListingSource.brand),
       _soon('/page/:seName'),
