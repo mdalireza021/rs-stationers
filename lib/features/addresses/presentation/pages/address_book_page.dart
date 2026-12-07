@@ -1,0 +1,129 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../app/router/routes.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_tokens.dart';
+import '../../../../core/widgets/async_view.dart';
+import '../../../../core/widgets/feedback.dart';
+import '../../../../core/widgets/layout.dart';
+import '../../../../core/widgets/skeleton.dart';
+import '../../../../core/widgets/state_views.dart';
+import '../../../auth/presentation/widgets/require_sign_in.dart';
+import '../../domain/entities/address.dart';
+import '../providers/address_providers.dart';
+
+class AddressBookPage extends StatelessWidget {
+  const AddressBookPage({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      const RequireSignIn(title: 'Addresses', child: _AddressBook());
+}
+
+class _AddressBook extends ConsumerWidget {
+  const _AddressBook();
+
+  Future<void> _delete(
+    BuildContext context,
+    WidgetRef ref,
+    Address address,
+  ) async {
+    final controller = ref.read(addressBookControllerProvider.notifier);
+    final confirmed = await confirmAction(
+      context,
+      title: 'Delete this address?',
+      message: 'Orders already placed keep their copy.',
+      confirmLabel: 'Delete',
+    );
+    if (!confirmed) return;
+    try {
+      await controller.delete(address.id!);
+    } catch (error) {
+      if (context.mounted) showError(context, error);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final value = ref.watch(addressBookControllerProvider);
+    final book = value.value;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Addresses')),
+      body: AsyncView(
+        value: value,
+        onRetry: () => ref.invalidate(addressBookControllerProvider),
+        loading: const ListSkeleton(rows: 3, rowHeight: 120),
+        data: (book) => book.addresses.isEmpty
+            ? const EmptyView(
+                icon: Icons.location_on_outlined,
+                title: 'No saved addresses',
+                message: 'Add one for a faster checkout.',
+              )
+            : ListView.separated(
+                padding: const EdgeInsets.all(Space.lg),
+                itemCount: book.addresses.length,
+                separatorBuilder: (_, _) => const SizedBox(height: Space.md),
+                itemBuilder: (context, index) {
+                  final address = book.addresses[index];
+                  return ContentWidth(
+                    child: Card(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          Space.lg,
+                          Space.lg,
+                          Space.sm,
+                          Space.sm,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              address.fullName,
+                              style: context.texts.titleMedium,
+                            ),
+                            Text(address.phone ?? ''),
+                            const SizedBox(height: Space.xs),
+                            Text(address.lines),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                TextButton(
+                                  onPressed: () =>
+                                      context.push(Routes.address(address.id!)),
+                                  child: const Text('Edit'),
+                                ),
+                                TextButton(
+                                  onPressed: () =>
+                                      _delete(context, ref, address),
+                                  child: const Text('Delete'),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+      ),
+      bottomNavigationBar: book == null
+          ? null
+          : BottomActionBar(
+              child: FilledButton.icon(
+                onPressed: book.isFull
+                    ? null
+                    : () => context.push(Routes.newAddress),
+                icon: const Icon(Icons.add),
+                label: Text(
+                  book.isFull
+                      ? 'Address book is full (${book.maxAddresses})'
+                      : 'Add address',
+                ),
+              ),
+            ),
+    );
+  }
+}

@@ -4,6 +4,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/widgets/state_views.dart';
 import '../../features/account/presentation/pages/account_page.dart';
+import '../../features/addresses/presentation/pages/address_book_page.dart';
+import '../../features/addresses/presentation/pages/address_edit_page.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
@@ -54,6 +56,14 @@ GoRouter appRouter(Ref ref) {
       _listing('/brand/:id', ListingSource.brand),
       _soon('/page/:seName'),
       _soon(Routes.checkout),
+      _page(Routes.addresses, const AddressBookPage()),
+      _page(Routes.newAddress, const AddressEditPage()),
+      GoRoute(
+        path: '/addresses/:id',
+        builder: (context, state) => AddressEditPage(
+          addressId: int.tryParse(state.pathParameters['id'] ?? ''),
+        ),
+      ),
       _page(Routes.login, const LoginPage()),
       _page(Routes.register, const RegisterPage()),
       _page(Routes.forgotPassword, const ForgotPasswordPage()),

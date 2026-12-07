@@ -95,3 +95,15 @@ Map<String, dynamic> cartJson({
   'Warnings': <String>[],
   'IsCheckoutAllowed': allowed ?? items.isNotEmpty,
 };
+
+Map<String, dynamic> addressJson({int id = 1}) => {
+  'Id': id,
+  'FirstName': 'Jane',
+  'LastName': 'Doe',
+  'Phone': '+8801700000000',
+  'DistrictId': 14,
+  'DistrictName': 'Dhaka',
+  'CityId': 6,
+  'CityName': 'Mirpur',
+  'StreetAddress': 'House 12, Road 5',
+};
