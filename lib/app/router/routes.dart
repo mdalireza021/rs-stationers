@@ -9,6 +9,8 @@ abstract final class Routes {
   static const checkout = '/checkout';
   static const orderPlaced = '/order-placed';
   static const orders = '/orders';
+  static const profile = '/profile';
+  static const changePassword = '/change-password';
   static const addresses = '/addresses';
   static const newAddress = '/addresses/new';
   static const login = '/login';

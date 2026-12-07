@@ -1,7 +1,8 @@
 # Rs Stationers
 
-E-commerce mobile app (Android and iOS) built with Flutter, Riverpod, go_router
-and Dio.
+Shopper app (Android and iOS) for the Rs Stationers store, built with Flutter,
+Riverpod, go_router and Dio. The API is described in
+[docs/storefront-api](docs/storefront-api/developer-guide.md).
 
 ## Run
 
@@ -23,11 +24,15 @@ While developing, keep the code generator running in a second terminal:
 dart run build_runner watch
 ```
 
-The app uses sample data by default. To use a real API:
+The app talks to the live API by default. For a local server:
 
 ```bash
-flutter run --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=https://your.api
+flutter run --dart-define=API_BASE_URL=http://localhost:3000/api/v1
 ```
+
+Browsing is safe against the live API; placing an order creates a real one.
+
+iOS needs version 15.0 or later.
 
 ## Checks
 
@@ -38,6 +43,8 @@ flutter analyze
 ```bash
 flutter test
 ```
+
+Tests run against a fake server (`test/support`), never the real one.
 
 ## Release (Android)
 
@@ -68,26 +75,29 @@ Raise `version` in `pubspec.yaml` before each store upload.
 ```
 lib/
   app/        App widget and router
-  core/       Config, network, errors, theme, shared widgets
+  core/       Config, network, session, errors, theme, shared widgets
   features/
     <feature>/
       domain/        Entities, repository interfaces, use cases (pure Dart)
-      data/          Models, data sources, repository implementations
+      data/          Repository implementations
       presentation/  Providers, pages, widgets
       <feature>_injection.dart   Wires the layers together
 ```
 
-`products` is the complete example. `auth`, `home`, `cart`, `orders` and
-`profile` have placeholder pages only.
-
-Dependencies point inward: `presentation` and `data` use `domain`; `domain`
-uses neither. Errors cross layers as `Failure` (`core/error`).
+- One freezed class per API shape, in `domain/entities`. JSON keys are
+  PascalCase (`build.yaml`).
+- Use cases exist only where there is logic (sign in, place order, change
+  password); otherwise providers call the repository interface.
+- All requests go through `ApiClient`, which adds the headers, handles the
+  `Data` envelope and throws a `Failure`.
+- Anything that depends on who is shopping watches `sessionProvider`.
+- Money is shown from the server's `Formatted*` strings and never calculated.
 
 ## Add a feature
 
-1. `domain/`: the entity, the repository interface and the use cases.
-2. `data/`: the model, the data source and the repository implementation.
+1. `domain/`: the entity and the repository interface.
+2. `data/`: the repository implementation.
 3. `<feature>_injection.dart`: providers for the above.
-4. `presentation/`: providers that call the use cases, then pages and widgets.
+4. `presentation/`: providers, then pages and widgets.
 5. Add the path to `app/router/routes.dart` and the route to `app_router.dart`.
 6. Run `dart run build_runner build`.
