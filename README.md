@@ -46,6 +46,25 @@ flutter test
 
 Tests run against a fake server (`test/support`), never the real one.
 
+## Notifications
+
+The app uses the Firebase project `rs-stationers`. Its settings are in
+`android/app/google-services.json` and `ios/Runner/GoogleService-Info.plist`.
+Never add the service account key; it belongs to the server.
+
+The splash page registers each phone's push token with `POST /appstart`, and it
+is sent again after sign in, sign out and a token change. See
+[the integration notes](docs/mobile-app-integration.md).
+
+iOS does not receive a push token yet. It needs a paid Apple Developer account,
+then:
+
+1. In Xcode, add the Push Notifications capability, and Background Modes with
+   Remote notifications.
+2. Upload an APNs key in the Firebase console.
+3. Ask for permission on iOS too, in
+   `lib/core/push/device_registration.dart`.
+
 ## Release (Android)
 
 Release builds are signed with two files that are not committed to git:

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "198723830963",
+    "project_id": "rs-stationers",
+    "storage_bucket": "rs-stationers.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:198723830963:android:0181ffe2cba4ceb6d79cc6",
+        "android_client_info": {
+          "package_name": "com.rsstationers.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFfxUfoKy0Ik8cIM6hRvy_oOOqLr8_Uxg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

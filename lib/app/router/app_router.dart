@@ -24,6 +24,7 @@ import '../../features/orders/domain/entities/order.dart';
 import '../../features/orders/presentation/pages/order_details_page.dart';
 import '../../features/orders/presentation/pages/order_history_page.dart';
 import '../../features/product/presentation/pages/product_page.dart';
+import '../../features/splash/presentation/pages/splash_page.dart';
 import '../../features/wishlist/presentation/pages/wishlist_page.dart';
 import 'main_shell.dart';
 import 'routes.dart';
@@ -33,12 +34,13 @@ part 'app_router.g.dart';
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
   final router = GoRouter(
-    initialLocation: Routes.home,
+    initialLocation: Routes.splash,
     errorBuilder: (context, state) => Scaffold(
       appBar: AppBar(),
       body: const EmptyView(title: 'Page not found'),
     ),
     routes: [
+      _page(Routes.splash, const SplashPage()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => MainShell(shell: shell),
         branches: [
