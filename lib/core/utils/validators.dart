@@ -1,0 +1,28 @@
+/// Client-side checks that mirror the server's rules, so mistakes show next to
+/// the field before anything is sent.
+abstract final class Validators {
+  static String? required(String? value, [String label = 'This field']) =>
+      (value ?? '').trim().isEmpty ? '$label is required' : null;
+
+  static String? email(String? value) {
+    final text = (value ?? '').trim();
+    if (text.isEmpty) return 'Email is required';
+    return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(text)
+        ? null
+        : 'Enter a valid email';
+  }
+
+  static String? optionalEmail(String? value) =>
+      (value ?? '').trim().isEmpty ? null : email(value);
+
+  static String? phone(String? value) {
+    final text = (value ?? '').replaceAll(RegExp(r'[\s\-().]'), '');
+    if (text.isEmpty) return 'Phone is required';
+    return RegExp(r'^\+?\d{7,15}$').hasMatch(text)
+        ? null
+        : 'Enter 7 to 15 digits';
+  }
+
+  static String? newPassword(String? value) =>
+      (value ?? '').length < 6 ? 'Use at least 6 characters' : null;
+}

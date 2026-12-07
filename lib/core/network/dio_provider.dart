@@ -3,13 +3,15 @@ import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../config/env.dart';
-import 'auth_interceptor.dart';
+import '../session/session.dart';
+import 'api_client.dart';
+import 'api_interceptor.dart';
 
 part 'dio_provider.g.dart';
 
-/// The signed-in user's token. Replace when authentication is built.
+/// Replaced in tests with a fake server.
 @Riverpod(keepAlive: true)
-String? authToken(Ref ref) => null;
+HttpClientAdapter? httpClientAdapter(Ref ref) => null;
 
 @Riverpod(keepAlive: true)
 Dio dio(Ref ref) {
@@ -18,16 +20,29 @@ Dio dio(Ref ref) {
       baseUrl: Env.apiBaseUrl,
       connectTimeout: Env.connectTimeout,
       receiveTimeout: Env.receiveTimeout,
+      contentType: Headers.jsonContentType,
+      listFormat: ListFormat.multi,
       headers: {'Accept': 'application/json'},
     ),
   );
-  dio.interceptors.add(AuthInterceptor(() => ref.read(authTokenProvider)));
-  if (kDebugMode) {
+  final adapter = ref.watch(httpClientAdapterProvider);
+  if (adapter != null) dio.httpClientAdapter = adapter;
+
+  dio.interceptors.add(
+    ApiInterceptor(
+      deviceId: ref.watch(deviceIdProvider),
+      userAgent: Env.userAgent,
+      readToken: () => ref.read(sessionProvider),
+      onTokenRejected: () => ref.read(sessionProvider.notifier).signOut(),
+    ),
+  );
+  if (kDebugMode && adapter == null) {
     // Headers and bodies stay out of the log: they carry tokens and passwords.
     dio.interceptors.add(
       LogInterceptor(
         requestHeader: false,
         responseHeader: false,
+        responseBody: false,
         logPrint: (line) => debugPrint('$line'),
       ),
     );
@@ -35,3 +50,6 @@ Dio dio(Ref ref) {
   ref.onDispose(dio.close);
   return dio;
 }
+
+@Riverpod(keepAlive: true)
+ApiClient apiClient(Ref ref) => ApiClient(ref.watch(dioProvider));

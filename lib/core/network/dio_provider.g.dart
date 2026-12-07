@@ -8,51 +8,57 @@ part of 'dio_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The signed-in user's token. Replace when authentication is built.
+/// Replaced in tests with a fake server.
 
-@ProviderFor(authToken)
-final authTokenProvider = AuthTokenProvider._();
+@ProviderFor(httpClientAdapter)
+final httpClientAdapterProvider = HttpClientAdapterProvider._();
 
-/// The signed-in user's token. Replace when authentication is built.
+/// Replaced in tests with a fake server.
 
-final class AuthTokenProvider
-    extends $FunctionalProvider<String?, String?, String?>
-    with $Provider<String?> {
-  /// The signed-in user's token. Replace when authentication is built.
-  AuthTokenProvider._()
+final class HttpClientAdapterProvider
+    extends
+        $FunctionalProvider<
+          HttpClientAdapter?,
+          HttpClientAdapter?,
+          HttpClientAdapter?
+        >
+    with $Provider<HttpClientAdapter?> {
+  /// Replaced in tests with a fake server.
+  HttpClientAdapterProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'authTokenProvider',
+        name: r'httpClientAdapterProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$authTokenHash();
+  String debugGetCreateSourceHash() => _$httpClientAdapterHash();
 
   @$internal
   @override
-  $ProviderElement<String?> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+  $ProviderElement<HttpClientAdapter?> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
-  String? create(Ref ref) {
-    return authToken(ref);
+  HttpClientAdapter? create(Ref ref) {
+    return httpClientAdapter(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(String? value) {
+  Override overrideWithValue(HttpClientAdapter? value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<String?>(value),
+      providerOverride: $SyncValueProvider<HttpClientAdapter?>(value),
     );
   }
 }
 
-String _$authTokenHash() => r'fa1a57b99c83006c14859ca06f0e6d4cbbfb6d6e';
+String _$httpClientAdapterHash() => r'676b2e4f1037bf29fe668c8287933fa795fe5e7e';
 
 @ProviderFor(dio)
 final dioProvider = DioProvider._();
@@ -92,4 +98,45 @@ final class DioProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$dioHash() => r'3aec0adeaf519992179e4850914202d5463fb738';
+String _$dioHash() => r'6c827d9df011fbde91d017c437edd2a8b61a59d1';
+
+@ProviderFor(apiClient)
+final apiClientProvider = ApiClientProvider._();
+
+final class ApiClientProvider
+    extends $FunctionalProvider<ApiClient, ApiClient, ApiClient>
+    with $Provider<ApiClient> {
+  ApiClientProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'apiClientProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$apiClientHash();
+
+  @$internal
+  @override
+  $ProviderElement<ApiClient> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ApiClient create(Ref ref) {
+    return apiClient(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ApiClient value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ApiClient>(value),
+    );
+  }
+}
+
+String _$apiClientHash() => r'8c4443c9c80070ab4a96afd745c581b3de2e615d';
