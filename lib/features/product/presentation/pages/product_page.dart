@@ -10,6 +10,7 @@ import '../../../../core/widgets/async_view.dart';
 import '../../../../core/widgets/banners.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../cart/presentation/widgets/add_to_cart_bar.dart';
 import '../providers/product_providers.dart';
 import '../widgets/attribute_picker.dart';
 import '../widgets/product_gallery.dart';
@@ -29,13 +30,16 @@ class ProductPage extends ConsumerWidget {
       );
     }
     final provider = productControllerProvider(id);
+    final value = ref.watch(provider);
+    final state = value.value;
     return Scaffold(
       appBar: AppBar(title: const Text('Product details')),
       body: AsyncView(
-        value: ref.watch(provider),
+        value: value,
         onRetry: () => ref.invalidate(provider),
         data: (state) => _ProductBody(state: state),
       ),
+      bottomNavigationBar: state == null ? null : AddToCartBar(state: state),
     );
   }
 }

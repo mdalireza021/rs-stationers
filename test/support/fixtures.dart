@@ -61,3 +61,37 @@ Map<String, dynamic> detailsJson({int id = 1001}) => {
   'OrderMinimumQuantity': 1,
   'OrderMaximumQuantity': 10,
 };
+
+Map<String, dynamic> lineJson({String id = 'a1', int quantity = 2}) => {
+  'Id': id,
+  'ProductId': 1001,
+  'ProductName': 'Canvas Sneaker',
+  'AttributeInfo': 'Size: M',
+  'Attributes': [
+    {
+      'AttributeId': 1,
+      'ValueIds': [11],
+    },
+  ],
+  'FormattedUnitPrice': 'tk 1,450.00',
+  'FormattedSubTotal': 'tk 2,900.00',
+  'Quantity': quantity,
+  'OrderMinimumQuantity': 1,
+  'OrderMaximumQuantity': 10,
+  'Warnings': <String>[],
+};
+
+Map<String, dynamic> cartJson({
+  List<Map<String, dynamic>> items = const [],
+  bool? allowed,
+}) => {
+  'Items': items,
+  'FormattedSubTotal': items.isEmpty ? 'tk 0.00' : 'tk 2,900.00',
+  'AppliedCoupons': <Object>[],
+  'TotalShoppingCartProducts': items.fold<int>(
+    0,
+    (sum, item) => sum + (item['Quantity'] as int),
+  ),
+  'Warnings': <String>[],
+  'IsCheckoutAllowed': allowed ?? items.isNotEmpty,
+};
