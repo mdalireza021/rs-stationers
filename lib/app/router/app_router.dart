@@ -32,11 +32,25 @@ GoRouter appRouter(Ref ref) {
           _tab(Routes.account, const AccountPage()),
         ],
       ),
+      // Full-screen pages, opened over the tabs from anywhere.
+      _soon(Routes.search),
+      _soon('/product/:id'),
+      _soon('/category/:id'),
+      _soon('/brand/:id'),
+      _soon('/page/:seName'),
     ],
   );
   ref.onDispose(router.dispose);
   return router;
 }
+
+GoRoute _soon(String path) => GoRoute(
+  path: path,
+  builder: (context, state) => Scaffold(
+    appBar: AppBar(),
+    body: const EmptyView(title: 'Coming soon'),
+  ),
+);
 
 StatefulShellBranch _tab(String path, Widget page) => StatefulShellBranch(
   routes: [GoRoute(path: path, builder: (context, state) => page)],
