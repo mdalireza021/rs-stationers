@@ -11,7 +11,12 @@ class HomeRepositoryImpl implements HomeRepository {
 
   @override
   Future<AppSettings> getSettings() async {
-    final response = await _api.get('/home/applandingsettings');
+    // Without the token: an expired one must not skip the store-closed and
+    // update checks.
+    final response = await _api.get(
+      '/home/applandingsettings',
+      anonymous: true,
+    );
     return AppSettings.fromJson(response.object);
   }
 

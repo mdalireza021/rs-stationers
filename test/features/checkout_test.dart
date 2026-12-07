@@ -154,4 +154,56 @@ void main() {
       isNot(sent.first.headers['Idempotency-Key']),
     );
   });
+
+  testWidgets('asks a guest to sign in when guest checkout is off', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      storeApi(
+        (route, _) => switch (route) {
+          'GET /shoppingcart' => FakeReply.ok(cartJson(items: [lineJson()])),
+          'GET /directory/districts' => FakeReply.ok([
+            {'Id': 14, 'Name': 'Dhaka'},
+          ]),
+          'GET /directory/districts/14/cities' => FakeReply.ok(<Object>[]),
+          'GET /shoppingcart/estimateshipping' => FakeReply.ok({
+            'ShippingOptions': [
+              {'ShippingMethodId': 1, 'Name': 'Standard delivery'},
+            ],
+          }),
+          'POST /checkout/summary' => FakeReply.error(401, ['Sign in']),
+          _ => null,
+        },
+      ),
+    );
+    await tester.tap(find.byIcon(Icons.shopping_cart_outlined));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Checkout'));
+    await tester.pumpAndSettle();
+
+    Future<void> type(String label, String text) async {
+      final field = find.widgetWithText(TextFormField, label);
+      await tester.ensureVisible(field);
+      await tester.pump();
+      await tester.enterText(field, text);
+    }
+
+    await type('First name', 'Jane');
+    await type('Last name', 'Doe');
+    await type('Phone', '01700000000');
+    await type('Street address', 'Road 1');
+    await tester.ensureVisible(find.widgetWithText(TextFormField, 'District'));
+    await tester.pump();
+    await tester.tap(find.widgetWithText(TextFormField, 'District'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Dhaka'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Use this address'));
+    await tester.pump();
+    await tester.tap(find.text('Use this address'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sign in to place your order'), findsOneWidget);
+  });
 }

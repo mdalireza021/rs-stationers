@@ -9,8 +9,10 @@ import 'core/session/token_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final deviceId = await loadDeviceId(await SharedPreferences.getInstance());
-  final token = await const SecureTokenStore().read();
+  final session = await restoreSession(
+    await SharedPreferences.getInstance(),
+    const SecureTokenStore(),
+  );
 
   runApp(
     ProviderScope(
@@ -18,8 +20,8 @@ Future<void> main() async {
       // reach the UI at once, and rate limits are not hammered.
       retry: (_, _) => null,
       overrides: [
-        deviceIdProvider.overrideWithValue(deviceId),
-        initialTokenProvider.overrideWithValue(token),
+        deviceIdProvider.overrideWithValue(session.deviceId),
+        initialTokenProvider.overrideWithValue(session.token),
       ],
       child: const App(),
     ),

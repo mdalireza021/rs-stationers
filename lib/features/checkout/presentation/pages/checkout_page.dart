@@ -165,6 +165,12 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
         ? null
         : ref.watch(checkoutSummaryProvider(form));
     final order = summary?.value;
+    // The store may not take orders from guests.
+    final mustSignIn =
+        !ref.watch(isSignedInProvider) &&
+        summary != null &&
+        summary.hasError &&
+        mapToFailure(summary.error!) is UnauthorizedFailure;
     final ready = form != null && order != null && !summary!.isLoading;
 
     return PopScope(
@@ -258,7 +264,9 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                       ),
                     ),
                   ),
-                  if (summary != null)
+                  if (mustSignIn)
+                    const _SignInToOrder()
+                  else if (summary != null)
                     AsyncView(
                       value: summary,
                       onRetry: () =>
@@ -283,6 +291,19 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
       ),
     );
   }
+}
+
+class _SignInToOrder extends StatelessWidget {
+  const _SignInToOrder();
+
+  @override
+  Widget build(BuildContext context) => CheckoutSection(
+    title: 'Sign in to place your order',
+    child: FilledButton(
+      onPressed: () => context.push(Routes.login),
+      child: const Text('Sign in'),
+    ),
+  );
 }
 
 class _DeliveryOptions extends StatelessWidget {

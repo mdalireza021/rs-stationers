@@ -54,7 +54,7 @@ class _CartPageState extends ConsumerState<CartPage> {
   @override
   Widget build(BuildContext context) {
     final value = ref.watch(cartControllerProvider);
-    final cart = value.value;
+    final cart = value.current;
     final hasItems = cart != null && cart.items.isNotEmpty;
 
     return Scaffold(
