@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rs_stationers/core/error/failures.dart';
+import 'package:rs_stationers/core/widgets/quantity_stepper.dart';
 import 'package:rs_stationers/features/cart/presentation/providers/cart_providers.dart';
 
 import '../support/fake_api.dart';
@@ -37,6 +40,60 @@ void main() {
     expect(container.read(cartCountProvider), 2);
     expect(api.routes.last, 'GET /shoppingcart');
   });
+
+  test('a slow reload after adding never replaces a newer change', () async {
+    final reload = Completer<void>();
+    var reads = 0;
+    final api = FakeApi(
+      (route, _) => switch (route) {
+        'GET /shoppingcart' => FakeReply.ok(
+          cartJson(items: [lineJson()]),
+          wait: reads++ == 0 ? null : reload.future,
+        ),
+        'POST /shoppingcart/items' => FakeReply.ok({}, message: 'Added'),
+        _ => FakeReply.ok(cartJson(items: [lineJson(quantity: 5)])),
+      },
+    );
+    final container = fakeContainer(api);
+    addTearDown(container.dispose);
+    container.listen(cartControllerProvider, (_, _) {});
+    await container.read(cartControllerProvider.future);
+    final controller = container.read(cartControllerProvider.notifier);
+
+    final added = controller.add(1, 1, const []);
+    final changed = controller.setQuantity('a1', 5);
+    await pumpEventQueue();
+    reload.complete();
+    await Future.wait([added, changed]);
+    await pumpEventQueue();
+
+    expect(container.read(cartCountProvider), 5);
+  });
+
+  for (final (value, button, expected) in [
+    (8, 'Decrease quantity', 5),
+    (1, 'Increase quantity', 3),
+  ]) {
+    testWidgets('$button brings $value back within the limits', (tester) async {
+      int? chosen;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: QuantityStepper(
+              value: value,
+              min: 3,
+              max: 5,
+              onChanged: (next) => chosen = next,
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.byTooltip(button));
+
+      expect(chosen, expected);
+    });
+  }
 
   testWidgets('shows the lines, the badge and gates checkout', (tester) async {
     await pumpApp(

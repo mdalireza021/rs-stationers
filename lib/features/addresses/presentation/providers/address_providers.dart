@@ -16,7 +16,15 @@ class AddressBookController extends _$AddressBookController {
 
   Future<Address> save(Address address) async {
     final saved = await ref.read(addressRepositoryProvider).save(address);
-    if (ref.mounted) ref.invalidateSelf();
+    // Return only once the list holds the address, so a caller can select it.
+    if (ref.mounted) {
+      ref.invalidateSelf();
+      try {
+        await future;
+      } catch (_) {
+        // The address is saved; the list shows its own error and a retry.
+      }
+    }
     return saved;
   }
 

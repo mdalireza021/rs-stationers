@@ -69,13 +69,16 @@ class AddressSection extends ConsumerWidget {
       if (saved != null) select(saved);
     }
 
+    final books = ref.watch(addressBookControllerProvider);
     return AsyncView(
-      value: ref.watch(addressBookControllerProvider),
+      value: books,
       onRetry: () => ref.invalidate(addressBookControllerProvider),
       data: (book) {
         final selected = value?.$2.id;
         // Start with the first saved address, and drop one that was deleted.
-        if (book.addresses.isNotEmpty &&
+        // Not while reloading: an old list may lack the address just added.
+        if (!books.isLoading &&
+            book.addresses.isNotEmpty &&
             !book.addresses.any((a) => a.id == selected)) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (context.mounted) select(book.addresses.first);
