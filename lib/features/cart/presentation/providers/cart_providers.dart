@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../../core/utils/settled.dart';
 import '../../../../core/session/session.dart';
 import '../../../../core/utils/serial_queue.dart';
 import '../../../../core/widgets/async_view.dart';
@@ -48,7 +49,7 @@ class CartController extends _$CartController {
       _change(() => _repository.removeCoupon(code));
 
   /// Reads the cart again, for example after an order.
-  void reload() => _queue.add(() async {}, hold: _reread);
+  Future<void> reload() => settled(_queue.add(_reread));
 
   Future<void> _change(Future<Cart> Function() action) {
     var failed = false;

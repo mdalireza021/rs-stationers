@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/routes.dart';
+import '../../../../core/utils/settled.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/utils/date_format.dart';
@@ -41,6 +42,8 @@ class OrderDetailsPage extends StatelessWidget {
   }
 }
 
+enum _Action { cancel, reorder }
+
 class _Details extends ConsumerStatefulWidget {
   const _Details({required this.orderId});
 
@@ -51,16 +54,17 @@ class _Details extends ConsumerStatefulWidget {
 }
 
 class _DetailsState extends ConsumerState<_Details> {
-  var _busy = false;
+  /// The action under way, so only its own button shows progress.
+  _Action? _running;
 
-  Future<void> _run(Future<void> Function() action) async {
-    setState(() => _busy = true);
+  Future<void> _run(_Action name, Future<void> Function() action) async {
+    setState(() => _running = name);
     try {
       await action();
     } catch (error) {
       if (mounted) showError(context, error);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) setState(() => _running = null);
     }
   }
 
@@ -72,13 +76,13 @@ class _DetailsState extends ConsumerState<_Details> {
       confirmLabel: 'Cancel order',
     );
     if (!confirmed || !mounted) return;
-    await _run(() async {
+    await _run(_Action.cancel, () async {
       await ref.read(orderDetailsProvider(widget.orderId).notifier).cancel();
       if (mounted) showMessage(context, 'Your order was cancelled');
     });
   }
 
-  Future<void> _reorder() => _run(() async {
+  Future<void> _reorder() => _run(_Action.reorder, () async {
     final result = await ref
         .read(orderRepositoryProvider)
         .reorder(widget.orderId);
@@ -99,7 +103,12 @@ class _DetailsState extends ConsumerState<_Details> {
         ),
       );
     }
-    if (mounted && result.addedProducts > 0) context.go(Routes.cart);
+    if (!mounted) return;
+    if (result.addedProducts > 0) {
+      context.go(Routes.cart);
+    } else if (result.warnings.isEmpty) {
+      showMessage(context, 'No items could be added');
+    }
   });
 
   @override
@@ -114,7 +123,7 @@ class _DetailsState extends ConsumerState<_Details> {
         value: value,
         onRetry: () => ref.invalidate(provider),
         data: (order) => RefreshIndicator(
-          onRefresh: () async => ref.invalidate(provider),
+          onRefresh: () => settled(ref.refresh(provider.future)),
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(Space.lg),
@@ -131,19 +140,26 @@ class _DetailsState extends ConsumerState<_Details> {
                   if (order.isCancellable)
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: _busy ? null : _cancel,
+                        onPressed: _running == null ? _cancel : null,
                         style: OutlinedButton.styleFrom(
                           foregroundColor: context.colors.error,
                         ),
-                        child: const Text('Cancel order'),
+                        child: _running == _Action.cancel
+                            ? const SizedBox.square(
+                                dimension: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Text('Cancel order'),
                       ),
                     ),
                   if (cartOn)
                     Expanded(
                       child: SubmitButton(
                         label: 'Order again',
-                        busy: _busy,
-                        onPressed: _reorder,
+                        busy: _running == _Action.reorder,
+                        onPressed: _running == null ? _reorder : null,
                       ),
                     ),
                 ],

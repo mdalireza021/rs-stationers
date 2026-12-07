@@ -19,7 +19,12 @@ Future<ProductSort?> showSortSheet(BuildContext context, ProductSort current) {
             mainAxisSize: MainAxisSize.min,
             children: [
               for (final sort in ProductSort.values)
-                RadioListTile(value: sort, title: Text(sort.label)),
+                // Toggleable, so tapping the current one also closes the sheet.
+                RadioListTile(
+                  value: sort,
+                  toggleable: true,
+                  title: Text(sort.label),
+                ),
             ],
           ),
         ),

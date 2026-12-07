@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../../core/utils/settled.dart';
 import '../../../../core/session/session.dart';
 import '../../../../core/utils/serial_queue.dart';
 import '../../../cart/presentation/providers/cart_providers.dart';
@@ -30,6 +31,8 @@ class WishlistController extends _$WishlistController {
     () => _repository.add(productId, quantity, attributes),
     hold: _reread,
   );
+
+  Future<void> reload() => settled(_queue.add(_reread));
 
   Future<void> remove(String itemId) =>
       _change(() => _repository.remove(itemId));

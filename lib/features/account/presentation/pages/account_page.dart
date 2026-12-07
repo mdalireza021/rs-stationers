@@ -21,16 +21,6 @@ class AccountPage extends ConsumerWidget {
     final pages = ref.watch(topicsProvider);
     final topics = pages.value ?? const [];
 
-    Future<void> signOut() async {
-      final confirmed = await confirmAction(
-        context,
-        title: 'Sign out?',
-        message: 'You can keep browsing as a guest.',
-        confirmLabel: 'Sign out',
-      );
-      if (confirmed) await ref.read(signOutProvider)();
-    }
-
     return Scaffold(
       appBar: AppBar(title: const Text('Account')),
       body: ListView(
@@ -114,14 +104,7 @@ class AccountPage extends ConsumerWidget {
                       ],
                     ),
                   ),
-                if (signedIn)
-                  Card(
-                    child: _MenuTile(
-                      icon: Icons.logout,
-                      title: 'Sign out',
-                      onTap: signOut,
-                    ),
-                  ),
+                if (signedIn) const Card(child: _SignOutTile()),
               ],
             ),
           ),
@@ -129,6 +112,46 @@ class AccountPage extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _SignOutTile extends ConsumerStatefulWidget {
+  const _SignOutTile();
+
+  @override
+  ConsumerState<_SignOutTile> createState() => _SignOutTileState();
+}
+
+class _SignOutTileState extends ConsumerState<_SignOutTile> {
+  var _busy = false;
+
+  Future<void> _signOut() async {
+    final confirmed = await confirmAction(
+      context,
+      title: 'Sign out?',
+      message: 'You can keep browsing as a guest.',
+      confirmLabel: 'Sign out',
+    );
+    if (!confirmed || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      await ref.read(signOutProvider)();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    leading: _busy
+        ? const SizedBox.square(
+            dimension: 24,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+        : Icon(Icons.logout, color: context.colors.primary),
+    title: const Text('Sign out'),
+    enabled: !_busy,
+    onTap: _signOut,
+  );
 }
 
 class _MenuTile extends StatelessWidget {

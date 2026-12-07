@@ -23,6 +23,9 @@ abstract final class Validators {
         : 'Enter 7 to 15 digits';
   }
 
-  static String? newPassword(String? value) =>
-      (value ?? '').length < 6 ? 'Use at least 6 characters' : null;
+  static String? newPassword(String? value) {
+    final length = (value ?? '').length;
+    if (length < 6) return 'Use at least 6 characters';
+    return length > 128 ? 'Use at most 128 characters' : null;
+  }
 }

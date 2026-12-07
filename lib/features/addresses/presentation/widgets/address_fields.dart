@@ -146,14 +146,20 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
           },
         ),
         // Some districts have no cities to choose from.
-        if (district != null && (cities!.isLoading || cityList.isNotEmpty))
+        // Kept when they failed to load, so the address is not saved without one.
+        if (district != null &&
+            (cities!.isLoading || cities.hasError || cityList.isNotEmpty))
           RegionField(
             label: 'City',
             regions: cityList,
             value: c.cityId,
             enabled: cityList.isNotEmpty,
             helper: cities.isLoading ? 'Loading cities…' : null,
-            validator: () => c.cityId == null ? 'City is required' : null,
+            validator: () => c.cityId != null
+                ? null
+                : cities.hasError
+                ? 'Cities did not load. Retry below.'
+                : 'City is required',
             onChanged: (id) {
               setState(() => c.cityId = id);
               widget.onChanged?.call();
