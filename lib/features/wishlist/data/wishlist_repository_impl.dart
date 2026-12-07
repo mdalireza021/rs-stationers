@@ -1,4 +1,5 @@
 import '../../../core/network/api_client.dart';
+import '../../../core/network/endpoints.dart';
 import '../../product/domain/entities/attribute_selection.dart';
 import '../domain/entities/wishlist.dart';
 import '../domain/repositories/wishlist_repository.dart';
@@ -11,12 +12,9 @@ class WishlistRepositoryImpl implements WishlistRepository {
   static Wishlist _wishlist(ApiResponse response) =>
       Wishlist.fromJson(response.object);
 
-  static String _item(String id) =>
-      '/wishlist/items/${Uri.encodeComponent(id)}';
-
   @override
   Future<Wishlist> getWishlist() async =>
-      _wishlist(await _api.get('/wishlist'));
+      _wishlist(await _api.get(Endpoints.wishlist));
 
   @override
   Future<void> add(
@@ -25,7 +23,7 @@ class WishlistRepositoryImpl implements WishlistRepository {
     List<AttributeSelection> attributes,
   ) async {
     await _api.post(
-      '/wishlist/items',
+      Endpoints.wishlistItems,
       data: {
         'ProductId': productId,
         'Quantity': quantity,
@@ -36,9 +34,9 @@ class WishlistRepositoryImpl implements WishlistRepository {
 
   @override
   Future<Wishlist> remove(String itemId) async =>
-      _wishlist(await _api.delete(_item(itemId)));
+      _wishlist(await _api.delete(Endpoints.wishlistItem(itemId)));
 
   @override
   Future<Wishlist> moveToCart(String itemId) async =>
-      _wishlist(await _api.post('${_item(itemId)}/movetocart'));
+      _wishlist(await _api.post(Endpoints.moveToCart(itemId)));
 }

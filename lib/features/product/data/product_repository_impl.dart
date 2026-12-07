@@ -1,4 +1,5 @@
 import '../../../core/network/api_client.dart';
+import '../../../core/network/endpoints.dart';
 import '../domain/entities/attribute_selection.dart';
 import '../domain/entities/product_details.dart';
 import '../domain/repositories/product_repository.dart';
@@ -10,7 +11,7 @@ class ProductRepositoryImpl implements ProductRepository {
 
   @override
   Future<(ProductDetails, ProductOffer)> getProduct(int id) async {
-    final json = (await _api.get('/product/$id')).object;
+    final json = (await _api.get(Endpoints.product(id))).object;
     return (ProductDetails.fromJson(json), ProductOffer.fromJson(json));
   }
 
@@ -20,7 +21,7 @@ class ProductRepositoryImpl implements ProductRepository {
     List<AttributeSelection> selection,
   ) async {
     final response = await _api.post(
-      '/product/$id/attributechange',
+      Endpoints.attributeChange(id),
       data: {'Attributes': selection.map((s) => s.toJson()).toList()},
     );
     return ProductOffer.fromJson(response.object);

@@ -1,4 +1,5 @@
 import '../../../core/network/api_client.dart';
+import '../../../core/network/endpoints.dart';
 import '../../orders/domain/entities/order.dart';
 import '../domain/entities/shipping_estimate.dart';
 import '../domain/repositories/checkout_repository.dart';
@@ -11,15 +12,16 @@ class CheckoutRepositoryImpl implements CheckoutRepository {
   @override
   Future<ShippingEstimate> estimateShipping(int districtId, int? cityId) async {
     final response = await _api.get(
-      '/shoppingcart/estimateshipping',
+      Endpoints.estimateShipping,
       query: {'DistrictId': districtId, 'CityId': cityId},
     );
     return ShippingEstimate.fromJson(response.object);
   }
 
   @override
-  Future<Order> getSummary(Map<String, dynamic> body) async =>
-      Order.fromJson((await _api.post('/checkout/summary', data: body)).object);
+  Future<Order> getSummary(Map<String, dynamic> body) async => Order.fromJson(
+    (await _api.post(Endpoints.checkoutSummary, data: body)).object,
+  );
 
   @override
   Future<Order> confirm(
@@ -27,7 +29,7 @@ class CheckoutRepositoryImpl implements CheckoutRepository {
     String idempotencyKey,
   ) async {
     final response = await _api.post(
-      '/checkout/confirm',
+      Endpoints.checkoutConfirm,
       data: body,
       headers: {'Idempotency-Key': idempotencyKey},
     );

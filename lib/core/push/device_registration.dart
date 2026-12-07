@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../network/dio_provider.dart';
+import '../network/endpoints.dart';
 import '../session/session.dart';
 import 'push_messaging.dart';
 
@@ -75,7 +76,7 @@ Future<void> deviceRegistration(Ref ref) async {
   try {
     // Not through ApiClient: this body is not wrapped in `Data`.
     await dio.post<void>(
-      '/appstart',
+      Endpoints.appStart,
       data: {
         'deviceType': switch (defaultTargetPlatform) {
           TargetPlatform.android => 5,

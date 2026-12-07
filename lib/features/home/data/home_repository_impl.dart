@@ -1,4 +1,5 @@
 import '../../../core/network/api_client.dart';
+import '../../../core/network/endpoints.dart';
 import '../../catalog/domain/entities/product_summary.dart';
 import '../domain/entities/app_settings.dart';
 import '../domain/entities/home_slider.dart';
@@ -14,7 +15,7 @@ class HomeRepositoryImpl implements HomeRepository {
     // Without the token: an expired one must not skip the store-closed and
     // update checks.
     final response = await _api.get(
-      '/home/applandingsettings',
+      Endpoints.appLandingSettings,
       anonymous: true,
     );
     return AppSettings.fromJson(response.object);
@@ -22,13 +23,13 @@ class HomeRepositoryImpl implements HomeRepository {
 
   @override
   Future<HomeSlider> getSlider() async {
-    final response = await _api.get('/home/sliders');
+    final response = await _api.get(Endpoints.sliders);
     return HomeSlider.fromJson(response.object);
   }
 
   @override
   Future<List<ProductSummary>> getFeaturedProducts() async {
-    final response = await _api.get('/home/featuredproducts');
+    final response = await _api.get(Endpoints.featuredProducts);
     return response.list.map(ProductSummary.fromJson).toList();
   }
 }

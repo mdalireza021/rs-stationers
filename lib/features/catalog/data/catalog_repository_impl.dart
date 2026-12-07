@@ -1,4 +1,5 @@
 import '../../../core/network/api_client.dart';
+import '../../../core/network/endpoints.dart';
 import '../domain/entities/category.dart';
 import '../domain/entities/listing.dart';
 import '../domain/entities/listing_query.dart';
@@ -12,13 +13,13 @@ class CatalogRepositoryImpl implements CatalogRepository {
 
   @override
   Future<List<Category>> getCategories() async {
-    final response = await _api.get('/catalog/categories');
+    final response = await _api.get(Endpoints.categories);
     return response.list.map(Category.fromJson).toList();
   }
 
   @override
   Future<List<Manufacturer>> getManufacturers() async {
-    final response = await _api.get('/catalog/manufacturers');
+    final response = await _api.get(Endpoints.manufacturers);
     return response.list.map(Manufacturer.fromJson).toList();
   }
 
@@ -29,9 +30,9 @@ class CatalogRepositoryImpl implements CatalogRepository {
     required int page,
   }) async {
     final (path, words) = switch (source) {
-      CategorySource(:final id) => ('/catalog/category/$id/products', null),
-      BrandSource(:final id) => ('/catalog/manufacturer/$id/products', null),
-      SearchSource(:final words) => ('/catalog/search', words),
+      CategorySource(:final id) => (Endpoints.categoryProducts(id), null),
+      BrandSource(:final id) => (Endpoints.manufacturerProducts(id), null),
+      SearchSource(:final words) => (Endpoints.search, words),
     };
     final response = await _api.get(
       path,

@@ -1,4 +1,5 @@
 import '../../../core/network/api_client.dart';
+import '../../../core/network/endpoints.dart';
 import '../../product/domain/entities/attribute_selection.dart';
 import '../domain/entities/cart.dart';
 import '../domain/repositories/cart_repository.dart';
@@ -11,7 +12,7 @@ class CartRepositoryImpl implements CartRepository {
   static Cart _cart(ApiResponse response) => Cart.fromJson(response.object);
 
   @override
-  Future<Cart> getCart() async => _cart(await _api.get('/shoppingcart'));
+  Future<Cart> getCart() async => _cart(await _api.get(Endpoints.cart));
 
   @override
   Future<String> add(
@@ -20,7 +21,7 @@ class CartRepositoryImpl implements CartRepository {
     List<AttributeSelection> attributes,
   ) async {
     final response = await _api.post(
-      '/shoppingcart/items',
+      Endpoints.cartItems,
       data: {
         'ProductId': productId,
         'Quantity': quantity,
@@ -32,27 +33,21 @@ class CartRepositoryImpl implements CartRepository {
 
   @override
   Future<Cart> setQuantity(String itemId, int quantity) async => _cart(
-    await _api.put(
-      '/shoppingcart/items/${Uri.encodeComponent(itemId)}',
-      data: {'Quantity': quantity},
-    ),
+    await _api.put(Endpoints.cartItem(itemId), data: {'Quantity': quantity}),
   );
 
   @override
-  Future<Cart> remove(String itemId) async => _cart(
-    await _api.delete('/shoppingcart/items/${Uri.encodeComponent(itemId)}'),
-  );
+  Future<Cart> remove(String itemId) async =>
+      _cart(await _api.delete(Endpoints.cartItem(itemId)));
 
   @override
-  Future<Cart> clear() async => _cart(await _api.delete('/shoppingcart'));
+  Future<Cart> clear() async => _cart(await _api.delete(Endpoints.cart));
 
   @override
-  Future<Cart> applyCoupon(String code) async => _cart(
-    await _api.post('/shoppingcart/applycoupon', data: {'CouponCode': code}),
-  );
+  Future<Cart> applyCoupon(String code) async =>
+      _cart(await _api.post(Endpoints.applyCoupon, data: {'CouponCode': code}));
 
   @override
-  Future<Cart> removeCoupon(String code) async => _cart(
-    await _api.delete('/shoppingcart/coupon/${Uri.encodeComponent(code)}'),
-  );
+  Future<Cart> removeCoupon(String code) async =>
+      _cart(await _api.delete(Endpoints.coupon(code)));
 }

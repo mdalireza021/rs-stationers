@@ -1,4 +1,5 @@
 import '../../../core/network/api_client.dart';
+import '../../../core/network/endpoints.dart';
 import '../domain/entities/order.dart';
 import '../domain/entities/order_history.dart';
 import '../domain/repositories/order_repository.dart';
@@ -11,7 +12,7 @@ class OrderRepositoryImpl implements OrderRepository {
   @override
   Future<OrderHistory> getHistory(int page) async {
     final response = await _api.get(
-      '/order/history',
+      Endpoints.orderHistory,
       query: {'PageNumber': page, 'PageSize': 10},
     );
     return OrderHistory.fromJson(response.object);
@@ -19,13 +20,13 @@ class OrderRepositoryImpl implements OrderRepository {
 
   @override
   Future<Order> getOrder(int id) async =>
-      Order.fromJson((await _api.get('/order/$id')).object);
+      Order.fromJson((await _api.get(Endpoints.order(id))).object);
 
   @override
   Future<Order> cancel(int id) async =>
-      Order.fromJson((await _api.post('/order/$id/cancel')).object);
+      Order.fromJson((await _api.post(Endpoints.cancelOrder(id))).object);
 
   @override
   Future<ReorderResult> reorder(int id) async =>
-      ReorderResult.fromJson((await _api.post('/order/$id/reorder')).object);
+      ReorderResult.fromJson((await _api.post(Endpoints.reorder(id))).object);
 }

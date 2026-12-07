@@ -1,5 +1,6 @@
 import '../../../core/error/failures.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/network/endpoints.dart';
 import '../domain/entities/customer_form.dart';
 import '../domain/repositories/auth_repository.dart';
 
@@ -17,7 +18,7 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<String> login(String email, String password) async => _token(
     await _api.post(
-      '/customer/login',
+      Endpoints.login,
       anonymous: true,
       // Every property must be present, even the unused ones.
       data: {
@@ -34,14 +35,14 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<CustomerForm> getRegisterForm() async {
-    final response = await _api.get('/customer/register', anonymous: true);
+    final response = await _api.get(Endpoints.register, anonymous: true);
     return CustomerForm(response.object);
   }
 
   @override
   Future<String> register(CustomerForm form, String password) async => _token(
     await _api.post(
-      '/customer/register',
+      Endpoints.register,
       anonymous: true,
       data: form.toBody(password: password),
     ),
@@ -49,13 +50,13 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<void> logout() async {
-    await _api.get('/customer/logout');
+    await _api.get(Endpoints.logout);
   }
 
   @override
   Future<String> recoverPassword(String email) async {
     final response = await _api.post(
-      '/customer/passwordrecovery',
+      Endpoints.passwordRecovery,
       anonymous: true,
       data: {'Email': email},
     );
