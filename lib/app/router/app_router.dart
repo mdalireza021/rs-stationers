@@ -5,7 +5,10 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../core/widgets/state_views.dart';
 import '../../features/account/presentation/pages/account_page.dart';
 import '../../features/cart/presentation/pages/cart_page.dart';
+import '../../features/catalog/domain/entities/listing_query.dart';
 import '../../features/catalog/presentation/pages/categories_page.dart';
+import '../../features/catalog/presentation/pages/listing_page.dart';
+import '../../features/catalog/presentation/pages/search_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/wishlist/presentation/pages/wishlist_page.dart';
 import 'main_shell.dart';
@@ -33,10 +36,13 @@ GoRouter appRouter(Ref ref) {
         ],
       ),
       // Full-screen pages, opened over the tabs from anywhere.
-      _soon(Routes.search),
+      GoRoute(
+        path: Routes.search,
+        builder: (context, state) => const SearchPage(),
+      ),
       _soon('/product/:id'),
-      _soon('/category/:id'),
-      _soon('/brand/:id'),
+      _listing('/category/:id', ListingSource.category),
+      _listing('/brand/:id', ListingSource.brand),
       _soon('/page/:seName'),
     ],
   );
@@ -50,6 +56,14 @@ GoRoute _soon(String path) => GoRoute(
     appBar: AppBar(),
     body: const EmptyView(title: 'Coming soon'),
   ),
+);
+
+GoRoute _listing(String path, ListingSource Function(int id) source) => GoRoute(
+  path: path,
+  builder: (context, state) {
+    final id = int.tryParse(state.pathParameters['id'] ?? '');
+    return ListingPage(source: id == null ? null : source(id));
+  },
 );
 
 StatefulShellBranch _tab(String path, Widget page) => StatefulShellBranch(
