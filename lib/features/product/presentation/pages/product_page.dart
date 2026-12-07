@@ -11,6 +11,7 @@ import '../../../../core/widgets/banners.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../cart/presentation/widgets/add_to_cart_bar.dart';
+import '../../../wishlist/presentation/widgets/wishlist_button.dart';
 import '../providers/product_providers.dart';
 import '../widgets/attribute_picker.dart';
 import '../widgets/product_gallery.dart';
@@ -33,7 +34,10 @@ class ProductPage extends ConsumerWidget {
     final value = ref.watch(provider);
     final state = value.value;
     return Scaffold(
-      appBar: AppBar(title: const Text('Product details')),
+      appBar: AppBar(
+        title: const Text('Product details'),
+        actions: [if (state != null) WishlistButton(state: state)],
+      ),
       body: AsyncView(
         value: value,
         onRetry: () => ref.invalidate(provider),

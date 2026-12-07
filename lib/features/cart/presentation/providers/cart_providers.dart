@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/session/session.dart';
+import '../../../../core/utils/serial_queue.dart';
 import '../../../product/domain/entities/attribute_selection.dart';
 import '../../cart_injection.dart';
 import '../../domain/entities/cart.dart';
@@ -10,9 +11,7 @@ part 'cart_providers.g.dart';
 
 @Riverpod(keepAlive: true)
 class CartController extends _$CartController {
-  /// Changes run one after another, so an older answer never replaces a newer
-  /// cart.
-  Future<void> _queue = Future.value();
+  final _queue = SerialQueue();
 
   CartRepository get _repository => ref.read(cartRepositoryProvider);
 
@@ -27,7 +26,7 @@ class CartController extends _$CartController {
     int productId,
     int quantity,
     List<AttributeSelection> attributes,
-  ) => _enqueue(() async {
+  ) => _queue.add(() async {
     final message = await _repository.add(productId, quantity, attributes);
     // Adding answers with a count only, so read the cart again.
     ref.invalidateSelf();
@@ -51,7 +50,7 @@ class CartController extends _$CartController {
   /// Reads the cart again, for example after an order.
   void reload() => ref.invalidateSelf();
 
-  Future<void> _change(Future<Cart> Function() action) => _enqueue(() async {
+  Future<void> _change(Future<Cart> Function() action) => _queue.add(() async {
     try {
       final cart = await action();
       if (ref.mounted) state = AsyncData(cart);
@@ -61,12 +60,6 @@ class CartController extends _$CartController {
       rethrow;
     }
   });
-
-  Future<T> _enqueue<T>(Future<T> Function() action) {
-    final result = _queue.then((_) => action());
-    _queue = result.then((_) {}, onError: (_) {});
-    return result;
-  }
 }
 
 /// The number on the cart tab.
