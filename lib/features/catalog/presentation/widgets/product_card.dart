@@ -1,0 +1,142 @@
+import 'package:flutter/material.dart';
+
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_tokens.dart';
+import '../../../../core/widgets/app_network_image.dart';
+import '../../domain/entities/product_summary.dart';
+
+class ProductCard extends StatelessWidget {
+  const ProductCard({super.key, required this.product, required this.onTap});
+
+  final ProductSummary product;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final discount = product.discount?.round() ?? 0;
+    return Semantics(
+      button: true,
+      child: Card(
+        child: InkWell(
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AspectRatio(
+                aspectRatio: 1,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    AppNetworkImage(
+                      url: product.imageUrl,
+                      label: product.defaultPictureModel?.alternateText,
+                      fallbackIcon: Icons.edit_note,
+                    ),
+                    Positioned(
+                      top: Space.sm,
+                      left: Space.sm,
+                      child: Row(
+                        spacing: Space.xs,
+                        children: [
+                          if (discount > 0)
+                            _Badge(
+                              label: '-$discount%',
+                              color: context.store.offer,
+                              textColor: context.store.onOffer,
+                            ),
+                          if (product.markAsNew)
+                            _Badge(
+                              label: 'NEW',
+                              color: context.colors.primary,
+                              textColor: context.colors.onPrimary,
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(Space.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        product.name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.texts.titleSmall,
+                      ),
+                      const Spacer(),
+                      if (product.hasOldPrice)
+                        Text(
+                          product.formattedOldPrice ?? '',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.texts.bodySmall?.copyWith(
+                            color: context.colors.onSurfaceVariant,
+                            decoration: TextDecoration.lineThrough,
+                          ),
+                        ),
+                      Text(
+                        product.formattedPrice ?? '',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.texts.titleMedium?.copyWith(
+                          color: context.colors.primary,
+                        ),
+                      ),
+                      Text(
+                        !product.inStock
+                            ? 'Out of stock'
+                            : product.isFreeShipping
+                            ? 'Free delivery'
+                            : 'In stock',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.texts.labelSmall?.copyWith(
+                          color: product.inStock
+                              ? context.store.success
+                              : context.colors.error,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Badge extends StatelessWidget {
+  const _Badge({
+    required this.label,
+    required this.color,
+    required this.textColor,
+  });
+
+  final String label;
+  final Color color;
+  final Color textColor;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: 2),
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(Corner.sm),
+    ),
+    child: Text(
+      label,
+      style: context.texts.labelSmall?.copyWith(
+        color: textColor,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
+}

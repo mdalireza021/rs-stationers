@@ -1,0 +1,47 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rs_stationers/app/app.dart';
+import 'package:rs_stationers/features/home/presentation/providers/home_providers.dart';
+
+import 'fake_api.dart';
+import 'fixtures.dart';
+
+/// Answers every screen needs on launch; [handler] overrides any of them.
+FakeApi storeApi([
+  FakeReply? Function(String route, RequestOptions request)? handler,
+]) => FakeApi(
+  (route, request) =>
+      handler?.call(route, request) ??
+      switch (route) {
+        'GET /home/applandingsettings' => FakeReply.ok(<String, dynamic>{}),
+        'GET /home/sliders' => FakeReply.ok({'IsEnabled': true, 'Sliders': []}),
+        'GET /home/featuredproducts' => FakeReply.ok([productJson()]),
+        'GET /catalog/categories' => FakeReply.ok([categoryJson()]),
+        _ => FakeReply.error(404, ['No fake for $route']),
+      },
+);
+
+/// Starts the whole app on a phone-sized screen against [api].
+Future<void> pumpApp(
+  WidgetTester tester,
+  FakeApi api, {
+  MemoryTokenStore? store,
+}) async {
+  tester.view.physicalSize = const Size(400, 900);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+
+  await tester.pumpWidget(
+    ProviderScope(
+      retry: (_, _) => null,
+      overrides: [
+        ...fakeOverrides(api, store: store),
+        appVersionProvider.overrideWith((ref) async => '1.0.0'),
+      ],
+      child: const App(),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
