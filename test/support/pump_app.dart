@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rs_stationers/app/app.dart';
 import 'package:rs_stationers/features/home/presentation/providers/home_providers.dart';
@@ -37,6 +38,7 @@ Future<void> pumpApp(
   WidgetTester tester,
   FakeApi api, {
   MemoryTokenStore? store,
+  List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = const Size(400, 900);
   tester.view.devicePixelRatio = 1;
@@ -48,6 +50,7 @@ Future<void> pumpApp(
       overrides: [
         ...fakeOverrides(api, store: store),
         appVersionProvider.overrideWith((ref) async => '1.0.0'),
+        ...overrides,
       ],
       child: const App(),
     ),

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router/routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
+import '../../../../core/utils/open_link.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../../../core/widgets/state_views.dart';
@@ -68,7 +69,7 @@ class HomePage extends ConsumerWidget {
                       child: ContentWidth(
                         child: HeroSlider(
                           slider: slider,
-                          onTap: (slide) => _openSlide(context, slide),
+                          onTap: (slide) => _openSlide(context, ref, slide),
                         ),
                       ),
                     ),
@@ -125,7 +126,14 @@ class HomePage extends ConsumerWidget {
     return marked.isEmpty ? tree : marked;
   }
 
-  static void _openSlide(BuildContext context, Slide slide) {
+  static void _openSlide(BuildContext context, WidgetRef ref, Slide slide) {
+    if (slide.linkType?.toLowerCase() == 'url') {
+      final link = webLink(slide.url);
+      if (link != null) {
+        openWebLink(context, ref.read(linkOpenerProvider), link);
+      }
+      return;
+    }
     final id = slide.entityId;
     final seName = slide.seName;
     final path = switch (slide.linkType?.toLowerCase()) {

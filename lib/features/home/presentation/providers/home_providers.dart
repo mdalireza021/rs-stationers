@@ -28,3 +28,12 @@ Future<List<ProductSummary>> featuredProducts(Ref ref) {
   ref.watch(sessionProvider);
   return ref.watch(homeRepositoryProvider).getFeaturedProducts();
 }
+
+/// The store can switch these off. On until it says otherwise.
+@riverpod
+bool wishlistOn(Ref ref) =>
+    ref.watch(appSettingsProvider).value?.wishlistEnabled ?? true;
+
+@riverpod
+bool cartOn(Ref ref) =>
+    ref.watch(appSettingsProvider).value?.shoppingCartEnabled ?? true;

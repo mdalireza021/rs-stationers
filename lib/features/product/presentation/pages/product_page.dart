@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/routes.dart';
+import '../../../../core/widgets/store_html.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/async_view.dart';
@@ -219,7 +219,7 @@ class _ProductBody extends ConsumerWidget {
                       ),
                     ),
                     if (description != null && description.isNotEmpty)
-                      section('Description', HtmlWidget(description)),
+                      section('Description', StoreHtml(description)),
                     if (product.specifications.isNotEmpty)
                       section(
                         'Specifications',

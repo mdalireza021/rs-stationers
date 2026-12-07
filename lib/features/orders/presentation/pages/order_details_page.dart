@@ -14,6 +14,7 @@ import '../../../addresses/domain/entities/address.dart';
 import '../../../auth/presentation/widgets/require_sign_in.dart';
 import '../../../cart/presentation/providers/cart_providers.dart';
 import '../../domain/entities/order.dart';
+import '../../../home/presentation/providers/home_providers.dart';
 import '../../orders_injection.dart';
 import '../providers/order_providers.dart';
 import '../widgets/order_breakdown.dart';
@@ -106,6 +107,7 @@ class _DetailsState extends ConsumerState<_Details> {
     final provider = orderDetailsProvider(widget.orderId);
     final value = ref.watch(provider);
     final order = value.value;
+    final cartOn = ref.watch(cartOnProvider);
     return Scaffold(
       appBar: AppBar(title: Text(order?.customOrderNumber ?? 'Order')),
       body: AsyncView(
@@ -120,7 +122,7 @@ class _DetailsState extends ConsumerState<_Details> {
           ),
         ),
       ),
-      bottomNavigationBar: order == null
+      bottomNavigationBar: order == null || !(cartOn || order.isCancellable)
           ? null
           : BottomActionBar(
               child: Row(
@@ -136,13 +138,14 @@ class _DetailsState extends ConsumerState<_Details> {
                         child: const Text('Cancel order'),
                       ),
                     ),
-                  Expanded(
-                    child: SubmitButton(
-                      label: 'Order again',
-                      busy: _busy,
-                      onPressed: _reorder,
+                  if (cartOn)
+                    Expanded(
+                      child: SubmitButton(
+                        label: 'Order again',
+                        busy: _busy,
+                        onPressed: _reorder,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),

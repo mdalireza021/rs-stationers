@@ -26,6 +26,7 @@ abstract class Slide with _$Slide {
     String? linkType,
     int? entityId,
     String? seName,
+    String? url,
   }) = _Slide;
 
   factory Slide.fromJson(Map<String, dynamic> json) => _$SlideFromJson(json);

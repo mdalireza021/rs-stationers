@@ -7,6 +7,7 @@ import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../../../core/widgets/quantity_stepper.dart';
+import '../../../home/presentation/providers/home_providers.dart';
 import '../../../product/presentation/providers/product_providers.dart';
 import '../providers/cart_providers.dart';
 
@@ -51,7 +52,9 @@ class _AddToCartBarState extends ConsumerState<AddToCartBar> {
   Widget build(BuildContext context) {
     final state = widget.state;
     final product = state.product;
-    if (!product.shoppingCartEnabled) return const SizedBox.shrink();
+    if (!ref.watch(cartOnProvider) || !product.shoppingCartEnabled) {
+      return const SizedBox.shrink();
+    }
     return BottomActionBar(
       child: Row(
         children: [

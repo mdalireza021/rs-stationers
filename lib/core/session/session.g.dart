@@ -184,7 +184,7 @@ final class SessionProvider extends $NotifierProvider<Session, String?> {
   }
 }
 
-String _$sessionHash() => r'119513ca6a06d5e7157cdb771b7b178b91270335';
+String _$sessionHash() => r'b74c1cbd37c164617a0b8fc5f7c9823846f4f945';
 
 /// The customer token, or null for a guest.
 ///

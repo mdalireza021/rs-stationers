@@ -33,6 +33,7 @@ _Slide _$SlideFromJson(Map<String, dynamic> json) => _Slide(
   linkType: json['LinkType'] as String?,
   entityId: (json['EntityId'] as num?)?.toInt(),
   seName: json['SeName'] as String?,
+  url: json['Url'] as String?,
 );
 
 Map<String, dynamic> _$SlideToJson(_Slide instance) => <String, dynamic>{
@@ -43,4 +44,5 @@ Map<String, dynamic> _$SlideToJson(_Slide instance) => <String, dynamic>{
   'LinkType': instance.linkType,
   'EntityId': instance.entityId,
   'SeName': instance.seName,
+  'Url': instance.url,
 };

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/utils/open_link.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../domain/entities/app_settings.dart';
 import '../providers/home_providers.dart';
@@ -42,16 +43,30 @@ class StoreGate extends ConsumerWidget {
         required != null &&
         current != null &&
         isOlderVersion(current, required)) {
-      final url = isIos ? settings.appStoreUrl : settings.playStoreUrl;
+      final link = webLink(
+        isIos ? settings.appStoreUrl : settings.playStoreUrl,
+      );
       final store = isIos ? 'App Store' : 'Play Store';
       return Scaffold(
-        body: SafeArea(
-          child: EmptyView(
-            icon: Icons.system_update_outlined,
-            title: 'Update required',
-            message:
-                'Please update Rs Stationers from the $store to keep shopping.',
-            action: url == null || url.isEmpty ? null : SelectableText(url),
+        // Its own context, so a message appears on this screen.
+        body: Builder(
+          builder: (context) => SafeArea(
+            child: EmptyView(
+              icon: Icons.system_update_outlined,
+              title: 'Update required',
+              message:
+                  'Please update Rs Stationers from the $store to keep shopping.',
+              action: link == null
+                  ? null
+                  : FilledButton(
+                      onPressed: () => openWebLink(
+                        context,
+                        ref.read(linkOpenerProvider),
+                        link,
+                      ),
+                      child: const Text('Update'),
+                    ),
+            ),
           ),
         ),
       );
