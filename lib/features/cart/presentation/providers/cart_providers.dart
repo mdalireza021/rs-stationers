@@ -26,12 +26,11 @@ class CartController extends _$CartController {
     int productId,
     int quantity,
     List<AttributeSelection> attributes,
-  ) => _queue.add(() async {
-    final message = await _repository.add(productId, quantity, attributes);
+  ) => _queue.add(
+    () => _repository.add(productId, quantity, attributes),
     // Adding answers with a count only, so read the cart again.
-    ref.invalidateSelf();
-    return message;
-  });
+    hold: _reread,
+  );
 
   Future<void> setQuantity(String itemId, int quantity) =>
       _change(() => _repository.setQuantity(itemId, quantity));
@@ -48,18 +47,32 @@ class CartController extends _$CartController {
       _change(() => _repository.removeCoupon(code));
 
   /// Reads the cart again, for example after an order.
-  void reload() => ref.invalidateSelf();
+  void reload() => _queue.add(() async {}, hold: _reread);
 
-  Future<void> _change(Future<Cart> Function() action) => _queue.add(() async {
-    try {
-      final cart = await action();
-      if (ref.mounted) state = AsyncData(cart);
-    } catch (_) {
+  Future<void> _change(Future<Cart> Function() action) {
+    var failed = false;
+    return _queue.add(
+      () async {
+        try {
+          final cart = await action();
+          if (ref.mounted) state = AsyncData(cart);
+        } catch (_) {
+          failed = true;
+          rethrow;
+        }
+      },
       // The cart may have changed elsewhere; show what the server has.
-      if (ref.mounted) ref.invalidateSelf();
-      rethrow;
-    }
-  });
+      hold: () async {
+        if (failed) await _reread();
+      },
+    );
+  }
+
+  Future<void> _reread() async {
+    if (!ref.mounted) return;
+    ref.invalidateSelf();
+    await future;
+  }
 }
 
 /// The number on the cart tab.

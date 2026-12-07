@@ -9,11 +9,20 @@ import 'package:rs_stationers/core/session/session.dart';
 import 'package:rs_stationers/core/session/token_store.dart';
 
 class FakeReply {
-  const FakeReply(this.body, {this.status = 200, this.headers = const {}});
+  const FakeReply(
+    this.body, {
+    this.status = 200,
+    this.headers = const {},
+    this.wait,
+  });
 
   /// A successful envelope around [data].
-  FakeReply.ok(Object? data, {String message = ''})
-    : this({'Data': data, 'Message': message, 'ErrorList': <String>[]});
+  FakeReply.ok(Object? data, {String message = '', Future<void>? wait})
+    : this({
+        'Data': data,
+        'Message': message,
+        'ErrorList': <String>[],
+      }, wait: wait);
 
   FakeReply.error(
     int status,
@@ -29,6 +38,9 @@ class FakeReply {
   final Object? body;
   final int status;
   final Map<String, String> headers;
+
+  /// Holds the reply back until this completes, to simulate a slow server.
+  final Future<void>? wait;
 }
 
 /// Stands in for the server: records requests and answers them with [handler].
@@ -54,6 +66,7 @@ class FakeApi implements HttpClientAdapter {
   ) async {
     requests.add(options);
     final reply = handler(_route(options), options);
+    await reply.wait;
     return ResponseBody.fromString(
       jsonEncode(reply.body),
       reply.status,

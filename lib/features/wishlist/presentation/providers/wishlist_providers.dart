@@ -26,11 +26,10 @@ class WishlistController extends _$WishlistController {
     int productId,
     int quantity,
     List<AttributeSelection> attributes,
-  ) => _queue.add(() async {
-    await _repository.add(productId, quantity, attributes);
-    ref.invalidateSelf();
-    await future;
-  });
+  ) => _queue.add(
+    () => _repository.add(productId, quantity, attributes),
+    hold: _reread,
+  );
 
   Future<void> remove(String itemId) =>
       _change(() => _repository.remove(itemId));
@@ -40,14 +39,27 @@ class WishlistController extends _$WishlistController {
     if (ref.mounted) ref.read(cartControllerProvider.notifier).reload();
   }
 
-  Future<void> _change(Future<Wishlist> Function() action) =>
-      _queue.add(() async {
+  Future<void> _change(Future<Wishlist> Function() action) {
+    var failed = false;
+    return _queue.add(
+      () async {
         try {
           final wishlist = await action();
           if (ref.mounted) state = AsyncData(wishlist);
         } catch (_) {
-          if (ref.mounted) ref.invalidateSelf();
+          failed = true;
           rethrow;
         }
-      });
+      },
+      hold: () async {
+        if (failed) await _reread();
+      },
+    );
+  }
+
+  Future<void> _reread() async {
+    if (!ref.mounted) return;
+    ref.invalidateSelf();
+    await future;
+  }
 }

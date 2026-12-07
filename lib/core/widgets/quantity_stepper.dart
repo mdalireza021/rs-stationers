@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
@@ -22,6 +24,9 @@ class QuantityStepper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final max = this.max;
+    // A quantity already outside the limits goes straight back inside them.
+    int within(int next) =>
+        math.max(min, max == null ? next : math.min(next, max));
     return DecoratedBox(
       decoration: BoxDecoration(
         border: Border.all(color: context.colors.outlineVariant),
@@ -33,7 +38,7 @@ class QuantityStepper extends StatelessWidget {
           IconButton(
             tooltip: 'Decrease quantity',
             onPressed: enabled && value > min
-                ? () => onChanged(value - 1)
+                ? () => onChanged(within(value - 1))
                 : null,
             icon: const Icon(Icons.remove),
           ),
@@ -52,7 +57,7 @@ class QuantityStepper extends StatelessWidget {
           IconButton(
             tooltip: 'Increase quantity',
             onPressed: enabled && (max == null || value < max)
-                ? () => onChanged(value + 1)
+                ? () => onChanged(within(value + 1))
                 : null,
             icon: const Icon(Icons.add),
           ),

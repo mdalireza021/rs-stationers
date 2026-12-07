@@ -3,11 +3,31 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rs_stationers/features/product/domain/entities/attribute_selection.dart';
 import 'package:rs_stationers/features/wishlist/domain/entities/wishlist.dart';
 
+import 'package:rs_stationers/features/wishlist/presentation/providers/wishlist_providers.dart';
+
 import '../support/fake_api.dart';
 import '../support/fixtures.dart';
 import '../support/pump_app.dart';
 
 void main() {
+  test('adding succeeds even if reading the list again fails', () async {
+    var reads = 0;
+    final api = FakeApi(
+      (route, _) => route == 'GET /wishlist' && reads++ > 0
+          ? FakeReply.error(500, ['Down'])
+          : FakeReply.ok({'Items': <Object>[]}),
+    );
+    final container = fakeContainer(api);
+    addTearDown(container.dispose);
+    container.listen(wishlistControllerProvider, (_, _) {});
+    await container.read(wishlistControllerProvider.future);
+
+    await expectLater(
+      container.read(wishlistControllerProvider.notifier).add(1, 1, const []),
+      completes,
+    );
+  });
+
   test('finds a line only for the same options', () {
     final wishlist = Wishlist.fromJson({
       'Items': [lineJson()],

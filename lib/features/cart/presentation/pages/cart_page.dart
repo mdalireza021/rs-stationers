@@ -151,7 +151,7 @@ class _CartPageState extends ConsumerState<CartPage> {
                     children: [
                       QuantityStepper(
                         value: item.quantity,
-                        // Below the minimum, one tap on plus moves towards it.
+                        // Outside the limits, one tap goes to the nearest allowed one.
                         min: item.orderMinimumQuantity,
                         max: item.orderMaximumQuantity,
                         enabled: !_busy.contains(item.id),
