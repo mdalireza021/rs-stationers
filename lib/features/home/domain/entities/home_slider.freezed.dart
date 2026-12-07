@@ -293,7 +293,7 @@ as List<Slide>,
 /// @nodoc
 mixin _$Slide {
 
- int get id; String? get pictureUrl; String? get mobilePictureUrl; String? get title; String? get linkType; int? get entityId; String? get seName;
+ int get id; String? get pictureUrl; String? get mobilePictureUrl; String? get title; String? get linkType; int? get entityId; String? get seName; String? get url;
 /// Create a copy of Slide
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -306,16 +306,16 @@ $SlideCopyWith<Slide> get copyWith => _$SlideCopyWithImpl<Slide>(this as Slide, 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Slide&&(identical(other.id, id) || other.id == id)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.mobilePictureUrl, mobilePictureUrl) || other.mobilePictureUrl == mobilePictureUrl)&&(identical(other.title, title) || other.title == title)&&(identical(other.linkType, linkType) || other.linkType == linkType)&&(identical(other.entityId, entityId) || other.entityId == entityId)&&(identical(other.seName, seName) || other.seName == seName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Slide&&(identical(other.id, id) || other.id == id)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.mobilePictureUrl, mobilePictureUrl) || other.mobilePictureUrl == mobilePictureUrl)&&(identical(other.title, title) || other.title == title)&&(identical(other.linkType, linkType) || other.linkType == linkType)&&(identical(other.entityId, entityId) || other.entityId == entityId)&&(identical(other.seName, seName) || other.seName == seName)&&(identical(other.url, url) || other.url == url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,pictureUrl,mobilePictureUrl,title,linkType,entityId,seName);
+int get hashCode => Object.hash(runtimeType,id,pictureUrl,mobilePictureUrl,title,linkType,entityId,seName,url);
 
 @override
 String toString() {
-  return 'Slide(id: $id, pictureUrl: $pictureUrl, mobilePictureUrl: $mobilePictureUrl, title: $title, linkType: $linkType, entityId: $entityId, seName: $seName)';
+  return 'Slide(id: $id, pictureUrl: $pictureUrl, mobilePictureUrl: $mobilePictureUrl, title: $title, linkType: $linkType, entityId: $entityId, seName: $seName, url: $url)';
 }
 
 
@@ -326,7 +326,7 @@ abstract mixin class $SlideCopyWith<$Res>  {
   factory $SlideCopyWith(Slide value, $Res Function(Slide) _then) = _$SlideCopyWithImpl;
 @useResult
 $Res call({
- int id, String? pictureUrl, String? mobilePictureUrl, String? title, String? linkType, int? entityId, String? seName
+ int id, String? pictureUrl, String? mobilePictureUrl, String? title, String? linkType, int? entityId, String? seName, String? url
 });
 
 
@@ -343,7 +343,7 @@ class _$SlideCopyWithImpl<$Res>
 
 /// Create a copy of Slide
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? pictureUrl = freezed,Object? mobilePictureUrl = freezed,Object? title = freezed,Object? linkType = freezed,Object? entityId = freezed,Object? seName = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? pictureUrl = freezed,Object? mobilePictureUrl = freezed,Object? title = freezed,Object? linkType = freezed,Object? entityId = freezed,Object? seName = freezed,Object? url = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,pictureUrl: freezed == pictureUrl ? _self.pictureUrl : pictureUrl // ignore: cast_nullable_to_non_nullable
@@ -352,6 +352,7 @@ as String?,title: freezed == title ? _self.title : title // ignore: cast_nullabl
 as String?,linkType: freezed == linkType ? _self.linkType : linkType // ignore: cast_nullable_to_non_nullable
 as String?,entityId: freezed == entityId ? _self.entityId : entityId // ignore: cast_nullable_to_non_nullable
 as int?,seName: freezed == seName ? _self.seName : seName // ignore: cast_nullable_to_non_nullable
+as String?,url: freezed == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -437,10 +438,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String? pictureUrl,  String? mobilePictureUrl,  String? title,  String? linkType,  int? entityId,  String? seName)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String? pictureUrl,  String? mobilePictureUrl,  String? title,  String? linkType,  int? entityId,  String? seName,  String? url)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Slide() when $default != null:
-return $default(_that.id,_that.pictureUrl,_that.mobilePictureUrl,_that.title,_that.linkType,_that.entityId,_that.seName);case _:
+return $default(_that.id,_that.pictureUrl,_that.mobilePictureUrl,_that.title,_that.linkType,_that.entityId,_that.seName,_that.url);case _:
   return orElse();
 
 }
@@ -458,10 +459,10 @@ return $default(_that.id,_that.pictureUrl,_that.mobilePictureUrl,_that.title,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String? pictureUrl,  String? mobilePictureUrl,  String? title,  String? linkType,  int? entityId,  String? seName)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String? pictureUrl,  String? mobilePictureUrl,  String? title,  String? linkType,  int? entityId,  String? seName,  String? url)  $default,) {final _that = this;
 switch (_that) {
 case _Slide():
-return $default(_that.id,_that.pictureUrl,_that.mobilePictureUrl,_that.title,_that.linkType,_that.entityId,_that.seName);case _:
+return $default(_that.id,_that.pictureUrl,_that.mobilePictureUrl,_that.title,_that.linkType,_that.entityId,_that.seName,_that.url);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -478,10 +479,10 @@ return $default(_that.id,_that.pictureUrl,_that.mobilePictureUrl,_that.title,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String? pictureUrl,  String? mobilePictureUrl,  String? title,  String? linkType,  int? entityId,  String? seName)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String? pictureUrl,  String? mobilePictureUrl,  String? title,  String? linkType,  int? entityId,  String? seName,  String? url)?  $default,) {final _that = this;
 switch (_that) {
 case _Slide() when $default != null:
-return $default(_that.id,_that.pictureUrl,_that.mobilePictureUrl,_that.title,_that.linkType,_that.entityId,_that.seName);case _:
+return $default(_that.id,_that.pictureUrl,_that.mobilePictureUrl,_that.title,_that.linkType,_that.entityId,_that.seName,_that.url);case _:
   return null;
 
 }
@@ -493,7 +494,7 @@ return $default(_that.id,_that.pictureUrl,_that.mobilePictureUrl,_that.title,_th
 @JsonSerializable()
 
 class _Slide implements Slide {
-  const _Slide({required this.id, this.pictureUrl, this.mobilePictureUrl, this.title, this.linkType, this.entityId, this.seName});
+  const _Slide({required this.id, this.pictureUrl, this.mobilePictureUrl, this.title, this.linkType, this.entityId, this.seName, this.url});
   factory _Slide.fromJson(Map<String, dynamic> json) => _$SlideFromJson(json);
 
 @override final  int id;
@@ -503,6 +504,7 @@ class _Slide implements Slide {
 @override final  String? linkType;
 @override final  int? entityId;
 @override final  String? seName;
+@override final  String? url;
 
 /// Create a copy of Slide
 /// with the given fields replaced by the non-null parameter values.
@@ -517,16 +519,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Slide&&(identical(other.id, id) || other.id == id)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.mobilePictureUrl, mobilePictureUrl) || other.mobilePictureUrl == mobilePictureUrl)&&(identical(other.title, title) || other.title == title)&&(identical(other.linkType, linkType) || other.linkType == linkType)&&(identical(other.entityId, entityId) || other.entityId == entityId)&&(identical(other.seName, seName) || other.seName == seName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Slide&&(identical(other.id, id) || other.id == id)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.mobilePictureUrl, mobilePictureUrl) || other.mobilePictureUrl == mobilePictureUrl)&&(identical(other.title, title) || other.title == title)&&(identical(other.linkType, linkType) || other.linkType == linkType)&&(identical(other.entityId, entityId) || other.entityId == entityId)&&(identical(other.seName, seName) || other.seName == seName)&&(identical(other.url, url) || other.url == url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,pictureUrl,mobilePictureUrl,title,linkType,entityId,seName);
+int get hashCode => Object.hash(runtimeType,id,pictureUrl,mobilePictureUrl,title,linkType,entityId,seName,url);
 
 @override
 String toString() {
-  return 'Slide(id: $id, pictureUrl: $pictureUrl, mobilePictureUrl: $mobilePictureUrl, title: $title, linkType: $linkType, entityId: $entityId, seName: $seName)';
+  return 'Slide(id: $id, pictureUrl: $pictureUrl, mobilePictureUrl: $mobilePictureUrl, title: $title, linkType: $linkType, entityId: $entityId, seName: $seName, url: $url)';
 }
 
 
@@ -537,7 +539,7 @@ abstract mixin class _$SlideCopyWith<$Res> implements $SlideCopyWith<$Res> {
   factory _$SlideCopyWith(_Slide value, $Res Function(_Slide) _then) = __$SlideCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String? pictureUrl, String? mobilePictureUrl, String? title, String? linkType, int? entityId, String? seName
+ int id, String? pictureUrl, String? mobilePictureUrl, String? title, String? linkType, int? entityId, String? seName, String? url
 });
 
 
@@ -554,7 +556,7 @@ class __$SlideCopyWithImpl<$Res>
 
 /// Create a copy of Slide
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? pictureUrl = freezed,Object? mobilePictureUrl = freezed,Object? title = freezed,Object? linkType = freezed,Object? entityId = freezed,Object? seName = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? pictureUrl = freezed,Object? mobilePictureUrl = freezed,Object? title = freezed,Object? linkType = freezed,Object? entityId = freezed,Object? seName = freezed,Object? url = freezed,}) {
   return _then(_Slide(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,pictureUrl: freezed == pictureUrl ? _self.pictureUrl : pictureUrl // ignore: cast_nullable_to_non_nullable
@@ -563,6 +565,7 @@ as String?,title: freezed == title ? _self.title : title // ignore: cast_nullabl
 as String?,linkType: freezed == linkType ? _self.linkType : linkType // ignore: cast_nullable_to_non_nullable
 as String?,entityId: freezed == entityId ? _self.entityId : entityId // ignore: cast_nullable_to_non_nullable
 as int?,seName: freezed == seName ? _self.seName : seName // ignore: cast_nullable_to_non_nullable
+as String?,url: freezed == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

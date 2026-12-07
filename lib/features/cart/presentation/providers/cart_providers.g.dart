@@ -33,7 +33,7 @@ final class CartControllerProvider
   CartController create() => CartController();
 }
 
-String _$cartControllerHash() => r'3a1c789d57b55b96c0321aa8328828a6a68ec7f5';
+String _$cartControllerHash() => r'bc560d7d9da1c1d217a779a631bec2d67031931d';
 
 abstract class _$CartController extends $AsyncNotifier<Cart> {
   FutureOr<Cart> build();
@@ -96,4 +96,4 @@ final class CartCountProvider extends $FunctionalProvider<int, int, int>
   }
 }
 
-String _$cartCountHash() => r'9133ad5073d4d4f5a851d97e1cfd634fff6fac86';
+String _$cartCountHash() => r'1786862667d60b0b499da27cd497d798748bcdee';

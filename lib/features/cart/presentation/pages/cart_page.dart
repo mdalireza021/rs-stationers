@@ -14,6 +14,7 @@ import '../../../../core/widgets/skeleton.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../core/widgets/summary_row.dart';
 import '../../domain/entities/cart.dart';
+import '../../../home/presentation/providers/home_providers.dart';
 import '../providers/cart_providers.dart';
 import '../widgets/coupon_section.dart';
 import '../widgets/line_item_card.dart';
@@ -53,6 +54,16 @@ class _CartPageState extends ConsumerState<CartPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (!ref.watch(cartOnProvider)) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Cart')),
+        body: const EmptyView(
+          icon: Icons.shopping_cart_outlined,
+          title: 'Ordering is not available',
+          message: 'The store has switched it off for now.',
+        ),
+      );
+    }
     final value = ref.watch(cartControllerProvider);
     final cart = value.current;
     final hasItems = cart != null && cart.items.isNotEmpty;

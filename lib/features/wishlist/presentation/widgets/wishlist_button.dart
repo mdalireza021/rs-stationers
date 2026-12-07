@@ -6,6 +6,7 @@ import '../../../../app/router/routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/async_view.dart';
 import '../../../../core/widgets/feedback.dart';
+import '../../../home/presentation/providers/home_providers.dart';
 import '../../../product/presentation/providers/product_providers.dart';
 import '../providers/wishlist_providers.dart';
 
@@ -52,7 +53,10 @@ class _WishlistButtonState extends ConsumerState<WishlistButton> {
 
   @override
   Widget build(BuildContext context) {
-    if (!widget.state.product.wishlistEnabled) return const SizedBox.shrink();
+    if (!ref.watch(wishlistOnProvider) ||
+        !widget.state.product.wishlistEnabled) {
+      return const SizedBox.shrink();
+    }
     final line = ref
         .watch(wishlistControllerProvider)
         .current

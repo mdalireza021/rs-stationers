@@ -11,6 +11,7 @@ import '../../../../core/widgets/layout.dart';
 import '../../../../core/widgets/skeleton.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../cart/presentation/widgets/line_item_card.dart';
+import '../../../home/presentation/providers/home_providers.dart';
 import '../providers/wishlist_providers.dart';
 
 class WishlistPage extends ConsumerStatefulWidget {
@@ -41,6 +42,17 @@ class _WishlistPageState extends ConsumerState<WishlistPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (!ref.watch(wishlistOnProvider)) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Wishlist')),
+        body: const EmptyView(
+          icon: Icons.favorite_border,
+          title: 'The wishlist is not available',
+          message: 'The store has switched it off for now.',
+        ),
+      );
+    }
+    final cartOn = ref.watch(cartOnProvider);
     final controller = ref.read(wishlistControllerProvider.notifier);
     return Scaffold(
       appBar: AppBar(title: const Text('Wishlist')),
@@ -97,17 +109,18 @@ class _WishlistPageState extends ConsumerState<WishlistPage> {
                               icon: const Icon(Icons.delete_outline),
                             ),
                             const SizedBox(width: Space.sm),
-                            FilledButton.tonalIcon(
-                              onPressed: busy
-                                  ? null
-                                  : () => _change(
-                                      item.id,
-                                      () => controller.moveToCart(item.id),
-                                      'Moved to your cart',
-                                    ),
-                              icon: const Icon(Icons.add_shopping_cart),
-                              label: const Text('Move to cart'),
-                            ),
+                            if (cartOn)
+                              FilledButton.tonalIcon(
+                                onPressed: busy
+                                    ? null
+                                    : () => _change(
+                                        item.id,
+                                        () => controller.moveToCart(item.id),
+                                        'Moved to your cart',
+                                      ),
+                                icon: const Icon(Icons.add_shopping_cart),
+                                label: const Text('Move to cart'),
+                              ),
                           ],
                         ),
                       ),

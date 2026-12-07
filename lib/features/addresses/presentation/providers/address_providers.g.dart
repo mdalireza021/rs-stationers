@@ -34,7 +34,7 @@ final class AddressBookControllerProvider
 }
 
 String _$addressBookControllerHash() =>
-    r'5d3f17ad931dde6bf0d98a0337fe08113164348b';
+    r'8c33066622b6e11aea99913a2b17da2e1574d8d9';
 
 abstract class _$AddressBookController extends $AsyncNotifier<AddressBook> {
   FutureOr<AddressBook> build();
