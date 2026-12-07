@@ -27,10 +27,16 @@ class WishlistController extends _$WishlistController {
     int productId,
     int quantity,
     List<AttributeSelection> attributes,
-  ) => _queue.add(
-    () => _repository.add(productId, quantity, attributes),
-    hold: _reread,
-  );
+  ) async {
+    final added = _queue.add(
+      () => _repository.add(productId, quantity, attributes),
+      hold: _reread,
+    );
+    // The heart reads the list, so stay busy until it has been read again.
+    final read = _queue.add(() async {});
+    await added;
+    await read;
+  }
 
   Future<void> reload() => settled(_queue.add(_reread));
 
