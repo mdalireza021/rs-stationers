@@ -9,6 +9,7 @@ import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../../auth/auth_injection.dart';
+import '../providers/account_providers.dart';
 
 class AccountPage extends ConsumerWidget {
   const AccountPage({super.key});
@@ -16,6 +17,8 @@ class AccountPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final signedIn = ref.watch(isSignedInProvider);
+    final profile = signedIn ? ref.watch(profileProvider).value : null;
+    final topics = ref.watch(topicsProvider).value ?? const [];
 
     Future<void> signOut() async {
       final confirmed = await confirmAction(
@@ -40,6 +43,23 @@ class AccountPage extends ConsumerWidget {
                 if (!signedIn)
                   const _GuestCard()
                 else ...[
+                  if (profile != null)
+                    Card(
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          child: Text(
+                            profile.text('FirstName').isEmpty
+                                ? '?'
+                                : profile.text('FirstName')[0].toUpperCase(),
+                          ),
+                        ),
+                        title: Text(
+                          '${profile.text('FirstName')} '
+                          '${profile.text('LastName')}',
+                        ),
+                        subtitle: Text(profile.text('Email')),
+                      ),
+                    ),
                   Card(
                     child: Column(
                       children: [
@@ -53,9 +73,36 @@ class AccountPage extends ConsumerWidget {
                           title: 'Addresses',
                           onTap: () => context.push(Routes.addresses),
                         ),
+                        _MenuTile(
+                          icon: Icons.person_outline,
+                          title: 'Profile',
+                          onTap: () => context.push(Routes.profile),
+                        ),
+                        _MenuTile(
+                          icon: Icons.lock_outline,
+                          title: 'Change password',
+                          onTap: () => context.push(Routes.changePassword),
+                        ),
                       ],
                     ),
                   ),
+                ],
+                if (topics.isNotEmpty)
+                  Card(
+                    child: Column(
+                      children: [
+                        for (final topic in topics)
+                          if (topic.seName != null)
+                            _MenuTile(
+                              icon: Icons.article_outlined,
+                              title: topic.title,
+                              onTap: () =>
+                                  context.push(Routes.page(topic.seName!)),
+                            ),
+                      ],
+                    ),
+                  ),
+                if (signedIn)
                   Card(
                     child: _MenuTile(
                       icon: Icons.logout,
@@ -63,7 +110,6 @@ class AccountPage extends ConsumerWidget {
                       onTap: signOut,
                     ),
                   ),
-                ],
               ],
             ),
           ),

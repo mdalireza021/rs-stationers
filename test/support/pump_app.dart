@@ -21,6 +21,13 @@ FakeApi storeApi([
         'GET /catalog/categories' => FakeReply.ok([categoryJson()]),
         'GET /shoppingcart' => FakeReply.ok(cartJson()),
         'GET /wishlist' => FakeReply.ok({'Items': <Object>[]}),
+        'GET /topics' => FakeReply.ok(<Object>[]),
+        'GET /customer/info' => FakeReply.ok({
+          'FirstName': 'Jane',
+          'LastName': 'Doe',
+          'Email': 'jane@example.com',
+          'Phone': '+8801700000000',
+        }),
         _ => FakeReply.error(404, ['No fake for $route']),
       },
 );

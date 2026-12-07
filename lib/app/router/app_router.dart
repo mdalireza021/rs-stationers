@@ -4,6 +4,9 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/widgets/state_views.dart';
 import '../../features/account/presentation/pages/account_page.dart';
+import '../../features/account/presentation/pages/change_password_page.dart';
+import '../../features/account/presentation/pages/profile_page.dart';
+import '../../features/account/presentation/pages/topic_page.dart';
 import '../../features/addresses/presentation/pages/address_book_page.dart';
 import '../../features/addresses/presentation/pages/address_edit_page.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
@@ -59,7 +62,13 @@ GoRouter appRouter(Ref ref) {
       ),
       _listing('/category/:id', ListingSource.category),
       _listing('/brand/:id', ListingSource.brand),
-      _soon('/page/:seName'),
+      _page(Routes.profile, const ProfilePage()),
+      _page(Routes.changePassword, const ChangePasswordPage()),
+      GoRoute(
+        path: '/page/:seName',
+        builder: (context, state) =>
+            TopicPage(seName: state.pathParameters['seName']!),
+      ),
       _page(Routes.checkout, const CheckoutPage()),
       _page(Routes.orders, const OrderHistoryPage()),
       GoRoute(
@@ -91,14 +100,6 @@ GoRouter appRouter(Ref ref) {
   ref.onDispose(router.dispose);
   return router;
 }
-
-GoRoute _soon(String path) => GoRoute(
-  path: path,
-  builder: (context, state) => Scaffold(
-    appBar: AppBar(),
-    body: const EmptyView(title: 'Coming soon'),
-  ),
-);
 
 GoRoute _listing(String path, ListingSource Function(int id) source) => GoRoute(
   path: path,
