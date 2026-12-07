@@ -24,3 +24,40 @@ Map<String, dynamic> categoryJson({
   'ShowOnHomepage': true,
   'SubCategories': children,
 };
+
+Map<String, dynamic> offerJson({
+  num price = 1450,
+  bool complete = true,
+  int stock = 7,
+}) => {
+  'Sku': 'SNK',
+  'Price': price,
+  'FormattedPrice': 'tk $price',
+  'InStock': stock > 0,
+  'StockQuantity': stock,
+  'StockAvailability': '$stock in stock',
+  'IsSelectionComplete': complete,
+  'MissingAttributeIds': complete ? <int>[] : <int>[1],
+};
+
+Map<String, dynamic> detailsJson({int id = 1001}) => {
+  ...offerJson(),
+  'Id': id,
+  'ProductId': id,
+  'Name': 'Canvas Sneaker',
+  'FullDescription': '<p>Breathable.</p>',
+  'Attributes': [
+    {
+      'Id': 1,
+      'Name': 'Size',
+      'ControlType': 'RadioList',
+      'IsRequired': true,
+      'Values': [
+        {'Id': 11, 'Name': 'M', 'IsPreSelected': true},
+        {'Id': 13, 'Name': 'XL', 'IsPreSelected': false},
+      ],
+    },
+  ],
+  'OrderMinimumQuantity': 1,
+  'OrderMaximumQuantity': 10,
+};
