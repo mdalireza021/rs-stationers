@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'listing.dart';
@@ -9,6 +9,7 @@ part of 'listing.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ListingCopyWith<Listing> get copyWith => _$ListingCopyWithImpl<Listing>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Listing&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.breadcrumb, breadcrumb)&&const DeepCollectionEquality().equals(other.subCategories, subCategories)&&(identical(other.products, products) || other.products == products)&&(identical(other.filters, filters) || other.filters == filters));
+  final _this = this as Listing;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Listing&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.breadcrumb, _this.breadcrumb)&&const DeepCollectionEquality().equals(other.subCategories, _this.subCategories)&&(identical(other.products, _this.products) || other.products == _this.products)&&(identical(other.filters, _this.filters) || other.filters == _this.filters));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,description,const DeepCollectionEquality().hash(breadcrumb),const DeepCollectionEquality().hash(subCategories),products,filters);
+int get hashCode {
+  final _this = this as Listing;
+  return Object.hash(runtimeType,_this.name,_this.description,const DeepCollectionEquality().hash(_this.breadcrumb),const DeepCollectionEquality().hash(_this.subCategories),_this.products,_this.filters);
+}
 
 @override
 String toString() {
-  return 'Listing(name: $name, description: $description, breadcrumb: $breadcrumb, subCategories: $subCategories, products: $products, filters: $filters)';
+  final _this = this as Listing;
+  return 'Listing(name: ${_this.name}, description: ${_this.description}, breadcrumb: ${_this.breadcrumb}, subCategories: ${_this.subCategories}, products: ${_this.products}, filters: ${_this.filters})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ListingCopyWithImpl<$Res>
 /// Create a copy of Listing
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,Object? description = freezed,Object? breadcrumb = null,Object? subCategories = null,Object? products = null,Object? filters = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Listing(
 name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,breadcrumb: null == breadcrumb ? _self.breadcrumb : breadcrumb // ignore: cast_nullable_to_non_nullable
@@ -235,7 +241,7 @@ return $default(_that.name,_that.description,_that.breadcrumb,_that.subCategorie
 @JsonSerializable()
 
 class _Listing implements Listing {
-  const _Listing({this.name, this.description, final  List<Category> breadcrumb = const <Category>[], final  List<Category> subCategories = const <Category>[], required this.products, this.filters}): _breadcrumb = breadcrumb,_subCategories = subCategories;
+  const _Listing({this.name, this.description,  List<Category> breadcrumb = const <Category>[],  List<Category> subCategories = const <Category>[], required this.products, this.filters}): _breadcrumb = breadcrumb,_subCategories = subCategories;
   factory _Listing.fromJson(Map<String, dynamic> json) => _$ListingFromJson(json);
 
 @override final  String? name;
@@ -270,16 +276,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Listing&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._breadcrumb, _breadcrumb)&&const DeepCollectionEquality().equals(other._subCategories, _subCategories)&&(identical(other.products, products) || other.products == products)&&(identical(other.filters, filters) || other.filters == filters));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Listing&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.breadcrumb, _breadcrumb)&&const DeepCollectionEquality().equals(other.subCategories, _subCategories)&&(identical(other.products, products) || other.products == products)&&(identical(other.filters, filters) || other.filters == filters));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,description,const DeepCollectionEquality().hash(_breadcrumb),const DeepCollectionEquality().hash(_subCategories),products,filters);
+int get hashCode {
+    return Object.hash(runtimeType,name,description,const DeepCollectionEquality().hash(_breadcrumb),const DeepCollectionEquality().hash(_subCategories),products,filters);
+}
 
 @override
 String toString() {
-  return 'Listing(name: $name, description: $description, breadcrumb: $breadcrumb, subCategories: $subCategories, products: $products, filters: $filters)';
+    return 'Listing(name: $name, description: $description, breadcrumb: $breadcrumb, subCategories: $subCategories, products: $products, filters: $filters)';
 }
 
 
@@ -360,16 +368,21 @@ $ProductPageCopyWith<ProductPage> get copyWith => _$ProductPageCopyWithImpl<Prod
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductPage&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.pageNumber, pageNumber) || other.pageNumber == pageNumber)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.totalPages, totalPages) || other.totalPages == totalPages));
+  final _this = this as ProductPage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductPage&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.pageNumber, _this.pageNumber) || other.pageNumber == _this.pageNumber)&&(identical(other.totalItems, _this.totalItems) || other.totalItems == _this.totalItems)&&(identical(other.totalPages, _this.totalPages) || other.totalPages == _this.totalPages));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(items),pageNumber,totalItems,totalPages);
+int get hashCode {
+  final _this = this as ProductPage;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),_this.pageNumber,_this.totalItems,_this.totalPages);
+}
 
 @override
 String toString() {
-  return 'ProductPage(items: $items, pageNumber: $pageNumber, totalItems: $totalItems, totalPages: $totalPages)';
+  final _this = this as ProductPage;
+  return 'ProductPage(items: ${_this.items}, pageNumber: ${_this.pageNumber}, totalItems: ${_this.totalItems}, totalPages: ${_this.totalPages})';
 }
 
 
@@ -398,7 +411,7 @@ class _$ProductPageCopyWithImpl<$Res>
 /// Create a copy of ProductPage
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? pageNumber = null,Object? totalItems = null,Object? totalPages = null,}) {
-  return _then(_self.copyWith(
+  return _then(ProductPage(
 items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<ProductSummary>,pageNumber: null == pageNumber ? _self.pageNumber : pageNumber // ignore: cast_nullable_to_non_nullable
 as int,totalItems: null == totalItems ? _self.totalItems : totalItems // ignore: cast_nullable_to_non_nullable
@@ -544,7 +557,7 @@ return $default(_that.items,_that.pageNumber,_that.totalItems,_that.totalPages);
 @JsonSerializable()
 
 class _ProductPage implements ProductPage {
-  const _ProductPage({final  List<ProductSummary> items = const <ProductSummary>[], this.pageNumber = 1, this.totalItems = 0, this.totalPages = 0}): _items = items;
+  const _ProductPage({ List<ProductSummary> items = const <ProductSummary>[], this.pageNumber = 1, this.totalItems = 0, this.totalPages = 0}): _items = items;
   factory _ProductPage.fromJson(Map<String, dynamic> json) => _$ProductPageFromJson(json);
 
  final  List<ProductSummary> _items;
@@ -571,16 +584,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductPage&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.pageNumber, pageNumber) || other.pageNumber == pageNumber)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.totalPages, totalPages) || other.totalPages == totalPages));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductPage&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.pageNumber, pageNumber) || other.pageNumber == pageNumber)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.totalPages, totalPages) || other.totalPages == totalPages));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),pageNumber,totalItems,totalPages);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),pageNumber,totalItems,totalPages);
+}
 
 @override
 String toString() {
-  return 'ProductPage(items: $items, pageNumber: $pageNumber, totalItems: $totalItems, totalPages: $totalPages)';
+    return 'ProductPage(items: $items, pageNumber: $pageNumber, totalItems: $totalItems, totalPages: $totalPages)';
 }
 
 
@@ -638,16 +653,21 @@ $ListingFiltersCopyWith<ListingFilters> get copyWith => _$ListingFiltersCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingFilters&&(identical(other.priceRange, priceRange) || other.priceRange == priceRange)&&const DeepCollectionEquality().equals(other.manufacturers, manufacturers)&&const DeepCollectionEquality().equals(other.specifications, specifications));
+  final _this = this as ListingFilters;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingFilters&&(identical(other.priceRange, _this.priceRange) || other.priceRange == _this.priceRange)&&const DeepCollectionEquality().equals(other.manufacturers, _this.manufacturers)&&const DeepCollectionEquality().equals(other.specifications, _this.specifications));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,priceRange,const DeepCollectionEquality().hash(manufacturers),const DeepCollectionEquality().hash(specifications));
+int get hashCode {
+  final _this = this as ListingFilters;
+  return Object.hash(runtimeType,_this.priceRange,const DeepCollectionEquality().hash(_this.manufacturers),const DeepCollectionEquality().hash(_this.specifications));
+}
 
 @override
 String toString() {
-  return 'ListingFilters(priceRange: $priceRange, manufacturers: $manufacturers, specifications: $specifications)';
+  final _this = this as ListingFilters;
+  return 'ListingFilters(priceRange: ${_this.priceRange}, manufacturers: ${_this.manufacturers}, specifications: ${_this.specifications})';
 }
 
 
@@ -676,7 +696,7 @@ class _$ListingFiltersCopyWithImpl<$Res>
 /// Create a copy of ListingFilters
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? priceRange = freezed,Object? manufacturers = null,Object? specifications = null,}) {
-  return _then(_self.copyWith(
+  return _then(ListingFilters(
 priceRange: freezed == priceRange ? _self.priceRange : priceRange // ignore: cast_nullable_to_non_nullable
 as PriceRange?,manufacturers: null == manufacturers ? _self.manufacturers : manufacturers // ignore: cast_nullable_to_non_nullable
 as List<FilterBrand>,specifications: null == specifications ? _self.specifications : specifications // ignore: cast_nullable_to_non_nullable
@@ -833,7 +853,7 @@ return $default(_that.priceRange,_that.manufacturers,_that.specifications);case 
 @JsonSerializable()
 
 class _ListingFilters implements ListingFilters {
-  const _ListingFilters({this.priceRange, final  List<FilterBrand> manufacturers = const <FilterBrand>[], final  List<FilterSpecification> specifications = const <FilterSpecification>[]}): _manufacturers = manufacturers,_specifications = specifications;
+  const _ListingFilters({this.priceRange,  List<FilterBrand> manufacturers = const <FilterBrand>[],  List<FilterSpecification> specifications = const <FilterSpecification>[]}): _manufacturers = manufacturers,_specifications = specifications;
   factory _ListingFilters.fromJson(Map<String, dynamic> json) => _$ListingFiltersFromJson(json);
 
 @override final  PriceRange? priceRange;
@@ -865,16 +885,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListingFilters&&(identical(other.priceRange, priceRange) || other.priceRange == priceRange)&&const DeepCollectionEquality().equals(other._manufacturers, _manufacturers)&&const DeepCollectionEquality().equals(other._specifications, _specifications));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListingFilters&&(identical(other.priceRange, priceRange) || other.priceRange == priceRange)&&const DeepCollectionEquality().equals(other.manufacturers, _manufacturers)&&const DeepCollectionEquality().equals(other.specifications, _specifications));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,priceRange,const DeepCollectionEquality().hash(_manufacturers),const DeepCollectionEquality().hash(_specifications));
+int get hashCode {
+    return Object.hash(runtimeType,priceRange,const DeepCollectionEquality().hash(_manufacturers),const DeepCollectionEquality().hash(_specifications));
+}
 
 @override
 String toString() {
-  return 'ListingFilters(priceRange: $priceRange, manufacturers: $manufacturers, specifications: $specifications)';
+    return 'ListingFilters(priceRange: $priceRange, manufacturers: $manufacturers, specifications: $specifications)';
 }
 
 
@@ -943,16 +965,21 @@ $PriceRangeCopyWith<PriceRange> get copyWith => _$PriceRangeCopyWithImpl<PriceRa
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PriceRange&&(identical(other.min, min) || other.min == min)&&(identical(other.max, max) || other.max == max));
+  final _this = this as PriceRange;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PriceRange&&(identical(other.min, _this.min) || other.min == _this.min)&&(identical(other.max, _this.max) || other.max == _this.max));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,min,max);
+int get hashCode {
+  final _this = this as PriceRange;
+  return Object.hash(runtimeType,_this.min,_this.max);
+}
 
 @override
 String toString() {
-  return 'PriceRange(min: $min, max: $max)';
+  final _this = this as PriceRange;
+  return 'PriceRange(min: ${_this.min}, max: ${_this.max})';
 }
 
 
@@ -981,7 +1008,7 @@ class _$PriceRangeCopyWithImpl<$Res>
 /// Create a copy of PriceRange
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? min = null,Object? max = null,}) {
-  return _then(_self.copyWith(
+  return _then(PriceRange(
 min: null == min ? _self.min : min // ignore: cast_nullable_to_non_nullable
 as num,max: null == max ? _self.max : max // ignore: cast_nullable_to_non_nullable
 as num,
@@ -1144,16 +1171,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PriceRange&&(identical(other.min, min) || other.min == min)&&(identical(other.max, max) || other.max == max));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PriceRange&&(identical(other.min, min) || other.min == min)&&(identical(other.max, max) || other.max == max));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,min,max);
+int get hashCode {
+    return Object.hash(runtimeType,min,max);
+}
 
 @override
 String toString() {
-  return 'PriceRange(min: $min, max: $max)';
+    return 'PriceRange(min: $min, max: $max)';
 }
 
 
@@ -1209,16 +1238,21 @@ $FilterBrandCopyWith<FilterBrand> get copyWith => _$FilterBrandCopyWithImpl<Filt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FilterBrand&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name));
+  final _this = this as FilterBrand;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FilterBrand&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name);
+int get hashCode {
+  final _this = this as FilterBrand;
+  return Object.hash(runtimeType,_this.id,_this.name);
+}
 
 @override
 String toString() {
-  return 'FilterBrand(id: $id, name: $name)';
+  final _this = this as FilterBrand;
+  return 'FilterBrand(id: ${_this.id}, name: ${_this.name})';
 }
 
 
@@ -1247,7 +1281,7 @@ class _$FilterBrandCopyWithImpl<$Res>
 /// Create a copy of FilterBrand
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,}) {
-  return _then(_self.copyWith(
+  return _then(FilterBrand(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,
@@ -1410,16 +1444,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FilterBrand&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FilterBrand&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name);
+int get hashCode {
+    return Object.hash(runtimeType,id,name);
+}
 
 @override
 String toString() {
-  return 'FilterBrand(id: $id, name: $name)';
+    return 'FilterBrand(id: $id, name: $name)';
 }
 
 
@@ -1475,16 +1511,21 @@ $FilterSpecificationCopyWith<FilterSpecification> get copyWith => _$FilterSpecif
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FilterSpecification&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.values, values));
+  final _this = this as FilterSpecification;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FilterSpecification&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.values, _this.values));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,const DeepCollectionEquality().hash(values));
+int get hashCode {
+  final _this = this as FilterSpecification;
+  return Object.hash(runtimeType,_this.name,const DeepCollectionEquality().hash(_this.values));
+}
 
 @override
 String toString() {
-  return 'FilterSpecification(name: $name, values: $values)';
+  final _this = this as FilterSpecification;
+  return 'FilterSpecification(name: ${_this.name}, values: ${_this.values})';
 }
 
 
@@ -1513,7 +1554,7 @@ class _$FilterSpecificationCopyWithImpl<$Res>
 /// Create a copy of FilterSpecification
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? values = null,}) {
-  return _then(_self.copyWith(
+  return _then(FilterSpecification(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,values: null == values ? _self.values : values // ignore: cast_nullable_to_non_nullable
 as List<String>,
@@ -1657,7 +1698,7 @@ return $default(_that.name,_that.values);case _:
 @JsonSerializable()
 
 class _FilterSpecification implements FilterSpecification {
-  const _FilterSpecification({required this.name, final  List<String> values = const <String>[]}): _values = values;
+  const _FilterSpecification({required this.name,  List<String> values = const <String>[]}): _values = values;
   factory _FilterSpecification.fromJson(Map<String, dynamic> json) => _$FilterSpecificationFromJson(json);
 
 @override final  String name;
@@ -1682,16 +1723,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FilterSpecification&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other._values, _values));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FilterSpecification&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.values, _values));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,const DeepCollectionEquality().hash(_values));
+int get hashCode {
+    return Object.hash(runtimeType,name,const DeepCollectionEquality().hash(_values));
+}
 
 @override
 String toString() {
-  return 'FilterSpecification(name: $name, values: $values)';
+    return 'FilterSpecification(name: $name, values: $values)';
 }
 
 

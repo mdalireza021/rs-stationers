@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'topic.dart';
@@ -9,6 +9,7 @@ part of 'topic.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $TopicCopyWith<Topic> get copyWith => _$TopicCopyWithImpl<Topic>(this as Topic, 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Topic&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.seName, seName) || other.seName == seName)&&(identical(other.body, body) || other.body == body));
+  final _this = this as Topic;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Topic&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.seName, _this.seName) || other.seName == _this.seName)&&(identical(other.body, _this.body) || other.body == _this.body));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,seName,body);
+int get hashCode {
+  final _this = this as Topic;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.seName,_this.body);
+}
 
 @override
 String toString() {
-  return 'Topic(id: $id, title: $title, seName: $seName, body: $body)';
+  final _this = this as Topic;
+  return 'Topic(id: ${_this.id}, title: ${_this.title}, seName: ${_this.seName}, body: ${_this.body})';
 }
 
 
@@ -66,7 +72,7 @@ class _$TopicCopyWithImpl<$Res>
 /// Create a copy of Topic
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? seName = freezed,Object? body = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Topic(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,seName: freezed == seName ? _self.seName : seName // ignore: cast_nullable_to_non_nullable
@@ -233,16 +239,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Topic&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.seName, seName) || other.seName == seName)&&(identical(other.body, body) || other.body == body));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Topic&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.seName, seName) || other.seName == seName)&&(identical(other.body, body) || other.body == body));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,seName,body);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,seName,body);
+}
 
 @override
 String toString() {
-  return 'Topic(id: $id, title: $title, seName: $seName, body: $body)';
+    return 'Topic(id: $id, title: $title, seName: $seName, body: $body)';
 }
 
 

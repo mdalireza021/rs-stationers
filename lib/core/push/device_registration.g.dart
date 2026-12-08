@@ -128,7 +128,7 @@ abstract class _$Launched extends $Notifier<bool> {
   bool build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<bool, bool>;
     final element =
         ref.element
@@ -138,7 +138,7 @@ abstract class _$Launched extends $Notifier<bool> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -188,4 +188,4 @@ final class DeviceRegistrationProvider
 }
 
 String _$deviceRegistrationHash() =>
-    r'04182d30b3d9a73b22b5b8436312a180b6d9726b';
+    r'6126ee9a99c88624adf32485f9e1c2638b501822';

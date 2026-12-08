@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -148,7 +148,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     final district = address?.districtId;
     final estimate = district == null
         ? null
-        : ref.watch(shippingEstimateProvider(district, address!.cityId));
+        : ref.watch(shippingEstimateProvider(district, address!.areaId));
     final methodId = _method(estimate?.value);
 
     final form =
@@ -178,10 +178,9 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
       child: Scaffold(
         appBar: AppBar(title: const Text('Checkout')),
         body: ListView(
+          scrollCacheExtent: ScrollCacheExtent.pixels(4000),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           padding: const EdgeInsets.all(Space.lg),
-          // Keeps typed addresses when scrolled out of view.
-          cacheExtent: 4000,
           children: [
             ContentWidth(
               child: Column(

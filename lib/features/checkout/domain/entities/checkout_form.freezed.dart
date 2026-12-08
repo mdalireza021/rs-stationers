@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'checkout_form.dart';
@@ -9,6 +9,7 @@ part of 'checkout_form.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$CheckoutAddress {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CheckoutAddress);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CheckoutAddress);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'CheckoutAddress()';
+    return 'CheckoutAddress()';
 }
 
 
@@ -190,16 +191,18 @@ $SavedAddressCopyWith<SavedAddress> get copyWith => _$SavedAddressCopyWithImpl<S
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SavedAddress&&(identical(other.id, id) || other.id == id));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SavedAddress&&(identical(other.id, id) || other.id == id));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id);
+int get hashCode {
+    return Object.hash(runtimeType,id);
+}
 
 @override
 String toString() {
-  return 'CheckoutAddress.saved(id: $id)';
+    return 'CheckoutAddress.saved(id: $id)';
 }
 
 
@@ -256,16 +259,18 @@ $TypedAddressCopyWith<TypedAddress> get copyWith => _$TypedAddressCopyWithImpl<T
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TypedAddress&&(identical(other.address, address) || other.address == address));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is TypedAddress&&(identical(other.address, address) || other.address == address));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,address);
+int get hashCode {
+    return Object.hash(runtimeType,address);
+}
 
 @override
 String toString() {
-  return 'CheckoutAddress.typed(address: $address)';
+    return 'CheckoutAddress.typed(address: $address)';
 }
 
 
@@ -327,16 +332,21 @@ $CheckoutFormCopyWith<CheckoutForm> get copyWith => _$CheckoutFormCopyWithImpl<C
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CheckoutForm&&(identical(other.shipping, shipping) || other.shipping == shipping)&&(identical(other.billing, billing) || other.billing == billing)&&(identical(other.shippingMethodId, shippingMethodId) || other.shippingMethodId == shippingMethodId)&&(identical(other.customerNote, customerNote) || other.customerNote == customerNote));
+  final _this = this as CheckoutForm;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CheckoutForm&&(identical(other.shipping, _this.shipping) || other.shipping == _this.shipping)&&(identical(other.billing, _this.billing) || other.billing == _this.billing)&&(identical(other.shippingMethodId, _this.shippingMethodId) || other.shippingMethodId == _this.shippingMethodId)&&(identical(other.customerNote, _this.customerNote) || other.customerNote == _this.customerNote));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,shipping,billing,shippingMethodId,customerNote);
+int get hashCode {
+  final _this = this as CheckoutForm;
+  return Object.hash(runtimeType,_this.shipping,_this.billing,_this.shippingMethodId,_this.customerNote);
+}
 
 @override
 String toString() {
-  return 'CheckoutForm(shipping: $shipping, billing: $billing, shippingMethodId: $shippingMethodId, customerNote: $customerNote)';
+  final _this = this as CheckoutForm;
+  return 'CheckoutForm(shipping: ${_this.shipping}, billing: ${_this.billing}, shippingMethodId: ${_this.shippingMethodId}, customerNote: ${_this.customerNote})';
 }
 
 
@@ -365,7 +375,7 @@ class _$CheckoutFormCopyWithImpl<$Res>
 /// Create a copy of CheckoutForm
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? shipping = null,Object? billing = freezed,Object? shippingMethodId = null,Object? customerNote = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(CheckoutForm(
 shipping: null == shipping ? _self.shipping : shipping // ignore: cast_nullable_to_non_nullable
 as CheckoutAddress,billing: freezed == billing ? _self.billing : billing // ignore: cast_nullable_to_non_nullable
 as CheckoutAddress?,shippingMethodId: null == shippingMethodId ? _self.shippingMethodId : shippingMethodId // ignore: cast_nullable_to_non_nullable
@@ -551,16 +561,18 @@ _$CheckoutFormCopyWith<_CheckoutForm> get copyWith => __$CheckoutFormCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CheckoutForm&&(identical(other.shipping, shipping) || other.shipping == shipping)&&(identical(other.billing, billing) || other.billing == billing)&&(identical(other.shippingMethodId, shippingMethodId) || other.shippingMethodId == shippingMethodId)&&(identical(other.customerNote, customerNote) || other.customerNote == customerNote));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CheckoutForm&&(identical(other.shipping, shipping) || other.shipping == shipping)&&(identical(other.billing, billing) || other.billing == billing)&&(identical(other.shippingMethodId, shippingMethodId) || other.shippingMethodId == shippingMethodId)&&(identical(other.customerNote, customerNote) || other.customerNote == customerNote));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,shipping,billing,shippingMethodId,customerNote);
+int get hashCode {
+    return Object.hash(runtimeType,shipping,billing,shippingMethodId,customerNote);
+}
 
 @override
 String toString() {
-  return 'CheckoutForm(shipping: $shipping, billing: $billing, shippingMethodId: $shippingMethodId, customerNote: $customerNote)';
+    return 'CheckoutForm(shipping: $shipping, billing: $billing, shippingMethodId: $shippingMethodId, customerNote: $customerNote)';
 }
 
 

@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/error/failure_mapper.dart';
@@ -10,48 +11,51 @@ import 'region_field.dart';
 
 /// Holds what is typed into [AddressFields].
 class AddressFieldsController {
-  AddressFieldsController([Address address = const Address()])
-    : id = address.id,
-      districtId = address.districtId,
-      cityId = address.cityId,
-      firstName = TextEditingController(text: address.firstName),
-      lastName = TextEditingController(text: address.lastName),
-      phone = TextEditingController(text: address.phone),
-      email = TextEditingController(text: address.email),
-      street = TextEditingController(text: address.streetAddress),
-      area = TextEditingController(text: address.area),
-      zip = TextEditingController(text: address.zipPostalCode);
+  AddressFieldsController(this._initial)
+    : addressType = _initial.addressType,
+      isDefaultAddress = _initial.isDefaultAddress,
+      districtId = _initial.districtId,
+      districtName = _initial.districtName,
+      areaId = _initial.areaId,
+      areaName = _initial.areaName,
+      fullName = TextEditingController(text: _initial.fullName),
+      phone = TextEditingController(text: _initial.phone),
+      email = TextEditingController(text: _initial.email),
+      street = TextEditingController(text: _initial.streetAddress),
+      zip = TextEditingController(text: _initial.zipPostalCode);
 
-  final int? id;
+  final Address _initial;
+  int addressType;
+  bool isDefaultAddress;
   int? districtId;
-  int? cityId;
-  final TextEditingController firstName;
-  final TextEditingController lastName;
+  String? districtName;
+  int? areaId;
+  String? areaName;
+  final TextEditingController fullName;
   final TextEditingController phone;
   final TextEditingController email;
   final TextEditingController street;
-  final TextEditingController area;
   final TextEditingController zip;
 
   Address build() {
-    String? clean(TextEditingController c) =>
-        c.text.trim().isEmpty ? null : c.text.trim();
-    return Address(
-      id: id,
-      firstName: clean(firstName),
-      lastName: clean(lastName),
-      phone: clean(phone),
-      email: clean(email),
+    String? clean(String text) => text.trim().isEmpty ? null : text.trim();
+    return _initial.copyWith(
+      addressType: addressType,
+      isDefaultAddress: isDefaultAddress,
+      fullName: clean(fullName.text),
+      phone: clean(Validators.cleanPhone(phone.text)),
+      email: clean(email.text),
       districtId: districtId,
-      cityId: cityId,
-      streetAddress: clean(street),
-      area: clean(area),
-      zipPostalCode: clean(zip),
+      districtName: districtName,
+      areaId: areaId,
+      areaName: areaName,
+      streetAddress: clean(street.text),
+      zipPostalCode: clean(zip.text),
     );
   }
 
   void dispose() {
-    for (final c in [firstName, lastName, phone, email, street, area, zip]) {
+    for (final c in [fullName, phone, email, street, zip]) {
       c.dispose();
     }
   }
@@ -60,134 +64,192 @@ class AddressFieldsController {
 /// The delivery address form, for the address book and guest checkout. Place it
 /// inside a [Form].
 class AddressFields extends ConsumerStatefulWidget {
-  const AddressFields({super.key, required this.controller, this.onChanged});
+  const AddressFields({
+    super.key,
+    required this.controller,
+    required this.form,
+    this.showDefault = false,
+  });
 
   final AddressFieldsController controller;
 
-  /// Called when the district or city changes.
-  final VoidCallback? onChanged;
+  /// The districts, and which fields to show and require.
+  final AddressForm form;
+
+  /// Offers to make this the default; only the address book has one.
+  final bool showDefault;
 
   @override
   ConsumerState<AddressFields> createState() => _AddressFieldsState();
 }
 
 class _AddressFieldsState extends ConsumerState<AddressFields> {
+  /// Whether it already was the default, which cannot be switched off here.
+  late final _wasDefault = widget.form.address.isDefaultAddress;
+
   Widget _text(
     TextEditingController controller,
     String label, {
+    bool optional = false,
     FormFieldValidator<String>? validator,
     TextInputType? keyboard,
     Iterable<String>? hints,
     int? maxLines = 1,
+    int? maxLength,
   }) => TextFormField(
     controller: controller,
     keyboardType: keyboard,
     autofillHints: hints,
     maxLines: maxLines,
+    inputFormatters: [
+      if (maxLength != null) LengthLimitingTextInputFormatter(maxLength),
+    ],
     textInputAction: TextInputAction.next,
     validator: validator,
-    decoration: InputDecoration(labelText: label),
+    decoration: InputDecoration(
+      labelText: optional ? '$label (optional)' : label,
+    ),
   );
 
   @override
   Widget build(BuildContext context) {
     final c = widget.controller;
-    final districts = ref.watch(districtsProvider);
-    final district = c.districtId;
-    final cities = district == null
-        ? null
-        : ref.watch(citiesProvider(district));
-    final cityList = cities?.value ?? const <Region>[];
-    final error = districts.error ?? cities?.error;
+    final form = widget.form;
+    // A saved district may no longer be offered.
+    final district = form.districts.any((d) => d.id == c.districtId)
+        ? c.districtId
+        : null;
+    final areas = district == null ? null : ref.watch(areasProvider(district));
+    final areaList = areas?.value ?? const <Region>[];
+    // Some districts have no areas to choose from.
+    if (areas != null &&
+        !areas.isLoading &&
+        !areas.hasError &&
+        areaList.isEmpty) {
+      c.areaId = null;
+      c.areaName = null;
+    }
+    final error = areas?.error;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Space.lg,
       children: [
-        _text(
-          c.firstName,
-          'First name',
-          validator: (v) => Validators.required(v, 'First name'),
-          hints: const [AutofillHints.givenName],
+        SegmentedButton<int>(
+          segments: [
+            for (final type in Address.types.entries)
+              ButtonSegment(value: type.key, label: Text(type.value)),
+          ],
+          selected: {c.addressType},
+          onSelectionChanged: (value) =>
+              setState(() => c.addressType = value.single),
         ),
         _text(
-          c.lastName,
-          'Last name',
-          validator: (v) => Validators.required(v, 'Last name'),
-          hints: const [AutofillHints.familyName],
+          c.fullName,
+          'Full name',
+          validator: (v) => Validators.required(v, 'Full name'),
+          hints: const [AutofillHints.name],
+          maxLength: 200,
         ),
-        _text(
-          c.phone,
-          'Phone',
-          validator: Validators.phone,
-          keyboard: TextInputType.phone,
-          hints: const [AutofillHints.telephoneNumber],
-        ),
-        _text(
-          c.email,
-          'Email (optional)',
-          validator: Validators.optionalEmail,
-          keyboard: TextInputType.emailAddress,
-          hints: const [AutofillHints.email],
-        ),
+        if (form.phoneEnabled)
+          _text(
+            c.phone,
+            'Phone',
+            optional: !form.phoneRequired,
+            validator: form.phoneRequired
+                ? Validators.phone
+                : Validators.optionalPhone,
+            keyboard: TextInputType.phone,
+            hints: const [AutofillHints.telephoneNumber],
+          ),
+        if (form.emailEnabled)
+          _text(
+            c.email,
+            'Email',
+            optional: !form.emailRequired,
+            validator: form.emailRequired
+                ? Validators.email
+                : Validators.optionalEmail,
+            keyboard: TextInputType.emailAddress,
+            hints: const [AutofillHints.email],
+          ),
         RegionField(
           label: 'District',
-          regions: districts.value ?? const [],
+          regions: form.districts,
           value: c.districtId,
-          enabled: districts.hasValue,
-          validator: () => c.districtId == null ? 'District is required' : null,
+          validator: () => district == null ? 'District is required' : null,
           onChanged: (id) {
             if (id == c.districtId) return;
             setState(() {
               c.districtId = id;
-              c.cityId = null;
+              c.districtName = form.districts
+                  .firstWhere((d) => d.id == id)
+                  .name;
+              c.areaId = null;
+              c.areaName = null;
             });
-            widget.onChanged?.call();
           },
         ),
-        // Some districts have no cities to choose from.
         // Kept when they failed to load, so the address is not saved without one.
-        if (district != null &&
-            (cities!.isLoading || cities.hasError || cityList.isNotEmpty))
+        if (areas != null &&
+            (areas.isLoading || areas.hasError || areaList.isNotEmpty))
           RegionField(
-            label: 'City',
-            regions: cityList,
-            value: c.cityId,
-            enabled: cityList.isNotEmpty,
-            helper: cities.isLoading ? 'Loading cities…' : null,
-            validator: () => c.cityId != null
+            label: 'Area',
+            regions: areaList,
+            value: c.areaId,
+            enabled: areaList.isNotEmpty,
+            helper: areas.isLoading ? 'Loading areas…' : null,
+            validator: () => areaList.any((a) => a.id == c.areaId)
                 ? null
-                : cities.hasError
-                ? 'Cities did not load. Retry below.'
-                : 'City is required',
-            onChanged: (id) {
-              setState(() => c.cityId = id);
-              widget.onChanged?.call();
-            },
+                : areas.hasError
+                ? 'Areas did not load. Retry below.'
+                : 'Area is required',
+            onChanged: (id) => setState(() {
+              c.areaId = id;
+              c.areaName = areaList.firstWhere((a) => a.id == id).name;
+            }),
           ),
         if (error != null)
           TextButton.icon(
-            onPressed: () {
-              ref.invalidate(districtsProvider);
-              if (district != null) ref.invalidate(citiesProvider(district));
-            },
+            onPressed: () => ref.invalidate(areasProvider(district!)),
             icon: const Icon(Icons.refresh),
             label: Text('${mapToFailure(error).message} Retry'),
           ),
         _text(
           c.street,
           'Street address',
-          validator: (v) => Validators.required(v, 'Street address'),
+          optional: !form.streetAddressRequired,
+          validator: form.streetAddressRequired
+              ? (v) => Validators.required(v, 'Street address')
+              : null,
           hints: const [AutofillHints.streetAddressLine1],
           maxLines: null,
+          maxLength: 255,
         ),
-        _text(c.area, 'Area (optional)'),
-        _text(
-          c.zip,
-          'Postal code (optional)',
-          keyboard: TextInputType.number,
-          hints: const [AutofillHints.postalCode],
-        ),
+        if (form.zipEnabled)
+          _text(
+            c.zip,
+            'Postal code',
+            optional: !form.zipRequired,
+            validator: form.zipRequired
+                ? (v) => Validators.required(v, 'Postal code')
+                : null,
+            keyboard: TextInputType.number,
+            hints: const [AutofillHints.postalCode],
+            maxLength: 20,
+          ),
+        if (widget.showDefault)
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Default address'),
+            subtitle: _wasDefault
+                ? const Text('Make another address the default to change this.')
+                : null,
+            value: c.isDefaultAddress,
+            onChanged: _wasDefault
+                ? null
+                : (value) => setState(() => c.isDefaultAddress = value),
+          ),
       ],
     );
   }

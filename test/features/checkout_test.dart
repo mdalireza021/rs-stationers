@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rs_stationers/core/error/failures.dart';
 import 'package:rs_stationers/features/addresses/domain/entities/address.dart';
@@ -23,12 +23,10 @@ void main() {
       'PaymentMethod': 'Payments.CashOnDelivery',
     });
     final typed = form
-        .copyWith(
-          shipping: const CheckoutAddress.typed(Address(firstName: 'A')),
-        )
+        .copyWith(shipping: const CheckoutAddress.typed(Address(fullName: 'A')))
         .toBody(expectedTotal: 10);
     expect(typed.containsKey('ShippingAddressId'), isFalse);
-    expect((typed['ShippingAddress'] as Map)['FirstName'], 'A');
+    expect((typed['ShippingAddress'] as Map)['FullName'], 'A');
     expect(typed['ExpectedTotal'], 10);
   });
 
@@ -145,6 +143,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Order RS-000001'), findsOneWidget);
+    final estimate = api.requests.firstWhere(
+      (r) => r.path == '/shoppingcart/estimateshipping',
+    );
+    expect(estimate.queryParameters, {'DistrictId': 14, 'AreaId': 6});
     final sent = api.requests
         .where((r) => r.path == '/checkout/confirm')
         .toList();
@@ -163,10 +165,10 @@ void main() {
       storeApi(
         (route, _) => switch (route) {
           'GET /shoppingcart' => FakeReply.ok(cartJson(items: [lineJson()])),
-          'GET /directory/districts' => FakeReply.ok([
-            {'Id': 14, 'Name': 'Dhaka'},
-          ]),
-          'GET /directory/districts/14/cities' => FakeReply.ok(<Object>[]),
+          'GET /directory/addressform' => FakeReply.ok(addressFormJson()),
+          'GET /district/getareasbydistrictid' => FakeReply.ok({
+            'AvailableAreas': optionsJson({}),
+          }),
           'GET /shoppingcart/estimateshipping' => FakeReply.ok({
             'ShippingOptions': [
               {'ShippingMethodId': 1, 'Name': 'Standard delivery'},
@@ -189,8 +191,7 @@ void main() {
       await tester.enterText(field, text);
     }
 
-    await type('First name', 'Jane');
-    await type('Last name', 'Doe');
+    await type('Full name', 'Jane Doe');
     await type('Phone', '01700000000');
     await type('Street address', 'Road 1');
     await tester.ensureVisible(find.widgetWithText(TextFormField, 'District'));

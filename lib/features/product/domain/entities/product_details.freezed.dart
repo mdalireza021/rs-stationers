@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'product_details.dart';
@@ -9,6 +9,7 @@ part of 'product_details.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ProductOfferCopyWith<ProductOffer> get copyWith => _$ProductOfferCopyWithImpl<P
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductOffer&&(identical(other.sku, sku) || other.sku == sku)&&(identical(other.price, price) || other.price == price)&&(identical(other.formattedPrice, formattedPrice) || other.formattedPrice == formattedPrice)&&(identical(other.oldPrice, oldPrice) || other.oldPrice == oldPrice)&&(identical(other.formattedOldPrice, formattedOldPrice) || other.formattedOldPrice == formattedOldPrice)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.formattedDiscountValue, formattedDiscountValue) || other.formattedDiscountValue == formattedDiscountValue)&&(identical(other.inStock, inStock) || other.inStock == inStock)&&(identical(other.stockQuantity, stockQuantity) || other.stockQuantity == stockQuantity)&&(identical(other.stockAvailability, stockAvailability) || other.stockAvailability == stockAvailability)&&(identical(other.defaultPictureModel, defaultPictureModel) || other.defaultPictureModel == defaultPictureModel)&&(identical(other.isSelectionComplete, isSelectionComplete) || other.isSelectionComplete == isSelectionComplete)&&const DeepCollectionEquality().equals(other.missingAttributeIds, missingAttributeIds));
+  final _this = this as ProductOffer;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductOffer&&(identical(other.sku, _this.sku) || other.sku == _this.sku)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.formattedPrice, _this.formattedPrice) || other.formattedPrice == _this.formattedPrice)&&(identical(other.oldPrice, _this.oldPrice) || other.oldPrice == _this.oldPrice)&&(identical(other.formattedOldPrice, _this.formattedOldPrice) || other.formattedOldPrice == _this.formattedOldPrice)&&(identical(other.discount, _this.discount) || other.discount == _this.discount)&&(identical(other.formattedDiscountValue, _this.formattedDiscountValue) || other.formattedDiscountValue == _this.formattedDiscountValue)&&(identical(other.inStock, _this.inStock) || other.inStock == _this.inStock)&&(identical(other.stockQuantity, _this.stockQuantity) || other.stockQuantity == _this.stockQuantity)&&(identical(other.stockAvailability, _this.stockAvailability) || other.stockAvailability == _this.stockAvailability)&&(identical(other.defaultPictureModel, _this.defaultPictureModel) || other.defaultPictureModel == _this.defaultPictureModel)&&(identical(other.isSelectionComplete, _this.isSelectionComplete) || other.isSelectionComplete == _this.isSelectionComplete)&&const DeepCollectionEquality().equals(other.missingAttributeIds, _this.missingAttributeIds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,sku,price,formattedPrice,oldPrice,formattedOldPrice,discount,formattedDiscountValue,inStock,stockQuantity,stockAvailability,defaultPictureModel,isSelectionComplete,const DeepCollectionEquality().hash(missingAttributeIds));
+int get hashCode {
+  final _this = this as ProductOffer;
+  return Object.hash(runtimeType,_this.sku,_this.price,_this.formattedPrice,_this.oldPrice,_this.formattedOldPrice,_this.discount,_this.formattedDiscountValue,_this.inStock,_this.stockQuantity,_this.stockAvailability,_this.defaultPictureModel,_this.isSelectionComplete,const DeepCollectionEquality().hash(_this.missingAttributeIds));
+}
 
 @override
 String toString() {
-  return 'ProductOffer(sku: $sku, price: $price, formattedPrice: $formattedPrice, oldPrice: $oldPrice, formattedOldPrice: $formattedOldPrice, discount: $discount, formattedDiscountValue: $formattedDiscountValue, inStock: $inStock, stockQuantity: $stockQuantity, stockAvailability: $stockAvailability, defaultPictureModel: $defaultPictureModel, isSelectionComplete: $isSelectionComplete, missingAttributeIds: $missingAttributeIds)';
+  final _this = this as ProductOffer;
+  return 'ProductOffer(sku: ${_this.sku}, price: ${_this.price}, formattedPrice: ${_this.formattedPrice}, oldPrice: ${_this.oldPrice}, formattedOldPrice: ${_this.formattedOldPrice}, discount: ${_this.discount}, formattedDiscountValue: ${_this.formattedDiscountValue}, inStock: ${_this.inStock}, stockQuantity: ${_this.stockQuantity}, stockAvailability: ${_this.stockAvailability}, defaultPictureModel: ${_this.defaultPictureModel}, isSelectionComplete: ${_this.isSelectionComplete}, missingAttributeIds: ${_this.missingAttributeIds})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ProductOfferCopyWithImpl<$Res>
 /// Create a copy of ProductOffer
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? sku = freezed,Object? price = freezed,Object? formattedPrice = freezed,Object? oldPrice = freezed,Object? formattedOldPrice = freezed,Object? discount = freezed,Object? formattedDiscountValue = freezed,Object? inStock = null,Object? stockQuantity = freezed,Object? stockAvailability = freezed,Object? defaultPictureModel = freezed,Object? isSelectionComplete = null,Object? missingAttributeIds = null,}) {
-  return _then(_self.copyWith(
+  return _then(ProductOffer(
 sku: freezed == sku ? _self.sku : sku // ignore: cast_nullable_to_non_nullable
 as String?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as num?,formattedPrice: freezed == formattedPrice ? _self.formattedPrice : formattedPrice // ignore: cast_nullable_to_non_nullable
@@ -233,7 +239,7 @@ return $default(_that.sku,_that.price,_that.formattedPrice,_that.oldPrice,_that.
 @JsonSerializable()
 
 class _ProductOffer extends ProductOffer {
-  const _ProductOffer({this.sku, this.price, this.formattedPrice, this.oldPrice, this.formattedOldPrice, this.discount, this.formattedDiscountValue, this.inStock = true, this.stockQuantity, this.stockAvailability, this.defaultPictureModel, this.isSelectionComplete = true, final  List<int> missingAttributeIds = const <int>[]}): _missingAttributeIds = missingAttributeIds,super._();
+  const _ProductOffer({this.sku, this.price, this.formattedPrice, this.oldPrice, this.formattedOldPrice, this.discount, this.formattedDiscountValue, this.inStock = true, this.stockQuantity, this.stockAvailability, this.defaultPictureModel, this.isSelectionComplete = true,  List<int> missingAttributeIds = const <int>[]}): _missingAttributeIds = missingAttributeIds,super._();
   factory _ProductOffer.fromJson(Map<String, dynamic> json) => _$ProductOfferFromJson(json);
 
 @override final  String? sku;
@@ -269,16 +275,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductOffer&&(identical(other.sku, sku) || other.sku == sku)&&(identical(other.price, price) || other.price == price)&&(identical(other.formattedPrice, formattedPrice) || other.formattedPrice == formattedPrice)&&(identical(other.oldPrice, oldPrice) || other.oldPrice == oldPrice)&&(identical(other.formattedOldPrice, formattedOldPrice) || other.formattedOldPrice == formattedOldPrice)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.formattedDiscountValue, formattedDiscountValue) || other.formattedDiscountValue == formattedDiscountValue)&&(identical(other.inStock, inStock) || other.inStock == inStock)&&(identical(other.stockQuantity, stockQuantity) || other.stockQuantity == stockQuantity)&&(identical(other.stockAvailability, stockAvailability) || other.stockAvailability == stockAvailability)&&(identical(other.defaultPictureModel, defaultPictureModel) || other.defaultPictureModel == defaultPictureModel)&&(identical(other.isSelectionComplete, isSelectionComplete) || other.isSelectionComplete == isSelectionComplete)&&const DeepCollectionEquality().equals(other._missingAttributeIds, _missingAttributeIds));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductOffer&&(identical(other.sku, sku) || other.sku == sku)&&(identical(other.price, price) || other.price == price)&&(identical(other.formattedPrice, formattedPrice) || other.formattedPrice == formattedPrice)&&(identical(other.oldPrice, oldPrice) || other.oldPrice == oldPrice)&&(identical(other.formattedOldPrice, formattedOldPrice) || other.formattedOldPrice == formattedOldPrice)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.formattedDiscountValue, formattedDiscountValue) || other.formattedDiscountValue == formattedDiscountValue)&&(identical(other.inStock, inStock) || other.inStock == inStock)&&(identical(other.stockQuantity, stockQuantity) || other.stockQuantity == stockQuantity)&&(identical(other.stockAvailability, stockAvailability) || other.stockAvailability == stockAvailability)&&(identical(other.defaultPictureModel, defaultPictureModel) || other.defaultPictureModel == defaultPictureModel)&&(identical(other.isSelectionComplete, isSelectionComplete) || other.isSelectionComplete == isSelectionComplete)&&const DeepCollectionEquality().equals(other.missingAttributeIds, _missingAttributeIds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,sku,price,formattedPrice,oldPrice,formattedOldPrice,discount,formattedDiscountValue,inStock,stockQuantity,stockAvailability,defaultPictureModel,isSelectionComplete,const DeepCollectionEquality().hash(_missingAttributeIds));
+int get hashCode {
+    return Object.hash(runtimeType,sku,price,formattedPrice,oldPrice,formattedOldPrice,discount,formattedDiscountValue,inStock,stockQuantity,stockAvailability,defaultPictureModel,isSelectionComplete,const DeepCollectionEquality().hash(_missingAttributeIds));
+}
 
 @override
 String toString() {
-  return 'ProductOffer(sku: $sku, price: $price, formattedPrice: $formattedPrice, oldPrice: $oldPrice, formattedOldPrice: $formattedOldPrice, discount: $discount, formattedDiscountValue: $formattedDiscountValue, inStock: $inStock, stockQuantity: $stockQuantity, stockAvailability: $stockAvailability, defaultPictureModel: $defaultPictureModel, isSelectionComplete: $isSelectionComplete, missingAttributeIds: $missingAttributeIds)';
+    return 'ProductOffer(sku: $sku, price: $price, formattedPrice: $formattedPrice, oldPrice: $oldPrice, formattedOldPrice: $formattedOldPrice, discount: $discount, formattedDiscountValue: $formattedDiscountValue, inStock: $inStock, stockQuantity: $stockQuantity, stockAvailability: $stockAvailability, defaultPictureModel: $defaultPictureModel, isSelectionComplete: $isSelectionComplete, missingAttributeIds: $missingAttributeIds)';
 }
 
 
@@ -357,16 +365,21 @@ $ProductDetailsCopyWith<ProductDetails> get copyWith => _$ProductDetailsCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetails&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.shortDescription, shortDescription) || other.shortDescription == shortDescription)&&(identical(other.fullDescription, fullDescription) || other.fullDescription == fullDescription)&&const DeepCollectionEquality().equals(other.pictureModels, pictureModels)&&(identical(other.isFreeShipping, isFreeShipping) || other.isFreeShipping == isFreeShipping)&&(identical(other.deliveryDate, deliveryDate) || other.deliveryDate == deliveryDate)&&(identical(other.returnPolicy, returnPolicy) || other.returnPolicy == returnPolicy)&&const DeepCollectionEquality().equals(other.manufacturers, manufacturers)&&const DeepCollectionEquality().equals(other.specifications, specifications)&&const DeepCollectionEquality().equals(other.productTags, productTags)&&const DeepCollectionEquality().equals(other.attributes, attributes)&&(identical(other.orderMinimumQuantity, orderMinimumQuantity) || other.orderMinimumQuantity == orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, orderMaximumQuantity) || other.orderMaximumQuantity == orderMaximumQuantity)&&(identical(other.isInWishlist, isInWishlist) || other.isInWishlist == isInWishlist)&&(identical(other.wishlistEnabled, wishlistEnabled) || other.wishlistEnabled == wishlistEnabled)&&(identical(other.shoppingCartEnabled, shoppingCartEnabled) || other.shoppingCartEnabled == shoppingCartEnabled)&&(identical(other.disableBuyButton, disableBuyButton) || other.disableBuyButton == disableBuyButton));
+  final _this = this as ProductDetails;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetails&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.shortDescription, _this.shortDescription) || other.shortDescription == _this.shortDescription)&&(identical(other.fullDescription, _this.fullDescription) || other.fullDescription == _this.fullDescription)&&const DeepCollectionEquality().equals(other.pictureModels, _this.pictureModels)&&(identical(other.isFreeShipping, _this.isFreeShipping) || other.isFreeShipping == _this.isFreeShipping)&&(identical(other.deliveryDate, _this.deliveryDate) || other.deliveryDate == _this.deliveryDate)&&(identical(other.returnPolicy, _this.returnPolicy) || other.returnPolicy == _this.returnPolicy)&&const DeepCollectionEquality().equals(other.manufacturers, _this.manufacturers)&&const DeepCollectionEquality().equals(other.specifications, _this.specifications)&&const DeepCollectionEquality().equals(other.productTags, _this.productTags)&&const DeepCollectionEquality().equals(other.attributes, _this.attributes)&&(identical(other.orderMinimumQuantity, _this.orderMinimumQuantity) || other.orderMinimumQuantity == _this.orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, _this.orderMaximumQuantity) || other.orderMaximumQuantity == _this.orderMaximumQuantity)&&(identical(other.isInWishlist, _this.isInWishlist) || other.isInWishlist == _this.isInWishlist)&&(identical(other.wishlistEnabled, _this.wishlistEnabled) || other.wishlistEnabled == _this.wishlistEnabled)&&(identical(other.shoppingCartEnabled, _this.shoppingCartEnabled) || other.shoppingCartEnabled == _this.shoppingCartEnabled)&&(identical(other.disableBuyButton, _this.disableBuyButton) || other.disableBuyButton == _this.disableBuyButton));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,shortDescription,fullDescription,const DeepCollectionEquality().hash(pictureModels),isFreeShipping,deliveryDate,returnPolicy,const DeepCollectionEquality().hash(manufacturers),const DeepCollectionEquality().hash(specifications),const DeepCollectionEquality().hash(productTags),const DeepCollectionEquality().hash(attributes),orderMinimumQuantity,orderMaximumQuantity,isInWishlist,wishlistEnabled,shoppingCartEnabled,disableBuyButton);
+int get hashCode {
+  final _this = this as ProductDetails;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.shortDescription,_this.fullDescription,const DeepCollectionEquality().hash(_this.pictureModels),_this.isFreeShipping,_this.deliveryDate,_this.returnPolicy,const DeepCollectionEquality().hash(_this.manufacturers),const DeepCollectionEquality().hash(_this.specifications),const DeepCollectionEquality().hash(_this.productTags),const DeepCollectionEquality().hash(_this.attributes),_this.orderMinimumQuantity,_this.orderMaximumQuantity,_this.isInWishlist,_this.wishlistEnabled,_this.shoppingCartEnabled,_this.disableBuyButton);
+}
 
 @override
 String toString() {
-  return 'ProductDetails(id: $id, name: $name, shortDescription: $shortDescription, fullDescription: $fullDescription, pictureModels: $pictureModels, isFreeShipping: $isFreeShipping, deliveryDate: $deliveryDate, returnPolicy: $returnPolicy, manufacturers: $manufacturers, specifications: $specifications, productTags: $productTags, attributes: $attributes, orderMinimumQuantity: $orderMinimumQuantity, orderMaximumQuantity: $orderMaximumQuantity, isInWishlist: $isInWishlist, wishlistEnabled: $wishlistEnabled, shoppingCartEnabled: $shoppingCartEnabled, disableBuyButton: $disableBuyButton)';
+  final _this = this as ProductDetails;
+  return 'ProductDetails(id: ${_this.id}, name: ${_this.name}, shortDescription: ${_this.shortDescription}, fullDescription: ${_this.fullDescription}, pictureModels: ${_this.pictureModels}, isFreeShipping: ${_this.isFreeShipping}, deliveryDate: ${_this.deliveryDate}, returnPolicy: ${_this.returnPolicy}, manufacturers: ${_this.manufacturers}, specifications: ${_this.specifications}, productTags: ${_this.productTags}, attributes: ${_this.attributes}, orderMinimumQuantity: ${_this.orderMinimumQuantity}, orderMaximumQuantity: ${_this.orderMaximumQuantity}, isInWishlist: ${_this.isInWishlist}, wishlistEnabled: ${_this.wishlistEnabled}, shoppingCartEnabled: ${_this.shoppingCartEnabled}, disableBuyButton: ${_this.disableBuyButton})';
 }
 
 
@@ -395,7 +408,7 @@ class _$ProductDetailsCopyWithImpl<$Res>
 /// Create a copy of ProductDetails
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? shortDescription = freezed,Object? fullDescription = freezed,Object? pictureModels = null,Object? isFreeShipping = null,Object? deliveryDate = freezed,Object? returnPolicy = freezed,Object? manufacturers = null,Object? specifications = null,Object? productTags = null,Object? attributes = null,Object? orderMinimumQuantity = null,Object? orderMaximumQuantity = freezed,Object? isInWishlist = null,Object? wishlistEnabled = null,Object? shoppingCartEnabled = null,Object? disableBuyButton = null,}) {
-  return _then(_self.copyWith(
+  return _then(ProductDetails(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,shortDescription: freezed == shortDescription ? _self.shortDescription : shortDescription // ignore: cast_nullable_to_non_nullable
@@ -555,7 +568,7 @@ return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription
 @JsonSerializable()
 
 class _ProductDetails implements ProductDetails {
-  const _ProductDetails({required this.id, required this.name, this.shortDescription, this.fullDescription, final  List<Picture> pictureModels = const <Picture>[], this.isFreeShipping = false, this.deliveryDate, this.returnPolicy, final  List<Manufacturer> manufacturers = const <Manufacturer>[], final  List<Specification> specifications = const <Specification>[], final  List<ProductTag> productTags = const <ProductTag>[], final  List<ProductAttribute> attributes = const <ProductAttribute>[], this.orderMinimumQuantity = 1, this.orderMaximumQuantity, this.isInWishlist = false, this.wishlistEnabled = true, this.shoppingCartEnabled = true, this.disableBuyButton = false}): _pictureModels = pictureModels,_manufacturers = manufacturers,_specifications = specifications,_productTags = productTags,_attributes = attributes;
+  const _ProductDetails({required this.id, required this.name, this.shortDescription, this.fullDescription,  List<Picture> pictureModels = const <Picture>[], this.isFreeShipping = false, this.deliveryDate, this.returnPolicy,  List<Manufacturer> manufacturers = const <Manufacturer>[],  List<Specification> specifications = const <Specification>[],  List<ProductTag> productTags = const <ProductTag>[],  List<ProductAttribute> attributes = const <ProductAttribute>[], this.orderMinimumQuantity = 1, this.orderMaximumQuantity, this.isInWishlist = false, this.wishlistEnabled = true, this.shoppingCartEnabled = true, this.disableBuyButton = false}): _pictureModels = pictureModels,_manufacturers = manufacturers,_specifications = specifications,_productTags = productTags,_attributes = attributes;
   factory _ProductDetails.fromJson(Map<String, dynamic> json) => _$ProductDetailsFromJson(json);
 
 @override final  int id;
@@ -620,16 +633,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductDetails&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.shortDescription, shortDescription) || other.shortDescription == shortDescription)&&(identical(other.fullDescription, fullDescription) || other.fullDescription == fullDescription)&&const DeepCollectionEquality().equals(other._pictureModels, _pictureModels)&&(identical(other.isFreeShipping, isFreeShipping) || other.isFreeShipping == isFreeShipping)&&(identical(other.deliveryDate, deliveryDate) || other.deliveryDate == deliveryDate)&&(identical(other.returnPolicy, returnPolicy) || other.returnPolicy == returnPolicy)&&const DeepCollectionEquality().equals(other._manufacturers, _manufacturers)&&const DeepCollectionEquality().equals(other._specifications, _specifications)&&const DeepCollectionEquality().equals(other._productTags, _productTags)&&const DeepCollectionEquality().equals(other._attributes, _attributes)&&(identical(other.orderMinimumQuantity, orderMinimumQuantity) || other.orderMinimumQuantity == orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, orderMaximumQuantity) || other.orderMaximumQuantity == orderMaximumQuantity)&&(identical(other.isInWishlist, isInWishlist) || other.isInWishlist == isInWishlist)&&(identical(other.wishlistEnabled, wishlistEnabled) || other.wishlistEnabled == wishlistEnabled)&&(identical(other.shoppingCartEnabled, shoppingCartEnabled) || other.shoppingCartEnabled == shoppingCartEnabled)&&(identical(other.disableBuyButton, disableBuyButton) || other.disableBuyButton == disableBuyButton));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductDetails&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.shortDescription, shortDescription) || other.shortDescription == shortDescription)&&(identical(other.fullDescription, fullDescription) || other.fullDescription == fullDescription)&&const DeepCollectionEquality().equals(other.pictureModels, _pictureModels)&&(identical(other.isFreeShipping, isFreeShipping) || other.isFreeShipping == isFreeShipping)&&(identical(other.deliveryDate, deliveryDate) || other.deliveryDate == deliveryDate)&&(identical(other.returnPolicy, returnPolicy) || other.returnPolicy == returnPolicy)&&const DeepCollectionEquality().equals(other.manufacturers, _manufacturers)&&const DeepCollectionEquality().equals(other.specifications, _specifications)&&const DeepCollectionEquality().equals(other.productTags, _productTags)&&const DeepCollectionEquality().equals(other.attributes, _attributes)&&(identical(other.orderMinimumQuantity, orderMinimumQuantity) || other.orderMinimumQuantity == orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, orderMaximumQuantity) || other.orderMaximumQuantity == orderMaximumQuantity)&&(identical(other.isInWishlist, isInWishlist) || other.isInWishlist == isInWishlist)&&(identical(other.wishlistEnabled, wishlistEnabled) || other.wishlistEnabled == wishlistEnabled)&&(identical(other.shoppingCartEnabled, shoppingCartEnabled) || other.shoppingCartEnabled == shoppingCartEnabled)&&(identical(other.disableBuyButton, disableBuyButton) || other.disableBuyButton == disableBuyButton));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,shortDescription,fullDescription,const DeepCollectionEquality().hash(_pictureModels),isFreeShipping,deliveryDate,returnPolicy,const DeepCollectionEquality().hash(_manufacturers),const DeepCollectionEquality().hash(_specifications),const DeepCollectionEquality().hash(_productTags),const DeepCollectionEquality().hash(_attributes),orderMinimumQuantity,orderMaximumQuantity,isInWishlist,wishlistEnabled,shoppingCartEnabled,disableBuyButton);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,shortDescription,fullDescription,const DeepCollectionEquality().hash(_pictureModels),isFreeShipping,deliveryDate,returnPolicy,const DeepCollectionEquality().hash(_manufacturers),const DeepCollectionEquality().hash(_specifications),const DeepCollectionEquality().hash(_productTags),const DeepCollectionEquality().hash(_attributes),orderMinimumQuantity,orderMaximumQuantity,isInWishlist,wishlistEnabled,shoppingCartEnabled,disableBuyButton);
+}
 
 @override
 String toString() {
-  return 'ProductDetails(id: $id, name: $name, shortDescription: $shortDescription, fullDescription: $fullDescription, pictureModels: $pictureModels, isFreeShipping: $isFreeShipping, deliveryDate: $deliveryDate, returnPolicy: $returnPolicy, manufacturers: $manufacturers, specifications: $specifications, productTags: $productTags, attributes: $attributes, orderMinimumQuantity: $orderMinimumQuantity, orderMaximumQuantity: $orderMaximumQuantity, isInWishlist: $isInWishlist, wishlistEnabled: $wishlistEnabled, shoppingCartEnabled: $shoppingCartEnabled, disableBuyButton: $disableBuyButton)';
+    return 'ProductDetails(id: $id, name: $name, shortDescription: $shortDescription, fullDescription: $fullDescription, pictureModels: $pictureModels, isFreeShipping: $isFreeShipping, deliveryDate: $deliveryDate, returnPolicy: $returnPolicy, manufacturers: $manufacturers, specifications: $specifications, productTags: $productTags, attributes: $attributes, orderMinimumQuantity: $orderMinimumQuantity, orderMaximumQuantity: $orderMaximumQuantity, isInWishlist: $isInWishlist, wishlistEnabled: $wishlistEnabled, shoppingCartEnabled: $shoppingCartEnabled, disableBuyButton: $disableBuyButton)';
 }
 
 
@@ -701,16 +716,21 @@ $ProductAttributeCopyWith<ProductAttribute> get copyWith => _$ProductAttributeCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductAttribute&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.controlType, controlType) || other.controlType == controlType)&&(identical(other.isRequired, isRequired) || other.isRequired == isRequired)&&const DeepCollectionEquality().equals(other.values, values));
+  final _this = this as ProductAttribute;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductAttribute&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.controlType, _this.controlType) || other.controlType == _this.controlType)&&(identical(other.isRequired, _this.isRequired) || other.isRequired == _this.isRequired)&&const DeepCollectionEquality().equals(other.values, _this.values));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,controlType,isRequired,const DeepCollectionEquality().hash(values));
+int get hashCode {
+  final _this = this as ProductAttribute;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.controlType,_this.isRequired,const DeepCollectionEquality().hash(_this.values));
+}
 
 @override
 String toString() {
-  return 'ProductAttribute(id: $id, name: $name, controlType: $controlType, isRequired: $isRequired, values: $values)';
+  final _this = this as ProductAttribute;
+  return 'ProductAttribute(id: ${_this.id}, name: ${_this.name}, controlType: ${_this.controlType}, isRequired: ${_this.isRequired}, values: ${_this.values})';
 }
 
 
@@ -739,7 +759,7 @@ class _$ProductAttributeCopyWithImpl<$Res>
 /// Create a copy of ProductAttribute
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? controlType = freezed,Object? isRequired = null,Object? values = null,}) {
-  return _then(_self.copyWith(
+  return _then(ProductAttribute(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,controlType: freezed == controlType ? _self.controlType : controlType // ignore: cast_nullable_to_non_nullable
@@ -886,7 +906,7 @@ return $default(_that.id,_that.name,_that.controlType,_that.isRequired,_that.val
 @JsonSerializable()
 
 class _ProductAttribute extends ProductAttribute {
-  const _ProductAttribute({required this.id, required this.name, this.controlType, this.isRequired = false, final  List<AttributeValue> values = const <AttributeValue>[]}): _values = values,super._();
+  const _ProductAttribute({required this.id, required this.name, this.controlType, this.isRequired = false,  List<AttributeValue> values = const <AttributeValue>[]}): _values = values,super._();
   factory _ProductAttribute.fromJson(Map<String, dynamic> json) => _$ProductAttributeFromJson(json);
 
 @override final  int id;
@@ -914,16 +934,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductAttribute&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.controlType, controlType) || other.controlType == controlType)&&(identical(other.isRequired, isRequired) || other.isRequired == isRequired)&&const DeepCollectionEquality().equals(other._values, _values));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductAttribute&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.controlType, controlType) || other.controlType == controlType)&&(identical(other.isRequired, isRequired) || other.isRequired == isRequired)&&const DeepCollectionEquality().equals(other.values, _values));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,controlType,isRequired,const DeepCollectionEquality().hash(_values));
+int get hashCode {
+    return Object.hash(runtimeType,id,name,controlType,isRequired,const DeepCollectionEquality().hash(_values));
+}
 
 @override
 String toString() {
-  return 'ProductAttribute(id: $id, name: $name, controlType: $controlType, isRequired: $isRequired, values: $values)';
+    return 'ProductAttribute(id: $id, name: $name, controlType: $controlType, isRequired: $isRequired, values: $values)';
 }
 
 
@@ -982,16 +1004,21 @@ $AttributeValueCopyWith<AttributeValue> get copyWith => _$AttributeValueCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AttributeValue&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.colorRgb, colorRgb) || other.colorRgb == colorRgb)&&(identical(other.formattedPriceAdjustment, formattedPriceAdjustment) || other.formattedPriceAdjustment == formattedPriceAdjustment)&&(identical(other.isPreSelected, isPreSelected) || other.isPreSelected == isPreSelected));
+  final _this = this as AttributeValue;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AttributeValue&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.colorRgb, _this.colorRgb) || other.colorRgb == _this.colorRgb)&&(identical(other.formattedPriceAdjustment, _this.formattedPriceAdjustment) || other.formattedPriceAdjustment == _this.formattedPriceAdjustment)&&(identical(other.isPreSelected, _this.isPreSelected) || other.isPreSelected == _this.isPreSelected));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,colorRgb,formattedPriceAdjustment,isPreSelected);
+int get hashCode {
+  final _this = this as AttributeValue;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.colorRgb,_this.formattedPriceAdjustment,_this.isPreSelected);
+}
 
 @override
 String toString() {
-  return 'AttributeValue(id: $id, name: $name, colorRgb: $colorRgb, formattedPriceAdjustment: $formattedPriceAdjustment, isPreSelected: $isPreSelected)';
+  final _this = this as AttributeValue;
+  return 'AttributeValue(id: ${_this.id}, name: ${_this.name}, colorRgb: ${_this.colorRgb}, formattedPriceAdjustment: ${_this.formattedPriceAdjustment}, isPreSelected: ${_this.isPreSelected})';
 }
 
 
@@ -1020,7 +1047,7 @@ class _$AttributeValueCopyWithImpl<$Res>
 /// Create a copy of AttributeValue
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? colorRgb = freezed,Object? formattedPriceAdjustment = freezed,Object? isPreSelected = null,}) {
-  return _then(_self.copyWith(
+  return _then(AttributeValue(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,colorRgb: freezed == colorRgb ? _self.colorRgb : colorRgb // ignore: cast_nullable_to_non_nullable
@@ -1189,16 +1216,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AttributeValue&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.colorRgb, colorRgb) || other.colorRgb == colorRgb)&&(identical(other.formattedPriceAdjustment, formattedPriceAdjustment) || other.formattedPriceAdjustment == formattedPriceAdjustment)&&(identical(other.isPreSelected, isPreSelected) || other.isPreSelected == isPreSelected));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AttributeValue&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.colorRgb, colorRgb) || other.colorRgb == colorRgb)&&(identical(other.formattedPriceAdjustment, formattedPriceAdjustment) || other.formattedPriceAdjustment == formattedPriceAdjustment)&&(identical(other.isPreSelected, isPreSelected) || other.isPreSelected == isPreSelected));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,colorRgb,formattedPriceAdjustment,isPreSelected);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,colorRgb,formattedPriceAdjustment,isPreSelected);
+}
 
 @override
 String toString() {
-  return 'AttributeValue(id: $id, name: $name, colorRgb: $colorRgb, formattedPriceAdjustment: $formattedPriceAdjustment, isPreSelected: $isPreSelected)';
+    return 'AttributeValue(id: $id, name: $name, colorRgb: $colorRgb, formattedPriceAdjustment: $formattedPriceAdjustment, isPreSelected: $isPreSelected)';
 }
 
 
@@ -1257,16 +1286,21 @@ $SpecificationCopyWith<Specification> get copyWith => _$SpecificationCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Specification&&(identical(other.name, name) || other.name == name)&&(identical(other.value, value) || other.value == value));
+  final _this = this as Specification;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Specification&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.value, _this.value) || other.value == _this.value));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,value);
+int get hashCode {
+  final _this = this as Specification;
+  return Object.hash(runtimeType,_this.name,_this.value);
+}
 
 @override
 String toString() {
-  return 'Specification(name: $name, value: $value)';
+  final _this = this as Specification;
+  return 'Specification(name: ${_this.name}, value: ${_this.value})';
 }
 
 
@@ -1295,7 +1329,7 @@ class _$SpecificationCopyWithImpl<$Res>
 /// Create a copy of Specification
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? value = null,}) {
-  return _then(_self.copyWith(
+  return _then(Specification(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
 as String,
@@ -1458,16 +1492,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Specification&&(identical(other.name, name) || other.name == name)&&(identical(other.value, value) || other.value == value));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Specification&&(identical(other.name, name) || other.name == name)&&(identical(other.value, value) || other.value == value));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,value);
+int get hashCode {
+    return Object.hash(runtimeType,name,value);
+}
 
 @override
 String toString() {
-  return 'Specification(name: $name, value: $value)';
+    return 'Specification(name: $name, value: $value)';
 }
 
 
@@ -1523,16 +1559,21 @@ $ProductTagCopyWith<ProductTag> get copyWith => _$ProductTagCopyWithImpl<Product
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductTag&&(identical(other.name, name) || other.name == name));
+  final _this = this as ProductTag;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductTag&&(identical(other.name, _this.name) || other.name == _this.name));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name);
+int get hashCode {
+  final _this = this as ProductTag;
+  return Object.hash(runtimeType,_this.name);
+}
 
 @override
 String toString() {
-  return 'ProductTag(name: $name)';
+  final _this = this as ProductTag;
+  return 'ProductTag(name: ${_this.name})';
 }
 
 
@@ -1561,7 +1602,7 @@ class _$ProductTagCopyWithImpl<$Res>
 /// Create a copy of ProductTag
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,}) {
-  return _then(_self.copyWith(
+  return _then(ProductTag(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -1722,16 +1763,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductTag&&(identical(other.name, name) || other.name == name));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductTag&&(identical(other.name, name) || other.name == name));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name);
+int get hashCode {
+    return Object.hash(runtimeType,name);
+}
 
 @override
 String toString() {
-  return 'ProductTag(name: $name)';
+    return 'ProductTag(name: $name)';
 }
 
 

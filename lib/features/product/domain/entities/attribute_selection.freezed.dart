@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'attribute_selection.dart';
@@ -9,6 +9,7 @@ part of 'attribute_selection.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $AttributeSelectionCopyWith<AttributeSelection> get copyWith => _$AttributeSelec
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AttributeSelection&&(identical(other.attributeId, attributeId) || other.attributeId == attributeId)&&const DeepCollectionEquality().equals(other.valueIds, valueIds));
+  final _this = this as AttributeSelection;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AttributeSelection&&(identical(other.attributeId, _this.attributeId) || other.attributeId == _this.attributeId)&&const DeepCollectionEquality().equals(other.valueIds, _this.valueIds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,attributeId,const DeepCollectionEquality().hash(valueIds));
+int get hashCode {
+  final _this = this as AttributeSelection;
+  return Object.hash(runtimeType,_this.attributeId,const DeepCollectionEquality().hash(_this.valueIds));
+}
 
 @override
 String toString() {
-  return 'AttributeSelection(attributeId: $attributeId, valueIds: $valueIds)';
+  final _this = this as AttributeSelection;
+  return 'AttributeSelection(attributeId: ${_this.attributeId}, valueIds: ${_this.valueIds})';
 }
 
 
@@ -66,7 +72,7 @@ class _$AttributeSelectionCopyWithImpl<$Res>
 /// Create a copy of AttributeSelection
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? attributeId = null,Object? valueIds = null,}) {
-  return _then(_self.copyWith(
+  return _then(AttributeSelection(
 attributeId: null == attributeId ? _self.attributeId : attributeId // ignore: cast_nullable_to_non_nullable
 as int,valueIds: null == valueIds ? _self.valueIds : valueIds // ignore: cast_nullable_to_non_nullable
 as List<int>,
@@ -210,7 +216,7 @@ return $default(_that.attributeId,_that.valueIds);case _:
 @JsonSerializable()
 
 class _AttributeSelection implements AttributeSelection {
-  const _AttributeSelection({required this.attributeId, final  List<int> valueIds = const <int>[]}): _valueIds = valueIds;
+  const _AttributeSelection({required this.attributeId,  List<int> valueIds = const <int>[]}): _valueIds = valueIds;
   factory _AttributeSelection.fromJson(Map<String, dynamic> json) => _$AttributeSelectionFromJson(json);
 
 @override final  int attributeId;
@@ -235,16 +241,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AttributeSelection&&(identical(other.attributeId, attributeId) || other.attributeId == attributeId)&&const DeepCollectionEquality().equals(other._valueIds, _valueIds));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AttributeSelection&&(identical(other.attributeId, attributeId) || other.attributeId == attributeId)&&const DeepCollectionEquality().equals(other.valueIds, _valueIds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,attributeId,const DeepCollectionEquality().hash(_valueIds));
+int get hashCode {
+    return Object.hash(runtimeType,attributeId,const DeepCollectionEquality().hash(_valueIds));
+}
 
 @override
 String toString() {
-  return 'AttributeSelection(attributeId: $attributeId, valueIds: $valueIds)';
+    return 'AttributeSelection(attributeId: $attributeId, valueIds: $valueIds)';
 }
 
 

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rs_stationers/core/utils/validators.dart';
 import 'package:rs_stationers/features/catalog/domain/entities/listing_query.dart';
@@ -118,7 +118,7 @@ void main() {
     expect(find.text('No items could be added'), findsOneWidget);
   });
 
-  testWidgets('does not save without a city when cities did not load', (
+  testWidgets('does not save without an area when areas did not load', (
     tester,
   ) async {
     final api = storeApi(
@@ -127,10 +127,8 @@ void main() {
           'Addresses': <Object>[],
           'MaxAddresses': 10,
         }),
-        'GET /directory/districts' => FakeReply.ok([
-          {'Id': 14, 'Name': 'Dhaka'},
-        ]),
-        'GET /directory/districts/14/cities' => FakeReply.error(500, ['Down']),
+        'GET /directory/addressform' => FakeReply.ok(addressFormJson()),
+        'GET /district/getareasbydistrictid' => FakeReply.error(500, ['Down']),
         _ => null,
       },
     );
@@ -148,8 +146,7 @@ void main() {
     }
 
     for (final (label, text) in [
-      ('First name', 'Jane'),
-      ('Last name', 'Doe'),
+      ('Full name', 'Jane Doe'),
       ('Phone', '01700000000'),
       ('Street address', 'Road 1'),
     ]) {

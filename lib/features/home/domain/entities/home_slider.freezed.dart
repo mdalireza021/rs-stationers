@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'home_slider.dart';
@@ -9,6 +9,7 @@ part of 'home_slider.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $HomeSliderCopyWith<HomeSlider> get copyWith => _$HomeSliderCopyWithImpl<HomeSli
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeSlider&&(identical(other.isEnabled, isEnabled) || other.isEnabled == isEnabled)&&(identical(other.autoPlay, autoPlay) || other.autoPlay == autoPlay)&&(identical(other.autoPlayTimeout, autoPlayTimeout) || other.autoPlayTimeout == autoPlayTimeout)&&const DeepCollectionEquality().equals(other.sliders, sliders));
+  final _this = this as HomeSlider;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeSlider&&(identical(other.isEnabled, _this.isEnabled) || other.isEnabled == _this.isEnabled)&&(identical(other.autoPlay, _this.autoPlay) || other.autoPlay == _this.autoPlay)&&(identical(other.autoPlayTimeout, _this.autoPlayTimeout) || other.autoPlayTimeout == _this.autoPlayTimeout)&&const DeepCollectionEquality().equals(other.sliders, _this.sliders));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,isEnabled,autoPlay,autoPlayTimeout,const DeepCollectionEquality().hash(sliders));
+int get hashCode {
+  final _this = this as HomeSlider;
+  return Object.hash(runtimeType,_this.isEnabled,_this.autoPlay,_this.autoPlayTimeout,const DeepCollectionEquality().hash(_this.sliders));
+}
 
 @override
 String toString() {
-  return 'HomeSlider(isEnabled: $isEnabled, autoPlay: $autoPlay, autoPlayTimeout: $autoPlayTimeout, sliders: $sliders)';
+  final _this = this as HomeSlider;
+  return 'HomeSlider(isEnabled: ${_this.isEnabled}, autoPlay: ${_this.autoPlay}, autoPlayTimeout: ${_this.autoPlayTimeout}, sliders: ${_this.sliders})';
 }
 
 
@@ -66,7 +72,7 @@ class _$HomeSliderCopyWithImpl<$Res>
 /// Create a copy of HomeSlider
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? isEnabled = null,Object? autoPlay = null,Object? autoPlayTimeout = null,Object? sliders = null,}) {
-  return _then(_self.copyWith(
+  return _then(HomeSlider(
 isEnabled: null == isEnabled ? _self.isEnabled : isEnabled // ignore: cast_nullable_to_non_nullable
 as bool,autoPlay: null == autoPlay ? _self.autoPlay : autoPlay // ignore: cast_nullable_to_non_nullable
 as bool,autoPlayTimeout: null == autoPlayTimeout ? _self.autoPlayTimeout : autoPlayTimeout // ignore: cast_nullable_to_non_nullable
@@ -212,7 +218,7 @@ return $default(_that.isEnabled,_that.autoPlay,_that.autoPlayTimeout,_that.slide
 @JsonSerializable()
 
 class _HomeSlider implements HomeSlider {
-  const _HomeSlider({this.isEnabled = false, this.autoPlay = false, this.autoPlayTimeout = 5, final  List<Slide> sliders = const <Slide>[]}): _sliders = sliders;
+  const _HomeSlider({this.isEnabled = false, this.autoPlay = false, this.autoPlayTimeout = 5,  List<Slide> sliders = const <Slide>[]}): _sliders = sliders;
   factory _HomeSlider.fromJson(Map<String, dynamic> json) => _$HomeSliderFromJson(json);
 
 @override@JsonKey() final  bool isEnabled;
@@ -239,16 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeSlider&&(identical(other.isEnabled, isEnabled) || other.isEnabled == isEnabled)&&(identical(other.autoPlay, autoPlay) || other.autoPlay == autoPlay)&&(identical(other.autoPlayTimeout, autoPlayTimeout) || other.autoPlayTimeout == autoPlayTimeout)&&const DeepCollectionEquality().equals(other._sliders, _sliders));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeSlider&&(identical(other.isEnabled, isEnabled) || other.isEnabled == isEnabled)&&(identical(other.autoPlay, autoPlay) || other.autoPlay == autoPlay)&&(identical(other.autoPlayTimeout, autoPlayTimeout) || other.autoPlayTimeout == autoPlayTimeout)&&const DeepCollectionEquality().equals(other.sliders, _sliders));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,isEnabled,autoPlay,autoPlayTimeout,const DeepCollectionEquality().hash(_sliders));
+int get hashCode {
+    return Object.hash(runtimeType,isEnabled,autoPlay,autoPlayTimeout,const DeepCollectionEquality().hash(_sliders));
+}
 
 @override
 String toString() {
-  return 'HomeSlider(isEnabled: $isEnabled, autoPlay: $autoPlay, autoPlayTimeout: $autoPlayTimeout, sliders: $sliders)';
+    return 'HomeSlider(isEnabled: $isEnabled, autoPlay: $autoPlay, autoPlayTimeout: $autoPlayTimeout, sliders: $sliders)';
 }
 
 
@@ -306,16 +314,21 @@ $SlideCopyWith<Slide> get copyWith => _$SlideCopyWithImpl<Slide>(this as Slide, 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Slide&&(identical(other.id, id) || other.id == id)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.mobilePictureUrl, mobilePictureUrl) || other.mobilePictureUrl == mobilePictureUrl)&&(identical(other.title, title) || other.title == title)&&(identical(other.linkType, linkType) || other.linkType == linkType)&&(identical(other.entityId, entityId) || other.entityId == entityId)&&(identical(other.seName, seName) || other.seName == seName)&&(identical(other.url, url) || other.url == url));
+  final _this = this as Slide;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Slide&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.pictureUrl, _this.pictureUrl) || other.pictureUrl == _this.pictureUrl)&&(identical(other.mobilePictureUrl, _this.mobilePictureUrl) || other.mobilePictureUrl == _this.mobilePictureUrl)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.linkType, _this.linkType) || other.linkType == _this.linkType)&&(identical(other.entityId, _this.entityId) || other.entityId == _this.entityId)&&(identical(other.seName, _this.seName) || other.seName == _this.seName)&&(identical(other.url, _this.url) || other.url == _this.url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,pictureUrl,mobilePictureUrl,title,linkType,entityId,seName,url);
+int get hashCode {
+  final _this = this as Slide;
+  return Object.hash(runtimeType,_this.id,_this.pictureUrl,_this.mobilePictureUrl,_this.title,_this.linkType,_this.entityId,_this.seName,_this.url);
+}
 
 @override
 String toString() {
-  return 'Slide(id: $id, pictureUrl: $pictureUrl, mobilePictureUrl: $mobilePictureUrl, title: $title, linkType: $linkType, entityId: $entityId, seName: $seName, url: $url)';
+  final _this = this as Slide;
+  return 'Slide(id: ${_this.id}, pictureUrl: ${_this.pictureUrl}, mobilePictureUrl: ${_this.mobilePictureUrl}, title: ${_this.title}, linkType: ${_this.linkType}, entityId: ${_this.entityId}, seName: ${_this.seName}, url: ${_this.url})';
 }
 
 
@@ -344,7 +357,7 @@ class _$SlideCopyWithImpl<$Res>
 /// Create a copy of Slide
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? pictureUrl = freezed,Object? mobilePictureUrl = freezed,Object? title = freezed,Object? linkType = freezed,Object? entityId = freezed,Object? seName = freezed,Object? url = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Slide(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,pictureUrl: freezed == pictureUrl ? _self.pictureUrl : pictureUrl // ignore: cast_nullable_to_non_nullable
 as String?,mobilePictureUrl: freezed == mobilePictureUrl ? _self.mobilePictureUrl : mobilePictureUrl // ignore: cast_nullable_to_non_nullable
@@ -519,16 +532,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Slide&&(identical(other.id, id) || other.id == id)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.mobilePictureUrl, mobilePictureUrl) || other.mobilePictureUrl == mobilePictureUrl)&&(identical(other.title, title) || other.title == title)&&(identical(other.linkType, linkType) || other.linkType == linkType)&&(identical(other.entityId, entityId) || other.entityId == entityId)&&(identical(other.seName, seName) || other.seName == seName)&&(identical(other.url, url) || other.url == url));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Slide&&(identical(other.id, id) || other.id == id)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.mobilePictureUrl, mobilePictureUrl) || other.mobilePictureUrl == mobilePictureUrl)&&(identical(other.title, title) || other.title == title)&&(identical(other.linkType, linkType) || other.linkType == linkType)&&(identical(other.entityId, entityId) || other.entityId == entityId)&&(identical(other.seName, seName) || other.seName == seName)&&(identical(other.url, url) || other.url == url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,pictureUrl,mobilePictureUrl,title,linkType,entityId,seName,url);
+int get hashCode {
+    return Object.hash(runtimeType,id,pictureUrl,mobilePictureUrl,title,linkType,entityId,seName,url);
+}
 
 @override
 String toString() {
-  return 'Slide(id: $id, pictureUrl: $pictureUrl, mobilePictureUrl: $mobilePictureUrl, title: $title, linkType: $linkType, entityId: $entityId, seName: $seName, url: $url)';
+    return 'Slide(id: $id, pictureUrl: $pictureUrl, mobilePictureUrl: $mobilePictureUrl, title: $title, linkType: $linkType, entityId: $entityId, seName: $seName, url: $url)';
 }
 
 

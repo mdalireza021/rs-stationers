@@ -30,10 +30,14 @@ class FirebasePushMessaging implements PushMessaging {
         await _messaging.getAPNSToken() == null) {
       return null;
     }
+    // The store's server sends to FCM tokens. The replacement, register(),
+    // gives an installation id instead, so moving needs the server first.
+    // ignore: deprecated_member_use
     return _messaging.getToken();
   }
 
   @override
+  // ignore: deprecated_member_use
   Stream<String> get tokenRefreshes => _messaging.onTokenRefresh;
 }
 

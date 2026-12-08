@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'shipping_estimate.dart';
@@ -9,6 +9,7 @@ part of 'shipping_estimate.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ShippingEstimateCopyWith<ShippingEstimate> get copyWith => _$ShippingEstimateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShippingEstimate&&const DeepCollectionEquality().equals(other.shippingOptions, shippingOptions)&&(identical(other.isFreeShipping, isFreeShipping) || other.isFreeShipping == isFreeShipping)&&(identical(other.amountToFreeShipping, amountToFreeShipping) || other.amountToFreeShipping == amountToFreeShipping)&&(identical(other.formattedAmountToFreeShipping, formattedAmountToFreeShipping) || other.formattedAmountToFreeShipping == formattedAmountToFreeShipping)&&const DeepCollectionEquality().equals(other.warnings, warnings));
+  final _this = this as ShippingEstimate;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShippingEstimate&&const DeepCollectionEquality().equals(other.shippingOptions, _this.shippingOptions)&&(identical(other.isFreeShipping, _this.isFreeShipping) || other.isFreeShipping == _this.isFreeShipping)&&(identical(other.amountToFreeShipping, _this.amountToFreeShipping) || other.amountToFreeShipping == _this.amountToFreeShipping)&&(identical(other.formattedAmountToFreeShipping, _this.formattedAmountToFreeShipping) || other.formattedAmountToFreeShipping == _this.formattedAmountToFreeShipping)&&const DeepCollectionEquality().equals(other.warnings, _this.warnings));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(shippingOptions),isFreeShipping,amountToFreeShipping,formattedAmountToFreeShipping,const DeepCollectionEquality().hash(warnings));
+int get hashCode {
+  final _this = this as ShippingEstimate;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.shippingOptions),_this.isFreeShipping,_this.amountToFreeShipping,_this.formattedAmountToFreeShipping,const DeepCollectionEquality().hash(_this.warnings));
+}
 
 @override
 String toString() {
-  return 'ShippingEstimate(shippingOptions: $shippingOptions, isFreeShipping: $isFreeShipping, amountToFreeShipping: $amountToFreeShipping, formattedAmountToFreeShipping: $formattedAmountToFreeShipping, warnings: $warnings)';
+  final _this = this as ShippingEstimate;
+  return 'ShippingEstimate(shippingOptions: ${_this.shippingOptions}, isFreeShipping: ${_this.isFreeShipping}, amountToFreeShipping: ${_this.amountToFreeShipping}, formattedAmountToFreeShipping: ${_this.formattedAmountToFreeShipping}, warnings: ${_this.warnings})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ShippingEstimateCopyWithImpl<$Res>
 /// Create a copy of ShippingEstimate
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? shippingOptions = null,Object? isFreeShipping = null,Object? amountToFreeShipping = freezed,Object? formattedAmountToFreeShipping = freezed,Object? warnings = null,}) {
-  return _then(_self.copyWith(
+  return _then(ShippingEstimate(
 shippingOptions: null == shippingOptions ? _self.shippingOptions : shippingOptions // ignore: cast_nullable_to_non_nullable
 as List<ShippingOption>,isFreeShipping: null == isFreeShipping ? _self.isFreeShipping : isFreeShipping // ignore: cast_nullable_to_non_nullable
 as bool,amountToFreeShipping: freezed == amountToFreeShipping ? _self.amountToFreeShipping : amountToFreeShipping // ignore: cast_nullable_to_non_nullable
@@ -213,7 +219,7 @@ return $default(_that.shippingOptions,_that.isFreeShipping,_that.amountToFreeShi
 @JsonSerializable()
 
 class _ShippingEstimate implements ShippingEstimate {
-  const _ShippingEstimate({final  List<ShippingOption> shippingOptions = const <ShippingOption>[], this.isFreeShipping = false, this.amountToFreeShipping, this.formattedAmountToFreeShipping, final  List<String> warnings = const <String>[]}): _shippingOptions = shippingOptions,_warnings = warnings;
+  const _ShippingEstimate({ List<ShippingOption> shippingOptions = const <ShippingOption>[], this.isFreeShipping = false, this.amountToFreeShipping, this.formattedAmountToFreeShipping,  List<String> warnings = const <String>[]}): _shippingOptions = shippingOptions,_warnings = warnings;
   factory _ShippingEstimate.fromJson(Map<String, dynamic> json) => _$ShippingEstimateFromJson(json);
 
  final  List<ShippingOption> _shippingOptions;
@@ -247,16 +253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShippingEstimate&&const DeepCollectionEquality().equals(other._shippingOptions, _shippingOptions)&&(identical(other.isFreeShipping, isFreeShipping) || other.isFreeShipping == isFreeShipping)&&(identical(other.amountToFreeShipping, amountToFreeShipping) || other.amountToFreeShipping == amountToFreeShipping)&&(identical(other.formattedAmountToFreeShipping, formattedAmountToFreeShipping) || other.formattedAmountToFreeShipping == formattedAmountToFreeShipping)&&const DeepCollectionEquality().equals(other._warnings, _warnings));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShippingEstimate&&const DeepCollectionEquality().equals(other.shippingOptions, _shippingOptions)&&(identical(other.isFreeShipping, isFreeShipping) || other.isFreeShipping == isFreeShipping)&&(identical(other.amountToFreeShipping, amountToFreeShipping) || other.amountToFreeShipping == amountToFreeShipping)&&(identical(other.formattedAmountToFreeShipping, formattedAmountToFreeShipping) || other.formattedAmountToFreeShipping == formattedAmountToFreeShipping)&&const DeepCollectionEquality().equals(other.warnings, _warnings));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_shippingOptions),isFreeShipping,amountToFreeShipping,formattedAmountToFreeShipping,const DeepCollectionEquality().hash(_warnings));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_shippingOptions),isFreeShipping,amountToFreeShipping,formattedAmountToFreeShipping,const DeepCollectionEquality().hash(_warnings));
+}
 
 @override
 String toString() {
-  return 'ShippingEstimate(shippingOptions: $shippingOptions, isFreeShipping: $isFreeShipping, amountToFreeShipping: $amountToFreeShipping, formattedAmountToFreeShipping: $formattedAmountToFreeShipping, warnings: $warnings)';
+    return 'ShippingEstimate(shippingOptions: $shippingOptions, isFreeShipping: $isFreeShipping, amountToFreeShipping: $amountToFreeShipping, formattedAmountToFreeShipping: $formattedAmountToFreeShipping, warnings: $warnings)';
 }
 
 
@@ -315,16 +323,21 @@ $ShippingOptionCopyWith<ShippingOption> get copyWith => _$ShippingOptionCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShippingOption&&(identical(other.shippingMethodId, shippingMethodId) || other.shippingMethodId == shippingMethodId)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.formattedRate, formattedRate) || other.formattedRate == formattedRate));
+  final _this = this as ShippingOption;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShippingOption&&(identical(other.shippingMethodId, _this.shippingMethodId) || other.shippingMethodId == _this.shippingMethodId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.formattedRate, _this.formattedRate) || other.formattedRate == _this.formattedRate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,shippingMethodId,name,description,formattedRate);
+int get hashCode {
+  final _this = this as ShippingOption;
+  return Object.hash(runtimeType,_this.shippingMethodId,_this.name,_this.description,_this.formattedRate);
+}
 
 @override
 String toString() {
-  return 'ShippingOption(shippingMethodId: $shippingMethodId, name: $name, description: $description, formattedRate: $formattedRate)';
+  final _this = this as ShippingOption;
+  return 'ShippingOption(shippingMethodId: ${_this.shippingMethodId}, name: ${_this.name}, description: ${_this.description}, formattedRate: ${_this.formattedRate})';
 }
 
 
@@ -353,7 +366,7 @@ class _$ShippingOptionCopyWithImpl<$Res>
 /// Create a copy of ShippingOption
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? shippingMethodId = null,Object? name = null,Object? description = freezed,Object? formattedRate = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ShippingOption(
 shippingMethodId: null == shippingMethodId ? _self.shippingMethodId : shippingMethodId // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -520,16 +533,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShippingOption&&(identical(other.shippingMethodId, shippingMethodId) || other.shippingMethodId == shippingMethodId)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.formattedRate, formattedRate) || other.formattedRate == formattedRate));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShippingOption&&(identical(other.shippingMethodId, shippingMethodId) || other.shippingMethodId == shippingMethodId)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.formattedRate, formattedRate) || other.formattedRate == formattedRate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,shippingMethodId,name,description,formattedRate);
+int get hashCode {
+    return Object.hash(runtimeType,shippingMethodId,name,description,formattedRate);
+}
 
 @override
 String toString() {
-  return 'ShippingOption(shippingMethodId: $shippingMethodId, name: $name, description: $description, formattedRate: $formattedRate)';
+    return 'ShippingOption(shippingMethodId: $shippingMethodId, name: $name, description: $description, formattedRate: $formattedRate)';
 }
 
 

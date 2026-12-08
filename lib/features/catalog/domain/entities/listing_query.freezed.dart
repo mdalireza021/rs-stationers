@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'listing_query.dart';
@@ -9,6 +9,7 @@ part of 'listing_query.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$ListingSource {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingSource);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingSource);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'ListingSource()';
+    return 'ListingSource()';
 }
 
 
@@ -196,16 +197,18 @@ $CategorySourceCopyWith<CategorySource> get copyWith => _$CategorySourceCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CategorySource&&(identical(other.id, id) || other.id == id));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CategorySource&&(identical(other.id, id) || other.id == id));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id);
+int get hashCode {
+    return Object.hash(runtimeType,id);
+}
 
 @override
 String toString() {
-  return 'ListingSource.category(id: $id)';
+    return 'ListingSource.category(id: $id)';
 }
 
 
@@ -262,16 +265,18 @@ $BrandSourceCopyWith<BrandSource> get copyWith => _$BrandSourceCopyWithImpl<Bran
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BrandSource&&(identical(other.id, id) || other.id == id));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is BrandSource&&(identical(other.id, id) || other.id == id));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id);
+int get hashCode {
+    return Object.hash(runtimeType,id);
+}
 
 @override
 String toString() {
-  return 'ListingSource.brand(id: $id)';
+    return 'ListingSource.brand(id: $id)';
 }
 
 
@@ -328,16 +333,18 @@ $SearchSourceCopyWith<SearchSource> get copyWith => _$SearchSourceCopyWithImpl<S
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SearchSource&&(identical(other.words, words) || other.words == words));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SearchSource&&(identical(other.words, words) || other.words == words));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,words);
+int get hashCode {
+    return Object.hash(runtimeType,words);
+}
 
 @override
 String toString() {
-  return 'ListingSource.search(words: $words)';
+    return 'ListingSource.search(words: $words)';
 }
 
 
@@ -390,16 +397,21 @@ $ListingQueryCopyWith<ListingQuery> get copyWith => _$ListingQueryCopyWithImpl<L
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingQuery&&(identical(other.sort, sort) || other.sort == sort)&&(identical(other.priceMin, priceMin) || other.priceMin == priceMin)&&(identical(other.priceMax, priceMax) || other.priceMax == priceMax)&&const DeepCollectionEquality().equals(other.brandIds, brandIds)&&const DeepCollectionEquality().equals(other.specs, specs));
+  final _this = this as ListingQuery;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingQuery&&(identical(other.sort, _this.sort) || other.sort == _this.sort)&&(identical(other.priceMin, _this.priceMin) || other.priceMin == _this.priceMin)&&(identical(other.priceMax, _this.priceMax) || other.priceMax == _this.priceMax)&&const DeepCollectionEquality().equals(other.brandIds, _this.brandIds)&&const DeepCollectionEquality().equals(other.specs, _this.specs));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,sort,priceMin,priceMax,const DeepCollectionEquality().hash(brandIds),const DeepCollectionEquality().hash(specs));
+int get hashCode {
+  final _this = this as ListingQuery;
+  return Object.hash(runtimeType,_this.sort,_this.priceMin,_this.priceMax,const DeepCollectionEquality().hash(_this.brandIds),const DeepCollectionEquality().hash(_this.specs));
+}
 
 @override
 String toString() {
-  return 'ListingQuery(sort: $sort, priceMin: $priceMin, priceMax: $priceMax, brandIds: $brandIds, specs: $specs)';
+  final _this = this as ListingQuery;
+  return 'ListingQuery(sort: ${_this.sort}, priceMin: ${_this.priceMin}, priceMax: ${_this.priceMax}, brandIds: ${_this.brandIds}, specs: ${_this.specs})';
 }
 
 
@@ -428,7 +440,7 @@ class _$ListingQueryCopyWithImpl<$Res>
 /// Create a copy of ListingQuery
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? sort = null,Object? priceMin = freezed,Object? priceMax = freezed,Object? brandIds = null,Object? specs = null,}) {
-  return _then(_self.copyWith(
+  return _then(ListingQuery(
 sort: null == sort ? _self.sort : sort // ignore: cast_nullable_to_non_nullable
 as ProductSort,priceMin: freezed == priceMin ? _self.priceMin : priceMin // ignore: cast_nullable_to_non_nullable
 as int?,priceMax: freezed == priceMax ? _self.priceMax : priceMax // ignore: cast_nullable_to_non_nullable
@@ -575,7 +587,7 @@ return $default(_that.sort,_that.priceMin,_that.priceMax,_that.brandIds,_that.sp
 
 
 class _ListingQuery extends ListingQuery {
-  const _ListingQuery({this.sort = ProductSort.recommended, this.priceMin, this.priceMax, final  Set<int> brandIds = const <int>{}, final  Set<String> specs = const <String>{}}): _brandIds = brandIds,_specs = specs,super._();
+  const _ListingQuery({this.sort = ProductSort.recommended, this.priceMin, this.priceMax,  Set<int> brandIds = const <int>{},  Set<String> specs = const <String>{}}): _brandIds = brandIds,_specs = specs,super._();
   
 
 @override@JsonKey() final  ProductSort sort;
@@ -608,16 +620,18 @@ _$ListingQueryCopyWith<_ListingQuery> get copyWith => __$ListingQueryCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListingQuery&&(identical(other.sort, sort) || other.sort == sort)&&(identical(other.priceMin, priceMin) || other.priceMin == priceMin)&&(identical(other.priceMax, priceMax) || other.priceMax == priceMax)&&const DeepCollectionEquality().equals(other._brandIds, _brandIds)&&const DeepCollectionEquality().equals(other._specs, _specs));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListingQuery&&(identical(other.sort, sort) || other.sort == sort)&&(identical(other.priceMin, priceMin) || other.priceMin == priceMin)&&(identical(other.priceMax, priceMax) || other.priceMax == priceMax)&&const DeepCollectionEquality().equals(other.brandIds, _brandIds)&&const DeepCollectionEquality().equals(other.specs, _specs));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,sort,priceMin,priceMax,const DeepCollectionEquality().hash(_brandIds),const DeepCollectionEquality().hash(_specs));
+int get hashCode {
+    return Object.hash(runtimeType,sort,priceMin,priceMax,const DeepCollectionEquality().hash(_brandIds),const DeepCollectionEquality().hash(_specs));
+}
 
 @override
 String toString() {
-  return 'ListingQuery(sort: $sort, priceMin: $priceMin, priceMax: $priceMax, brandIds: $brandIds, specs: $specs)';
+    return 'ListingQuery(sort: $sort, priceMin: $priceMin, priceMax: $priceMax, brandIds: $brandIds, specs: $specs)';
 }
 
 

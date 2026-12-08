@@ -19,8 +19,8 @@ abstract final class Endpoints {
   // Addresses and directory
   static const addresses = '/customer/addresses';
   static String address(int id) => '$addresses/$id';
-  static const districts = '/directory/districts';
-  static String cities(int districtId) => '$districts/$districtId/cities';
+  static const addressForm = '/directory/addressform';
+  static const areas = '/district/getareasbydistrictid';
 
   // Catalog
   static const categories = '/catalog/categories';

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'app_settings.dart';
@@ -9,14 +9,14 @@ part of 'app_settings.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$AppSettings {
 
- bool? get showHomepageSlider; bool? get showFeaturedProducts; String? get androidVersion;// The server's spelling.
- bool? get andriodForceUpdate; String? get playStoreUrl;@JsonKey(name: 'IOSVersion') String? get iosVersion;@JsonKey(name: 'IOSForceUpdate') bool? get iosForceUpdate; String? get appStoreUrl; bool? get storeClosed; bool? get wishlistEnabled; bool? get shoppingCartEnabled;
+ bool? get showHomepageSlider; bool? get showFeaturedProducts; String? get androidVersion; bool? get andriodForceUpdate; String? get playStoreUrl;@JsonKey(name: 'IOSVersion') String? get iosVersion;@JsonKey(name: 'IOSForceUpdate') bool? get iosForceUpdate; String? get appStoreUrl; bool? get storeClosed; bool? get wishlistEnabled; bool? get shoppingCartEnabled;
 /// Create a copy of AppSettings
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,16 +29,21 @@ $AppSettingsCopyWith<AppSettings> get copyWith => _$AppSettingsCopyWithImpl<AppS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppSettings&&(identical(other.showHomepageSlider, showHomepageSlider) || other.showHomepageSlider == showHomepageSlider)&&(identical(other.showFeaturedProducts, showFeaturedProducts) || other.showFeaturedProducts == showFeaturedProducts)&&(identical(other.androidVersion, androidVersion) || other.androidVersion == androidVersion)&&(identical(other.andriodForceUpdate, andriodForceUpdate) || other.andriodForceUpdate == andriodForceUpdate)&&(identical(other.playStoreUrl, playStoreUrl) || other.playStoreUrl == playStoreUrl)&&(identical(other.iosVersion, iosVersion) || other.iosVersion == iosVersion)&&(identical(other.iosForceUpdate, iosForceUpdate) || other.iosForceUpdate == iosForceUpdate)&&(identical(other.appStoreUrl, appStoreUrl) || other.appStoreUrl == appStoreUrl)&&(identical(other.storeClosed, storeClosed) || other.storeClosed == storeClosed)&&(identical(other.wishlistEnabled, wishlistEnabled) || other.wishlistEnabled == wishlistEnabled)&&(identical(other.shoppingCartEnabled, shoppingCartEnabled) || other.shoppingCartEnabled == shoppingCartEnabled));
+  final _this = this as AppSettings;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppSettings&&(identical(other.showHomepageSlider, _this.showHomepageSlider) || other.showHomepageSlider == _this.showHomepageSlider)&&(identical(other.showFeaturedProducts, _this.showFeaturedProducts) || other.showFeaturedProducts == _this.showFeaturedProducts)&&(identical(other.androidVersion, _this.androidVersion) || other.androidVersion == _this.androidVersion)&&(identical(other.andriodForceUpdate, _this.andriodForceUpdate) || other.andriodForceUpdate == _this.andriodForceUpdate)&&(identical(other.playStoreUrl, _this.playStoreUrl) || other.playStoreUrl == _this.playStoreUrl)&&(identical(other.iosVersion, _this.iosVersion) || other.iosVersion == _this.iosVersion)&&(identical(other.iosForceUpdate, _this.iosForceUpdate) || other.iosForceUpdate == _this.iosForceUpdate)&&(identical(other.appStoreUrl, _this.appStoreUrl) || other.appStoreUrl == _this.appStoreUrl)&&(identical(other.storeClosed, _this.storeClosed) || other.storeClosed == _this.storeClosed)&&(identical(other.wishlistEnabled, _this.wishlistEnabled) || other.wishlistEnabled == _this.wishlistEnabled)&&(identical(other.shoppingCartEnabled, _this.shoppingCartEnabled) || other.shoppingCartEnabled == _this.shoppingCartEnabled));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,showHomepageSlider,showFeaturedProducts,androidVersion,andriodForceUpdate,playStoreUrl,iosVersion,iosForceUpdate,appStoreUrl,storeClosed,wishlistEnabled,shoppingCartEnabled);
+int get hashCode {
+  final _this = this as AppSettings;
+  return Object.hash(runtimeType,_this.showHomepageSlider,_this.showFeaturedProducts,_this.androidVersion,_this.andriodForceUpdate,_this.playStoreUrl,_this.iosVersion,_this.iosForceUpdate,_this.appStoreUrl,_this.storeClosed,_this.wishlistEnabled,_this.shoppingCartEnabled);
+}
 
 @override
 String toString() {
-  return 'AppSettings(showHomepageSlider: $showHomepageSlider, showFeaturedProducts: $showFeaturedProducts, androidVersion: $androidVersion, andriodForceUpdate: $andriodForceUpdate, playStoreUrl: $playStoreUrl, iosVersion: $iosVersion, iosForceUpdate: $iosForceUpdate, appStoreUrl: $appStoreUrl, storeClosed: $storeClosed, wishlistEnabled: $wishlistEnabled, shoppingCartEnabled: $shoppingCartEnabled)';
+  final _this = this as AppSettings;
+  return 'AppSettings(showHomepageSlider: ${_this.showHomepageSlider}, showFeaturedProducts: ${_this.showFeaturedProducts}, androidVersion: ${_this.androidVersion}, andriodForceUpdate: ${_this.andriodForceUpdate}, playStoreUrl: ${_this.playStoreUrl}, iosVersion: ${_this.iosVersion}, iosForceUpdate: ${_this.iosForceUpdate}, appStoreUrl: ${_this.appStoreUrl}, storeClosed: ${_this.storeClosed}, wishlistEnabled: ${_this.wishlistEnabled}, shoppingCartEnabled: ${_this.shoppingCartEnabled})';
 }
 
 
@@ -67,7 +72,7 @@ class _$AppSettingsCopyWithImpl<$Res>
 /// Create a copy of AppSettings
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? showHomepageSlider = freezed,Object? showFeaturedProducts = freezed,Object? androidVersion = freezed,Object? andriodForceUpdate = freezed,Object? playStoreUrl = freezed,Object? iosVersion = freezed,Object? iosForceUpdate = freezed,Object? appStoreUrl = freezed,Object? storeClosed = freezed,Object? wishlistEnabled = freezed,Object? shoppingCartEnabled = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AppSettings(
 showHomepageSlider: freezed == showHomepageSlider ? _self.showHomepageSlider : showHomepageSlider // ignore: cast_nullable_to_non_nullable
 as bool?,showFeaturedProducts: freezed == showFeaturedProducts ? _self.showFeaturedProducts : showFeaturedProducts // ignore: cast_nullable_to_non_nullable
 as bool?,androidVersion: freezed == androidVersion ? _self.androidVersion : androidVersion // ignore: cast_nullable_to_non_nullable
@@ -226,7 +231,6 @@ class _AppSettings implements AppSettings {
 @override final  bool? showHomepageSlider;
 @override final  bool? showFeaturedProducts;
 @override final  String? androidVersion;
-// The server's spelling.
 @override final  bool? andriodForceUpdate;
 @override final  String? playStoreUrl;
 @override@JsonKey(name: 'IOSVersion') final  String? iosVersion;
@@ -249,16 +253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppSettings&&(identical(other.showHomepageSlider, showHomepageSlider) || other.showHomepageSlider == showHomepageSlider)&&(identical(other.showFeaturedProducts, showFeaturedProducts) || other.showFeaturedProducts == showFeaturedProducts)&&(identical(other.androidVersion, androidVersion) || other.androidVersion == androidVersion)&&(identical(other.andriodForceUpdate, andriodForceUpdate) || other.andriodForceUpdate == andriodForceUpdate)&&(identical(other.playStoreUrl, playStoreUrl) || other.playStoreUrl == playStoreUrl)&&(identical(other.iosVersion, iosVersion) || other.iosVersion == iosVersion)&&(identical(other.iosForceUpdate, iosForceUpdate) || other.iosForceUpdate == iosForceUpdate)&&(identical(other.appStoreUrl, appStoreUrl) || other.appStoreUrl == appStoreUrl)&&(identical(other.storeClosed, storeClosed) || other.storeClosed == storeClosed)&&(identical(other.wishlistEnabled, wishlistEnabled) || other.wishlistEnabled == wishlistEnabled)&&(identical(other.shoppingCartEnabled, shoppingCartEnabled) || other.shoppingCartEnabled == shoppingCartEnabled));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppSettings&&(identical(other.showHomepageSlider, showHomepageSlider) || other.showHomepageSlider == showHomepageSlider)&&(identical(other.showFeaturedProducts, showFeaturedProducts) || other.showFeaturedProducts == showFeaturedProducts)&&(identical(other.androidVersion, androidVersion) || other.androidVersion == androidVersion)&&(identical(other.andriodForceUpdate, andriodForceUpdate) || other.andriodForceUpdate == andriodForceUpdate)&&(identical(other.playStoreUrl, playStoreUrl) || other.playStoreUrl == playStoreUrl)&&(identical(other.iosVersion, iosVersion) || other.iosVersion == iosVersion)&&(identical(other.iosForceUpdate, iosForceUpdate) || other.iosForceUpdate == iosForceUpdate)&&(identical(other.appStoreUrl, appStoreUrl) || other.appStoreUrl == appStoreUrl)&&(identical(other.storeClosed, storeClosed) || other.storeClosed == storeClosed)&&(identical(other.wishlistEnabled, wishlistEnabled) || other.wishlistEnabled == wishlistEnabled)&&(identical(other.shoppingCartEnabled, shoppingCartEnabled) || other.shoppingCartEnabled == shoppingCartEnabled));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,showHomepageSlider,showFeaturedProducts,androidVersion,andriodForceUpdate,playStoreUrl,iosVersion,iosForceUpdate,appStoreUrl,storeClosed,wishlistEnabled,shoppingCartEnabled);
+int get hashCode {
+    return Object.hash(runtimeType,showHomepageSlider,showFeaturedProducts,androidVersion,andriodForceUpdate,playStoreUrl,iosVersion,iosForceUpdate,appStoreUrl,storeClosed,wishlistEnabled,shoppingCartEnabled);
+}
 
 @override
 String toString() {
-  return 'AppSettings(showHomepageSlider: $showHomepageSlider, showFeaturedProducts: $showFeaturedProducts, androidVersion: $androidVersion, andriodForceUpdate: $andriodForceUpdate, playStoreUrl: $playStoreUrl, iosVersion: $iosVersion, iosForceUpdate: $iosForceUpdate, appStoreUrl: $appStoreUrl, storeClosed: $storeClosed, wishlistEnabled: $wishlistEnabled, shoppingCartEnabled: $shoppingCartEnabled)';
+    return 'AppSettings(showHomepageSlider: $showHomepageSlider, showFeaturedProducts: $showFeaturedProducts, androidVersion: $androidVersion, andriodForceUpdate: $andriodForceUpdate, playStoreUrl: $playStoreUrl, iosVersion: $iosVersion, iosForceUpdate: $iosForceUpdate, appStoreUrl: $appStoreUrl, storeClosed: $storeClosed, wishlistEnabled: $wishlistEnabled, shoppingCartEnabled: $shoppingCartEnabled)';
 }
 
 

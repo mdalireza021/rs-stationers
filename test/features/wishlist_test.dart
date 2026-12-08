@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rs_stationers/features/product/domain/entities/attribute_selection.dart';
 import 'package:rs_stationers/features/wishlist/domain/entities/wishlist.dart';

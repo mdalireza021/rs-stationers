@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'wishlist.dart';
@@ -9,6 +9,7 @@ part of 'wishlist.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $WishlistCopyWith<Wishlist> get copyWith => _$WishlistCopyWithImpl<Wishlist>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Wishlist&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.totalWishlistProducts, totalWishlistProducts) || other.totalWishlistProducts == totalWishlistProducts));
+  final _this = this as Wishlist;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Wishlist&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.totalWishlistProducts, _this.totalWishlistProducts) || other.totalWishlistProducts == _this.totalWishlistProducts));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(items),totalWishlistProducts);
+int get hashCode {
+  final _this = this as Wishlist;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),_this.totalWishlistProducts);
+}
 
 @override
 String toString() {
-  return 'Wishlist(items: $items, totalWishlistProducts: $totalWishlistProducts)';
+  final _this = this as Wishlist;
+  return 'Wishlist(items: ${_this.items}, totalWishlistProducts: ${_this.totalWishlistProducts})';
 }
 
 
@@ -66,7 +72,7 @@ class _$WishlistCopyWithImpl<$Res>
 /// Create a copy of Wishlist
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? totalWishlistProducts = null,}) {
-  return _then(_self.copyWith(
+  return _then(Wishlist(
 items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<LineItem>,totalWishlistProducts: null == totalWishlistProducts ? _self.totalWishlistProducts : totalWishlistProducts // ignore: cast_nullable_to_non_nullable
 as int,
@@ -210,7 +216,7 @@ return $default(_that.items,_that.totalWishlistProducts);case _:
 @JsonSerializable()
 
 class _Wishlist extends Wishlist {
-  const _Wishlist({final  List<LineItem> items = const <LineItem>[], this.totalWishlistProducts = 0}): _items = items,super._();
+  const _Wishlist({ List<LineItem> items = const <LineItem>[], this.totalWishlistProducts = 0}): _items = items,super._();
   factory _Wishlist.fromJson(Map<String, dynamic> json) => _$WishlistFromJson(json);
 
  final  List<LineItem> _items;
@@ -235,16 +241,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Wishlist&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.totalWishlistProducts, totalWishlistProducts) || other.totalWishlistProducts == totalWishlistProducts));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Wishlist&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.totalWishlistProducts, totalWishlistProducts) || other.totalWishlistProducts == totalWishlistProducts));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),totalWishlistProducts);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),totalWishlistProducts);
+}
 
 @override
 String toString() {
-  return 'Wishlist(items: $items, totalWishlistProducts: $totalWishlistProducts)';
+    return 'Wishlist(items: $items, totalWishlistProducts: $totalWishlistProducts)';
 }
 
 

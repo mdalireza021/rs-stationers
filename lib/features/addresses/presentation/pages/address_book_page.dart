@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -80,7 +80,13 @@ class _AddressBook extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              address.fullName,
+                              address.isDefaultAddress
+                                  ? '${address.typeLabel} · Default'
+                                  : address.typeLabel,
+                              style: context.texts.labelMedium,
+                            ),
+                            Text(
+                              address.fullName ?? '',
                               style: context.texts.titleMedium,
                             ),
                             Text(address.phone ?? ''),

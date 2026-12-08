@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'order.dart';
@@ -9,6 +9,7 @@ part of 'order.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $OrderCopyWith<Order> get copyWith => _$OrderCopyWithImpl<Order>(this as Order, 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Order&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.customOrderNumber, customOrderNumber) || other.customOrderNumber == customOrderNumber)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn)&&(identical(other.orderStatus, orderStatus) || other.orderStatus == orderStatus)&&(identical(other.paymentStatus, paymentStatus) || other.paymentStatus == paymentStatus)&&(identical(other.shippingStatus, shippingStatus) || other.shippingStatus == shippingStatus)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.subTotalDiscount, subTotalDiscount) || other.subTotalDiscount == subTotalDiscount)&&(identical(other.formattedSubTotalDiscount, formattedSubTotalDiscount) || other.formattedSubTotalDiscount == formattedSubTotalDiscount)&&(identical(other.formattedShipping, formattedShipping) || other.formattedShipping == formattedShipping)&&(identical(other.paymentMethodAdditionalFee, paymentMethodAdditionalFee) || other.paymentMethodAdditionalFee == paymentMethodAdditionalFee)&&(identical(other.formattedPaymentMethodAdditionalFee, formattedPaymentMethodAdditionalFee) || other.formattedPaymentMethodAdditionalFee == formattedPaymentMethodAdditionalFee)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.formattedDiscount, formattedDiscount) || other.formattedDiscount == formattedDiscount)&&(identical(other.orderTotal, orderTotal) || other.orderTotal == orderTotal)&&(identical(other.formattedOrderTotal, formattedOrderTotal) || other.formattedOrderTotal == formattedOrderTotal)&&const DeepCollectionEquality().equals(other.discounts, discounts)&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.shippingAddress, shippingAddress) || other.shippingAddress == shippingAddress)&&(identical(other.billingAddress, billingAddress) || other.billingAddress == billingAddress)&&(identical(other.shippingMethodName, shippingMethodName) || other.shippingMethodName == shippingMethodName)&&(identical(other.paymentMethodName, paymentMethodName) || other.paymentMethodName == paymentMethodName)&&(identical(other.customerNote, customerNote) || other.customerNote == customerNote)&&const DeepCollectionEquality().equals(other.notes, notes)&&(identical(other.isCancellable, isCancellable) || other.isCancellable == isCancellable));
+  final _this = this as Order;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Order&&(identical(other.orderId, _this.orderId) || other.orderId == _this.orderId)&&(identical(other.customOrderNumber, _this.customOrderNumber) || other.customOrderNumber == _this.customOrderNumber)&&(identical(other.createdOn, _this.createdOn) || other.createdOn == _this.createdOn)&&(identical(other.orderStatus, _this.orderStatus) || other.orderStatus == _this.orderStatus)&&(identical(other.paymentStatus, _this.paymentStatus) || other.paymentStatus == _this.paymentStatus)&&(identical(other.shippingStatus, _this.shippingStatus) || other.shippingStatus == _this.shippingStatus)&&(identical(other.formattedSubTotal, _this.formattedSubTotal) || other.formattedSubTotal == _this.formattedSubTotal)&&(identical(other.subTotalDiscount, _this.subTotalDiscount) || other.subTotalDiscount == _this.subTotalDiscount)&&(identical(other.formattedSubTotalDiscount, _this.formattedSubTotalDiscount) || other.formattedSubTotalDiscount == _this.formattedSubTotalDiscount)&&(identical(other.formattedShipping, _this.formattedShipping) || other.formattedShipping == _this.formattedShipping)&&(identical(other.paymentMethodAdditionalFee, _this.paymentMethodAdditionalFee) || other.paymentMethodAdditionalFee == _this.paymentMethodAdditionalFee)&&(identical(other.formattedPaymentMethodAdditionalFee, _this.formattedPaymentMethodAdditionalFee) || other.formattedPaymentMethodAdditionalFee == _this.formattedPaymentMethodAdditionalFee)&&(identical(other.discount, _this.discount) || other.discount == _this.discount)&&(identical(other.formattedDiscount, _this.formattedDiscount) || other.formattedDiscount == _this.formattedDiscount)&&(identical(other.orderTotal, _this.orderTotal) || other.orderTotal == _this.orderTotal)&&(identical(other.formattedOrderTotal, _this.formattedOrderTotal) || other.formattedOrderTotal == _this.formattedOrderTotal)&&const DeepCollectionEquality().equals(other.discounts, _this.discounts)&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.shippingAddress, _this.shippingAddress) || other.shippingAddress == _this.shippingAddress)&&(identical(other.billingAddress, _this.billingAddress) || other.billingAddress == _this.billingAddress)&&(identical(other.shippingMethodName, _this.shippingMethodName) || other.shippingMethodName == _this.shippingMethodName)&&(identical(other.paymentMethodName, _this.paymentMethodName) || other.paymentMethodName == _this.paymentMethodName)&&(identical(other.customerNote, _this.customerNote) || other.customerNote == _this.customerNote)&&const DeepCollectionEquality().equals(other.notes, _this.notes)&&(identical(other.isCancellable, _this.isCancellable) || other.isCancellable == _this.isCancellable));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,orderId,customOrderNumber,createdOn,orderStatus,paymentStatus,shippingStatus,formattedSubTotal,subTotalDiscount,formattedSubTotalDiscount,formattedShipping,paymentMethodAdditionalFee,formattedPaymentMethodAdditionalFee,discount,formattedDiscount,orderTotal,formattedOrderTotal,const DeepCollectionEquality().hash(discounts),const DeepCollectionEquality().hash(items),shippingAddress,billingAddress,shippingMethodName,paymentMethodName,customerNote,const DeepCollectionEquality().hash(notes),isCancellable]);
+int get hashCode {
+  final _this = this as Order;
+  return Object.hashAll([runtimeType,_this.orderId,_this.customOrderNumber,_this.createdOn,_this.orderStatus,_this.paymentStatus,_this.shippingStatus,_this.formattedSubTotal,_this.subTotalDiscount,_this.formattedSubTotalDiscount,_this.formattedShipping,_this.paymentMethodAdditionalFee,_this.formattedPaymentMethodAdditionalFee,_this.discount,_this.formattedDiscount,_this.orderTotal,_this.formattedOrderTotal,const DeepCollectionEquality().hash(_this.discounts),const DeepCollectionEquality().hash(_this.items),_this.shippingAddress,_this.billingAddress,_this.shippingMethodName,_this.paymentMethodName,_this.customerNote,const DeepCollectionEquality().hash(_this.notes),_this.isCancellable]);
+}
 
 @override
 String toString() {
-  return 'Order(orderId: $orderId, customOrderNumber: $customOrderNumber, createdOn: $createdOn, orderStatus: $orderStatus, paymentStatus: $paymentStatus, shippingStatus: $shippingStatus, formattedSubTotal: $formattedSubTotal, subTotalDiscount: $subTotalDiscount, formattedSubTotalDiscount: $formattedSubTotalDiscount, formattedShipping: $formattedShipping, paymentMethodAdditionalFee: $paymentMethodAdditionalFee, formattedPaymentMethodAdditionalFee: $formattedPaymentMethodAdditionalFee, discount: $discount, formattedDiscount: $formattedDiscount, orderTotal: $orderTotal, formattedOrderTotal: $formattedOrderTotal, discounts: $discounts, items: $items, shippingAddress: $shippingAddress, billingAddress: $billingAddress, shippingMethodName: $shippingMethodName, paymentMethodName: $paymentMethodName, customerNote: $customerNote, notes: $notes, isCancellable: $isCancellable)';
+  final _this = this as Order;
+  return 'Order(orderId: ${_this.orderId}, customOrderNumber: ${_this.customOrderNumber}, createdOn: ${_this.createdOn}, orderStatus: ${_this.orderStatus}, paymentStatus: ${_this.paymentStatus}, shippingStatus: ${_this.shippingStatus}, formattedSubTotal: ${_this.formattedSubTotal}, subTotalDiscount: ${_this.subTotalDiscount}, formattedSubTotalDiscount: ${_this.formattedSubTotalDiscount}, formattedShipping: ${_this.formattedShipping}, paymentMethodAdditionalFee: ${_this.paymentMethodAdditionalFee}, formattedPaymentMethodAdditionalFee: ${_this.formattedPaymentMethodAdditionalFee}, discount: ${_this.discount}, formattedDiscount: ${_this.formattedDiscount}, orderTotal: ${_this.orderTotal}, formattedOrderTotal: ${_this.formattedOrderTotal}, discounts: ${_this.discounts}, items: ${_this.items}, shippingAddress: ${_this.shippingAddress}, billingAddress: ${_this.billingAddress}, shippingMethodName: ${_this.shippingMethodName}, paymentMethodName: ${_this.paymentMethodName}, customerNote: ${_this.customerNote}, notes: ${_this.notes}, isCancellable: ${_this.isCancellable})';
 }
 
 
@@ -66,7 +72,7 @@ class _$OrderCopyWithImpl<$Res>
 /// Create a copy of Order
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? orderId = freezed,Object? customOrderNumber = freezed,Object? createdOn = freezed,Object? orderStatus = freezed,Object? paymentStatus = freezed,Object? shippingStatus = freezed,Object? formattedSubTotal = freezed,Object? subTotalDiscount = freezed,Object? formattedSubTotalDiscount = freezed,Object? formattedShipping = freezed,Object? paymentMethodAdditionalFee = freezed,Object? formattedPaymentMethodAdditionalFee = freezed,Object? discount = freezed,Object? formattedDiscount = freezed,Object? orderTotal = null,Object? formattedOrderTotal = freezed,Object? discounts = null,Object? items = null,Object? shippingAddress = freezed,Object? billingAddress = freezed,Object? shippingMethodName = freezed,Object? paymentMethodName = freezed,Object? customerNote = freezed,Object? notes = null,Object? isCancellable = null,}) {
-  return _then(_self.copyWith(
+  return _then(Order(
 orderId: freezed == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
 as int?,customOrderNumber: freezed == customOrderNumber ? _self.customOrderNumber : customOrderNumber // ignore: cast_nullable_to_non_nullable
 as String?,createdOn: freezed == createdOn ? _self.createdOn : createdOn // ignore: cast_nullable_to_non_nullable
@@ -257,7 +263,7 @@ return $default(_that.orderId,_that.customOrderNumber,_that.createdOn,_that.orde
 @JsonSerializable()
 
 class _Order implements Order {
-  const _Order({this.orderId, this.customOrderNumber, this.createdOn, this.orderStatus, this.paymentStatus, this.shippingStatus, this.formattedSubTotal, this.subTotalDiscount, this.formattedSubTotalDiscount, this.formattedShipping, this.paymentMethodAdditionalFee, this.formattedPaymentMethodAdditionalFee, this.discount, this.formattedDiscount, required this.orderTotal, this.formattedOrderTotal, final  List<OrderDiscount> discounts = const <OrderDiscount>[], final  List<OrderItem> items = const <OrderItem>[], this.shippingAddress, this.billingAddress, this.shippingMethodName, this.paymentMethodName, this.customerNote, final  List<OrderNote> notes = const <OrderNote>[], this.isCancellable = false}): _discounts = discounts,_items = items,_notes = notes;
+  const _Order({this.orderId, this.customOrderNumber, this.createdOn, this.orderStatus, this.paymentStatus, this.shippingStatus, this.formattedSubTotal, this.subTotalDiscount, this.formattedSubTotalDiscount, this.formattedShipping, this.paymentMethodAdditionalFee, this.formattedPaymentMethodAdditionalFee, this.discount, this.formattedDiscount, required this.orderTotal, this.formattedOrderTotal,  List<OrderDiscount> discounts = const <OrderDiscount>[],  List<OrderItem> items = const <OrderItem>[], this.shippingAddress, this.billingAddress, this.shippingMethodName, this.paymentMethodName, this.customerNote,  List<OrderNote> notes = const <OrderNote>[], this.isCancellable = false}): _discounts = discounts,_items = items,_notes = notes;
   factory _Order.fromJson(Map<String, dynamic> json) => _$OrderFromJson(json);
 
 @override final  int? orderId;
@@ -317,16 +323,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Order&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.customOrderNumber, customOrderNumber) || other.customOrderNumber == customOrderNumber)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn)&&(identical(other.orderStatus, orderStatus) || other.orderStatus == orderStatus)&&(identical(other.paymentStatus, paymentStatus) || other.paymentStatus == paymentStatus)&&(identical(other.shippingStatus, shippingStatus) || other.shippingStatus == shippingStatus)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.subTotalDiscount, subTotalDiscount) || other.subTotalDiscount == subTotalDiscount)&&(identical(other.formattedSubTotalDiscount, formattedSubTotalDiscount) || other.formattedSubTotalDiscount == formattedSubTotalDiscount)&&(identical(other.formattedShipping, formattedShipping) || other.formattedShipping == formattedShipping)&&(identical(other.paymentMethodAdditionalFee, paymentMethodAdditionalFee) || other.paymentMethodAdditionalFee == paymentMethodAdditionalFee)&&(identical(other.formattedPaymentMethodAdditionalFee, formattedPaymentMethodAdditionalFee) || other.formattedPaymentMethodAdditionalFee == formattedPaymentMethodAdditionalFee)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.formattedDiscount, formattedDiscount) || other.formattedDiscount == formattedDiscount)&&(identical(other.orderTotal, orderTotal) || other.orderTotal == orderTotal)&&(identical(other.formattedOrderTotal, formattedOrderTotal) || other.formattedOrderTotal == formattedOrderTotal)&&const DeepCollectionEquality().equals(other._discounts, _discounts)&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.shippingAddress, shippingAddress) || other.shippingAddress == shippingAddress)&&(identical(other.billingAddress, billingAddress) || other.billingAddress == billingAddress)&&(identical(other.shippingMethodName, shippingMethodName) || other.shippingMethodName == shippingMethodName)&&(identical(other.paymentMethodName, paymentMethodName) || other.paymentMethodName == paymentMethodName)&&(identical(other.customerNote, customerNote) || other.customerNote == customerNote)&&const DeepCollectionEquality().equals(other._notes, _notes)&&(identical(other.isCancellable, isCancellable) || other.isCancellable == isCancellable));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Order&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.customOrderNumber, customOrderNumber) || other.customOrderNumber == customOrderNumber)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn)&&(identical(other.orderStatus, orderStatus) || other.orderStatus == orderStatus)&&(identical(other.paymentStatus, paymentStatus) || other.paymentStatus == paymentStatus)&&(identical(other.shippingStatus, shippingStatus) || other.shippingStatus == shippingStatus)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.subTotalDiscount, subTotalDiscount) || other.subTotalDiscount == subTotalDiscount)&&(identical(other.formattedSubTotalDiscount, formattedSubTotalDiscount) || other.formattedSubTotalDiscount == formattedSubTotalDiscount)&&(identical(other.formattedShipping, formattedShipping) || other.formattedShipping == formattedShipping)&&(identical(other.paymentMethodAdditionalFee, paymentMethodAdditionalFee) || other.paymentMethodAdditionalFee == paymentMethodAdditionalFee)&&(identical(other.formattedPaymentMethodAdditionalFee, formattedPaymentMethodAdditionalFee) || other.formattedPaymentMethodAdditionalFee == formattedPaymentMethodAdditionalFee)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.formattedDiscount, formattedDiscount) || other.formattedDiscount == formattedDiscount)&&(identical(other.orderTotal, orderTotal) || other.orderTotal == orderTotal)&&(identical(other.formattedOrderTotal, formattedOrderTotal) || other.formattedOrderTotal == formattedOrderTotal)&&const DeepCollectionEquality().equals(other.discounts, _discounts)&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.shippingAddress, shippingAddress) || other.shippingAddress == shippingAddress)&&(identical(other.billingAddress, billingAddress) || other.billingAddress == billingAddress)&&(identical(other.shippingMethodName, shippingMethodName) || other.shippingMethodName == shippingMethodName)&&(identical(other.paymentMethodName, paymentMethodName) || other.paymentMethodName == paymentMethodName)&&(identical(other.customerNote, customerNote) || other.customerNote == customerNote)&&const DeepCollectionEquality().equals(other.notes, _notes)&&(identical(other.isCancellable, isCancellable) || other.isCancellable == isCancellable));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,orderId,customOrderNumber,createdOn,orderStatus,paymentStatus,shippingStatus,formattedSubTotal,subTotalDiscount,formattedSubTotalDiscount,formattedShipping,paymentMethodAdditionalFee,formattedPaymentMethodAdditionalFee,discount,formattedDiscount,orderTotal,formattedOrderTotal,const DeepCollectionEquality().hash(_discounts),const DeepCollectionEquality().hash(_items),shippingAddress,billingAddress,shippingMethodName,paymentMethodName,customerNote,const DeepCollectionEquality().hash(_notes),isCancellable]);
+int get hashCode {
+    return Object.hashAll([runtimeType,orderId,customOrderNumber,createdOn,orderStatus,paymentStatus,shippingStatus,formattedSubTotal,subTotalDiscount,formattedSubTotalDiscount,formattedShipping,paymentMethodAdditionalFee,formattedPaymentMethodAdditionalFee,discount,formattedDiscount,orderTotal,formattedOrderTotal,const DeepCollectionEquality().hash(_discounts),const DeepCollectionEquality().hash(_items),shippingAddress,billingAddress,shippingMethodName,paymentMethodName,customerNote,const DeepCollectionEquality().hash(_notes),isCancellable]);
+}
 
 @override
 String toString() {
-  return 'Order(orderId: $orderId, customOrderNumber: $customOrderNumber, createdOn: $createdOn, orderStatus: $orderStatus, paymentStatus: $paymentStatus, shippingStatus: $shippingStatus, formattedSubTotal: $formattedSubTotal, subTotalDiscount: $subTotalDiscount, formattedSubTotalDiscount: $formattedSubTotalDiscount, formattedShipping: $formattedShipping, paymentMethodAdditionalFee: $paymentMethodAdditionalFee, formattedPaymentMethodAdditionalFee: $formattedPaymentMethodAdditionalFee, discount: $discount, formattedDiscount: $formattedDiscount, orderTotal: $orderTotal, formattedOrderTotal: $formattedOrderTotal, discounts: $discounts, items: $items, shippingAddress: $shippingAddress, billingAddress: $billingAddress, shippingMethodName: $shippingMethodName, paymentMethodName: $paymentMethodName, customerNote: $customerNote, notes: $notes, isCancellable: $isCancellable)';
+    return 'Order(orderId: $orderId, customOrderNumber: $customOrderNumber, createdOn: $createdOn, orderStatus: $orderStatus, paymentStatus: $paymentStatus, shippingStatus: $shippingStatus, formattedSubTotal: $formattedSubTotal, subTotalDiscount: $subTotalDiscount, formattedSubTotalDiscount: $formattedSubTotalDiscount, formattedShipping: $formattedShipping, paymentMethodAdditionalFee: $paymentMethodAdditionalFee, formattedPaymentMethodAdditionalFee: $formattedPaymentMethodAdditionalFee, discount: $discount, formattedDiscount: $formattedDiscount, orderTotal: $orderTotal, formattedOrderTotal: $formattedOrderTotal, discounts: $discounts, items: $items, shippingAddress: $shippingAddress, billingAddress: $billingAddress, shippingMethodName: $shippingMethodName, paymentMethodName: $paymentMethodName, customerNote: $customerNote, notes: $notes, isCancellable: $isCancellable)';
 }
 
 
@@ -429,16 +437,21 @@ $OrderItemCopyWith<OrderItem> get copyWith => _$OrderItemCopyWithImpl<OrderItem>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderItem&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.attributeInfo, attributeInfo) || other.attributeInfo == attributeInfo)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.formattedUnitPrice, formattedUnitPrice) || other.formattedUnitPrice == formattedUnitPrice)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal));
+  final _this = this as OrderItem;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderItem&&(identical(other.productId, _this.productId) || other.productId == _this.productId)&&(identical(other.productName, _this.productName) || other.productName == _this.productName)&&(identical(other.pictureUrl, _this.pictureUrl) || other.pictureUrl == _this.pictureUrl)&&(identical(other.attributeInfo, _this.attributeInfo) || other.attributeInfo == _this.attributeInfo)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity)&&(identical(other.formattedUnitPrice, _this.formattedUnitPrice) || other.formattedUnitPrice == _this.formattedUnitPrice)&&(identical(other.formattedSubTotal, _this.formattedSubTotal) || other.formattedSubTotal == _this.formattedSubTotal));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,productId,productName,pictureUrl,attributeInfo,quantity,formattedUnitPrice,formattedSubTotal);
+int get hashCode {
+  final _this = this as OrderItem;
+  return Object.hash(runtimeType,_this.productId,_this.productName,_this.pictureUrl,_this.attributeInfo,_this.quantity,_this.formattedUnitPrice,_this.formattedSubTotal);
+}
 
 @override
 String toString() {
-  return 'OrderItem(productId: $productId, productName: $productName, pictureUrl: $pictureUrl, attributeInfo: $attributeInfo, quantity: $quantity, formattedUnitPrice: $formattedUnitPrice, formattedSubTotal: $formattedSubTotal)';
+  final _this = this as OrderItem;
+  return 'OrderItem(productId: ${_this.productId}, productName: ${_this.productName}, pictureUrl: ${_this.pictureUrl}, attributeInfo: ${_this.attributeInfo}, quantity: ${_this.quantity}, formattedUnitPrice: ${_this.formattedUnitPrice}, formattedSubTotal: ${_this.formattedSubTotal})';
 }
 
 
@@ -467,7 +480,7 @@ class _$OrderItemCopyWithImpl<$Res>
 /// Create a copy of OrderItem
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? productId = null,Object? productName = null,Object? pictureUrl = freezed,Object? attributeInfo = freezed,Object? quantity = null,Object? formattedUnitPrice = freezed,Object? formattedSubTotal = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(OrderItem(
 productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
 as int,productName: null == productName ? _self.productName : productName // ignore: cast_nullable_to_non_nullable
 as String,pictureUrl: freezed == pictureUrl ? _self.pictureUrl : pictureUrl // ignore: cast_nullable_to_non_nullable
@@ -640,16 +653,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderItem&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.attributeInfo, attributeInfo) || other.attributeInfo == attributeInfo)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.formattedUnitPrice, formattedUnitPrice) || other.formattedUnitPrice == formattedUnitPrice)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderItem&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.attributeInfo, attributeInfo) || other.attributeInfo == attributeInfo)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.formattedUnitPrice, formattedUnitPrice) || other.formattedUnitPrice == formattedUnitPrice)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,productId,productName,pictureUrl,attributeInfo,quantity,formattedUnitPrice,formattedSubTotal);
+int get hashCode {
+    return Object.hash(runtimeType,productId,productName,pictureUrl,attributeInfo,quantity,formattedUnitPrice,formattedSubTotal);
+}
 
 @override
 String toString() {
-  return 'OrderItem(productId: $productId, productName: $productName, pictureUrl: $pictureUrl, attributeInfo: $attributeInfo, quantity: $quantity, formattedUnitPrice: $formattedUnitPrice, formattedSubTotal: $formattedSubTotal)';
+    return 'OrderItem(productId: $productId, productName: $productName, pictureUrl: $pictureUrl, attributeInfo: $attributeInfo, quantity: $quantity, formattedUnitPrice: $formattedUnitPrice, formattedSubTotal: $formattedSubTotal)';
 }
 
 
@@ -710,16 +725,21 @@ $OrderDiscountCopyWith<OrderDiscount> get copyWith => _$OrderDiscountCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderDiscount&&(identical(other.name, name) || other.name == name)&&(identical(other.couponCode, couponCode) || other.couponCode == couponCode)&&(identical(other.formattedAmount, formattedAmount) || other.formattedAmount == formattedAmount));
+  final _this = this as OrderDiscount;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderDiscount&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.couponCode, _this.couponCode) || other.couponCode == _this.couponCode)&&(identical(other.formattedAmount, _this.formattedAmount) || other.formattedAmount == _this.formattedAmount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,couponCode,formattedAmount);
+int get hashCode {
+  final _this = this as OrderDiscount;
+  return Object.hash(runtimeType,_this.name,_this.couponCode,_this.formattedAmount);
+}
 
 @override
 String toString() {
-  return 'OrderDiscount(name: $name, couponCode: $couponCode, formattedAmount: $formattedAmount)';
+  final _this = this as OrderDiscount;
+  return 'OrderDiscount(name: ${_this.name}, couponCode: ${_this.couponCode}, formattedAmount: ${_this.formattedAmount})';
 }
 
 
@@ -748,7 +768,7 @@ class _$OrderDiscountCopyWithImpl<$Res>
 /// Create a copy of OrderDiscount
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,Object? couponCode = freezed,Object? formattedAmount = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(OrderDiscount(
 name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,couponCode: freezed == couponCode ? _self.couponCode : couponCode // ignore: cast_nullable_to_non_nullable
 as String?,formattedAmount: freezed == formattedAmount ? _self.formattedAmount : formattedAmount // ignore: cast_nullable_to_non_nullable
@@ -913,16 +933,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderDiscount&&(identical(other.name, name) || other.name == name)&&(identical(other.couponCode, couponCode) || other.couponCode == couponCode)&&(identical(other.formattedAmount, formattedAmount) || other.formattedAmount == formattedAmount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderDiscount&&(identical(other.name, name) || other.name == name)&&(identical(other.couponCode, couponCode) || other.couponCode == couponCode)&&(identical(other.formattedAmount, formattedAmount) || other.formattedAmount == formattedAmount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,couponCode,formattedAmount);
+int get hashCode {
+    return Object.hash(runtimeType,name,couponCode,formattedAmount);
+}
 
 @override
 String toString() {
-  return 'OrderDiscount(name: $name, couponCode: $couponCode, formattedAmount: $formattedAmount)';
+    return 'OrderDiscount(name: $name, couponCode: $couponCode, formattedAmount: $formattedAmount)';
 }
 
 
@@ -979,16 +1001,21 @@ $OrderNoteCopyWith<OrderNote> get copyWith => _$OrderNoteCopyWithImpl<OrderNote>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderNote&&(identical(other.note, note) || other.note == note)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn));
+  final _this = this as OrderNote;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderNote&&(identical(other.note, _this.note) || other.note == _this.note)&&(identical(other.createdOn, _this.createdOn) || other.createdOn == _this.createdOn));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,note,createdOn);
+int get hashCode {
+  final _this = this as OrderNote;
+  return Object.hash(runtimeType,_this.note,_this.createdOn);
+}
 
 @override
 String toString() {
-  return 'OrderNote(note: $note, createdOn: $createdOn)';
+  final _this = this as OrderNote;
+  return 'OrderNote(note: ${_this.note}, createdOn: ${_this.createdOn})';
 }
 
 
@@ -1017,7 +1044,7 @@ class _$OrderNoteCopyWithImpl<$Res>
 /// Create a copy of OrderNote
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? note = null,Object? createdOn = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(OrderNote(
 note: null == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
 as String,createdOn: freezed == createdOn ? _self.createdOn : createdOn // ignore: cast_nullable_to_non_nullable
 as DateTime?,
@@ -1180,16 +1207,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderNote&&(identical(other.note, note) || other.note == note)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderNote&&(identical(other.note, note) || other.note == note)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,note,createdOn);
+int get hashCode {
+    return Object.hash(runtimeType,note,createdOn);
+}
 
 @override
 String toString() {
-  return 'OrderNote(note: $note, createdOn: $createdOn)';
+    return 'OrderNote(note: $note, createdOn: $createdOn)';
 }
 
 

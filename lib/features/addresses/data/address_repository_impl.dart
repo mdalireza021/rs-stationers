@@ -13,8 +13,12 @@ class AddressRepositoryImpl implements AddressRepository {
       AddressBook.fromJson((await _api.get(Endpoints.addresses)).object);
 
   @override
-  Future<Address> getAddress(int id) async =>
-      Address.fromJson((await _api.get(Endpoints.address(id))).object);
+  Future<AddressForm> getForm([int? id]) async {
+    final response = id == null
+        ? await _api.get(Endpoints.addressForm, anonymous: true)
+        : await _api.get(Endpoints.address(id));
+    return AddressForm.fromJson(response.object);
+  }
 
   @override
   Future<Address> save(Address address) async {
@@ -30,17 +34,12 @@ class AddressRepositoryImpl implements AddressRepository {
       AddressBook.fromJson((await _api.delete(Endpoints.address(id))).object);
 
   @override
-  Future<List<Region>> getDistricts() async {
-    final response = await _api.get(Endpoints.districts, anonymous: true);
-    return response.list.map(Region.fromJson).toList();
-  }
-
-  @override
-  Future<List<Region>> getCities(int districtId) async {
+  Future<List<Region>> getAreas(int districtId) async {
     final response = await _api.get(
-      Endpoints.cities(districtId),
+      Endpoints.areas,
+      query: {'districtId': districtId},
       anonymous: true,
     );
-    return response.list.map(Region.fromJson).toList();
+    return Region.fromOptions(response.object['AvailableAreas']);
   }
 }

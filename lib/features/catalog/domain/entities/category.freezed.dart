@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'category.dart';
@@ -9,6 +9,7 @@ part of 'category.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $CategoryCopyWith<Category> get copyWith => _$CategoryCopyWithImpl<Category>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Category&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.seName, seName) || other.seName == seName)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.showOnHomepage, showOnHomepage) || other.showOnHomepage == showOnHomepage)&&const DeepCollectionEquality().equals(other.subCategories, subCategories));
+  final _this = this as Category;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Category&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.seName, _this.seName) || other.seName == _this.seName)&&(identical(other.pictureUrl, _this.pictureUrl) || other.pictureUrl == _this.pictureUrl)&&(identical(other.showOnHomepage, _this.showOnHomepage) || other.showOnHomepage == _this.showOnHomepage)&&const DeepCollectionEquality().equals(other.subCategories, _this.subCategories));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,seName,pictureUrl,showOnHomepage,const DeepCollectionEquality().hash(subCategories));
+int get hashCode {
+  final _this = this as Category;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.seName,_this.pictureUrl,_this.showOnHomepage,const DeepCollectionEquality().hash(_this.subCategories));
+}
 
 @override
 String toString() {
-  return 'Category(id: $id, name: $name, seName: $seName, pictureUrl: $pictureUrl, showOnHomepage: $showOnHomepage, subCategories: $subCategories)';
+  final _this = this as Category;
+  return 'Category(id: ${_this.id}, name: ${_this.name}, seName: ${_this.seName}, pictureUrl: ${_this.pictureUrl}, showOnHomepage: ${_this.showOnHomepage}, subCategories: ${_this.subCategories})';
 }
 
 
@@ -66,7 +72,7 @@ class _$CategoryCopyWithImpl<$Res>
 /// Create a copy of Category
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? seName = freezed,Object? pictureUrl = freezed,Object? showOnHomepage = null,Object? subCategories = null,}) {
-  return _then(_self.copyWith(
+  return _then(Category(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,seName: freezed == seName ? _self.seName : seName // ignore: cast_nullable_to_non_nullable
@@ -214,7 +220,7 @@ return $default(_that.id,_that.name,_that.seName,_that.pictureUrl,_that.showOnHo
 @JsonSerializable()
 
 class _Category implements Category {
-  const _Category({required this.id, required this.name, this.seName, this.pictureUrl, this.showOnHomepage = false, final  List<Category> subCategories = const <Category>[]}): _subCategories = subCategories;
+  const _Category({required this.id, required this.name, this.seName, this.pictureUrl, this.showOnHomepage = false,  List<Category> subCategories = const <Category>[]}): _subCategories = subCategories;
   factory _Category.fromJson(Map<String, dynamic> json) => _$CategoryFromJson(json);
 
 @override final  int id;
@@ -243,16 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Category&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.seName, seName) || other.seName == seName)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.showOnHomepage, showOnHomepage) || other.showOnHomepage == showOnHomepage)&&const DeepCollectionEquality().equals(other._subCategories, _subCategories));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Category&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.seName, seName) || other.seName == seName)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.showOnHomepage, showOnHomepage) || other.showOnHomepage == showOnHomepage)&&const DeepCollectionEquality().equals(other.subCategories, _subCategories));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,seName,pictureUrl,showOnHomepage,const DeepCollectionEquality().hash(_subCategories));
+int get hashCode {
+    return Object.hash(runtimeType,id,name,seName,pictureUrl,showOnHomepage,const DeepCollectionEquality().hash(_subCategories));
+}
 
 @override
 String toString() {
-  return 'Category(id: $id, name: $name, seName: $seName, pictureUrl: $pictureUrl, showOnHomepage: $showOnHomepage, subCategories: $subCategories)';
+    return 'Category(id: $id, name: $name, seName: $seName, pictureUrl: $pictureUrl, showOnHomepage: $showOnHomepage, subCategories: $subCategories)';
 }
 
 

@@ -15,8 +15,15 @@ abstract final class Validators {
   static String? optionalEmail(String? value) =>
       (value ?? '').trim().isEmpty ? null : email(value);
 
+  /// Drops the spacing people type into phone numbers.
+  static String cleanPhone(String value) =>
+      value.replaceAll(RegExp(r'[\s\-().]'), '');
+
+  static String? optionalPhone(String? value) =>
+      cleanPhone(value ?? '').isEmpty ? null : phone(value);
+
   static String? phone(String? value) {
-    final text = (value ?? '').replaceAll(RegExp(r'[\s\-().]'), '');
+    final text = cleanPhone(value ?? '');
     if (text.isEmpty) return 'Phone is required';
     return RegExp(r'^\+?\d{7,15}$').hasMatch(text)
         ? null

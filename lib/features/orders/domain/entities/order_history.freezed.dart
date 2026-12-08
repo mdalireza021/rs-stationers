@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'order_history.dart';
@@ -9,6 +9,7 @@ part of 'order_history.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $OrderHistoryCopyWith<OrderHistory> get copyWith => _$OrderHistoryCopyWithImpl<O
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderHistory&&const DeepCollectionEquality().equals(other.orders, orders)&&(identical(other.pageNumber, pageNumber) || other.pageNumber == pageNumber)&&(identical(other.totalPages, totalPages) || other.totalPages == totalPages));
+  final _this = this as OrderHistory;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderHistory&&const DeepCollectionEquality().equals(other.orders, _this.orders)&&(identical(other.pageNumber, _this.pageNumber) || other.pageNumber == _this.pageNumber)&&(identical(other.totalPages, _this.totalPages) || other.totalPages == _this.totalPages));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(orders),pageNumber,totalPages);
+int get hashCode {
+  final _this = this as OrderHistory;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.orders),_this.pageNumber,_this.totalPages);
+}
 
 @override
 String toString() {
-  return 'OrderHistory(orders: $orders, pageNumber: $pageNumber, totalPages: $totalPages)';
+  final _this = this as OrderHistory;
+  return 'OrderHistory(orders: ${_this.orders}, pageNumber: ${_this.pageNumber}, totalPages: ${_this.totalPages})';
 }
 
 
@@ -66,7 +72,7 @@ class _$OrderHistoryCopyWithImpl<$Res>
 /// Create a copy of OrderHistory
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? orders = null,Object? pageNumber = null,Object? totalPages = null,}) {
-  return _then(_self.copyWith(
+  return _then(OrderHistory(
 orders: null == orders ? _self.orders : orders // ignore: cast_nullable_to_non_nullable
 as List<OrderEntry>,pageNumber: null == pageNumber ? _self.pageNumber : pageNumber // ignore: cast_nullable_to_non_nullable
 as int,totalPages: null == totalPages ? _self.totalPages : totalPages // ignore: cast_nullable_to_non_nullable
@@ -211,7 +217,7 @@ return $default(_that.orders,_that.pageNumber,_that.totalPages);case _:
 @JsonSerializable()
 
 class _OrderHistory extends OrderHistory {
-  const _OrderHistory({final  List<OrderEntry> orders = const <OrderEntry>[], this.pageNumber = 1, this.totalPages = 0}): _orders = orders,super._();
+  const _OrderHistory({ List<OrderEntry> orders = const <OrderEntry>[], this.pageNumber = 1, this.totalPages = 0}): _orders = orders,super._();
   factory _OrderHistory.fromJson(Map<String, dynamic> json) => _$OrderHistoryFromJson(json);
 
  final  List<OrderEntry> _orders;
@@ -237,16 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderHistory&&const DeepCollectionEquality().equals(other._orders, _orders)&&(identical(other.pageNumber, pageNumber) || other.pageNumber == pageNumber)&&(identical(other.totalPages, totalPages) || other.totalPages == totalPages));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderHistory&&const DeepCollectionEquality().equals(other.orders, _orders)&&(identical(other.pageNumber, pageNumber) || other.pageNumber == pageNumber)&&(identical(other.totalPages, totalPages) || other.totalPages == totalPages));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_orders),pageNumber,totalPages);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_orders),pageNumber,totalPages);
+}
 
 @override
 String toString() {
-  return 'OrderHistory(orders: $orders, pageNumber: $pageNumber, totalPages: $totalPages)';
+    return 'OrderHistory(orders: $orders, pageNumber: $pageNumber, totalPages: $totalPages)';
 }
 
 
@@ -303,16 +311,21 @@ $OrderEntryCopyWith<OrderEntry> get copyWith => _$OrderEntryCopyWithImpl<OrderEn
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderEntry&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.customOrderNumber, customOrderNumber) || other.customOrderNumber == customOrderNumber)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn)&&(identical(other.orderStatus, orderStatus) || other.orderStatus == orderStatus)&&(identical(other.shippingStatus, shippingStatus) || other.shippingStatus == shippingStatus)&&(identical(other.itemCount, itemCount) || other.itemCount == itemCount)&&(identical(other.formattedOrderTotal, formattedOrderTotal) || other.formattedOrderTotal == formattedOrderTotal));
+  final _this = this as OrderEntry;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderEntry&&(identical(other.orderId, _this.orderId) || other.orderId == _this.orderId)&&(identical(other.customOrderNumber, _this.customOrderNumber) || other.customOrderNumber == _this.customOrderNumber)&&(identical(other.createdOn, _this.createdOn) || other.createdOn == _this.createdOn)&&(identical(other.orderStatus, _this.orderStatus) || other.orderStatus == _this.orderStatus)&&(identical(other.shippingStatus, _this.shippingStatus) || other.shippingStatus == _this.shippingStatus)&&(identical(other.itemCount, _this.itemCount) || other.itemCount == _this.itemCount)&&(identical(other.formattedOrderTotal, _this.formattedOrderTotal) || other.formattedOrderTotal == _this.formattedOrderTotal));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,orderId,customOrderNumber,createdOn,orderStatus,shippingStatus,itemCount,formattedOrderTotal);
+int get hashCode {
+  final _this = this as OrderEntry;
+  return Object.hash(runtimeType,_this.orderId,_this.customOrderNumber,_this.createdOn,_this.orderStatus,_this.shippingStatus,_this.itemCount,_this.formattedOrderTotal);
+}
 
 @override
 String toString() {
-  return 'OrderEntry(orderId: $orderId, customOrderNumber: $customOrderNumber, createdOn: $createdOn, orderStatus: $orderStatus, shippingStatus: $shippingStatus, itemCount: $itemCount, formattedOrderTotal: $formattedOrderTotal)';
+  final _this = this as OrderEntry;
+  return 'OrderEntry(orderId: ${_this.orderId}, customOrderNumber: ${_this.customOrderNumber}, createdOn: ${_this.createdOn}, orderStatus: ${_this.orderStatus}, shippingStatus: ${_this.shippingStatus}, itemCount: ${_this.itemCount}, formattedOrderTotal: ${_this.formattedOrderTotal})';
 }
 
 
@@ -341,7 +354,7 @@ class _$OrderEntryCopyWithImpl<$Res>
 /// Create a copy of OrderEntry
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? orderId = null,Object? customOrderNumber = freezed,Object? createdOn = freezed,Object? orderStatus = freezed,Object? shippingStatus = freezed,Object? itemCount = null,Object? formattedOrderTotal = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(OrderEntry(
 orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
 as int,customOrderNumber: freezed == customOrderNumber ? _self.customOrderNumber : customOrderNumber // ignore: cast_nullable_to_non_nullable
 as String?,createdOn: freezed == createdOn ? _self.createdOn : createdOn // ignore: cast_nullable_to_non_nullable
@@ -514,16 +527,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderEntry&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.customOrderNumber, customOrderNumber) || other.customOrderNumber == customOrderNumber)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn)&&(identical(other.orderStatus, orderStatus) || other.orderStatus == orderStatus)&&(identical(other.shippingStatus, shippingStatus) || other.shippingStatus == shippingStatus)&&(identical(other.itemCount, itemCount) || other.itemCount == itemCount)&&(identical(other.formattedOrderTotal, formattedOrderTotal) || other.formattedOrderTotal == formattedOrderTotal));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderEntry&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.customOrderNumber, customOrderNumber) || other.customOrderNumber == customOrderNumber)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn)&&(identical(other.orderStatus, orderStatus) || other.orderStatus == orderStatus)&&(identical(other.shippingStatus, shippingStatus) || other.shippingStatus == shippingStatus)&&(identical(other.itemCount, itemCount) || other.itemCount == itemCount)&&(identical(other.formattedOrderTotal, formattedOrderTotal) || other.formattedOrderTotal == formattedOrderTotal));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,orderId,customOrderNumber,createdOn,orderStatus,shippingStatus,itemCount,formattedOrderTotal);
+int get hashCode {
+    return Object.hash(runtimeType,orderId,customOrderNumber,createdOn,orderStatus,shippingStatus,itemCount,formattedOrderTotal);
+}
 
 @override
 String toString() {
-  return 'OrderEntry(orderId: $orderId, customOrderNumber: $customOrderNumber, createdOn: $createdOn, orderStatus: $orderStatus, shippingStatus: $shippingStatus, itemCount: $itemCount, formattedOrderTotal: $formattedOrderTotal)';
+    return 'OrderEntry(orderId: $orderId, customOrderNumber: $customOrderNumber, createdOn: $createdOn, orderStatus: $orderStatus, shippingStatus: $shippingStatus, itemCount: $itemCount, formattedOrderTotal: $formattedOrderTotal)';
 }
 
 
@@ -584,16 +599,21 @@ $ReorderResultCopyWith<ReorderResult> get copyWith => _$ReorderResultCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReorderResult&&(identical(other.addedProducts, addedProducts) || other.addedProducts == addedProducts)&&const DeepCollectionEquality().equals(other.warnings, warnings));
+  final _this = this as ReorderResult;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReorderResult&&(identical(other.addedProducts, _this.addedProducts) || other.addedProducts == _this.addedProducts)&&const DeepCollectionEquality().equals(other.warnings, _this.warnings));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,addedProducts,const DeepCollectionEquality().hash(warnings));
+int get hashCode {
+  final _this = this as ReorderResult;
+  return Object.hash(runtimeType,_this.addedProducts,const DeepCollectionEquality().hash(_this.warnings));
+}
 
 @override
 String toString() {
-  return 'ReorderResult(addedProducts: $addedProducts, warnings: $warnings)';
+  final _this = this as ReorderResult;
+  return 'ReorderResult(addedProducts: ${_this.addedProducts}, warnings: ${_this.warnings})';
 }
 
 
@@ -622,7 +642,7 @@ class _$ReorderResultCopyWithImpl<$Res>
 /// Create a copy of ReorderResult
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? addedProducts = null,Object? warnings = null,}) {
-  return _then(_self.copyWith(
+  return _then(ReorderResult(
 addedProducts: null == addedProducts ? _self.addedProducts : addedProducts // ignore: cast_nullable_to_non_nullable
 as int,warnings: null == warnings ? _self.warnings : warnings // ignore: cast_nullable_to_non_nullable
 as List<String>,
@@ -766,7 +786,7 @@ return $default(_that.addedProducts,_that.warnings);case _:
 @JsonSerializable()
 
 class _ReorderResult implements ReorderResult {
-  const _ReorderResult({this.addedProducts = 0, final  List<String> warnings = const <String>[]}): _warnings = warnings;
+  const _ReorderResult({this.addedProducts = 0,  List<String> warnings = const <String>[]}): _warnings = warnings;
   factory _ReorderResult.fromJson(Map<String, dynamic> json) => _$ReorderResultFromJson(json);
 
 @override@JsonKey() final  int addedProducts;
@@ -791,16 +811,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReorderResult&&(identical(other.addedProducts, addedProducts) || other.addedProducts == addedProducts)&&const DeepCollectionEquality().equals(other._warnings, _warnings));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReorderResult&&(identical(other.addedProducts, addedProducts) || other.addedProducts == addedProducts)&&const DeepCollectionEquality().equals(other.warnings, _warnings));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,addedProducts,const DeepCollectionEquality().hash(_warnings));
+int get hashCode {
+    return Object.hash(runtimeType,addedProducts,const DeepCollectionEquality().hash(_warnings));
+}
 
 @override
 String toString() {
-  return 'ReorderResult(addedProducts: $addedProducts, warnings: $warnings)';
+    return 'ReorderResult(addedProducts: $addedProducts, warnings: $warnings)';
 }
 
 

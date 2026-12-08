@@ -10,10 +10,10 @@ class CheckoutRepositoryImpl implements CheckoutRepository {
   final ApiClient _api;
 
   @override
-  Future<ShippingEstimate> estimateShipping(int districtId, int? cityId) async {
+  Future<ShippingEstimate> estimateShipping(int districtId, int? areaId) async {
     final response = await _api.get(
       Endpoints.estimateShipping,
-      query: {'DistrictId': districtId, 'CityId': cityId},
+      query: {'DistrictId': districtId, 'AreaId': areaId},
     );
     return ShippingEstimate.fromJson(response.object);
   }

@@ -3,6 +3,8 @@
 Shopper app (Android and iOS) for the Rs Stationers store, built with Flutter,
 Riverpod, go_router and Dio. The API is described in
 [docs/storefront-api](docs/storefront-api/developer-guide.md).
+Addresses follow the newer [address API](docs/mobile-address-api.md), which
+needs the backend release it describes.
 
 ## Run
 

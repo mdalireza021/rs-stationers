@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'product_summary.dart';
@@ -9,6 +9,7 @@ part of 'product_summary.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ProductSummaryCopyWith<ProductSummary> get copyWith => _$ProductSummaryCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.shortDescription, shortDescription) || other.shortDescription == shortDescription)&&(identical(other.defaultPictureModel, defaultPictureModel) || other.defaultPictureModel == defaultPictureModel)&&(identical(other.price, price) || other.price == price)&&(identical(other.formattedPrice, formattedPrice) || other.formattedPrice == formattedPrice)&&(identical(other.oldPrice, oldPrice) || other.oldPrice == oldPrice)&&(identical(other.formattedOldPrice, formattedOldPrice) || other.formattedOldPrice == formattedOldPrice)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.inStock, inStock) || other.inStock == inStock)&&(identical(other.markAsNew, markAsNew) || other.markAsNew == markAsNew)&&(identical(other.isFreeShipping, isFreeShipping) || other.isFreeShipping == isFreeShipping)&&(identical(other.disableBuyButton, disableBuyButton) || other.disableBuyButton == disableBuyButton)&&(identical(other.requiresAttributes, requiresAttributes) || other.requiresAttributes == requiresAttributes));
+  final _this = this as ProductSummary;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductSummary&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.shortDescription, _this.shortDescription) || other.shortDescription == _this.shortDescription)&&(identical(other.defaultPictureModel, _this.defaultPictureModel) || other.defaultPictureModel == _this.defaultPictureModel)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.formattedPrice, _this.formattedPrice) || other.formattedPrice == _this.formattedPrice)&&(identical(other.oldPrice, _this.oldPrice) || other.oldPrice == _this.oldPrice)&&(identical(other.formattedOldPrice, _this.formattedOldPrice) || other.formattedOldPrice == _this.formattedOldPrice)&&(identical(other.discount, _this.discount) || other.discount == _this.discount)&&(identical(other.inStock, _this.inStock) || other.inStock == _this.inStock)&&(identical(other.markAsNew, _this.markAsNew) || other.markAsNew == _this.markAsNew)&&(identical(other.isFreeShipping, _this.isFreeShipping) || other.isFreeShipping == _this.isFreeShipping)&&(identical(other.disableBuyButton, _this.disableBuyButton) || other.disableBuyButton == _this.disableBuyButton)&&(identical(other.requiresAttributes, _this.requiresAttributes) || other.requiresAttributes == _this.requiresAttributes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,shortDescription,defaultPictureModel,price,formattedPrice,oldPrice,formattedOldPrice,discount,inStock,markAsNew,isFreeShipping,disableBuyButton,requiresAttributes);
+int get hashCode {
+  final _this = this as ProductSummary;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.shortDescription,_this.defaultPictureModel,_this.price,_this.formattedPrice,_this.oldPrice,_this.formattedOldPrice,_this.discount,_this.inStock,_this.markAsNew,_this.isFreeShipping,_this.disableBuyButton,_this.requiresAttributes);
+}
 
 @override
 String toString() {
-  return 'ProductSummary(id: $id, name: $name, shortDescription: $shortDescription, defaultPictureModel: $defaultPictureModel, price: $price, formattedPrice: $formattedPrice, oldPrice: $oldPrice, formattedOldPrice: $formattedOldPrice, discount: $discount, inStock: $inStock, markAsNew: $markAsNew, isFreeShipping: $isFreeShipping, disableBuyButton: $disableBuyButton, requiresAttributes: $requiresAttributes)';
+  final _this = this as ProductSummary;
+  return 'ProductSummary(id: ${_this.id}, name: ${_this.name}, shortDescription: ${_this.shortDescription}, defaultPictureModel: ${_this.defaultPictureModel}, price: ${_this.price}, formattedPrice: ${_this.formattedPrice}, oldPrice: ${_this.oldPrice}, formattedOldPrice: ${_this.formattedOldPrice}, discount: ${_this.discount}, inStock: ${_this.inStock}, markAsNew: ${_this.markAsNew}, isFreeShipping: ${_this.isFreeShipping}, disableBuyButton: ${_this.disableBuyButton}, requiresAttributes: ${_this.requiresAttributes})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ProductSummaryCopyWithImpl<$Res>
 /// Create a copy of ProductSummary
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? shortDescription = freezed,Object? defaultPictureModel = freezed,Object? price = freezed,Object? formattedPrice = freezed,Object? oldPrice = freezed,Object? formattedOldPrice = freezed,Object? discount = freezed,Object? inStock = null,Object? markAsNew = null,Object? isFreeShipping = null,Object? disableBuyButton = null,Object? requiresAttributes = null,}) {
-  return _then(_self.copyWith(
+  return _then(ProductSummary(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,shortDescription: freezed == shortDescription ? _self.shortDescription : shortDescription // ignore: cast_nullable_to_non_nullable
@@ -265,16 +271,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.shortDescription, shortDescription) || other.shortDescription == shortDescription)&&(identical(other.defaultPictureModel, defaultPictureModel) || other.defaultPictureModel == defaultPictureModel)&&(identical(other.price, price) || other.price == price)&&(identical(other.formattedPrice, formattedPrice) || other.formattedPrice == formattedPrice)&&(identical(other.oldPrice, oldPrice) || other.oldPrice == oldPrice)&&(identical(other.formattedOldPrice, formattedOldPrice) || other.formattedOldPrice == formattedOldPrice)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.inStock, inStock) || other.inStock == inStock)&&(identical(other.markAsNew, markAsNew) || other.markAsNew == markAsNew)&&(identical(other.isFreeShipping, isFreeShipping) || other.isFreeShipping == isFreeShipping)&&(identical(other.disableBuyButton, disableBuyButton) || other.disableBuyButton == disableBuyButton)&&(identical(other.requiresAttributes, requiresAttributes) || other.requiresAttributes == requiresAttributes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.shortDescription, shortDescription) || other.shortDescription == shortDescription)&&(identical(other.defaultPictureModel, defaultPictureModel) || other.defaultPictureModel == defaultPictureModel)&&(identical(other.price, price) || other.price == price)&&(identical(other.formattedPrice, formattedPrice) || other.formattedPrice == formattedPrice)&&(identical(other.oldPrice, oldPrice) || other.oldPrice == oldPrice)&&(identical(other.formattedOldPrice, formattedOldPrice) || other.formattedOldPrice == formattedOldPrice)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.inStock, inStock) || other.inStock == inStock)&&(identical(other.markAsNew, markAsNew) || other.markAsNew == markAsNew)&&(identical(other.isFreeShipping, isFreeShipping) || other.isFreeShipping == isFreeShipping)&&(identical(other.disableBuyButton, disableBuyButton) || other.disableBuyButton == disableBuyButton)&&(identical(other.requiresAttributes, requiresAttributes) || other.requiresAttributes == requiresAttributes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,shortDescription,defaultPictureModel,price,formattedPrice,oldPrice,formattedOldPrice,discount,inStock,markAsNew,isFreeShipping,disableBuyButton,requiresAttributes);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,shortDescription,defaultPictureModel,price,formattedPrice,oldPrice,formattedOldPrice,discount,inStock,markAsNew,isFreeShipping,disableBuyButton,requiresAttributes);
+}
 
 @override
 String toString() {
-  return 'ProductSummary(id: $id, name: $name, shortDescription: $shortDescription, defaultPictureModel: $defaultPictureModel, price: $price, formattedPrice: $formattedPrice, oldPrice: $oldPrice, formattedOldPrice: $formattedOldPrice, discount: $discount, inStock: $inStock, markAsNew: $markAsNew, isFreeShipping: $isFreeShipping, disableBuyButton: $disableBuyButton, requiresAttributes: $requiresAttributes)';
+    return 'ProductSummary(id: $id, name: $name, shortDescription: $shortDescription, defaultPictureModel: $defaultPictureModel, price: $price, formattedPrice: $formattedPrice, oldPrice: $oldPrice, formattedOldPrice: $formattedOldPrice, discount: $discount, inStock: $inStock, markAsNew: $markAsNew, isFreeShipping: $isFreeShipping, disableBuyButton: $disableBuyButton, requiresAttributes: $requiresAttributes)';
 }
 
 

@@ -40,7 +40,7 @@ abstract class _$WishlistController extends $AsyncNotifier<Wishlist> {
   FutureOr<Wishlist> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<Wishlist>, Wishlist>;
     final element =
         ref.element
@@ -50,6 +50,6 @@ abstract class _$WishlistController extends $AsyncNotifier<Wishlist> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

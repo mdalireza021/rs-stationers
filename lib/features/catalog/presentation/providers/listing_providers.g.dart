@@ -135,7 +135,7 @@ abstract class _$ListingQueryController extends $Notifier<ListingQuery> {
   ListingQuery build(ListingSource source);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<ListingQuery, ListingQuery>;
     final element =
         ref.element
@@ -145,7 +145,7 @@ abstract class _$ListingQueryController extends $Notifier<ListingQuery> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }
 
@@ -224,7 +224,7 @@ abstract class _$ListingController extends $AsyncNotifier<ListingState> {
   FutureOr<ListingState> build(ListingSource source);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<ListingState>, ListingState>;
     final element =
         ref.element
@@ -234,6 +234,6 @@ abstract class _$ListingController extends $AsyncNotifier<ListingState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -19,13 +19,14 @@ void main() {
     final body = Address.fromJson(addressJson()).toBody();
 
     expect(body.keys, [
-      'FirstName',
-      'LastName',
+      'IsDefaultAddress',
+      'AddressType',
+      'FullName',
       'Email',
       'Phone',
+      'CountryId',
       'DistrictId',
-      'CityId',
-      'Area',
+      'AreaId',
       'StreetAddress',
       'ZipPostalCode',
     ]);
@@ -71,7 +72,7 @@ void main() {
               onPressed: () async {
                 final saved = await ref
                     .read(addressBookControllerProvider.notifier)
-                    .save(const Address(firstName: 'New'));
+                    .save(const Address(fullName: 'New'));
                 if (context.mounted) context.pop(saved);
               },
               child: const Text('Save'),
@@ -100,6 +101,34 @@ void main() {
     expect(choice?.$2.id, 2);
   });
 
+  testWidgets('starts checkout with the default address', (tester) async {
+    final api = FakeApi(
+      (_, _) => FakeReply.ok({
+        'Addresses': [addressJson(), addressJson(id: 2, isDefault: true)],
+      }),
+    );
+    (CheckoutAddress, Address)? choice;
+    await tester.pumpWidget(
+      ProviderScope(
+        retry: (_, _) => null,
+        overrides: fakeOverrides(api, store: MemoryTokenStore('jwt')),
+        child: MaterialApp(
+          home: Scaffold(
+            body: StatefulBuilder(
+              builder: (_, setState) => AddressSection(
+                value: choice,
+                onChanged: (value) => setState(() => choice = value),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(choice?.$2.id, 2);
+  });
+
   testWidgets('lists addresses and requires fields on a new one', (
     tester,
   ) async {
@@ -109,9 +138,9 @@ void main() {
           'Addresses': [addressJson()],
           'MaxAddresses': 10,
         }),
-        'GET /directory/districts' => FakeReply.ok([
-          {'Id': 14, 'Name': 'Dhaka'},
-        ]),
+        'GET /directory/addressform' => FakeReply.ok(
+          addressFormJson(emailEnabled: false),
+        ),
         _ => null,
       },
     );
@@ -125,6 +154,9 @@ void main() {
 
     await tester.tap(find.text('Add address'));
     await tester.pumpAndSettle();
+    // The form follows the store's rules.
+    expect(find.text('Email (optional)'), findsNothing);
+    expect(find.text('Postal code (optional)'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('Save address'),
       200,

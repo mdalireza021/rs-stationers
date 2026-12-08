@@ -40,7 +40,7 @@ abstract class _$OrderHistoryController extends $AsyncNotifier<OrderHistory> {
   FutureOr<OrderHistory> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<OrderHistory>, OrderHistory>;
     final element =
         ref.element
@@ -50,7 +50,7 @@ abstract class _$OrderHistoryController extends $AsyncNotifier<OrderHistory> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -129,7 +129,7 @@ abstract class _$OrderDetails extends $AsyncNotifier<Order> {
   FutureOr<Order> build(int orderId);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<Order>, Order>;
     final element =
         ref.element
@@ -139,6 +139,6 @@ abstract class _$OrderDetails extends $AsyncNotifier<Order> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

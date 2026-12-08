@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'address.dart';
@@ -9,13 +9,14 @@ part of 'address.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$Address {
 
- int? get id; String? get firstName; String? get lastName; String? get email; String? get phone; int? get districtId; String? get districtName; int? get cityId; String? get cityName; String? get area; String? get streetAddress; String? get zipPostalCode;
+ int? get id; bool get isDefaultAddress; int get addressType; String? get fullName; String? get email; String? get phone; int? get countryId; String? get countryName; int? get districtId; String? get districtName; int? get areaId; String? get areaName; String? get streetAddress; String? get zipPostalCode;
 /// Create a copy of Address
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +29,21 @@ $AddressCopyWith<Address> get copyWith => _$AddressCopyWithImpl<Address>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Address&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.email, email) || other.email == email)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.districtId, districtId) || other.districtId == districtId)&&(identical(other.districtName, districtName) || other.districtName == districtName)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.cityName, cityName) || other.cityName == cityName)&&(identical(other.area, area) || other.area == area)&&(identical(other.streetAddress, streetAddress) || other.streetAddress == streetAddress)&&(identical(other.zipPostalCode, zipPostalCode) || other.zipPostalCode == zipPostalCode));
+  final _this = this as Address;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Address&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.isDefaultAddress, _this.isDefaultAddress) || other.isDefaultAddress == _this.isDefaultAddress)&&(identical(other.addressType, _this.addressType) || other.addressType == _this.addressType)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.countryId, _this.countryId) || other.countryId == _this.countryId)&&(identical(other.countryName, _this.countryName) || other.countryName == _this.countryName)&&(identical(other.districtId, _this.districtId) || other.districtId == _this.districtId)&&(identical(other.districtName, _this.districtName) || other.districtName == _this.districtName)&&(identical(other.areaId, _this.areaId) || other.areaId == _this.areaId)&&(identical(other.areaName, _this.areaName) || other.areaName == _this.areaName)&&(identical(other.streetAddress, _this.streetAddress) || other.streetAddress == _this.streetAddress)&&(identical(other.zipPostalCode, _this.zipPostalCode) || other.zipPostalCode == _this.zipPostalCode));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName,email,phone,districtId,districtName,cityId,cityName,area,streetAddress,zipPostalCode);
+int get hashCode {
+  final _this = this as Address;
+  return Object.hash(runtimeType,_this.id,_this.isDefaultAddress,_this.addressType,_this.fullName,_this.email,_this.phone,_this.countryId,_this.countryName,_this.districtId,_this.districtName,_this.areaId,_this.areaName,_this.streetAddress,_this.zipPostalCode);
+}
 
 @override
 String toString() {
-  return 'Address(id: $id, firstName: $firstName, lastName: $lastName, email: $email, phone: $phone, districtId: $districtId, districtName: $districtName, cityId: $cityId, cityName: $cityName, area: $area, streetAddress: $streetAddress, zipPostalCode: $zipPostalCode)';
+  final _this = this as Address;
+  return 'Address(id: ${_this.id}, isDefaultAddress: ${_this.isDefaultAddress}, addressType: ${_this.addressType}, fullName: ${_this.fullName}, email: ${_this.email}, phone: ${_this.phone}, countryId: ${_this.countryId}, countryName: ${_this.countryName}, districtId: ${_this.districtId}, districtName: ${_this.districtName}, areaId: ${_this.areaId}, areaName: ${_this.areaName}, streetAddress: ${_this.streetAddress}, zipPostalCode: ${_this.zipPostalCode})';
 }
 
 
@@ -48,7 +54,7 @@ abstract mixin class $AddressCopyWith<$Res>  {
   factory $AddressCopyWith(Address value, $Res Function(Address) _then) = _$AddressCopyWithImpl;
 @useResult
 $Res call({
- int? id, String? firstName, String? lastName, String? email, String? phone, int? districtId, String? districtName, int? cityId, String? cityName, String? area, String? streetAddress, String? zipPostalCode
+ int? id, bool isDefaultAddress, int addressType, String? fullName, String? email, String? phone, int? countryId, String? countryName, int? districtId, String? districtName, int? areaId, String? areaName, String? streetAddress, String? zipPostalCode
 });
 
 
@@ -65,18 +71,20 @@ class _$AddressCopyWithImpl<$Res>
 
 /// Create a copy of Address
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? firstName = freezed,Object? lastName = freezed,Object? email = freezed,Object? phone = freezed,Object? districtId = freezed,Object? districtName = freezed,Object? cityId = freezed,Object? cityName = freezed,Object? area = freezed,Object? streetAddress = freezed,Object? zipPostalCode = freezed,}) {
-  return _then(_self.copyWith(
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? isDefaultAddress = null,Object? addressType = null,Object? fullName = freezed,Object? email = freezed,Object? phone = freezed,Object? countryId = freezed,Object? countryName = freezed,Object? districtId = freezed,Object? districtName = freezed,Object? areaId = freezed,Object? areaName = freezed,Object? streetAddress = freezed,Object? zipPostalCode = freezed,}) {
+  return _then(Address(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int?,firstName: freezed == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
-as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as int?,isDefaultAddress: null == isDefaultAddress ? _self.isDefaultAddress : isDefaultAddress // ignore: cast_nullable_to_non_nullable
+as bool,addressType: null == addressType ? _self.addressType : addressType // ignore: cast_nullable_to_non_nullable
+as int,fullName: freezed == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
 as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String?,countryId: freezed == countryId ? _self.countryId : countryId // ignore: cast_nullable_to_non_nullable
+as int?,countryName: freezed == countryName ? _self.countryName : countryName // ignore: cast_nullable_to_non_nullable
 as String?,districtId: freezed == districtId ? _self.districtId : districtId // ignore: cast_nullable_to_non_nullable
 as int?,districtName: freezed == districtName ? _self.districtName : districtName // ignore: cast_nullable_to_non_nullable
-as String?,cityId: freezed == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
-as int?,cityName: freezed == cityName ? _self.cityName : cityName // ignore: cast_nullable_to_non_nullable
-as String?,area: freezed == area ? _self.area : area // ignore: cast_nullable_to_non_nullable
+as String?,areaId: freezed == areaId ? _self.areaId : areaId // ignore: cast_nullable_to_non_nullable
+as int?,areaName: freezed == areaName ? _self.areaName : areaName // ignore: cast_nullable_to_non_nullable
 as String?,streetAddress: freezed == streetAddress ? _self.streetAddress : streetAddress // ignore: cast_nullable_to_non_nullable
 as String?,zipPostalCode: freezed == zipPostalCode ? _self.zipPostalCode : zipPostalCode // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -164,10 +172,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String? firstName,  String? lastName,  String? email,  String? phone,  int? districtId,  String? districtName,  int? cityId,  String? cityName,  String? area,  String? streetAddress,  String? zipPostalCode)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  bool isDefaultAddress,  int addressType,  String? fullName,  String? email,  String? phone,  int? countryId,  String? countryName,  int? districtId,  String? districtName,  int? areaId,  String? areaName,  String? streetAddress,  String? zipPostalCode)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Address() when $default != null:
-return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phone,_that.districtId,_that.districtName,_that.cityId,_that.cityName,_that.area,_that.streetAddress,_that.zipPostalCode);case _:
+return $default(_that.id,_that.isDefaultAddress,_that.addressType,_that.fullName,_that.email,_that.phone,_that.countryId,_that.countryName,_that.districtId,_that.districtName,_that.areaId,_that.areaName,_that.streetAddress,_that.zipPostalCode);case _:
   return orElse();
 
 }
@@ -185,10 +193,10 @@ return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phone,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String? firstName,  String? lastName,  String? email,  String? phone,  int? districtId,  String? districtName,  int? cityId,  String? cityName,  String? area,  String? streetAddress,  String? zipPostalCode)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  bool isDefaultAddress,  int addressType,  String? fullName,  String? email,  String? phone,  int? countryId,  String? countryName,  int? districtId,  String? districtName,  int? areaId,  String? areaName,  String? streetAddress,  String? zipPostalCode)  $default,) {final _that = this;
 switch (_that) {
 case _Address():
-return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phone,_that.districtId,_that.districtName,_that.cityId,_that.cityName,_that.area,_that.streetAddress,_that.zipPostalCode);case _:
+return $default(_that.id,_that.isDefaultAddress,_that.addressType,_that.fullName,_that.email,_that.phone,_that.countryId,_that.countryName,_that.districtId,_that.districtName,_that.areaId,_that.areaName,_that.streetAddress,_that.zipPostalCode);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -205,10 +213,10 @@ return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phone,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String? firstName,  String? lastName,  String? email,  String? phone,  int? districtId,  String? districtName,  int? cityId,  String? cityName,  String? area,  String? streetAddress,  String? zipPostalCode)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  bool isDefaultAddress,  int addressType,  String? fullName,  String? email,  String? phone,  int? countryId,  String? countryName,  int? districtId,  String? districtName,  int? areaId,  String? areaName,  String? streetAddress,  String? zipPostalCode)?  $default,) {final _that = this;
 switch (_that) {
 case _Address() when $default != null:
-return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phone,_that.districtId,_that.districtName,_that.cityId,_that.cityName,_that.area,_that.streetAddress,_that.zipPostalCode);case _:
+return $default(_that.id,_that.isDefaultAddress,_that.addressType,_that.fullName,_that.email,_that.phone,_that.countryId,_that.countryName,_that.districtId,_that.districtName,_that.areaId,_that.areaName,_that.streetAddress,_that.zipPostalCode);case _:
   return null;
 
 }
@@ -220,19 +228,21 @@ return $default(_that.id,_that.firstName,_that.lastName,_that.email,_that.phone,
 @JsonSerializable()
 
 class _Address extends Address {
-  const _Address({this.id, this.firstName, this.lastName, this.email, this.phone, this.districtId, this.districtName, this.cityId, this.cityName, this.area, this.streetAddress, this.zipPostalCode}): super._();
+  const _Address({this.id, this.isDefaultAddress = false, this.addressType = 1, this.fullName, this.email, this.phone, this.countryId, this.countryName, this.districtId, this.districtName, this.areaId, this.areaName, this.streetAddress, this.zipPostalCode}): super._();
   factory _Address.fromJson(Map<String, dynamic> json) => _$AddressFromJson(json);
 
 @override final  int? id;
-@override final  String? firstName;
-@override final  String? lastName;
+@override@JsonKey() final  bool isDefaultAddress;
+@override@JsonKey() final  int addressType;
+@override final  String? fullName;
 @override final  String? email;
 @override final  String? phone;
+@override final  int? countryId;
+@override final  String? countryName;
 @override final  int? districtId;
 @override final  String? districtName;
-@override final  int? cityId;
-@override final  String? cityName;
-@override final  String? area;
+@override final  int? areaId;
+@override final  String? areaName;
 @override final  String? streetAddress;
 @override final  String? zipPostalCode;
 
@@ -249,16 +259,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Address&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.email, email) || other.email == email)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.districtId, districtId) || other.districtId == districtId)&&(identical(other.districtName, districtName) || other.districtName == districtName)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.cityName, cityName) || other.cityName == cityName)&&(identical(other.area, area) || other.area == area)&&(identical(other.streetAddress, streetAddress) || other.streetAddress == streetAddress)&&(identical(other.zipPostalCode, zipPostalCode) || other.zipPostalCode == zipPostalCode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Address&&(identical(other.id, id) || other.id == id)&&(identical(other.isDefaultAddress, isDefaultAddress) || other.isDefaultAddress == isDefaultAddress)&&(identical(other.addressType, addressType) || other.addressType == addressType)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.email, email) || other.email == email)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.countryId, countryId) || other.countryId == countryId)&&(identical(other.countryName, countryName) || other.countryName == countryName)&&(identical(other.districtId, districtId) || other.districtId == districtId)&&(identical(other.districtName, districtName) || other.districtName == districtName)&&(identical(other.areaId, areaId) || other.areaId == areaId)&&(identical(other.areaName, areaName) || other.areaName == areaName)&&(identical(other.streetAddress, streetAddress) || other.streetAddress == streetAddress)&&(identical(other.zipPostalCode, zipPostalCode) || other.zipPostalCode == zipPostalCode));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName,email,phone,districtId,districtName,cityId,cityName,area,streetAddress,zipPostalCode);
+int get hashCode {
+    return Object.hash(runtimeType,id,isDefaultAddress,addressType,fullName,email,phone,countryId,countryName,districtId,districtName,areaId,areaName,streetAddress,zipPostalCode);
+}
 
 @override
 String toString() {
-  return 'Address(id: $id, firstName: $firstName, lastName: $lastName, email: $email, phone: $phone, districtId: $districtId, districtName: $districtName, cityId: $cityId, cityName: $cityName, area: $area, streetAddress: $streetAddress, zipPostalCode: $zipPostalCode)';
+    return 'Address(id: $id, isDefaultAddress: $isDefaultAddress, addressType: $addressType, fullName: $fullName, email: $email, phone: $phone, countryId: $countryId, countryName: $countryName, districtId: $districtId, districtName: $districtName, areaId: $areaId, areaName: $areaName, streetAddress: $streetAddress, zipPostalCode: $zipPostalCode)';
 }
 
 
@@ -269,7 +281,7 @@ abstract mixin class _$AddressCopyWith<$Res> implements $AddressCopyWith<$Res> {
   factory _$AddressCopyWith(_Address value, $Res Function(_Address) _then) = __$AddressCopyWithImpl;
 @override @useResult
 $Res call({
- int? id, String? firstName, String? lastName, String? email, String? phone, int? districtId, String? districtName, int? cityId, String? cityName, String? area, String? streetAddress, String? zipPostalCode
+ int? id, bool isDefaultAddress, int addressType, String? fullName, String? email, String? phone, int? countryId, String? countryName, int? districtId, String? districtName, int? areaId, String? areaName, String? streetAddress, String? zipPostalCode
 });
 
 
@@ -286,18 +298,20 @@ class __$AddressCopyWithImpl<$Res>
 
 /// Create a copy of Address
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? firstName = freezed,Object? lastName = freezed,Object? email = freezed,Object? phone = freezed,Object? districtId = freezed,Object? districtName = freezed,Object? cityId = freezed,Object? cityName = freezed,Object? area = freezed,Object? streetAddress = freezed,Object? zipPostalCode = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? isDefaultAddress = null,Object? addressType = null,Object? fullName = freezed,Object? email = freezed,Object? phone = freezed,Object? countryId = freezed,Object? countryName = freezed,Object? districtId = freezed,Object? districtName = freezed,Object? areaId = freezed,Object? areaName = freezed,Object? streetAddress = freezed,Object? zipPostalCode = freezed,}) {
   return _then(_Address(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int?,firstName: freezed == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
-as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as int?,isDefaultAddress: null == isDefaultAddress ? _self.isDefaultAddress : isDefaultAddress // ignore: cast_nullable_to_non_nullable
+as bool,addressType: null == addressType ? _self.addressType : addressType // ignore: cast_nullable_to_non_nullable
+as int,fullName: freezed == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
 as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String?,countryId: freezed == countryId ? _self.countryId : countryId // ignore: cast_nullable_to_non_nullable
+as int?,countryName: freezed == countryName ? _self.countryName : countryName // ignore: cast_nullable_to_non_nullable
 as String?,districtId: freezed == districtId ? _self.districtId : districtId // ignore: cast_nullable_to_non_nullable
 as int?,districtName: freezed == districtName ? _self.districtName : districtName // ignore: cast_nullable_to_non_nullable
-as String?,cityId: freezed == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
-as int?,cityName: freezed == cityName ? _self.cityName : cityName // ignore: cast_nullable_to_non_nullable
-as String?,area: freezed == area ? _self.area : area // ignore: cast_nullable_to_non_nullable
+as String?,areaId: freezed == areaId ? _self.areaId : areaId // ignore: cast_nullable_to_non_nullable
+as int?,areaName: freezed == areaName ? _self.areaName : areaName // ignore: cast_nullable_to_non_nullable
 as String?,streetAddress: freezed == streetAddress ? _self.streetAddress : streetAddress // ignore: cast_nullable_to_non_nullable
 as String?,zipPostalCode: freezed == zipPostalCode ? _self.zipPostalCode : zipPostalCode // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -324,16 +338,21 @@ $AddressBookCopyWith<AddressBook> get copyWith => _$AddressBookCopyWithImpl<Addr
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddressBook&&const DeepCollectionEquality().equals(other.addresses, addresses)&&(identical(other.maxAddresses, maxAddresses) || other.maxAddresses == maxAddresses));
+  final _this = this as AddressBook;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddressBook&&const DeepCollectionEquality().equals(other.addresses, _this.addresses)&&(identical(other.maxAddresses, _this.maxAddresses) || other.maxAddresses == _this.maxAddresses));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(addresses),maxAddresses);
+int get hashCode {
+  final _this = this as AddressBook;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.addresses),_this.maxAddresses);
+}
 
 @override
 String toString() {
-  return 'AddressBook(addresses: $addresses, maxAddresses: $maxAddresses)';
+  final _this = this as AddressBook;
+  return 'AddressBook(addresses: ${_this.addresses}, maxAddresses: ${_this.maxAddresses})';
 }
 
 
@@ -362,7 +381,7 @@ class _$AddressBookCopyWithImpl<$Res>
 /// Create a copy of AddressBook
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? addresses = null,Object? maxAddresses = null,}) {
-  return _then(_self.copyWith(
+  return _then(AddressBook(
 addresses: null == addresses ? _self.addresses : addresses // ignore: cast_nullable_to_non_nullable
 as List<Address>,maxAddresses: null == maxAddresses ? _self.maxAddresses : maxAddresses // ignore: cast_nullable_to_non_nullable
 as int,
@@ -506,7 +525,7 @@ return $default(_that.addresses,_that.maxAddresses);case _:
 @JsonSerializable()
 
 class _AddressBook extends AddressBook {
-  const _AddressBook({final  List<Address> addresses = const <Address>[], this.maxAddresses = 10}): _addresses = addresses,super._();
+  const _AddressBook({ List<Address> addresses = const <Address>[], this.maxAddresses = 10}): _addresses = addresses,super._();
   factory _AddressBook.fromJson(Map<String, dynamic> json) => _$AddressBookFromJson(json);
 
  final  List<Address> _addresses;
@@ -531,16 +550,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AddressBook&&const DeepCollectionEquality().equals(other._addresses, _addresses)&&(identical(other.maxAddresses, maxAddresses) || other.maxAddresses == maxAddresses));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AddressBook&&const DeepCollectionEquality().equals(other.addresses, _addresses)&&(identical(other.maxAddresses, maxAddresses) || other.maxAddresses == maxAddresses));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_addresses),maxAddresses);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_addresses),maxAddresses);
+}
 
 @override
 String toString() {
-  return 'AddressBook(addresses: $addresses, maxAddresses: $maxAddresses)';
+    return 'AddressBook(addresses: $addresses, maxAddresses: $maxAddresses)';
 }
 
 
@@ -573,272 +594,6 @@ class __$AddressBookCopyWithImpl<$Res>
 addresses: null == addresses ? _self._addresses : addresses // ignore: cast_nullable_to_non_nullable
 as List<Address>,maxAddresses: null == maxAddresses ? _self.maxAddresses : maxAddresses // ignore: cast_nullable_to_non_nullable
 as int,
-  ));
-}
-
-
-}
-
-
-/// @nodoc
-mixin _$Region {
-
- int get id; String get name;
-/// Create a copy of Region
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$RegionCopyWith<Region> get copyWith => _$RegionCopyWithImpl<Region>(this as Region, _$identity);
-
-  /// Serializes this Region to a JSON map.
-  Map<String, dynamic> toJson();
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Region&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name));
-}
-
-@JsonKey(includeFromJson: false, includeToJson: false)
-@override
-int get hashCode => Object.hash(runtimeType,id,name);
-
-@override
-String toString() {
-  return 'Region(id: $id, name: $name)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $RegionCopyWith<$Res>  {
-  factory $RegionCopyWith(Region value, $Res Function(Region) _then) = _$RegionCopyWithImpl;
-@useResult
-$Res call({
- int id, String name
-});
-
-
-
-
-}
-/// @nodoc
-class _$RegionCopyWithImpl<$Res>
-    implements $RegionCopyWith<$Res> {
-  _$RegionCopyWithImpl(this._self, this._then);
-
-  final Region _self;
-  final $Res Function(Region) _then;
-
-/// Create a copy of Region
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,}) {
-  return _then(_self.copyWith(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
-}
-
-
-/// Adds pattern-matching-related methods to [Region].
-extension RegionPatterns on Region {
-/// A variant of `map` that fallback to returning `orElse`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Region value)?  $default,{required TResult orElse(),}){
-final _that = this;
-switch (_that) {
-case _Region() when $default != null:
-return $default(_that);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// Callbacks receives the raw object, upcasted.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case final Subclass2 value:
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Region value)  $default,){
-final _that = this;
-switch (_that) {
-case _Region():
-return $default(_that);case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `map` that fallback to returning `null`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Region value)?  $default,){
-final _that = this;
-switch (_that) {
-case _Region() when $default != null:
-return $default(_that);case _:
-  return null;
-
-}
-}
-/// A variant of `when` that fallback to an `orElse` callback.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name)?  $default,{required TResult orElse(),}) {final _that = this;
-switch (_that) {
-case _Region() when $default != null:
-return $default(_that.id,_that.name);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// As opposed to `map`, this offers destructuring.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case Subclass2(:final field2):
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name)  $default,) {final _that = this;
-switch (_that) {
-case _Region():
-return $default(_that.id,_that.name);case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `when` that fallback to returning `null`
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name)?  $default,) {final _that = this;
-switch (_that) {
-case _Region() when $default != null:
-return $default(_that.id,_that.name);case _:
-  return null;
-
-}
-}
-
-}
-
-/// @nodoc
-@JsonSerializable()
-
-class _Region implements Region {
-  const _Region({required this.id, required this.name});
-  factory _Region.fromJson(Map<String, dynamic> json) => _$RegionFromJson(json);
-
-@override final  int id;
-@override final  String name;
-
-/// Create a copy of Region
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$RegionCopyWith<_Region> get copyWith => __$RegionCopyWithImpl<_Region>(this, _$identity);
-
-@override
-Map<String, dynamic> toJson() {
-  return _$RegionToJson(this, );
-}
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Region&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name));
-}
-
-@JsonKey(includeFromJson: false, includeToJson: false)
-@override
-int get hashCode => Object.hash(runtimeType,id,name);
-
-@override
-String toString() {
-  return 'Region(id: $id, name: $name)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$RegionCopyWith<$Res> implements $RegionCopyWith<$Res> {
-  factory _$RegionCopyWith(_Region value, $Res Function(_Region) _then) = __$RegionCopyWithImpl;
-@override @useResult
-$Res call({
- int id, String name
-});
-
-
-
-
-}
-/// @nodoc
-class __$RegionCopyWithImpl<$Res>
-    implements _$RegionCopyWith<$Res> {
-  __$RegionCopyWithImpl(this._self, this._then);
-
-  final _Region _self;
-  final $Res Function(_Region) _then;
-
-/// Create a copy of Region
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,}) {
-  return _then(_Region(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,
   ));
 }
 

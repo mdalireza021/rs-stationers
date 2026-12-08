@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Brand colours. Change [seed] to restyle the whole app.
 abstract final class AppColors {

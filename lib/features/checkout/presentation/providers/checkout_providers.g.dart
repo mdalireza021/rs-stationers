@@ -64,7 +64,7 @@ final class ShippingEstimateProvider
   }
 }
 
-String _$shippingEstimateHash() => r'16364c8b29fa95494a3c6eb68cc631de410dc33e';
+String _$shippingEstimateHash() => r'86ce82d0a158864256cd6d9eb6e1b8d3b185d4a0';
 
 final class ShippingEstimateFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<ShippingEstimate>, (int, int?)> {
@@ -77,8 +77,8 @@ final class ShippingEstimateFamily extends $Family
         isAutoDispose: true,
       );
 
-  ShippingEstimateProvider call(int districtId, int? cityId) =>
-      ShippingEstimateProvider._(argument: (districtId, cityId), from: this);
+  ShippingEstimateProvider call(int districtId, int? areaId) =>
+      ShippingEstimateProvider._(argument: (districtId, areaId), from: this);
 
   @override
   String toString() => r'shippingEstimateProvider';

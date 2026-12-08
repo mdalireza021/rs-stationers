@@ -12,12 +12,12 @@ part 'checkout_providers.g.dart';
 Future<ShippingEstimate> shippingEstimate(
   Ref ref,
   int districtId,
-  int? cityId,
+  int? areaId,
 ) {
   ref.watch(sessionProvider);
   return ref
       .watch(checkoutRepositoryProvider)
-      .estimateShipping(districtId, cityId);
+      .estimateShipping(districtId, areaId);
 }
 
 @riverpod

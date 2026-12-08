@@ -96,16 +96,40 @@ Map<String, dynamic> cartJson({
   'IsCheckoutAllowed': allowed ?? items.isNotEmpty,
 };
 
-Map<String, dynamic> addressJson({int id = 1}) => {
+Map<String, dynamic> addressJson({int id = 1, bool isDefault = false}) => {
   'Id': id,
-  'FirstName': 'Jane',
-  'LastName': 'Doe',
+  'IsDefaultAddress': isDefault,
+  'AddressType': 1,
+  'FullName': 'Jane Doe',
   'Phone': '+8801700000000',
+  'CountryId': 19,
   'DistrictId': 14,
   'DistrictName': 'Dhaka',
-  'CityId': 6,
-  'CityName': 'Mirpur',
+  'AreaId': 6,
+  'AreaName': 'Mirpur',
   'StreetAddress': 'House 12, Road 5',
+};
+
+/// A dropdown as the server sends it.
+List<Map<String, dynamic>> optionsJson(Map<int, String> entries) => [
+  {'Value': '0', 'Text': 'Select'},
+  for (final entry in entries.entries)
+    {'Value': '${entry.key}', 'Text': entry.value},
+];
+
+/// The blank address form.
+Map<String, dynamic> addressFormJson({bool emailEnabled = true}) => {
+  'Id': 0,
+  'AddressType': 1,
+  'CountryId': 19,
+  'AvailableDistricts': optionsJson({14: 'Dhaka'}),
+  'EmailEnabled': emailEnabled,
+  'EmailRequired': false,
+  'PhoneEnabled': true,
+  'PhoneRequired': true,
+  'StreetAddressRequired': true,
+  'ZipPostalCodeEnabled': true,
+  'ZipPostalCodeRequired': false,
 };
 
 Map<String, dynamic> orderJson({num total = 2960, bool placed = false}) => {

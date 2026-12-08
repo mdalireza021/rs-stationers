@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -11,6 +11,7 @@ import '../../../addresses/domain/entities/address.dart';
 import '../../../addresses/presentation/providers/address_providers.dart';
 import '../../../addresses/presentation/widgets/address_fields.dart';
 import '../../domain/entities/checkout_form.dart';
+import '../providers/checkout_providers.dart';
 
 /// A titled block of the checkout page.
 class CheckoutSection extends StatelessWidget {
@@ -69,19 +70,34 @@ class AddressSection extends ConsumerWidget {
       if (saved != null) select(saved);
     }
 
+    Future<void> edit(int id) async {
+      final saved = await context.push<Address>(Routes.address(id));
+      if (saved == null || !context.mounted) return;
+      // The summary is keyed by the id, which did not change.
+      ref.invalidate(checkoutSummaryProvider);
+    }
+
     final books = ref.watch(addressBookControllerProvider);
     return AsyncView(
       value: books,
       onRetry: () => ref.invalidate(addressBookControllerProvider),
       data: (book) {
         final selected = value?.$2.id;
-        // Start with the first saved address, and drop one that was deleted.
+        final current = book.addresses
+            .where((a) => a.id == selected)
+            .firstOrNull;
+        // Start with the default address, drop one that was deleted and take
+        // up the changes to an edited one.
         // Not while reloading: an old list may lack the address just added.
         if (!books.isLoading &&
             book.addresses.isNotEmpty &&
-            !book.addresses.any((a) => a.id == selected)) {
+            (current == null || current != value?.$2)) {
+          final next =
+              current ??
+              book.addresses.where((a) => a.isDefaultAddress).firstOrNull ??
+              book.addresses.first;
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (context.mounted) select(book.addresses.first);
+            if (context.mounted) select(next);
           });
         }
         return Column(
@@ -97,7 +113,7 @@ class AddressSection extends ConsumerWidget {
                     RadioListTile<int>(
                       contentPadding: EdgeInsets.zero,
                       value: address.id!,
-                      title: Text(address.fullName),
+                      title: Text(address.fullName ?? ''),
                       subtitle: Text(
                         '${address.phone ?? ''}\n${address.lines}',
                       ),
@@ -105,15 +121,23 @@ class AddressSection extends ConsumerWidget {
                 ],
               ),
             ),
-            if (!book.isFull)
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: addNew,
-                  icon: const Icon(Icons.add),
-                  label: const Text('Add new address'),
-                ),
-              ),
+            Wrap(
+              spacing: Space.sm,
+              children: [
+                if (current != null)
+                  TextButton.icon(
+                    onPressed: () => edit(current.id!),
+                    icon: const Icon(Icons.edit_outlined),
+                    label: const Text('Edit selected'),
+                  ),
+                if (!book.isFull)
+                  TextButton.icon(
+                    onPressed: addNew,
+                    icon: const Icon(Icons.add),
+                    label: const Text('Add new address'),
+                  ),
+              ],
+            ),
           ],
         );
       },
@@ -121,26 +145,26 @@ class AddressSection extends ConsumerWidget {
   }
 }
 
-class _GuestAddress extends StatefulWidget {
+class _GuestAddress extends ConsumerStatefulWidget {
   const _GuestAddress({required this.initial, required this.onChanged});
 
   final Address? initial;
   final ValueChanged<Address?> onChanged;
 
   @override
-  State<_GuestAddress> createState() => _GuestAddressState();
+  ConsumerState<_GuestAddress> createState() => _GuestAddressState();
 }
 
-class _GuestAddressState extends State<_GuestAddress> {
+class _GuestAddressState extends ConsumerState<_GuestAddress> {
   final _form = GlobalKey<FormState>();
-  late final _fields = AddressFieldsController(
-    widget.initial ?? const Address(),
-  );
+
+  /// Made once the blank form arrives, and kept while it is read again.
+  AddressFieldsController? _fields;
   late var _editing = widget.initial == null;
 
   @override
   void dispose() {
-    _fields.dispose();
+    _fields?.dispose();
     super.dispose();
   }
 
@@ -148,23 +172,25 @@ class _GuestAddressState extends State<_GuestAddress> {
     if (!_form.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
     setState(() => _editing = false);
-    widget.onChanged(_fields.build());
+    widget.onChanged(_fields!.build());
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!_editing) {
-      final address = _fields.build();
+    final chosen = widget.initial;
+    if (!_editing && chosen != null) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(address.fullName, style: context.texts.titleSmall),
-          Text(address.phone ?? ''),
-          Text([address.streetAddress, address.area].nonNulls.join(', ')),
+          Text(chosen.fullName ?? '', style: context.texts.titleSmall),
+          Text(chosen.phone ?? ''),
+          Text(chosen.lines),
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton(
               onPressed: () {
+                // Start from what was chosen.
+                _fields ??= AddressFieldsController(chosen);
                 setState(() => _editing = true);
                 widget.onChanged(null);
               },
@@ -174,18 +200,25 @@ class _GuestAddressState extends State<_GuestAddress> {
         ],
       );
     }
-    return Form(
-      key: _form,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: Space.lg,
-        children: [
-          AddressFields(controller: _fields),
-          OutlinedButton(
-            onPressed: _use,
-            child: const Text('Use this address'),
-          ),
-        ],
+    return AsyncView(
+      value: ref.watch(addressFormProvider(null)),
+      onRetry: () => ref.invalidate(addressFormProvider(null)),
+      data: (form) => Form(
+        key: _form,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: Space.lg,
+          children: [
+            AddressFields(
+              controller: _fields ??= AddressFieldsController(form.address),
+              form: form,
+            ),
+            OutlinedButton(
+              onPressed: _use,
+              child: const Text('Use this address'),
+            ),
+          ],
+        ),
       ),
     );
   }

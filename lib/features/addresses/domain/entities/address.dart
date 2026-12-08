@@ -3,21 +3,24 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'address.freezed.dart';
 part 'address.g.dart';
 
+/// A saved or typed address, also as orders show it.
 @freezed
 abstract class Address with _$Address {
   const Address._();
 
   const factory Address({
     int? id,
-    String? firstName,
-    String? lastName,
+    @Default(false) bool isDefaultAddress,
+    @Default(1) int addressType,
+    String? fullName,
     String? email,
     String? phone,
+    int? countryId,
+    String? countryName,
     int? districtId,
     String? districtName,
-    int? cityId,
-    String? cityName,
-    String? area,
+    int? areaId,
+    String? areaName,
     String? streetAddress,
     String? zipPostalCode,
   }) = _Address;
@@ -25,26 +28,71 @@ abstract class Address with _$Address {
   factory Address.fromJson(Map<String, dynamic> json) =>
       _$AddressFromJson(json);
 
+  static const types = {1: 'Home', 2: 'Office', 3: 'Other'};
+
+  String get typeLabel => types[addressType] ?? types[3]!;
+
   /// The request body: every writable property, nothing else.
   Map<String, dynamic> toBody() => {
-    'FirstName': firstName,
-    'LastName': lastName,
+    'IsDefaultAddress': isDefaultAddress,
+    'AddressType': addressType,
+    'FullName': fullName,
     'Email': email,
     'Phone': phone,
+    'CountryId': ?countryId,
     'DistrictId': districtId,
-    'CityId': cityId,
-    'Area': area,
+    'AreaId': areaId,
     'StreetAddress': streetAddress,
     'ZipPostalCode': zipPostalCode,
   };
 
-  String get fullName => [firstName, lastName].nonNulls.join(' ');
-
-  /// Street, area, city, district and postal code on two lines.
+  /// Street, then area, district and postal code.
   String get lines => [
-    [streetAddress, area].nonNulls.join(', '),
-    [cityName, districtName, zipPostalCode].nonNulls.join(', '),
+    streetAddress ?? '',
+    [areaName, districtName, zipPostalCode].nonNulls.join(', '),
   ].where((line) => line.isNotEmpty).join('\n');
+}
+
+/// An address with the store's current rules for editing it.
+class AddressForm {
+  const AddressForm({
+    required this.address,
+    required this.districts,
+    required this.emailEnabled,
+    required this.emailRequired,
+    required this.phoneEnabled,
+    required this.phoneRequired,
+    required this.streetAddressRequired,
+    required this.zipEnabled,
+    required this.zipRequired,
+  });
+
+  factory AddressForm.fromJson(Map<String, dynamic> json) {
+    bool flag(String name) => json[name] as bool? ?? false;
+    final address = Address.fromJson(json);
+    return AddressForm(
+      // The blank form has the id 0.
+      address: address.id == 0 ? address.copyWith(id: null) : address,
+      districts: Region.fromOptions(json['AvailableDistricts']),
+      emailEnabled: flag('EmailEnabled'),
+      emailRequired: flag('EmailRequired'),
+      phoneEnabled: flag('PhoneEnabled'),
+      phoneRequired: flag('PhoneRequired'),
+      streetAddressRequired: flag('StreetAddressRequired'),
+      zipEnabled: flag('ZipPostalCodeEnabled'),
+      zipRequired: flag('ZipPostalCodeRequired'),
+    );
+  }
+
+  final Address address;
+  final List<Region> districts;
+  final bool emailEnabled;
+  final bool emailRequired;
+  final bool phoneEnabled;
+  final bool phoneRequired;
+  final bool streetAddressRequired;
+  final bool zipEnabled;
+  final bool zipRequired;
 }
 
 @freezed
@@ -62,10 +110,20 @@ abstract class AddressBook with _$AddressBook {
   bool get isFull => addresses.length >= maxAddresses;
 }
 
-/// A district or a city.
-@freezed
-abstract class Region with _$Region {
-  const factory Region({required int id, required String name}) = _Region;
+/// A district or an area.
+class Region {
+  const Region({required this.id, required this.name});
 
-  factory Region.fromJson(Map<String, dynamic> json) => _$RegionFromJson(json);
+  final int id;
+  final String name;
+
+  /// Reads a server dropdown, leaving out its "Select ..." entry.
+  static List<Region> fromOptions(Object? options) => [
+    for (final option in options as List<dynamic>? ?? const [])
+      if (option case {
+        'Value': final String value,
+        'Text': final String text,
+      } when value != '0')
+        Region(id: int.parse(value), name: text),
+  ];
 }

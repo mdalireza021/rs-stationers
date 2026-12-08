@@ -34,16 +34,13 @@ class AddressBookController extends _$AddressBookController {
   }
 }
 
+/// Read afresh each time: the store can change the form's rules.
 @riverpod
-Future<Address> addressById(Ref ref, int id) {
+Future<AddressForm> addressForm(Ref ref, int? id) {
   ref.watch(sessionProvider);
-  return ref.watch(addressRepositoryProvider).getAddress(id);
+  return ref.watch(addressRepositoryProvider).getForm(id);
 }
 
-@Riverpod(keepAlive: true)
-Future<List<Region>> districts(Ref ref) =>
-    ref.watch(addressRepositoryProvider).getDistricts();
-
 @riverpod
-Future<List<Region>> cities(Ref ref, int districtId) =>
-    ref.watch(addressRepositoryProvider).getCities(districtId);
+Future<List<Region>> areas(Ref ref, int districtId) =>
+    ref.watch(addressRepositoryProvider).getAreas(districtId);

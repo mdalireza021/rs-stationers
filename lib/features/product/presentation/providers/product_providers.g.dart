@@ -84,7 +84,7 @@ abstract class _$ProductController extends $AsyncNotifier<ProductViewState> {
   FutureOr<ProductViewState> build(int productId);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<ProductViewState>, ProductViewState>;
     final element =
@@ -95,6 +95,6 @@ abstract class _$ProductController extends $AsyncNotifier<ProductViewState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

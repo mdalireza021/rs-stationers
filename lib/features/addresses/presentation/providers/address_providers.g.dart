@@ -40,7 +40,7 @@ abstract class _$AddressBookController extends $AsyncNotifier<AddressBook> {
   FutureOr<AddressBook> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<AddressBook>, AddressBook>;
     final element =
         ref.element
@@ -50,51 +50,62 @@ abstract class _$AddressBookController extends $AsyncNotifier<AddressBook> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
-@ProviderFor(addressById)
-final addressByIdProvider = AddressByIdFamily._();
+/// Read afresh each time: the store can change the form's rules.
 
-final class AddressByIdProvider
-    extends $FunctionalProvider<AsyncValue<Address>, Address, FutureOr<Address>>
-    with $FutureModifier<Address>, $FutureProvider<Address> {
-  AddressByIdProvider._({
-    required AddressByIdFamily super.from,
-    required int super.argument,
+@ProviderFor(addressForm)
+final addressFormProvider = AddressFormFamily._();
+
+/// Read afresh each time: the store can change the form's rules.
+
+final class AddressFormProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<AddressForm>,
+          AddressForm,
+          FutureOr<AddressForm>
+        >
+    with $FutureModifier<AddressForm>, $FutureProvider<AddressForm> {
+  /// Read afresh each time: the store can change the form's rules.
+  AddressFormProvider._({
+    required AddressFormFamily super.from,
+    required int? super.argument,
   }) : super(
          retry: null,
-         name: r'addressByIdProvider',
+         name: r'addressFormProvider',
          isAutoDispose: true,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
 
   @override
-  String debugGetCreateSourceHash() => _$addressByIdHash();
+  String debugGetCreateSourceHash() => _$addressFormHash();
 
   @override
   String toString() {
-    return r'addressByIdProvider'
+    return r'addressFormProvider'
         ''
         '($argument)';
   }
 
   @$internal
   @override
-  $FutureProviderElement<Address> $createElement($ProviderPointer pointer) =>
-      $FutureProviderElement(pointer);
+  $FutureProviderElement<AddressForm> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<Address> create(Ref ref) {
-    final argument = this.argument as int;
-    return addressById(ref, argument);
+  FutureOr<AddressForm> create(Ref ref) {
+    final argument = this.argument as int?;
+    return addressForm(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is AddressByIdProvider && other.argument == argument;
+    return other is AddressFormProvider && other.argument == argument;
   }
 
   @override
@@ -103,30 +114,34 @@ final class AddressByIdProvider
   }
 }
 
-String _$addressByIdHash() => r'c74c90c4bc367337105b4641e66d8167dc005e36';
+String _$addressFormHash() => r'830dc79ed9a01442240b596799fb2755b906788d';
 
-final class AddressByIdFamily extends $Family
-    with $FunctionalFamilyOverride<FutureOr<Address>, int> {
-  AddressByIdFamily._()
+/// Read afresh each time: the store can change the form's rules.
+
+final class AddressFormFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<AddressForm>, int?> {
+  AddressFormFamily._()
     : super(
         retry: null,
-        name: r'addressByIdProvider',
+        name: r'addressFormProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
 
-  AddressByIdProvider call(int id) =>
-      AddressByIdProvider._(argument: id, from: this);
+  /// Read afresh each time: the store can change the form's rules.
+
+  AddressFormProvider call(int? id) =>
+      AddressFormProvider._(argument: id, from: this);
 
   @override
-  String toString() => r'addressByIdProvider';
+  String toString() => r'addressFormProvider';
 }
 
-@ProviderFor(districts)
-final districtsProvider = DistrictsProvider._();
+@ProviderFor(areas)
+final areasProvider = AreasFamily._();
 
-final class DistrictsProvider
+final class AreasProvider
     extends
         $FunctionalProvider<
           AsyncValue<List<Region>>,
@@ -134,62 +149,23 @@ final class DistrictsProvider
           FutureOr<List<Region>>
         >
     with $FutureModifier<List<Region>>, $FutureProvider<List<Region>> {
-  DistrictsProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'districtsProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$districtsHash();
-
-  @$internal
-  @override
-  $FutureProviderElement<List<Region>> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<List<Region>> create(Ref ref) {
-    return districts(ref);
-  }
-}
-
-String _$districtsHash() => r'ddfb0b96667c812aa1cdbfad4fd5359cd84414e4';
-
-@ProviderFor(cities)
-final citiesProvider = CitiesFamily._();
-
-final class CitiesProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<List<Region>>,
-          List<Region>,
-          FutureOr<List<Region>>
-        >
-    with $FutureModifier<List<Region>>, $FutureProvider<List<Region>> {
-  CitiesProvider._({
-    required CitiesFamily super.from,
+  AreasProvider._({
+    required AreasFamily super.from,
     required int super.argument,
   }) : super(
          retry: null,
-         name: r'citiesProvider',
+         name: r'areasProvider',
          isAutoDispose: true,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
 
   @override
-  String debugGetCreateSourceHash() => _$citiesHash();
+  String debugGetCreateSourceHash() => _$areasHash();
 
   @override
   String toString() {
-    return r'citiesProvider'
+    return r'areasProvider'
         ''
         '($argument)';
   }
@@ -203,12 +179,12 @@ final class CitiesProvider
   @override
   FutureOr<List<Region>> create(Ref ref) {
     final argument = this.argument as int;
-    return cities(ref, argument);
+    return areas(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is CitiesProvider && other.argument == argument;
+    return other is AreasProvider && other.argument == argument;
   }
 
   @override
@@ -217,22 +193,22 @@ final class CitiesProvider
   }
 }
 
-String _$citiesHash() => r'c98e6915bb97da0bd9e5a38e1741a1eeb5574cb8';
+String _$areasHash() => r'0ac0c9bf647ab787947adcf8e312199cefc8f2aa';
 
-final class CitiesFamily extends $Family
+final class AreasFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<List<Region>>, int> {
-  CitiesFamily._()
+  AreasFamily._()
     : super(
         retry: null,
-        name: r'citiesProvider',
+        name: r'areasProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
 
-  CitiesProvider call(int districtId) =>
-      CitiesProvider._(argument: districtId, from: this);
+  AreasProvider call(int districtId) =>
+      AreasProvider._(argument: districtId, from: this);
 
   @override
-  String toString() => r'citiesProvider';
+  String toString() => r'areasProvider';
 }

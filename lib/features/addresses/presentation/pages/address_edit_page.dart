@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -27,22 +27,20 @@ class AddressEditPage extends ConsumerWidget {
       title: title,
       child: Scaffold(
         appBar: AppBar(title: Text(title)),
-        body: id == null
-            ? const _AddressForm(initial: Address())
-            : AsyncView(
-                value: ref.watch(addressByIdProvider(id)),
-                onRetry: () => ref.invalidate(addressByIdProvider(id)),
-                data: (address) => _AddressForm(initial: address),
-              ),
+        body: AsyncView(
+          value: ref.watch(addressFormProvider(id)),
+          onRetry: () => ref.invalidate(addressFormProvider(id)),
+          data: (form) => _AddressForm(form: form),
+        ),
       ),
     );
   }
 }
 
 class _AddressForm extends ConsumerStatefulWidget {
-  const _AddressForm({required this.initial});
+  const _AddressForm({required this.form});
 
-  final Address initial;
+  final AddressForm form;
 
   @override
   ConsumerState<_AddressForm> createState() => _AddressFormState();
@@ -50,7 +48,7 @@ class _AddressForm extends ConsumerStatefulWidget {
 
 class _AddressFormState extends ConsumerState<_AddressForm> {
   final _key = GlobalKey<FormState>();
-  late final _fields = AddressFieldsController(widget.initial);
+  late final _fields = AddressFieldsController(widget.form.address);
   var _busy = false;
   String? _error;
 
@@ -73,8 +71,8 @@ class _AddressFormState extends ConsumerState<_AddressForm> {
           .read(addressBookControllerProvider.notifier)
           .save(_fields.build());
       if (!mounted) return;
-      final id = widget.initial.id;
-      if (id != null) ref.invalidate(addressByIdProvider(id));
+      final id = widget.form.address.id;
+      if (id != null) ref.invalidate(addressFormProvider(id));
       context.pop(saved);
     } catch (error) {
       if (mounted) setState(() => _error = mapToFailure(error).message);
@@ -89,7 +87,11 @@ class _AddressFormState extends ConsumerState<_AddressForm> {
     return FormBody(
       formKey: _key,
       children: [
-        AddressFields(controller: _fields),
+        AddressFields(
+          controller: _fields,
+          form: widget.form,
+          showDefault: true,
+        ),
         if (_error != null) NoticeBanner(message: _error!),
         SubmitButton(label: 'Save address', busy: _busy, onPressed: _save),
       ],

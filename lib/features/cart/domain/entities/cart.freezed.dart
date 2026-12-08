@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'cart.dart';
@@ -9,6 +9,7 @@ part of 'cart.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $CartCopyWith<Cart> get copyWith => _$CartCopyWithImpl<Cart>(this as Cart, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Cart&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.subTotalDiscount, subTotalDiscount) || other.subTotalDiscount == subTotalDiscount)&&(identical(other.formattedSubTotalDiscount, formattedSubTotalDiscount) || other.formattedSubTotalDiscount == formattedSubTotalDiscount)&&const DeepCollectionEquality().equals(other.appliedCoupons, appliedCoupons)&&(identical(other.totalShoppingCartProducts, totalShoppingCartProducts) || other.totalShoppingCartProducts == totalShoppingCartProducts)&&const DeepCollectionEquality().equals(other.warnings, warnings)&&(identical(other.isCheckoutAllowed, isCheckoutAllowed) || other.isCheckoutAllowed == isCheckoutAllowed));
+  final _this = this as Cart;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Cart&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.formattedSubTotal, _this.formattedSubTotal) || other.formattedSubTotal == _this.formattedSubTotal)&&(identical(other.subTotalDiscount, _this.subTotalDiscount) || other.subTotalDiscount == _this.subTotalDiscount)&&(identical(other.formattedSubTotalDiscount, _this.formattedSubTotalDiscount) || other.formattedSubTotalDiscount == _this.formattedSubTotalDiscount)&&const DeepCollectionEquality().equals(other.appliedCoupons, _this.appliedCoupons)&&(identical(other.totalShoppingCartProducts, _this.totalShoppingCartProducts) || other.totalShoppingCartProducts == _this.totalShoppingCartProducts)&&const DeepCollectionEquality().equals(other.warnings, _this.warnings)&&(identical(other.isCheckoutAllowed, _this.isCheckoutAllowed) || other.isCheckoutAllowed == _this.isCheckoutAllowed));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(items),formattedSubTotal,subTotalDiscount,formattedSubTotalDiscount,const DeepCollectionEquality().hash(appliedCoupons),totalShoppingCartProducts,const DeepCollectionEquality().hash(warnings),isCheckoutAllowed);
+int get hashCode {
+  final _this = this as Cart;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),_this.formattedSubTotal,_this.subTotalDiscount,_this.formattedSubTotalDiscount,const DeepCollectionEquality().hash(_this.appliedCoupons),_this.totalShoppingCartProducts,const DeepCollectionEquality().hash(_this.warnings),_this.isCheckoutAllowed);
+}
 
 @override
 String toString() {
-  return 'Cart(items: $items, formattedSubTotal: $formattedSubTotal, subTotalDiscount: $subTotalDiscount, formattedSubTotalDiscount: $formattedSubTotalDiscount, appliedCoupons: $appliedCoupons, totalShoppingCartProducts: $totalShoppingCartProducts, warnings: $warnings, isCheckoutAllowed: $isCheckoutAllowed)';
+  final _this = this as Cart;
+  return 'Cart(items: ${_this.items}, formattedSubTotal: ${_this.formattedSubTotal}, subTotalDiscount: ${_this.subTotalDiscount}, formattedSubTotalDiscount: ${_this.formattedSubTotalDiscount}, appliedCoupons: ${_this.appliedCoupons}, totalShoppingCartProducts: ${_this.totalShoppingCartProducts}, warnings: ${_this.warnings}, isCheckoutAllowed: ${_this.isCheckoutAllowed})';
 }
 
 
@@ -66,7 +72,7 @@ class _$CartCopyWithImpl<$Res>
 /// Create a copy of Cart
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? formattedSubTotal = freezed,Object? subTotalDiscount = freezed,Object? formattedSubTotalDiscount = freezed,Object? appliedCoupons = null,Object? totalShoppingCartProducts = null,Object? warnings = null,Object? isCheckoutAllowed = null,}) {
-  return _then(_self.copyWith(
+  return _then(Cart(
 items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<LineItem>,formattedSubTotal: freezed == formattedSubTotal ? _self.formattedSubTotal : formattedSubTotal // ignore: cast_nullable_to_non_nullable
 as String?,subTotalDiscount: freezed == subTotalDiscount ? _self.subTotalDiscount : subTotalDiscount // ignore: cast_nullable_to_non_nullable
@@ -216,7 +222,7 @@ return $default(_that.items,_that.formattedSubTotal,_that.subTotalDiscount,_that
 @JsonSerializable()
 
 class _Cart implements Cart {
-  const _Cart({final  List<LineItem> items = const <LineItem>[], this.formattedSubTotal, this.subTotalDiscount, this.formattedSubTotalDiscount, final  List<AppliedCoupon> appliedCoupons = const <AppliedCoupon>[], this.totalShoppingCartProducts = 0, final  List<String> warnings = const <String>[], this.isCheckoutAllowed = false}): _items = items,_appliedCoupons = appliedCoupons,_warnings = warnings;
+  const _Cart({ List<LineItem> items = const <LineItem>[], this.formattedSubTotal, this.subTotalDiscount, this.formattedSubTotalDiscount,  List<AppliedCoupon> appliedCoupons = const <AppliedCoupon>[], this.totalShoppingCartProducts = 0,  List<String> warnings = const <String>[], this.isCheckoutAllowed = false}): _items = items,_appliedCoupons = appliedCoupons,_warnings = warnings;
   factory _Cart.fromJson(Map<String, dynamic> json) => _$CartFromJson(json);
 
  final  List<LineItem> _items;
@@ -259,16 +265,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Cart&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.subTotalDiscount, subTotalDiscount) || other.subTotalDiscount == subTotalDiscount)&&(identical(other.formattedSubTotalDiscount, formattedSubTotalDiscount) || other.formattedSubTotalDiscount == formattedSubTotalDiscount)&&const DeepCollectionEquality().equals(other._appliedCoupons, _appliedCoupons)&&(identical(other.totalShoppingCartProducts, totalShoppingCartProducts) || other.totalShoppingCartProducts == totalShoppingCartProducts)&&const DeepCollectionEquality().equals(other._warnings, _warnings)&&(identical(other.isCheckoutAllowed, isCheckoutAllowed) || other.isCheckoutAllowed == isCheckoutAllowed));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Cart&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.subTotalDiscount, subTotalDiscount) || other.subTotalDiscount == subTotalDiscount)&&(identical(other.formattedSubTotalDiscount, formattedSubTotalDiscount) || other.formattedSubTotalDiscount == formattedSubTotalDiscount)&&const DeepCollectionEquality().equals(other.appliedCoupons, _appliedCoupons)&&(identical(other.totalShoppingCartProducts, totalShoppingCartProducts) || other.totalShoppingCartProducts == totalShoppingCartProducts)&&const DeepCollectionEquality().equals(other.warnings, _warnings)&&(identical(other.isCheckoutAllowed, isCheckoutAllowed) || other.isCheckoutAllowed == isCheckoutAllowed));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),formattedSubTotal,subTotalDiscount,formattedSubTotalDiscount,const DeepCollectionEquality().hash(_appliedCoupons),totalShoppingCartProducts,const DeepCollectionEquality().hash(_warnings),isCheckoutAllowed);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),formattedSubTotal,subTotalDiscount,formattedSubTotalDiscount,const DeepCollectionEquality().hash(_appliedCoupons),totalShoppingCartProducts,const DeepCollectionEquality().hash(_warnings),isCheckoutAllowed);
+}
 
 @override
 String toString() {
-  return 'Cart(items: $items, formattedSubTotal: $formattedSubTotal, subTotalDiscount: $subTotalDiscount, formattedSubTotalDiscount: $formattedSubTotalDiscount, appliedCoupons: $appliedCoupons, totalShoppingCartProducts: $totalShoppingCartProducts, warnings: $warnings, isCheckoutAllowed: $isCheckoutAllowed)';
+    return 'Cart(items: $items, formattedSubTotal: $formattedSubTotal, subTotalDiscount: $subTotalDiscount, formattedSubTotalDiscount: $formattedSubTotalDiscount, appliedCoupons: $appliedCoupons, totalShoppingCartProducts: $totalShoppingCartProducts, warnings: $warnings, isCheckoutAllowed: $isCheckoutAllowed)';
 }
 
 
@@ -330,16 +338,21 @@ $LineItemCopyWith<LineItem> get copyWith => _$LineItemCopyWithImpl<LineItem>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LineItem&&(identical(other.id, id) || other.id == id)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.picture, picture) || other.picture == picture)&&(identical(other.attributeInfo, attributeInfo) || other.attributeInfo == attributeInfo)&&const DeepCollectionEquality().equals(other.attributes, attributes)&&(identical(other.formattedUnitPrice, formattedUnitPrice) || other.formattedUnitPrice == formattedUnitPrice)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.formattedDiscount, formattedDiscount) || other.formattedDiscount == formattedDiscount)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.orderMinimumQuantity, orderMinimumQuantity) || other.orderMinimumQuantity == orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, orderMaximumQuantity) || other.orderMaximumQuantity == orderMaximumQuantity)&&const DeepCollectionEquality().equals(other.warnings, warnings)&&(identical(other.inStock, inStock) || other.inStock == inStock));
+  final _this = this as LineItem;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LineItem&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.productId, _this.productId) || other.productId == _this.productId)&&(identical(other.productName, _this.productName) || other.productName == _this.productName)&&(identical(other.picture, _this.picture) || other.picture == _this.picture)&&(identical(other.attributeInfo, _this.attributeInfo) || other.attributeInfo == _this.attributeInfo)&&const DeepCollectionEquality().equals(other.attributes, _this.attributes)&&(identical(other.formattedUnitPrice, _this.formattedUnitPrice) || other.formattedUnitPrice == _this.formattedUnitPrice)&&(identical(other.formattedSubTotal, _this.formattedSubTotal) || other.formattedSubTotal == _this.formattedSubTotal)&&(identical(other.discount, _this.discount) || other.discount == _this.discount)&&(identical(other.formattedDiscount, _this.formattedDiscount) || other.formattedDiscount == _this.formattedDiscount)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity)&&(identical(other.orderMinimumQuantity, _this.orderMinimumQuantity) || other.orderMinimumQuantity == _this.orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, _this.orderMaximumQuantity) || other.orderMaximumQuantity == _this.orderMaximumQuantity)&&const DeepCollectionEquality().equals(other.warnings, _this.warnings)&&(identical(other.inStock, _this.inStock) || other.inStock == _this.inStock));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,productId,productName,picture,attributeInfo,const DeepCollectionEquality().hash(attributes),formattedUnitPrice,formattedSubTotal,discount,formattedDiscount,quantity,orderMinimumQuantity,orderMaximumQuantity,const DeepCollectionEquality().hash(warnings),inStock);
+int get hashCode {
+  final _this = this as LineItem;
+  return Object.hash(runtimeType,_this.id,_this.productId,_this.productName,_this.picture,_this.attributeInfo,const DeepCollectionEquality().hash(_this.attributes),_this.formattedUnitPrice,_this.formattedSubTotal,_this.discount,_this.formattedDiscount,_this.quantity,_this.orderMinimumQuantity,_this.orderMaximumQuantity,const DeepCollectionEquality().hash(_this.warnings),_this.inStock);
+}
 
 @override
 String toString() {
-  return 'LineItem(id: $id, productId: $productId, productName: $productName, picture: $picture, attributeInfo: $attributeInfo, attributes: $attributes, formattedUnitPrice: $formattedUnitPrice, formattedSubTotal: $formattedSubTotal, discount: $discount, formattedDiscount: $formattedDiscount, quantity: $quantity, orderMinimumQuantity: $orderMinimumQuantity, orderMaximumQuantity: $orderMaximumQuantity, warnings: $warnings, inStock: $inStock)';
+  final _this = this as LineItem;
+  return 'LineItem(id: ${_this.id}, productId: ${_this.productId}, productName: ${_this.productName}, picture: ${_this.picture}, attributeInfo: ${_this.attributeInfo}, attributes: ${_this.attributes}, formattedUnitPrice: ${_this.formattedUnitPrice}, formattedSubTotal: ${_this.formattedSubTotal}, discount: ${_this.discount}, formattedDiscount: ${_this.formattedDiscount}, quantity: ${_this.quantity}, orderMinimumQuantity: ${_this.orderMinimumQuantity}, orderMaximumQuantity: ${_this.orderMaximumQuantity}, warnings: ${_this.warnings}, inStock: ${_this.inStock})';
 }
 
 
@@ -368,7 +381,7 @@ class _$LineItemCopyWithImpl<$Res>
 /// Create a copy of LineItem
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? productId = null,Object? productName = null,Object? picture = freezed,Object? attributeInfo = freezed,Object? attributes = freezed,Object? formattedUnitPrice = freezed,Object? formattedSubTotal = freezed,Object? discount = freezed,Object? formattedDiscount = freezed,Object? quantity = null,Object? orderMinimumQuantity = null,Object? orderMaximumQuantity = freezed,Object? warnings = null,Object? inStock = null,}) {
-  return _then(_self.copyWith(
+  return _then(LineItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
 as int,productName: null == productName ? _self.productName : productName // ignore: cast_nullable_to_non_nullable
@@ -537,7 +550,7 @@ return $default(_that.id,_that.productId,_that.productName,_that.picture,_that.a
 @JsonSerializable()
 
 class _LineItem implements LineItem {
-  const _LineItem({required this.id, required this.productId, required this.productName, this.picture, this.attributeInfo, final  List<AttributeSelection>? attributes, this.formattedUnitPrice, this.formattedSubTotal, this.discount, this.formattedDiscount, this.quantity = 1, this.orderMinimumQuantity = 1, this.orderMaximumQuantity, final  List<String> warnings = const <String>[], this.inStock = true}): _attributes = attributes,_warnings = warnings;
+  const _LineItem({required this.id, required this.productId, required this.productName, this.picture, this.attributeInfo,  List<AttributeSelection>? attributes, this.formattedUnitPrice, this.formattedSubTotal, this.discount, this.formattedDiscount, this.quantity = 1, this.orderMinimumQuantity = 1, this.orderMaximumQuantity,  List<String> warnings = const <String>[], this.inStock = true}): _attributes = attributes,_warnings = warnings;
   factory _LineItem.fromJson(Map<String, dynamic> json) => _$LineItemFromJson(json);
 
 @override final  String id;
@@ -583,16 +596,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LineItem&&(identical(other.id, id) || other.id == id)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.picture, picture) || other.picture == picture)&&(identical(other.attributeInfo, attributeInfo) || other.attributeInfo == attributeInfo)&&const DeepCollectionEquality().equals(other._attributes, _attributes)&&(identical(other.formattedUnitPrice, formattedUnitPrice) || other.formattedUnitPrice == formattedUnitPrice)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.formattedDiscount, formattedDiscount) || other.formattedDiscount == formattedDiscount)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.orderMinimumQuantity, orderMinimumQuantity) || other.orderMinimumQuantity == orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, orderMaximumQuantity) || other.orderMaximumQuantity == orderMaximumQuantity)&&const DeepCollectionEquality().equals(other._warnings, _warnings)&&(identical(other.inStock, inStock) || other.inStock == inStock));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LineItem&&(identical(other.id, id) || other.id == id)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.picture, picture) || other.picture == picture)&&(identical(other.attributeInfo, attributeInfo) || other.attributeInfo == attributeInfo)&&const DeepCollectionEquality().equals(other.attributes, _attributes)&&(identical(other.formattedUnitPrice, formattedUnitPrice) || other.formattedUnitPrice == formattedUnitPrice)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.formattedDiscount, formattedDiscount) || other.formattedDiscount == formattedDiscount)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.orderMinimumQuantity, orderMinimumQuantity) || other.orderMinimumQuantity == orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, orderMaximumQuantity) || other.orderMaximumQuantity == orderMaximumQuantity)&&const DeepCollectionEquality().equals(other.warnings, _warnings)&&(identical(other.inStock, inStock) || other.inStock == inStock));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,productId,productName,picture,attributeInfo,const DeepCollectionEquality().hash(_attributes),formattedUnitPrice,formattedSubTotal,discount,formattedDiscount,quantity,orderMinimumQuantity,orderMaximumQuantity,const DeepCollectionEquality().hash(_warnings),inStock);
+int get hashCode {
+    return Object.hash(runtimeType,id,productId,productName,picture,attributeInfo,const DeepCollectionEquality().hash(_attributes),formattedUnitPrice,formattedSubTotal,discount,formattedDiscount,quantity,orderMinimumQuantity,orderMaximumQuantity,const DeepCollectionEquality().hash(_warnings),inStock);
+}
 
 @override
 String toString() {
-  return 'LineItem(id: $id, productId: $productId, productName: $productName, picture: $picture, attributeInfo: $attributeInfo, attributes: $attributes, formattedUnitPrice: $formattedUnitPrice, formattedSubTotal: $formattedSubTotal, discount: $discount, formattedDiscount: $formattedDiscount, quantity: $quantity, orderMinimumQuantity: $orderMinimumQuantity, orderMaximumQuantity: $orderMaximumQuantity, warnings: $warnings, inStock: $inStock)';
+    return 'LineItem(id: $id, productId: $productId, productName: $productName, picture: $picture, attributeInfo: $attributeInfo, attributes: $attributes, formattedUnitPrice: $formattedUnitPrice, formattedSubTotal: $formattedSubTotal, discount: $discount, formattedDiscount: $formattedDiscount, quantity: $quantity, orderMinimumQuantity: $orderMinimumQuantity, orderMaximumQuantity: $orderMaximumQuantity, warnings: $warnings, inStock: $inStock)';
 }
 
 
@@ -673,16 +688,21 @@ $AppliedCouponCopyWith<AppliedCoupon> get copyWith => _$AppliedCouponCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppliedCoupon&&(identical(other.couponCode, couponCode) || other.couponCode == couponCode)&&(identical(other.discountName, discountName) || other.discountName == discountName)&&(identical(other.isValid, isValid) || other.isValid == isValid)&&(identical(other.message, message) || other.message == message));
+  final _this = this as AppliedCoupon;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppliedCoupon&&(identical(other.couponCode, _this.couponCode) || other.couponCode == _this.couponCode)&&(identical(other.discountName, _this.discountName) || other.discountName == _this.discountName)&&(identical(other.isValid, _this.isValid) || other.isValid == _this.isValid)&&(identical(other.message, _this.message) || other.message == _this.message));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,couponCode,discountName,isValid,message);
+int get hashCode {
+  final _this = this as AppliedCoupon;
+  return Object.hash(runtimeType,_this.couponCode,_this.discountName,_this.isValid,_this.message);
+}
 
 @override
 String toString() {
-  return 'AppliedCoupon(couponCode: $couponCode, discountName: $discountName, isValid: $isValid, message: $message)';
+  final _this = this as AppliedCoupon;
+  return 'AppliedCoupon(couponCode: ${_this.couponCode}, discountName: ${_this.discountName}, isValid: ${_this.isValid}, message: ${_this.message})';
 }
 
 
@@ -711,7 +731,7 @@ class _$AppliedCouponCopyWithImpl<$Res>
 /// Create a copy of AppliedCoupon
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? couponCode = null,Object? discountName = freezed,Object? isValid = null,Object? message = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AppliedCoupon(
 couponCode: null == couponCode ? _self.couponCode : couponCode // ignore: cast_nullable_to_non_nullable
 as String,discountName: freezed == discountName ? _self.discountName : discountName // ignore: cast_nullable_to_non_nullable
 as String?,isValid: null == isValid ? _self.isValid : isValid // ignore: cast_nullable_to_non_nullable
@@ -878,16 +898,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppliedCoupon&&(identical(other.couponCode, couponCode) || other.couponCode == couponCode)&&(identical(other.discountName, discountName) || other.discountName == discountName)&&(identical(other.isValid, isValid) || other.isValid == isValid)&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppliedCoupon&&(identical(other.couponCode, couponCode) || other.couponCode == couponCode)&&(identical(other.discountName, discountName) || other.discountName == discountName)&&(identical(other.isValid, isValid) || other.isValid == isValid)&&(identical(other.message, message) || other.message == message));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,couponCode,discountName,isValid,message);
+int get hashCode {
+    return Object.hash(runtimeType,couponCode,discountName,isValid,message);
+}
 
 @override
 String toString() {
-  return 'AppliedCoupon(couponCode: $couponCode, discountName: $discountName, isValid: $isValid, message: $message)';
+    return 'AppliedCoupon(couponCode: $couponCode, discountName: $discountName, isValid: $isValid, message: $message)';
 }
 
 
