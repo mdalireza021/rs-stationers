@@ -20,6 +20,7 @@ import '../../orders_injection.dart';
 import '../providers/order_providers.dart';
 import '../widgets/order_breakdown.dart';
 import '../widgets/status_chip.dart';
+import '../widgets/status_timeline.dart';
 
 class OrderDetailsPage extends StatelessWidget {
   const OrderDetailsPage({super.key, required this.orderId});
@@ -197,8 +198,12 @@ class _DetailsState extends ConsumerState<_Details> {
           if (created != null) Text('Placed ${formatDhakaDateTime(created)}'),
           const SizedBox(height: Space.sm),
           for (final (label, status) in [
-            ('Order', order.orderStatus),
-            ('Delivery', order.shippingStatus),
+            if (order.statusName != null)
+              ('Order', order.statusName)
+            else ...[
+              ('Order', order.orderStatus),
+              ('Delivery', order.shippingStatus),
+            ],
             ('Payment', order.paymentStatus),
           ])
             if (status != null)
@@ -211,6 +216,10 @@ class _DetailsState extends ConsumerState<_Details> {
                   ],
                 ),
               ),
+          if (order.statusHistory.isNotEmpty) ...[
+            const Divider(height: Space.xl),
+            StatusTimeline(steps: order.statusHistory),
+          ],
         ]),
         if (order.notes.isNotEmpty)
           card('Updates from the store', [

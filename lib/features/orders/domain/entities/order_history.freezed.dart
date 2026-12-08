@@ -298,7 +298,7 @@ as int,
 /// @nodoc
 mixin _$OrderEntry {
 
- int get orderId; String? get customOrderNumber; DateTime? get createdOn; String? get orderStatus; String? get shippingStatus; int get itemCount; String? get formattedOrderTotal;
+ int get orderId; String? get customOrderNumber; DateTime? get createdOn; String? get status; String? get statusName; String? get paymentMethodName; String? get orderStatus; String? get shippingStatus; int get itemCount; String? get formattedOrderTotal;
 /// Create a copy of OrderEntry
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -312,20 +312,20 @@ $OrderEntryCopyWith<OrderEntry> get copyWith => _$OrderEntryCopyWithImpl<OrderEn
 @override
 bool operator ==(Object other) {
   final _this = this as OrderEntry;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderEntry&&(identical(other.orderId, _this.orderId) || other.orderId == _this.orderId)&&(identical(other.customOrderNumber, _this.customOrderNumber) || other.customOrderNumber == _this.customOrderNumber)&&(identical(other.createdOn, _this.createdOn) || other.createdOn == _this.createdOn)&&(identical(other.orderStatus, _this.orderStatus) || other.orderStatus == _this.orderStatus)&&(identical(other.shippingStatus, _this.shippingStatus) || other.shippingStatus == _this.shippingStatus)&&(identical(other.itemCount, _this.itemCount) || other.itemCount == _this.itemCount)&&(identical(other.formattedOrderTotal, _this.formattedOrderTotal) || other.formattedOrderTotal == _this.formattedOrderTotal));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderEntry&&(identical(other.orderId, _this.orderId) || other.orderId == _this.orderId)&&(identical(other.customOrderNumber, _this.customOrderNumber) || other.customOrderNumber == _this.customOrderNumber)&&(identical(other.createdOn, _this.createdOn) || other.createdOn == _this.createdOn)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.statusName, _this.statusName) || other.statusName == _this.statusName)&&(identical(other.paymentMethodName, _this.paymentMethodName) || other.paymentMethodName == _this.paymentMethodName)&&(identical(other.orderStatus, _this.orderStatus) || other.orderStatus == _this.orderStatus)&&(identical(other.shippingStatus, _this.shippingStatus) || other.shippingStatus == _this.shippingStatus)&&(identical(other.itemCount, _this.itemCount) || other.itemCount == _this.itemCount)&&(identical(other.formattedOrderTotal, _this.formattedOrderTotal) || other.formattedOrderTotal == _this.formattedOrderTotal));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as OrderEntry;
-  return Object.hash(runtimeType,_this.orderId,_this.customOrderNumber,_this.createdOn,_this.orderStatus,_this.shippingStatus,_this.itemCount,_this.formattedOrderTotal);
+  return Object.hash(runtimeType,_this.orderId,_this.customOrderNumber,_this.createdOn,_this.status,_this.statusName,_this.paymentMethodName,_this.orderStatus,_this.shippingStatus,_this.itemCount,_this.formattedOrderTotal);
 }
 
 @override
 String toString() {
   final _this = this as OrderEntry;
-  return 'OrderEntry(orderId: ${_this.orderId}, customOrderNumber: ${_this.customOrderNumber}, createdOn: ${_this.createdOn}, orderStatus: ${_this.orderStatus}, shippingStatus: ${_this.shippingStatus}, itemCount: ${_this.itemCount}, formattedOrderTotal: ${_this.formattedOrderTotal})';
+  return 'OrderEntry(orderId: ${_this.orderId}, customOrderNumber: ${_this.customOrderNumber}, createdOn: ${_this.createdOn}, status: ${_this.status}, statusName: ${_this.statusName}, paymentMethodName: ${_this.paymentMethodName}, orderStatus: ${_this.orderStatus}, shippingStatus: ${_this.shippingStatus}, itemCount: ${_this.itemCount}, formattedOrderTotal: ${_this.formattedOrderTotal})';
 }
 
 
@@ -336,7 +336,7 @@ abstract mixin class $OrderEntryCopyWith<$Res>  {
   factory $OrderEntryCopyWith(OrderEntry value, $Res Function(OrderEntry) _then) = _$OrderEntryCopyWithImpl;
 @useResult
 $Res call({
- int orderId, String? customOrderNumber, DateTime? createdOn, String? orderStatus, String? shippingStatus, int itemCount, String? formattedOrderTotal
+ int orderId, String? customOrderNumber, DateTime? createdOn, String? status, String? statusName, String? paymentMethodName, String? orderStatus, String? shippingStatus, int itemCount, String? formattedOrderTotal
 });
 
 
@@ -353,12 +353,15 @@ class _$OrderEntryCopyWithImpl<$Res>
 
 /// Create a copy of OrderEntry
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? orderId = null,Object? customOrderNumber = freezed,Object? createdOn = freezed,Object? orderStatus = freezed,Object? shippingStatus = freezed,Object? itemCount = null,Object? formattedOrderTotal = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? orderId = null,Object? customOrderNumber = freezed,Object? createdOn = freezed,Object? status = freezed,Object? statusName = freezed,Object? paymentMethodName = freezed,Object? orderStatus = freezed,Object? shippingStatus = freezed,Object? itemCount = null,Object? formattedOrderTotal = freezed,}) {
   return _then(OrderEntry(
 orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
 as int,customOrderNumber: freezed == customOrderNumber ? _self.customOrderNumber : customOrderNumber // ignore: cast_nullable_to_non_nullable
 as String?,createdOn: freezed == createdOn ? _self.createdOn : createdOn // ignore: cast_nullable_to_non_nullable
-as DateTime?,orderStatus: freezed == orderStatus ? _self.orderStatus : orderStatus // ignore: cast_nullable_to_non_nullable
+as DateTime?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String?,statusName: freezed == statusName ? _self.statusName : statusName // ignore: cast_nullable_to_non_nullable
+as String?,paymentMethodName: freezed == paymentMethodName ? _self.paymentMethodName : paymentMethodName // ignore: cast_nullable_to_non_nullable
+as String?,orderStatus: freezed == orderStatus ? _self.orderStatus : orderStatus // ignore: cast_nullable_to_non_nullable
 as String?,shippingStatus: freezed == shippingStatus ? _self.shippingStatus : shippingStatus // ignore: cast_nullable_to_non_nullable
 as String?,itemCount: null == itemCount ? _self.itemCount : itemCount // ignore: cast_nullable_to_non_nullable
 as int,formattedOrderTotal: freezed == formattedOrderTotal ? _self.formattedOrderTotal : formattedOrderTotal // ignore: cast_nullable_to_non_nullable
@@ -447,10 +450,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int orderId,  String? customOrderNumber,  DateTime? createdOn,  String? orderStatus,  String? shippingStatus,  int itemCount,  String? formattedOrderTotal)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int orderId,  String? customOrderNumber,  DateTime? createdOn,  String? status,  String? statusName,  String? paymentMethodName,  String? orderStatus,  String? shippingStatus,  int itemCount,  String? formattedOrderTotal)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderEntry() when $default != null:
-return $default(_that.orderId,_that.customOrderNumber,_that.createdOn,_that.orderStatus,_that.shippingStatus,_that.itemCount,_that.formattedOrderTotal);case _:
+return $default(_that.orderId,_that.customOrderNumber,_that.createdOn,_that.status,_that.statusName,_that.paymentMethodName,_that.orderStatus,_that.shippingStatus,_that.itemCount,_that.formattedOrderTotal);case _:
   return orElse();
 
 }
@@ -468,10 +471,10 @@ return $default(_that.orderId,_that.customOrderNumber,_that.createdOn,_that.orde
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int orderId,  String? customOrderNumber,  DateTime? createdOn,  String? orderStatus,  String? shippingStatus,  int itemCount,  String? formattedOrderTotal)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int orderId,  String? customOrderNumber,  DateTime? createdOn,  String? status,  String? statusName,  String? paymentMethodName,  String? orderStatus,  String? shippingStatus,  int itemCount,  String? formattedOrderTotal)  $default,) {final _that = this;
 switch (_that) {
 case _OrderEntry():
-return $default(_that.orderId,_that.customOrderNumber,_that.createdOn,_that.orderStatus,_that.shippingStatus,_that.itemCount,_that.formattedOrderTotal);case _:
+return $default(_that.orderId,_that.customOrderNumber,_that.createdOn,_that.status,_that.statusName,_that.paymentMethodName,_that.orderStatus,_that.shippingStatus,_that.itemCount,_that.formattedOrderTotal);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -488,10 +491,10 @@ return $default(_that.orderId,_that.customOrderNumber,_that.createdOn,_that.orde
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int orderId,  String? customOrderNumber,  DateTime? createdOn,  String? orderStatus,  String? shippingStatus,  int itemCount,  String? formattedOrderTotal)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int orderId,  String? customOrderNumber,  DateTime? createdOn,  String? status,  String? statusName,  String? paymentMethodName,  String? orderStatus,  String? shippingStatus,  int itemCount,  String? formattedOrderTotal)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderEntry() when $default != null:
-return $default(_that.orderId,_that.customOrderNumber,_that.createdOn,_that.orderStatus,_that.shippingStatus,_that.itemCount,_that.formattedOrderTotal);case _:
+return $default(_that.orderId,_that.customOrderNumber,_that.createdOn,_that.status,_that.statusName,_that.paymentMethodName,_that.orderStatus,_that.shippingStatus,_that.itemCount,_that.formattedOrderTotal);case _:
   return null;
 
 }
@@ -503,12 +506,15 @@ return $default(_that.orderId,_that.customOrderNumber,_that.createdOn,_that.orde
 @JsonSerializable()
 
 class _OrderEntry implements OrderEntry {
-  const _OrderEntry({required this.orderId, this.customOrderNumber, this.createdOn, this.orderStatus, this.shippingStatus, this.itemCount = 0, this.formattedOrderTotal});
+  const _OrderEntry({required this.orderId, this.customOrderNumber, this.createdOn, this.status, this.statusName, this.paymentMethodName, this.orderStatus, this.shippingStatus, this.itemCount = 0, this.formattedOrderTotal});
   factory _OrderEntry.fromJson(Map<String, dynamic> json) => _$OrderEntryFromJson(json);
 
 @override final  int orderId;
 @override final  String? customOrderNumber;
 @override final  DateTime? createdOn;
+@override final  String? status;
+@override final  String? statusName;
+@override final  String? paymentMethodName;
 @override final  String? orderStatus;
 @override final  String? shippingStatus;
 @override@JsonKey() final  int itemCount;
@@ -527,18 +533,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderEntry&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.customOrderNumber, customOrderNumber) || other.customOrderNumber == customOrderNumber)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn)&&(identical(other.orderStatus, orderStatus) || other.orderStatus == orderStatus)&&(identical(other.shippingStatus, shippingStatus) || other.shippingStatus == shippingStatus)&&(identical(other.itemCount, itemCount) || other.itemCount == itemCount)&&(identical(other.formattedOrderTotal, formattedOrderTotal) || other.formattedOrderTotal == formattedOrderTotal));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderEntry&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.customOrderNumber, customOrderNumber) || other.customOrderNumber == customOrderNumber)&&(identical(other.createdOn, createdOn) || other.createdOn == createdOn)&&(identical(other.status, status) || other.status == status)&&(identical(other.statusName, statusName) || other.statusName == statusName)&&(identical(other.paymentMethodName, paymentMethodName) || other.paymentMethodName == paymentMethodName)&&(identical(other.orderStatus, orderStatus) || other.orderStatus == orderStatus)&&(identical(other.shippingStatus, shippingStatus) || other.shippingStatus == shippingStatus)&&(identical(other.itemCount, itemCount) || other.itemCount == itemCount)&&(identical(other.formattedOrderTotal, formattedOrderTotal) || other.formattedOrderTotal == formattedOrderTotal));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,orderId,customOrderNumber,createdOn,orderStatus,shippingStatus,itemCount,formattedOrderTotal);
+    return Object.hash(runtimeType,orderId,customOrderNumber,createdOn,status,statusName,paymentMethodName,orderStatus,shippingStatus,itemCount,formattedOrderTotal);
 }
 
 @override
 String toString() {
-    return 'OrderEntry(orderId: $orderId, customOrderNumber: $customOrderNumber, createdOn: $createdOn, orderStatus: $orderStatus, shippingStatus: $shippingStatus, itemCount: $itemCount, formattedOrderTotal: $formattedOrderTotal)';
+    return 'OrderEntry(orderId: $orderId, customOrderNumber: $customOrderNumber, createdOn: $createdOn, status: $status, statusName: $statusName, paymentMethodName: $paymentMethodName, orderStatus: $orderStatus, shippingStatus: $shippingStatus, itemCount: $itemCount, formattedOrderTotal: $formattedOrderTotal)';
 }
 
 
@@ -549,7 +555,7 @@ abstract mixin class _$OrderEntryCopyWith<$Res> implements $OrderEntryCopyWith<$
   factory _$OrderEntryCopyWith(_OrderEntry value, $Res Function(_OrderEntry) _then) = __$OrderEntryCopyWithImpl;
 @override @useResult
 $Res call({
- int orderId, String? customOrderNumber, DateTime? createdOn, String? orderStatus, String? shippingStatus, int itemCount, String? formattedOrderTotal
+ int orderId, String? customOrderNumber, DateTime? createdOn, String? status, String? statusName, String? paymentMethodName, String? orderStatus, String? shippingStatus, int itemCount, String? formattedOrderTotal
 });
 
 
@@ -566,12 +572,15 @@ class __$OrderEntryCopyWithImpl<$Res>
 
 /// Create a copy of OrderEntry
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? orderId = null,Object? customOrderNumber = freezed,Object? createdOn = freezed,Object? orderStatus = freezed,Object? shippingStatus = freezed,Object? itemCount = null,Object? formattedOrderTotal = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? orderId = null,Object? customOrderNumber = freezed,Object? createdOn = freezed,Object? status = freezed,Object? statusName = freezed,Object? paymentMethodName = freezed,Object? orderStatus = freezed,Object? shippingStatus = freezed,Object? itemCount = null,Object? formattedOrderTotal = freezed,}) {
   return _then(_OrderEntry(
 orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
 as int,customOrderNumber: freezed == customOrderNumber ? _self.customOrderNumber : customOrderNumber // ignore: cast_nullable_to_non_nullable
 as String?,createdOn: freezed == createdOn ? _self.createdOn : createdOn // ignore: cast_nullable_to_non_nullable
-as DateTime?,orderStatus: freezed == orderStatus ? _self.orderStatus : orderStatus // ignore: cast_nullable_to_non_nullable
+as DateTime?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String?,statusName: freezed == statusName ? _self.statusName : statusName // ignore: cast_nullable_to_non_nullable
+as String?,paymentMethodName: freezed == paymentMethodName ? _self.paymentMethodName : paymentMethodName // ignore: cast_nullable_to_non_nullable
+as String?,orderStatus: freezed == orderStatus ? _self.orderStatus : orderStatus // ignore: cast_nullable_to_non_nullable
 as String?,shippingStatus: freezed == shippingStatus ? _self.shippingStatus : shippingStatus // ignore: cast_nullable_to_non_nullable
 as String?,itemCount: null == itemCount ? _self.itemCount : itemCount // ignore: cast_nullable_to_non_nullable
 as int,formattedOrderTotal: freezed == formattedOrderTotal ? _self.formattedOrderTotal : formattedOrderTotal // ignore: cast_nullable_to_non_nullable

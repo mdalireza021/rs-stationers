@@ -115,6 +115,7 @@ class _OrderCard extends StatelessWidget {
                 [
                   if (created != null) formatDhakaDateTime(created),
                   items,
+                  ?order.paymentMethodName,
                 ].join(' · '),
                 style: context.texts.bodySmall,
               ),
@@ -122,10 +123,14 @@ class _OrderCard extends StatelessWidget {
               Wrap(
                 spacing: Space.sm,
                 children: [
-                  if (order.orderStatus != null)
-                    StatusChip(status: order.orderStatus!),
-                  if (order.shippingStatus != null)
-                    StatusChip(status: order.shippingStatus!),
+                  if (order.statusName != null)
+                    StatusChip(status: order.statusName!)
+                  else ...[
+                    if (order.orderStatus != null)
+                      StatusChip(status: order.orderStatus!),
+                    if (order.shippingStatus != null)
+                      StatusChip(status: order.shippingStatus!),
+                  ],
                 ],
               ),
             ],

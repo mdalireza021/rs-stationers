@@ -30,6 +30,9 @@ _OrderEntry _$OrderEntryFromJson(Map<String, dynamic> json) => _OrderEntry(
   createdOn: json['CreatedOn'] == null
       ? null
       : DateTime.parse(json['CreatedOn'] as String),
+  status: json['Status'] as String?,
+  statusName: json['StatusName'] as String?,
+  paymentMethodName: json['PaymentMethodName'] as String?,
   orderStatus: json['OrderStatus'] as String?,
   shippingStatus: json['ShippingStatus'] as String?,
   itemCount: (json['ItemCount'] as num?)?.toInt() ?? 0,
@@ -41,6 +44,9 @@ Map<String, dynamic> _$OrderEntryToJson(_OrderEntry instance) =>
       'OrderId': instance.orderId,
       'CustomOrderNumber': instance.customOrderNumber,
       'CreatedOn': instance.createdOn?.toIso8601String(),
+      'Status': instance.status,
+      'StatusName': instance.statusName,
+      'PaymentMethodName': instance.paymentMethodName,
       'OrderStatus': instance.orderStatus,
       'ShippingStatus': instance.shippingStatus,
       'ItemCount': instance.itemCount,

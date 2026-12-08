@@ -12,6 +12,9 @@ abstract class Order with _$Order {
     int? orderId,
     String? customOrderNumber,
     DateTime? createdOn,
+    String? status,
+    String? statusName,
+    @Default(<OrderStatusStep>[]) List<OrderStatusStep> statusHistory,
     String? orderStatus,
     String? paymentStatus,
     String? shippingStatus,
@@ -37,6 +40,19 @@ abstract class Order with _$Order {
   }) = _Order;
 
   factory Order.fromJson(Map<String, dynamic> json) => _$OrderFromJson(json);
+}
+
+@freezed
+abstract class OrderStatusStep with _$OrderStatusStep {
+  const factory OrderStatusStep({
+    required String status,
+    required String statusName,
+    DateTime? date,
+    @Default(false) bool isCompleted,
+  }) = _OrderStatusStep;
+
+  factory OrderStatusStep.fromJson(Map<String, dynamic> json) =>
+      _$OrderStatusStepFromJson(json);
 }
 
 @freezed

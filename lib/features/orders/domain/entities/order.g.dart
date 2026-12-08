@@ -12,6 +12,13 @@ _Order _$OrderFromJson(Map<String, dynamic> json) => _Order(
   createdOn: json['CreatedOn'] == null
       ? null
       : DateTime.parse(json['CreatedOn'] as String),
+  status: json['Status'] as String?,
+  statusName: json['StatusName'] as String?,
+  statusHistory:
+      (json['StatusHistory'] as List<dynamic>?)
+          ?.map((e) => OrderStatusStep.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <OrderStatusStep>[],
   orderStatus: json['OrderStatus'] as String?,
   paymentStatus: json['PaymentStatus'] as String?,
   shippingStatus: json['ShippingStatus'] as String?,
@@ -57,6 +64,9 @@ Map<String, dynamic> _$OrderToJson(_Order instance) => <String, dynamic>{
   'OrderId': instance.orderId,
   'CustomOrderNumber': instance.customOrderNumber,
   'CreatedOn': instance.createdOn?.toIso8601String(),
+  'Status': instance.status,
+  'StatusName': instance.statusName,
+  'StatusHistory': instance.statusHistory.map((e) => e.toJson()).toList(),
   'OrderStatus': instance.orderStatus,
   'PaymentStatus': instance.paymentStatus,
   'ShippingStatus': instance.shippingStatus,
@@ -81,6 +91,24 @@ Map<String, dynamic> _$OrderToJson(_Order instance) => <String, dynamic>{
   'Notes': instance.notes.map((e) => e.toJson()).toList(),
   'IsCancellable': instance.isCancellable,
 };
+
+_OrderStatusStep _$OrderStatusStepFromJson(Map<String, dynamic> json) =>
+    _OrderStatusStep(
+      status: json['Status'] as String,
+      statusName: json['StatusName'] as String,
+      date: json['Date'] == null
+          ? null
+          : DateTime.parse(json['Date'] as String),
+      isCompleted: json['IsCompleted'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$OrderStatusStepToJson(_OrderStatusStep instance) =>
+    <String, dynamic>{
+      'Status': instance.status,
+      'StatusName': instance.statusName,
+      'Date': instance.date?.toIso8601String(),
+      'IsCompleted': instance.isCompleted,
+    };
 
 _OrderItem _$OrderItemFromJson(Map<String, dynamic> json) => _OrderItem(
   productId: (json['ProductId'] as num).toInt(),
