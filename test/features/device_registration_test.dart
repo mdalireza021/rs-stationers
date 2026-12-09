@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rs_stationers/app/app.dart';
@@ -16,6 +17,9 @@ class FakeMessaging implements PushMessaging {
   String? current;
   var asked = 0;
   final refreshes = StreamController<String>.broadcast();
+  final messages = StreamController<RemoteMessage>.broadcast();
+  final opened = StreamController<RemoteMessage>.broadcast();
+  RemoteMessage? initial;
 
   @override
   Future<void> requestPermission() async => asked++;
@@ -25,6 +29,18 @@ class FakeMessaging implements PushMessaging {
 
   @override
   Stream<String> get tokenRefreshes => refreshes.stream;
+
+  @override
+  Stream<RemoteMessage> get onMessage => messages.stream;
+
+  @override
+  Stream<RemoteMessage> get onMessageOpened => opened.stream;
+
+  @override
+  Future<RemoteMessage?> initialMessage() async => initial;
+
+  @override
+  Future<void> allowForegroundDisplay() async {}
 }
 
 void main() {

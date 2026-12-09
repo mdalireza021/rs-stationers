@@ -3,10 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rs_stationers/core/files/invoice_files.dart';
+import 'package:rs_stationers/core/push/local_notifications.dart';
 import 'package:rs_stationers/app/app.dart';
 import 'package:rs_stationers/features/home/presentation/providers/home_providers.dart';
 
 import 'fake_api.dart';
+import 'fake_invoices.dart';
 import 'fixtures.dart';
 
 /// Answers every screen needs on launch; [handler] overrides any of them.
@@ -39,6 +42,8 @@ Future<void> pumpApp(
   FakeApi api, {
   MemoryTokenStore? store,
   List<Override> overrides = const [],
+  FakeInvoiceFiles? invoiceFiles,
+  FakeNotifications? notifications,
 }) async {
   tester.view.physicalSize = const Size(400, 900);
   tester.view.devicePixelRatio = 1;
@@ -50,6 +55,12 @@ Future<void> pumpApp(
       overrides: [
         ...fakeOverrides(api, store: store),
         appVersionProvider.overrideWith((ref) async => '1.0.0'),
+        invoiceFilesProvider.overrideWithValue(
+          invoiceFiles ?? FakeInvoiceFiles(),
+        ),
+        localNotificationsProvider.overrideWithValue(
+          notifications ?? FakeNotifications(),
+        ),
         ...overrides,
       ],
       child: const App(),

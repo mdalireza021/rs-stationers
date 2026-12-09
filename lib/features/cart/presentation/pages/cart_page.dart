@@ -40,6 +40,31 @@ class _CartPageState extends ConsumerState<CartPage> {
     }
   }
 
+  Future<void> _moveToWishlist(LineItem item) => _change(item.id, () async {
+    await ref.read(cartControllerProvider.notifier).moveToWishlist(item.id);
+    if (mounted) showMessage(context, 'Moved to your wishlist');
+  });
+
+  Future<void> _remove(LineItem item) => _change(item.id, () async {
+    await ref.read(cartControllerProvider.notifier).remove(item.id);
+    if (!mounted) return;
+    showMessage(
+      context,
+      'Removed from your cart',
+      action: SnackBarAction(label: 'Undo', onPressed: () => _restore(item)),
+    );
+  });
+
+  Future<void> _restore(LineItem item) async {
+    if (!mounted) return;
+    await _change(
+      'undo',
+      () => ref
+          .read(cartControllerProvider.notifier)
+          .add(item.productId, item.quantity, item.attributes ?? const []),
+    );
+  }
+
   Future<void> _empty() async {
     final confirmed = await confirmAction(
       context,
@@ -109,9 +134,16 @@ class _CartPageState extends ConsumerState<CartPage> {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Subtotal', style: context.texts.bodySmall),
                         Text(
-                          cart.formattedSubTotal ?? '',
+                          cart.formattedTotalBeforeShipping == null
+                              ? 'Subtotal'
+                              : 'Total',
+                          style: context.texts.bodySmall,
+                        ),
+                        Text(
+                          cart.formattedTotalBeforeShipping ??
+                              cart.formattedSubTotal ??
+                              '',
                           style: context.texts.titleLarge,
                         ),
                       ],
@@ -133,6 +165,12 @@ class _CartPageState extends ConsumerState<CartPage> {
 
   Widget _contents(Cart cart) {
     final controller = ref.read(cartControllerProvider.notifier);
+    final total = cart.formattedTotalBeforeShipping;
+    // A server without the new totals does not have the move route either.
+    final canSave = ref.watch(wishlistOnProvider) && total != null;
+    final toMinimum = (cart.amountToOrderMinimum ?? 0) > 0
+        ? cart.formattedAmountToOrderMinimum
+        : null;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(Space.lg),
@@ -142,7 +180,12 @@ class _CartPageState extends ConsumerState<CartPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: Space.md,
             children: [
-              if (cart.warnings.isNotEmpty)
+              if (toMinimum != null)
+                NoticeBanner(
+                  tone: BannerTone.warning,
+                  message: 'Add $toMinimum more to place an order',
+                )
+              else if (cart.warnings.isNotEmpty)
                 NoticeBanner(
                   tone: BannerTone.warning,
                   message: cart.warnings.join('\n'),
@@ -158,31 +201,42 @@ class _CartPageState extends ConsumerState<CartPage> {
                   item: item,
                   busy: _busy.contains(item.id),
                   onOpen: () => context.push(Routes.product(item.productId)),
-                  actions: Row(
-                    children: [
-                      QuantityStepper(
-                        value: item.quantity,
-                        // Outside the limits, one tap goes to the nearest allowed one.
-                        min: item.orderMinimumQuantity,
-                        max: item.orderMaximumQuantity,
-                        enabled: !_busy.contains(item.id),
-                        onChanged: (quantity) => _change(
-                          item.id,
-                          () => controller.setQuantity(item.id, quantity),
+                  actions: SizedBox(
+                    width: double.infinity,
+                    // The buttons move to a second row on a narrow phone.
+                    child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        QuantityStepper(
+                          value: item.quantity,
+                          // Outside the limits, one tap goes to the nearest
+                          // allowed one.
+                          min: item.orderMinimumQuantity,
+                          max: item.orderMaximumQuantity,
+                          enabled: !_busy.contains(item.id),
+                          onChanged: (quantity) => _change(
+                            item.id,
+                            () => controller.setQuantity(item.id, quantity),
+                          ),
                         ),
-                      ),
-                      const Spacer(),
-                      TextButton.icon(
-                        onPressed: _busy.contains(item.id)
-                            ? null
-                            : () => _change(
-                                item.id,
-                                () => controller.remove(item.id),
-                              ),
-                        icon: const Icon(Icons.delete_outline),
-                        label: const Text('Remove'),
-                      ),
-                    ],
+                        if (canSave)
+                          TextButton.icon(
+                            onPressed: _busy.contains(item.id)
+                                ? null
+                                : () => _moveToWishlist(item),
+                            icon: const Icon(Icons.favorite_border),
+                            label: const Text('Move to wishlist'),
+                          ),
+                        TextButton.icon(
+                          onPressed: _busy.contains(item.id)
+                              ? null
+                              : () => _remove(item),
+                          icon: const Icon(Icons.delete_outline),
+                          label: const Text('Remove'),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               CouponSection(coupons: cart.appliedCoupons),
@@ -202,13 +256,14 @@ class _CartPageState extends ConsumerState<CartPage> {
                           value: '-${cart.formattedSubTotalDiscount ?? ''}',
                           valueColor: context.store.success,
                         ),
-                      const SizedBox(height: Space.sm),
-                      Text(
-                        'Delivery charges are shown at checkout.',
-                        style: context.texts.bodySmall?.copyWith(
-                          color: context.colors.onSurfaceVariant,
+                      if (total != null)
+                        SummaryRow(
+                          label: 'Total',
+                          value: total,
+                          emphasized: true,
                         ),
-                      ),
+                      const SizedBox(height: Space.sm),
+                      _DeliveryNote(cart: cart),
                     ],
                   ),
                 ),
@@ -216,6 +271,46 @@ class _CartPageState extends ConsumerState<CartPage> {
             ],
           ),
         ),
+      ],
+    );
+  }
+}
+
+/// How the cart stands on free delivery.
+class _DeliveryNote extends StatelessWidget {
+  const _DeliveryNote({required this.cart});
+
+  final Cart cart;
+
+  @override
+  Widget build(BuildContext context) {
+    final missing = (cart.amountToFreeShipping ?? 0) > 0
+        ? cart.formattedAmountToFreeShipping
+        : null;
+    final threshold = cart.freeShippingOverAmount ?? 0;
+    final message = cart.isFreeShipping
+        ? 'You get free delivery'
+        : missing != null
+        ? 'Add $missing more for free delivery'
+        : 'Delivery charges are shown at checkout.';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Space.sm,
+      children: [
+        Text(
+          message,
+          style: context.texts.bodySmall?.copyWith(
+            color: cart.isFreeShipping
+                ? context.store.success
+                : context.colors.onSurfaceVariant,
+          ),
+        ),
+        // Only a width, so no money is worked out here.
+        if (!cart.isFreeShipping && threshold > 0)
+          LinearProgressIndicator(
+            value: ((cart.totalBeforeShipping ?? 0) / threshold).clamp(0, 1),
+            semanticsLabel: 'Progress to free delivery',
+          ),
       ],
     );
   }

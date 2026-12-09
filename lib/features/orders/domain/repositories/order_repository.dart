@@ -9,6 +9,9 @@ abstract interface class OrderRepository {
 
   Future<Order> cancel(int id);
 
+  /// The invoice as a PDF file.
+  Future<List<int>> getInvoice(int id);
+
   /// Adds the order's products to the cart at today's prices.
   Future<ReorderResult> reorder(int id);
 }

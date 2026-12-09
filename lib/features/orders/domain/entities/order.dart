@@ -37,6 +37,7 @@ abstract class Order with _$Order {
     String? customerNote,
     @Default(<OrderNote>[]) List<OrderNote> notes,
     @Default(false) bool isCancellable,
+    @Default(false) bool isInvoiceAvailable,
   }) = _Order;
 
   factory Order.fromJson(Map<String, dynamic> json) => _$OrderFromJson(json);

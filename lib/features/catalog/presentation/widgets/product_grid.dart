@@ -26,10 +26,14 @@ class SliverProductGrid extends StatelessWidget {
     super.key,
     required this.products,
     required this.onTap,
+    this.onUnavailable,
   });
 
   final List<ProductSummary> products;
   final void Function(ProductSummary product) onTap;
+
+  /// Called when a card finds its product is no longer sold.
+  final VoidCallback? onUnavailable;
 
   @override
   Widget build(BuildContext context) => SliverPadding(
@@ -39,8 +43,11 @@ class SliverProductGrid extends StatelessWidget {
         gridDelegate: _GridDelegate.of(context, constraints.crossAxisExtent),
         itemCount: products.length,
         itemBuilder: (context, index) => ProductCard(
+          // The card follows its product when the list is sorted or filtered.
+          key: ValueKey(products[index].id),
           product: products[index],
           onTap: () => onTap(products[index]),
+          onUnavailable: onUnavailable,
         ),
       ),
     ),

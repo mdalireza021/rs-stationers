@@ -35,6 +35,9 @@ class FakeReply {
          headers: headers,
        );
 
+  /// A file, sent as it is.
+  FakeReply.bytes(List<int> bytes) : this(Uint8List.fromList(bytes));
+
   final Object? body;
   final int status;
   final Map<String, String> headers;
@@ -67,8 +70,18 @@ class FakeApi implements HttpClientAdapter {
     requests.add(options);
     final reply = handler(_route(options), options);
     await reply.wait;
+    final body = reply.body;
+    if (body is Uint8List) {
+      return ResponseBody.fromBytes(
+        body,
+        reply.status,
+        headers: {
+          Headers.contentTypeHeader: ['application/pdf'],
+        },
+      );
+    }
     return ResponseBody.fromString(
-      jsonEncode(reply.body),
+      jsonEncode(body),
       reply.status,
       headers: {
         Headers.contentTypeHeader: [Headers.jsonContentType],

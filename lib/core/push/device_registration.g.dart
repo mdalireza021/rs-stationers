@@ -83,7 +83,7 @@ final class FcmTokenProvider
   }
 }
 
-String _$fcmTokenHash() => r'75fb24b9f622556da3b9f9932bd9c3abdc1d808f';
+String _$fcmTokenHash() => r'21ed9fdc7d5323043acf2afa1523efe0f369bda9';
 
 /// Whether the splash page has let the shopper in.
 
@@ -188,4 +188,4 @@ final class DeviceRegistrationProvider
 }
 
 String _$deviceRegistrationHash() =>
-    r'6126ee9a99c88624adf32485f9e1c2638b501822';
+    r'60c38392a4458ddc32e9c43139c891b6bc595835';

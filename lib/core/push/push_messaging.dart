@@ -13,6 +13,18 @@ abstract interface class PushMessaging {
   Future<String?> token();
 
   Stream<String> get tokenRefreshes;
+
+  /// Messages that arrive while the app is open.
+  Stream<RemoteMessage> get onMessage;
+
+  /// Taps on a notification that brought the app from the background.
+  Stream<RemoteMessage> get onMessageOpened;
+
+  /// The message whose notification started the app, if one did.
+  Future<RemoteMessage?> initialMessage();
+
+  /// Lets iOS show a notification that arrives while the app is open.
+  Future<void> allowForegroundDisplay();
 }
 
 class FirebasePushMessaging implements PushMessaging {
@@ -39,6 +51,24 @@ class FirebasePushMessaging implements PushMessaging {
   @override
   // ignore: deprecated_member_use
   Stream<String> get tokenRefreshes => _messaging.onTokenRefresh;
+
+  @override
+  Stream<RemoteMessage> get onMessage => FirebaseMessaging.onMessage;
+
+  @override
+  Stream<RemoteMessage> get onMessageOpened =>
+      FirebaseMessaging.onMessageOpenedApp;
+
+  @override
+  Future<RemoteMessage?> initialMessage() => _messaging.getInitialMessage();
+
+  @override
+  Future<void> allowForegroundDisplay() =>
+      _messaging.setForegroundNotificationPresentationOptions(
+        alert: true,
+        badge: true,
+        sound: true,
+      );
 }
 
 /// Null when Firebase did not start. Replaced in tests.

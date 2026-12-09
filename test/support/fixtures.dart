@@ -84,6 +84,8 @@ Map<String, dynamic> lineJson({String id = 'a1', int quantity = 2}) => {
 Map<String, dynamic> cartJson({
   List<Map<String, dynamic>> items = const [],
   bool? allowed,
+  // The newer totals, which an older server leaves out.
+  Map<String, dynamic> totals = const {},
 }) => {
   'Items': items,
   'FormattedSubTotal': items.isEmpty ? 'tk 0.00' : 'tk 2,900.00',
@@ -94,6 +96,7 @@ Map<String, dynamic> cartJson({
   ),
   'Warnings': <String>[],
   'IsCheckoutAllowed': allowed ?? items.isNotEmpty,
+  ...totals,
 };
 
 Map<String, dynamic> addressJson({int id = 1, bool isDefault = false}) => {

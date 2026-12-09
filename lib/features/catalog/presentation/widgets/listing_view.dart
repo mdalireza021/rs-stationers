@@ -7,6 +7,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/async_view.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../cart/presentation/providers/quick_cart_providers.dart';
 import '../../domain/entities/listing_query.dart';
 import '../providers/listing_providers.dart';
 import 'filter_sheet.dart';
@@ -51,6 +52,7 @@ class ListingView extends ConsumerWidget {
           },
           child: RefreshIndicator(
             onRefresh: () async {
+              ref.read(quickCartControllerProvider.notifier).reload();
               ref.invalidate(provider);
               try {
                 await ref.read(provider.future);
@@ -174,6 +176,7 @@ class ListingView extends ConsumerWidget {
                     products: state.items,
                     onTap: (product) =>
                         context.push(Routes.product(product.id)),
+                    onUnavailable: () => ref.invalidate(provider),
                   ),
                 SliverToBoxAdapter(
                   child: Padding(

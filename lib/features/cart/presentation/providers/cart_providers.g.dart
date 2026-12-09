@@ -8,6 +8,54 @@ part of 'cart_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Cart writes and re-reads run one at a time, whether they come from the cart
+/// itself or from a product card.
+
+@ProviderFor(cartQueue)
+final cartQueueProvider = CartQueueProvider._();
+
+/// Cart writes and re-reads run one at a time, whether they come from the cart
+/// itself or from a product card.
+
+final class CartQueueProvider
+    extends $FunctionalProvider<SerialQueue, SerialQueue, SerialQueue>
+    with $Provider<SerialQueue> {
+  /// Cart writes and re-reads run one at a time, whether they come from the cart
+  /// itself or from a product card.
+  CartQueueProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'cartQueueProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$cartQueueHash();
+
+  @$internal
+  @override
+  $ProviderElement<SerialQueue> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SerialQueue create(Ref ref) {
+    return cartQueue(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SerialQueue value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SerialQueue>(value),
+    );
+  }
+}
+
+String _$cartQueueHash() => r'296a77601fcc1986bf5665761465df762db21a7c';
 
 @ProviderFor(CartController)
 final cartControllerProvider = CartControllerProvider._();
@@ -33,7 +81,7 @@ final class CartControllerProvider
   CartController create() => CartController();
 }
 
-String _$cartControllerHash() => r'e47b3bf8e4cf4af91fe9854e54aa5298227bd447';
+String _$cartControllerHash() => r'f8eb7b99471dd46f31a42bf91839760962f944c6';
 
 abstract class _$CartController extends $AsyncNotifier<Cart> {
   FutureOr<Cart> build();
@@ -53,16 +101,17 @@ abstract class _$CartController extends $AsyncNotifier<Cart> {
   }
 }
 
-/// The number on the cart tab.
+/// The number on the cart tab: what the server said last, whether it answered
+/// the cart or a product card.
 
-@ProviderFor(cartCount)
+@ProviderFor(CartCount)
 final cartCountProvider = CartCountProvider._();
 
-/// The number on the cart tab.
-
-final class CartCountProvider extends $FunctionalProvider<int, int, int>
-    with $Provider<int> {
-  /// The number on the cart tab.
+/// The number on the cart tab: what the server said last, whether it answered
+/// the cart or a product card.
+final class CartCountProvider extends $NotifierProvider<CartCount, int> {
+  /// The number on the cart tab: what the server said last, whether it answered
+  /// the cart or a product card.
   CartCountProvider._()
     : super(
         from: null,
@@ -79,13 +128,7 @@ final class CartCountProvider extends $FunctionalProvider<int, int, int>
 
   @$internal
   @override
-  $ProviderElement<int> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  int create(Ref ref) {
-    return cartCount(ref);
-  }
+  CartCount create() => CartCount();
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(int value) {
@@ -96,4 +139,25 @@ final class CartCountProvider extends $FunctionalProvider<int, int, int>
   }
 }
 
-String _$cartCountHash() => r'1786862667d60b0b499da27cd497d798748bcdee';
+String _$cartCountHash() => r'746d414602d63d8ba95aa24172188140f60f4e12';
+
+/// The number on the cart tab: what the server said last, whether it answered
+/// the cart or a product card.
+
+abstract class _$CartCount extends $Notifier<int> {
+  int build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<int, int>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<int, int>,
+              int,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

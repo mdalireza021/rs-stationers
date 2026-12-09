@@ -26,6 +26,8 @@ abstract class ProductSummary with _$ProductSummary {
     @Default(false) bool isFreeShipping,
     @Default(false) bool disableBuyButton,
     @Default(false) bool requiresAttributes,
+    @Default(1) int orderMinimumQuantity,
+    int? orderMaximumQuantity,
   }) = _ProductSummary;
 
   factory ProductSummary.fromJson(Map<String, dynamic> json) =>

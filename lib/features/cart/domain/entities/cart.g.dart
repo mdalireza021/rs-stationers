@@ -15,6 +15,16 @@ _Cart _$CartFromJson(Map<String, dynamic> json) => _Cart(
   formattedSubTotal: json['FormattedSubTotal'] as String?,
   subTotalDiscount: json['SubTotalDiscount'] as num?,
   formattedSubTotalDiscount: json['FormattedSubTotalDiscount'] as String?,
+  totalBeforeShipping: json['TotalBeforeShipping'] as num?,
+  formattedTotalBeforeShipping: json['FormattedTotalBeforeShipping'] as String?,
+  amountToOrderMinimum: json['AmountToOrderMinimum'] as num?,
+  formattedAmountToOrderMinimum:
+      json['FormattedAmountToOrderMinimum'] as String?,
+  freeShippingOverAmount: json['FreeShippingOverAmount'] as num?,
+  amountToFreeShipping: json['AmountToFreeShipping'] as num?,
+  formattedAmountToFreeShipping:
+      json['FormattedAmountToFreeShipping'] as String?,
+  isFreeShipping: json['IsFreeShipping'] as bool? ?? false,
   appliedCoupons:
       (json['AppliedCoupons'] as List<dynamic>?)
           ?.map((e) => AppliedCoupon.fromJson(e as Map<String, dynamic>))
@@ -33,6 +43,14 @@ Map<String, dynamic> _$CartToJson(_Cart instance) => <String, dynamic>{
   'FormattedSubTotal': instance.formattedSubTotal,
   'SubTotalDiscount': instance.subTotalDiscount,
   'FormattedSubTotalDiscount': instance.formattedSubTotalDiscount,
+  'TotalBeforeShipping': instance.totalBeforeShipping,
+  'FormattedTotalBeforeShipping': instance.formattedTotalBeforeShipping,
+  'AmountToOrderMinimum': instance.amountToOrderMinimum,
+  'FormattedAmountToOrderMinimum': instance.formattedAmountToOrderMinimum,
+  'FreeShippingOverAmount': instance.freeShippingOverAmount,
+  'AmountToFreeShipping': instance.amountToFreeShipping,
+  'FormattedAmountToFreeShipping': instance.formattedAmountToFreeShipping,
+  'IsFreeShipping': instance.isFreeShipping,
   'AppliedCoupons': instance.appliedCoupons.map((e) => e.toJson()).toList(),
   'TotalShoppingCartProducts': instance.totalShoppingCartProducts,
   'Warnings': instance.warnings,

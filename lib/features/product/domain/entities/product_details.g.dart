@@ -60,7 +60,6 @@ _ProductDetails _$ProductDetailsFromJson(Map<String, dynamic> json) =>
               .toList() ??
           const <Picture>[],
       isFreeShipping: json['IsFreeShipping'] as bool? ?? false,
-      deliveryDate: json['DeliveryDate'] as String?,
       returnPolicy: json['ReturnPolicy'] as String?,
       manufacturers:
           (json['Manufacturers'] as List<dynamic>?)
@@ -99,7 +98,6 @@ Map<String, dynamic> _$ProductDetailsToJson(_ProductDetails instance) =>
       'FullDescription': instance.fullDescription,
       'PictureModels': instance.pictureModels.map((e) => e.toJson()).toList(),
       'IsFreeShipping': instance.isFreeShipping,
-      'DeliveryDate': instance.deliveryDate,
       'ReturnPolicy': instance.returnPolicy,
       'Manufacturers': instance.manufacturers.map((e) => e.toJson()).toList(),
       'Specifications': instance.specifications.map((e) => e.toJson()).toList(),

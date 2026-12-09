@@ -6,6 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../network/dio_provider.dart';
 import '../network/endpoints.dart';
 import '../session/session.dart';
+import 'push_log.dart';
 import 'push_messaging.dart';
 
 part 'device_registration.g.dart';
@@ -31,14 +32,14 @@ Future<String?> fcmToken(Ref ref) async {
     return null;
   }
   try {
-    final refreshes = messaging.tokenRefreshes.listen(
-      (_) => ref.invalidateSelf(),
-    );
+    final refreshes = messaging.tokenRefreshes.listen((token) {
+      PushLog.token(token, reason: 'refreshed');
+      ref.invalidateSelf();
+    });
     ref.onDispose(refreshes.cancel);
 
     final token = await messaging.token();
-    // Debug builds only: the token must not reach a released app's log.
-    if (kDebugMode) debugPrint('FCM token: ${token ?? 'none'}');
+    PushLog.token(token, reason: 'fetched');
     return token;
   } catch (error, stackTrace) {
     debugPrint('FCM token error: $error\n$stackTrace');
@@ -73,20 +74,20 @@ Future<void> deviceRegistration(Ref ref) async {
   // No token, or a newer run has taken over.
   if (token == null || !ref.mounted) return;
 
+  final deviceType = switch (defaultTargetPlatform) {
+    TargetPlatform.android => 5,
+    TargetPlatform.iOS => 10,
+    _ => 20,
+  };
   try {
     // Not through ApiClient: this body is not wrapped in `Data`.
     await dio.post<void>(
       Endpoints.appStart,
-      data: {
-        'deviceType': switch (defaultTargetPlatform) {
-          TargetPlatform.android => 5,
-          TargetPlatform.iOS => 10,
-          _ => 20,
-        },
-        'subscriptionId': token,
-      },
+      data: {'deviceType': deviceType, 'subscriptionId': token},
     );
+    PushLog.token(token, reason: 'sent as subscriptionId');
+    PushLog.registration(ok: true, deviceType: '$deviceType');
   } catch (error) {
-    debugPrint('Device not registered for notifications: $error');
+    PushLog.registration(ok: false, deviceType: '$deviceType', error: error);
   }
 }

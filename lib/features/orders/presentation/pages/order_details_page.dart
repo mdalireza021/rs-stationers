@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/routes.dart';
+import '../../../../core/error/failures.dart';
 import '../../../../core/utils/settled.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
@@ -17,6 +18,7 @@ import '../../../cart/presentation/providers/cart_providers.dart';
 import '../../domain/entities/order.dart';
 import '../../../home/presentation/providers/home_providers.dart';
 import '../../orders_injection.dart';
+import '../providers/invoice_providers.dart';
 import '../providers/order_providers.dart';
 import '../widgets/order_breakdown.dart';
 import '../widgets/status_chip.dart';
@@ -43,7 +45,7 @@ class OrderDetailsPage extends StatelessWidget {
   }
 }
 
-enum _Action { cancel, reorder }
+enum _Action { cancel, reorder, invoice }
 
 class _Details extends ConsumerStatefulWidget {
   const _Details({required this.orderId});
@@ -82,6 +84,29 @@ class _DetailsState extends ConsumerState<_Details> {
       if (mounted) showMessage(context, 'Your order was cancelled');
     });
   }
+
+  Future<void> _downloadInvoice(Order order) => _run(_Action.invoice, () async {
+    final invoices = ref.read(invoicesProvider);
+    try {
+      final name = await invoices.download(
+        widget.orderId,
+        order.customOrderNumber,
+      );
+      if (name == null || !mounted) return;
+      showMessage(
+        context,
+        'Invoice downloaded',
+        action: SnackBarAction(
+          label: 'Open',
+          onPressed: () => invoices.open(name),
+        ),
+      );
+    } on ValidationFailure {
+      // For example it was cancelled meanwhile: show where it stands.
+      if (mounted) ref.invalidate(orderDetailsProvider(widget.orderId));
+      rethrow;
+    }
+  });
 
   Future<void> _reorder() => _run(_Action.reorder, () async {
     final result = await ref
@@ -248,6 +273,17 @@ class _DetailsState extends ConsumerState<_Details> {
             order.billingAddress != order.shippingAddress)
           card('Billing address', address(order.billingAddress!)),
         card('Payment', [Text(order.paymentMethodName ?? 'Cash on delivery')]),
+        if (order.isInvoiceAvailable)
+          OutlinedButton.icon(
+            onPressed: _running == null ? () => _downloadInvoice(order) : null,
+            icon: _running == _Action.invoice
+                ? const SizedBox.square(
+                    dimension: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.download_outlined),
+            label: const Text('Download invoice'),
+          ),
         if ((order.customerNote ?? '').isNotEmpty)
           card('Your note', [Text(order.customerNote!)]),
       ],

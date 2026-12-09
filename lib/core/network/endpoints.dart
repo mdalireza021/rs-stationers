@@ -37,7 +37,10 @@ abstract final class Endpoints {
   // Cart
   static const cart = '/shoppingcart';
   static const cartItems = '$cart/items';
+  static const cartProducts = '$cart/products';
+  static String cartProduct(int productId) => '$cartProducts/$productId';
   static String cartItem(String id) => '$cartItems/${Uri.encodeComponent(id)}';
+  static String moveToWishlist(String id) => '${cartItem(id)}/movetowishlist';
   static const applyCoupon = '$cart/applycoupon';
   static String coupon(String code) =>
       '$cart/coupon/${Uri.encodeComponent(code)}';
@@ -52,6 +55,7 @@ abstract final class Endpoints {
   static String order(int id) => '/order/$id';
   static String cancelOrder(int id) => '${order(id)}/cancel';
   static String reorder(int id) => '${order(id)}/reorder';
+  static String invoice(int id) => '${order(id)}/invoice';
 
   // Wishlist
   static const wishlist = '/wishlist';

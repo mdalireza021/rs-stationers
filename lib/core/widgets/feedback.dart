@@ -1,14 +1,27 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../error/failure_mapper.dart';
 import '../theme/app_colors.dart';
 
+/// For messages that do not come from a page, such as a notification tap.
+final messengerKeyProvider = Provider(
+  (ref) => GlobalKey<ScaffoldMessengerState>(),
+);
+
 void showMessage(
   BuildContext context,
   String message, {
   SnackBarAction? action,
+}) => showMessageOn(ScaffoldMessenger.of(context), message, action: action);
+
+/// For an answer that may arrive after its widget has gone.
+void showMessageOn(
+  ScaffoldMessengerState messenger,
+  String message, {
+  SnackBarAction? action,
 }) {
-  ScaffoldMessenger.of(context)
+  messenger
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(

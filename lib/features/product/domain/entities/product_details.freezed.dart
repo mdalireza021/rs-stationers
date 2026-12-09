@@ -352,7 +352,7 @@ $PictureCopyWith<$Res>? get defaultPictureModel {
 /// @nodoc
 mixin _$ProductDetails {
 
- int get id; String get name; String? get shortDescription; String? get fullDescription; List<Picture> get pictureModels; bool get isFreeShipping; String? get deliveryDate; String? get returnPolicy; List<Manufacturer> get manufacturers; List<Specification> get specifications; List<ProductTag> get productTags; List<ProductAttribute> get attributes; int get orderMinimumQuantity; int? get orderMaximumQuantity; bool get isInWishlist; bool get wishlistEnabled; bool get shoppingCartEnabled; bool get disableBuyButton;
+ int get id; String get name; String? get shortDescription; String? get fullDescription; List<Picture> get pictureModels; bool get isFreeShipping; String? get returnPolicy; List<Manufacturer> get manufacturers; List<Specification> get specifications; List<ProductTag> get productTags; List<ProductAttribute> get attributes; int get orderMinimumQuantity; int? get orderMaximumQuantity; bool get isInWishlist; bool get wishlistEnabled; bool get shoppingCartEnabled; bool get disableBuyButton;
 /// Create a copy of ProductDetails
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -366,20 +366,20 @@ $ProductDetailsCopyWith<ProductDetails> get copyWith => _$ProductDetailsCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as ProductDetails;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetails&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.shortDescription, _this.shortDescription) || other.shortDescription == _this.shortDescription)&&(identical(other.fullDescription, _this.fullDescription) || other.fullDescription == _this.fullDescription)&&const DeepCollectionEquality().equals(other.pictureModels, _this.pictureModels)&&(identical(other.isFreeShipping, _this.isFreeShipping) || other.isFreeShipping == _this.isFreeShipping)&&(identical(other.deliveryDate, _this.deliveryDate) || other.deliveryDate == _this.deliveryDate)&&(identical(other.returnPolicy, _this.returnPolicy) || other.returnPolicy == _this.returnPolicy)&&const DeepCollectionEquality().equals(other.manufacturers, _this.manufacturers)&&const DeepCollectionEquality().equals(other.specifications, _this.specifications)&&const DeepCollectionEquality().equals(other.productTags, _this.productTags)&&const DeepCollectionEquality().equals(other.attributes, _this.attributes)&&(identical(other.orderMinimumQuantity, _this.orderMinimumQuantity) || other.orderMinimumQuantity == _this.orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, _this.orderMaximumQuantity) || other.orderMaximumQuantity == _this.orderMaximumQuantity)&&(identical(other.isInWishlist, _this.isInWishlist) || other.isInWishlist == _this.isInWishlist)&&(identical(other.wishlistEnabled, _this.wishlistEnabled) || other.wishlistEnabled == _this.wishlistEnabled)&&(identical(other.shoppingCartEnabled, _this.shoppingCartEnabled) || other.shoppingCartEnabled == _this.shoppingCartEnabled)&&(identical(other.disableBuyButton, _this.disableBuyButton) || other.disableBuyButton == _this.disableBuyButton));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetails&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.shortDescription, _this.shortDescription) || other.shortDescription == _this.shortDescription)&&(identical(other.fullDescription, _this.fullDescription) || other.fullDescription == _this.fullDescription)&&const DeepCollectionEquality().equals(other.pictureModels, _this.pictureModels)&&(identical(other.isFreeShipping, _this.isFreeShipping) || other.isFreeShipping == _this.isFreeShipping)&&(identical(other.returnPolicy, _this.returnPolicy) || other.returnPolicy == _this.returnPolicy)&&const DeepCollectionEquality().equals(other.manufacturers, _this.manufacturers)&&const DeepCollectionEquality().equals(other.specifications, _this.specifications)&&const DeepCollectionEquality().equals(other.productTags, _this.productTags)&&const DeepCollectionEquality().equals(other.attributes, _this.attributes)&&(identical(other.orderMinimumQuantity, _this.orderMinimumQuantity) || other.orderMinimumQuantity == _this.orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, _this.orderMaximumQuantity) || other.orderMaximumQuantity == _this.orderMaximumQuantity)&&(identical(other.isInWishlist, _this.isInWishlist) || other.isInWishlist == _this.isInWishlist)&&(identical(other.wishlistEnabled, _this.wishlistEnabled) || other.wishlistEnabled == _this.wishlistEnabled)&&(identical(other.shoppingCartEnabled, _this.shoppingCartEnabled) || other.shoppingCartEnabled == _this.shoppingCartEnabled)&&(identical(other.disableBuyButton, _this.disableBuyButton) || other.disableBuyButton == _this.disableBuyButton));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ProductDetails;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.shortDescription,_this.fullDescription,const DeepCollectionEquality().hash(_this.pictureModels),_this.isFreeShipping,_this.deliveryDate,_this.returnPolicy,const DeepCollectionEquality().hash(_this.manufacturers),const DeepCollectionEquality().hash(_this.specifications),const DeepCollectionEquality().hash(_this.productTags),const DeepCollectionEquality().hash(_this.attributes),_this.orderMinimumQuantity,_this.orderMaximumQuantity,_this.isInWishlist,_this.wishlistEnabled,_this.shoppingCartEnabled,_this.disableBuyButton);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.shortDescription,_this.fullDescription,const DeepCollectionEquality().hash(_this.pictureModels),_this.isFreeShipping,_this.returnPolicy,const DeepCollectionEquality().hash(_this.manufacturers),const DeepCollectionEquality().hash(_this.specifications),const DeepCollectionEquality().hash(_this.productTags),const DeepCollectionEquality().hash(_this.attributes),_this.orderMinimumQuantity,_this.orderMaximumQuantity,_this.isInWishlist,_this.wishlistEnabled,_this.shoppingCartEnabled,_this.disableBuyButton);
 }
 
 @override
 String toString() {
   final _this = this as ProductDetails;
-  return 'ProductDetails(id: ${_this.id}, name: ${_this.name}, shortDescription: ${_this.shortDescription}, fullDescription: ${_this.fullDescription}, pictureModels: ${_this.pictureModels}, isFreeShipping: ${_this.isFreeShipping}, deliveryDate: ${_this.deliveryDate}, returnPolicy: ${_this.returnPolicy}, manufacturers: ${_this.manufacturers}, specifications: ${_this.specifications}, productTags: ${_this.productTags}, attributes: ${_this.attributes}, orderMinimumQuantity: ${_this.orderMinimumQuantity}, orderMaximumQuantity: ${_this.orderMaximumQuantity}, isInWishlist: ${_this.isInWishlist}, wishlistEnabled: ${_this.wishlistEnabled}, shoppingCartEnabled: ${_this.shoppingCartEnabled}, disableBuyButton: ${_this.disableBuyButton})';
+  return 'ProductDetails(id: ${_this.id}, name: ${_this.name}, shortDescription: ${_this.shortDescription}, fullDescription: ${_this.fullDescription}, pictureModels: ${_this.pictureModels}, isFreeShipping: ${_this.isFreeShipping}, returnPolicy: ${_this.returnPolicy}, manufacturers: ${_this.manufacturers}, specifications: ${_this.specifications}, productTags: ${_this.productTags}, attributes: ${_this.attributes}, orderMinimumQuantity: ${_this.orderMinimumQuantity}, orderMaximumQuantity: ${_this.orderMaximumQuantity}, isInWishlist: ${_this.isInWishlist}, wishlistEnabled: ${_this.wishlistEnabled}, shoppingCartEnabled: ${_this.shoppingCartEnabled}, disableBuyButton: ${_this.disableBuyButton})';
 }
 
 
@@ -390,7 +390,7 @@ abstract mixin class $ProductDetailsCopyWith<$Res>  {
   factory $ProductDetailsCopyWith(ProductDetails value, $Res Function(ProductDetails) _then) = _$ProductDetailsCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, String? shortDescription, String? fullDescription, List<Picture> pictureModels, bool isFreeShipping, String? deliveryDate, String? returnPolicy, List<Manufacturer> manufacturers, List<Specification> specifications, List<ProductTag> productTags, List<ProductAttribute> attributes, int orderMinimumQuantity, int? orderMaximumQuantity, bool isInWishlist, bool wishlistEnabled, bool shoppingCartEnabled, bool disableBuyButton
+ int id, String name, String? shortDescription, String? fullDescription, List<Picture> pictureModels, bool isFreeShipping, String? returnPolicy, List<Manufacturer> manufacturers, List<Specification> specifications, List<ProductTag> productTags, List<ProductAttribute> attributes, int orderMinimumQuantity, int? orderMaximumQuantity, bool isInWishlist, bool wishlistEnabled, bool shoppingCartEnabled, bool disableBuyButton
 });
 
 
@@ -407,7 +407,7 @@ class _$ProductDetailsCopyWithImpl<$Res>
 
 /// Create a copy of ProductDetails
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? shortDescription = freezed,Object? fullDescription = freezed,Object? pictureModels = null,Object? isFreeShipping = null,Object? deliveryDate = freezed,Object? returnPolicy = freezed,Object? manufacturers = null,Object? specifications = null,Object? productTags = null,Object? attributes = null,Object? orderMinimumQuantity = null,Object? orderMaximumQuantity = freezed,Object? isInWishlist = null,Object? wishlistEnabled = null,Object? shoppingCartEnabled = null,Object? disableBuyButton = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? shortDescription = freezed,Object? fullDescription = freezed,Object? pictureModels = null,Object? isFreeShipping = null,Object? returnPolicy = freezed,Object? manufacturers = null,Object? specifications = null,Object? productTags = null,Object? attributes = null,Object? orderMinimumQuantity = null,Object? orderMaximumQuantity = freezed,Object? isInWishlist = null,Object? wishlistEnabled = null,Object? shoppingCartEnabled = null,Object? disableBuyButton = null,}) {
   return _then(ProductDetails(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -415,8 +415,7 @@ as String,shortDescription: freezed == shortDescription ? _self.shortDescription
 as String?,fullDescription: freezed == fullDescription ? _self.fullDescription : fullDescription // ignore: cast_nullable_to_non_nullable
 as String?,pictureModels: null == pictureModels ? _self.pictureModels : pictureModels // ignore: cast_nullable_to_non_nullable
 as List<Picture>,isFreeShipping: null == isFreeShipping ? _self.isFreeShipping : isFreeShipping // ignore: cast_nullable_to_non_nullable
-as bool,deliveryDate: freezed == deliveryDate ? _self.deliveryDate : deliveryDate // ignore: cast_nullable_to_non_nullable
-as String?,returnPolicy: freezed == returnPolicy ? _self.returnPolicy : returnPolicy // ignore: cast_nullable_to_non_nullable
+as bool,returnPolicy: freezed == returnPolicy ? _self.returnPolicy : returnPolicy // ignore: cast_nullable_to_non_nullable
 as String?,manufacturers: null == manufacturers ? _self.manufacturers : manufacturers // ignore: cast_nullable_to_non_nullable
 as List<Manufacturer>,specifications: null == specifications ? _self.specifications : specifications // ignore: cast_nullable_to_non_nullable
 as List<Specification>,productTags: null == productTags ? _self.productTags : productTags // ignore: cast_nullable_to_non_nullable
@@ -512,10 +511,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? shortDescription,  String? fullDescription,  List<Picture> pictureModels,  bool isFreeShipping,  String? deliveryDate,  String? returnPolicy,  List<Manufacturer> manufacturers,  List<Specification> specifications,  List<ProductTag> productTags,  List<ProductAttribute> attributes,  int orderMinimumQuantity,  int? orderMaximumQuantity,  bool isInWishlist,  bool wishlistEnabled,  bool shoppingCartEnabled,  bool disableBuyButton)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? shortDescription,  String? fullDescription,  List<Picture> pictureModels,  bool isFreeShipping,  String? returnPolicy,  List<Manufacturer> manufacturers,  List<Specification> specifications,  List<ProductTag> productTags,  List<ProductAttribute> attributes,  int orderMinimumQuantity,  int? orderMaximumQuantity,  bool isInWishlist,  bool wishlistEnabled,  bool shoppingCartEnabled,  bool disableBuyButton)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductDetails() when $default != null:
-return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription,_that.pictureModels,_that.isFreeShipping,_that.deliveryDate,_that.returnPolicy,_that.manufacturers,_that.specifications,_that.productTags,_that.attributes,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.isInWishlist,_that.wishlistEnabled,_that.shoppingCartEnabled,_that.disableBuyButton);case _:
+return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription,_that.pictureModels,_that.isFreeShipping,_that.returnPolicy,_that.manufacturers,_that.specifications,_that.productTags,_that.attributes,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.isInWishlist,_that.wishlistEnabled,_that.shoppingCartEnabled,_that.disableBuyButton);case _:
   return orElse();
 
 }
@@ -533,10 +532,10 @@ return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? shortDescription,  String? fullDescription,  List<Picture> pictureModels,  bool isFreeShipping,  String? deliveryDate,  String? returnPolicy,  List<Manufacturer> manufacturers,  List<Specification> specifications,  List<ProductTag> productTags,  List<ProductAttribute> attributes,  int orderMinimumQuantity,  int? orderMaximumQuantity,  bool isInWishlist,  bool wishlistEnabled,  bool shoppingCartEnabled,  bool disableBuyButton)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? shortDescription,  String? fullDescription,  List<Picture> pictureModels,  bool isFreeShipping,  String? returnPolicy,  List<Manufacturer> manufacturers,  List<Specification> specifications,  List<ProductTag> productTags,  List<ProductAttribute> attributes,  int orderMinimumQuantity,  int? orderMaximumQuantity,  bool isInWishlist,  bool wishlistEnabled,  bool shoppingCartEnabled,  bool disableBuyButton)  $default,) {final _that = this;
 switch (_that) {
 case _ProductDetails():
-return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription,_that.pictureModels,_that.isFreeShipping,_that.deliveryDate,_that.returnPolicy,_that.manufacturers,_that.specifications,_that.productTags,_that.attributes,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.isInWishlist,_that.wishlistEnabled,_that.shoppingCartEnabled,_that.disableBuyButton);case _:
+return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription,_that.pictureModels,_that.isFreeShipping,_that.returnPolicy,_that.manufacturers,_that.specifications,_that.productTags,_that.attributes,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.isInWishlist,_that.wishlistEnabled,_that.shoppingCartEnabled,_that.disableBuyButton);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -553,10 +552,10 @@ return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? shortDescription,  String? fullDescription,  List<Picture> pictureModels,  bool isFreeShipping,  String? deliveryDate,  String? returnPolicy,  List<Manufacturer> manufacturers,  List<Specification> specifications,  List<ProductTag> productTags,  List<ProductAttribute> attributes,  int orderMinimumQuantity,  int? orderMaximumQuantity,  bool isInWishlist,  bool wishlistEnabled,  bool shoppingCartEnabled,  bool disableBuyButton)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? shortDescription,  String? fullDescription,  List<Picture> pictureModels,  bool isFreeShipping,  String? returnPolicy,  List<Manufacturer> manufacturers,  List<Specification> specifications,  List<ProductTag> productTags,  List<ProductAttribute> attributes,  int orderMinimumQuantity,  int? orderMaximumQuantity,  bool isInWishlist,  bool wishlistEnabled,  bool shoppingCartEnabled,  bool disableBuyButton)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductDetails() when $default != null:
-return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription,_that.pictureModels,_that.isFreeShipping,_that.deliveryDate,_that.returnPolicy,_that.manufacturers,_that.specifications,_that.productTags,_that.attributes,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.isInWishlist,_that.wishlistEnabled,_that.shoppingCartEnabled,_that.disableBuyButton);case _:
+return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription,_that.pictureModels,_that.isFreeShipping,_that.returnPolicy,_that.manufacturers,_that.specifications,_that.productTags,_that.attributes,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.isInWishlist,_that.wishlistEnabled,_that.shoppingCartEnabled,_that.disableBuyButton);case _:
   return null;
 
 }
@@ -568,7 +567,7 @@ return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription
 @JsonSerializable()
 
 class _ProductDetails implements ProductDetails {
-  const _ProductDetails({required this.id, required this.name, this.shortDescription, this.fullDescription,  List<Picture> pictureModels = const <Picture>[], this.isFreeShipping = false, this.deliveryDate, this.returnPolicy,  List<Manufacturer> manufacturers = const <Manufacturer>[],  List<Specification> specifications = const <Specification>[],  List<ProductTag> productTags = const <ProductTag>[],  List<ProductAttribute> attributes = const <ProductAttribute>[], this.orderMinimumQuantity = 1, this.orderMaximumQuantity, this.isInWishlist = false, this.wishlistEnabled = true, this.shoppingCartEnabled = true, this.disableBuyButton = false}): _pictureModels = pictureModels,_manufacturers = manufacturers,_specifications = specifications,_productTags = productTags,_attributes = attributes;
+  const _ProductDetails({required this.id, required this.name, this.shortDescription, this.fullDescription,  List<Picture> pictureModels = const <Picture>[], this.isFreeShipping = false, this.returnPolicy,  List<Manufacturer> manufacturers = const <Manufacturer>[],  List<Specification> specifications = const <Specification>[],  List<ProductTag> productTags = const <ProductTag>[],  List<ProductAttribute> attributes = const <ProductAttribute>[], this.orderMinimumQuantity = 1, this.orderMaximumQuantity, this.isInWishlist = false, this.wishlistEnabled = true, this.shoppingCartEnabled = true, this.disableBuyButton = false}): _pictureModels = pictureModels,_manufacturers = manufacturers,_specifications = specifications,_productTags = productTags,_attributes = attributes;
   factory _ProductDetails.fromJson(Map<String, dynamic> json) => _$ProductDetailsFromJson(json);
 
 @override final  int id;
@@ -583,7 +582,6 @@ class _ProductDetails implements ProductDetails {
 }
 
 @override@JsonKey() final  bool isFreeShipping;
-@override final  String? deliveryDate;
 @override final  String? returnPolicy;
  final  List<Manufacturer> _manufacturers;
 @override@JsonKey() List<Manufacturer> get manufacturers {
@@ -633,18 +631,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductDetails&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.shortDescription, shortDescription) || other.shortDescription == shortDescription)&&(identical(other.fullDescription, fullDescription) || other.fullDescription == fullDescription)&&const DeepCollectionEquality().equals(other.pictureModels, _pictureModels)&&(identical(other.isFreeShipping, isFreeShipping) || other.isFreeShipping == isFreeShipping)&&(identical(other.deliveryDate, deliveryDate) || other.deliveryDate == deliveryDate)&&(identical(other.returnPolicy, returnPolicy) || other.returnPolicy == returnPolicy)&&const DeepCollectionEquality().equals(other.manufacturers, _manufacturers)&&const DeepCollectionEquality().equals(other.specifications, _specifications)&&const DeepCollectionEquality().equals(other.productTags, _productTags)&&const DeepCollectionEquality().equals(other.attributes, _attributes)&&(identical(other.orderMinimumQuantity, orderMinimumQuantity) || other.orderMinimumQuantity == orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, orderMaximumQuantity) || other.orderMaximumQuantity == orderMaximumQuantity)&&(identical(other.isInWishlist, isInWishlist) || other.isInWishlist == isInWishlist)&&(identical(other.wishlistEnabled, wishlistEnabled) || other.wishlistEnabled == wishlistEnabled)&&(identical(other.shoppingCartEnabled, shoppingCartEnabled) || other.shoppingCartEnabled == shoppingCartEnabled)&&(identical(other.disableBuyButton, disableBuyButton) || other.disableBuyButton == disableBuyButton));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductDetails&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.shortDescription, shortDescription) || other.shortDescription == shortDescription)&&(identical(other.fullDescription, fullDescription) || other.fullDescription == fullDescription)&&const DeepCollectionEquality().equals(other.pictureModels, _pictureModels)&&(identical(other.isFreeShipping, isFreeShipping) || other.isFreeShipping == isFreeShipping)&&(identical(other.returnPolicy, returnPolicy) || other.returnPolicy == returnPolicy)&&const DeepCollectionEquality().equals(other.manufacturers, _manufacturers)&&const DeepCollectionEquality().equals(other.specifications, _specifications)&&const DeepCollectionEquality().equals(other.productTags, _productTags)&&const DeepCollectionEquality().equals(other.attributes, _attributes)&&(identical(other.orderMinimumQuantity, orderMinimumQuantity) || other.orderMinimumQuantity == orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, orderMaximumQuantity) || other.orderMaximumQuantity == orderMaximumQuantity)&&(identical(other.isInWishlist, isInWishlist) || other.isInWishlist == isInWishlist)&&(identical(other.wishlistEnabled, wishlistEnabled) || other.wishlistEnabled == wishlistEnabled)&&(identical(other.shoppingCartEnabled, shoppingCartEnabled) || other.shoppingCartEnabled == shoppingCartEnabled)&&(identical(other.disableBuyButton, disableBuyButton) || other.disableBuyButton == disableBuyButton));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,shortDescription,fullDescription,const DeepCollectionEquality().hash(_pictureModels),isFreeShipping,deliveryDate,returnPolicy,const DeepCollectionEquality().hash(_manufacturers),const DeepCollectionEquality().hash(_specifications),const DeepCollectionEquality().hash(_productTags),const DeepCollectionEquality().hash(_attributes),orderMinimumQuantity,orderMaximumQuantity,isInWishlist,wishlistEnabled,shoppingCartEnabled,disableBuyButton);
+    return Object.hash(runtimeType,id,name,shortDescription,fullDescription,const DeepCollectionEquality().hash(_pictureModels),isFreeShipping,returnPolicy,const DeepCollectionEquality().hash(_manufacturers),const DeepCollectionEquality().hash(_specifications),const DeepCollectionEquality().hash(_productTags),const DeepCollectionEquality().hash(_attributes),orderMinimumQuantity,orderMaximumQuantity,isInWishlist,wishlistEnabled,shoppingCartEnabled,disableBuyButton);
 }
 
 @override
 String toString() {
-    return 'ProductDetails(id: $id, name: $name, shortDescription: $shortDescription, fullDescription: $fullDescription, pictureModels: $pictureModels, isFreeShipping: $isFreeShipping, deliveryDate: $deliveryDate, returnPolicy: $returnPolicy, manufacturers: $manufacturers, specifications: $specifications, productTags: $productTags, attributes: $attributes, orderMinimumQuantity: $orderMinimumQuantity, orderMaximumQuantity: $orderMaximumQuantity, isInWishlist: $isInWishlist, wishlistEnabled: $wishlistEnabled, shoppingCartEnabled: $shoppingCartEnabled, disableBuyButton: $disableBuyButton)';
+    return 'ProductDetails(id: $id, name: $name, shortDescription: $shortDescription, fullDescription: $fullDescription, pictureModels: $pictureModels, isFreeShipping: $isFreeShipping, returnPolicy: $returnPolicy, manufacturers: $manufacturers, specifications: $specifications, productTags: $productTags, attributes: $attributes, orderMinimumQuantity: $orderMinimumQuantity, orderMaximumQuantity: $orderMaximumQuantity, isInWishlist: $isInWishlist, wishlistEnabled: $wishlistEnabled, shoppingCartEnabled: $shoppingCartEnabled, disableBuyButton: $disableBuyButton)';
 }
 
 
@@ -655,7 +653,7 @@ abstract mixin class _$ProductDetailsCopyWith<$Res> implements $ProductDetailsCo
   factory _$ProductDetailsCopyWith(_ProductDetails value, $Res Function(_ProductDetails) _then) = __$ProductDetailsCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, String? shortDescription, String? fullDescription, List<Picture> pictureModels, bool isFreeShipping, String? deliveryDate, String? returnPolicy, List<Manufacturer> manufacturers, List<Specification> specifications, List<ProductTag> productTags, List<ProductAttribute> attributes, int orderMinimumQuantity, int? orderMaximumQuantity, bool isInWishlist, bool wishlistEnabled, bool shoppingCartEnabled, bool disableBuyButton
+ int id, String name, String? shortDescription, String? fullDescription, List<Picture> pictureModels, bool isFreeShipping, String? returnPolicy, List<Manufacturer> manufacturers, List<Specification> specifications, List<ProductTag> productTags, List<ProductAttribute> attributes, int orderMinimumQuantity, int? orderMaximumQuantity, bool isInWishlist, bool wishlistEnabled, bool shoppingCartEnabled, bool disableBuyButton
 });
 
 
@@ -672,7 +670,7 @@ class __$ProductDetailsCopyWithImpl<$Res>
 
 /// Create a copy of ProductDetails
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? shortDescription = freezed,Object? fullDescription = freezed,Object? pictureModels = null,Object? isFreeShipping = null,Object? deliveryDate = freezed,Object? returnPolicy = freezed,Object? manufacturers = null,Object? specifications = null,Object? productTags = null,Object? attributes = null,Object? orderMinimumQuantity = null,Object? orderMaximumQuantity = freezed,Object? isInWishlist = null,Object? wishlistEnabled = null,Object? shoppingCartEnabled = null,Object? disableBuyButton = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? shortDescription = freezed,Object? fullDescription = freezed,Object? pictureModels = null,Object? isFreeShipping = null,Object? returnPolicy = freezed,Object? manufacturers = null,Object? specifications = null,Object? productTags = null,Object? attributes = null,Object? orderMinimumQuantity = null,Object? orderMaximumQuantity = freezed,Object? isInWishlist = null,Object? wishlistEnabled = null,Object? shoppingCartEnabled = null,Object? disableBuyButton = null,}) {
   return _then(_ProductDetails(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -680,8 +678,7 @@ as String,shortDescription: freezed == shortDescription ? _self.shortDescription
 as String?,fullDescription: freezed == fullDescription ? _self.fullDescription : fullDescription // ignore: cast_nullable_to_non_nullable
 as String?,pictureModels: null == pictureModels ? _self._pictureModels : pictureModels // ignore: cast_nullable_to_non_nullable
 as List<Picture>,isFreeShipping: null == isFreeShipping ? _self.isFreeShipping : isFreeShipping // ignore: cast_nullable_to_non_nullable
-as bool,deliveryDate: freezed == deliveryDate ? _self.deliveryDate : deliveryDate // ignore: cast_nullable_to_non_nullable
-as String?,returnPolicy: freezed == returnPolicy ? _self.returnPolicy : returnPolicy // ignore: cast_nullable_to_non_nullable
+as bool,returnPolicy: freezed == returnPolicy ? _self.returnPolicy : returnPolicy // ignore: cast_nullable_to_non_nullable
 as String?,manufacturers: null == manufacturers ? _self._manufacturers : manufacturers // ignore: cast_nullable_to_non_nullable
 as List<Manufacturer>,specifications: null == specifications ? _self._specifications : specifications // ignore: cast_nullable_to_non_nullable
 as List<Specification>,productTags: null == productTags ? _self._productTags : productTags // ignore: cast_nullable_to_non_nullable

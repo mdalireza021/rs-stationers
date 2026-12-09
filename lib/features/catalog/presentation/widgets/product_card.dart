@@ -3,13 +3,22 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/app_network_image.dart';
+import '../../../cart/presentation/widgets/card_cart_control.dart';
 import '../../domain/entities/product_summary.dart';
 
 class ProductCard extends StatelessWidget {
-  const ProductCard({super.key, required this.product, required this.onTap});
+  const ProductCard({
+    super.key,
+    required this.product,
+    required this.onTap,
+    this.onUnavailable,
+  });
 
   final ProductSummary product;
   final VoidCallback onTap;
+
+  /// The store no longer sells it, so the list is out of date.
+  final VoidCallback? onUnavailable;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +60,19 @@ class ProductCard extends StatelessWidget {
                               textColor: context.colors.onPrimary,
                             ),
                         ],
+                      ),
+                    ),
+                    Positioned(
+                      left: Space.xs,
+                      right: Space.xs,
+                      bottom: Space.xs,
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: CardCartControl(
+                          product: product,
+                          onOpen: onTap,
+                          onUnavailable: onUnavailable,
+                        ),
                       ),
                     ),
                   ],

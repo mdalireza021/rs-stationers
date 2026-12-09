@@ -9,6 +9,7 @@ import '../../../../core/utils/open_link.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../cart/presentation/providers/quick_cart_providers.dart';
 import '../../../catalog/domain/entities/category.dart';
 import '../../../catalog/presentation/providers/category_providers.dart';
 import '../../../catalog/presentation/widgets/product_grid.dart';
@@ -34,6 +35,7 @@ class HomePage extends ConsumerWidget {
     final highlighted = _highlighted(categories ?? const []);
 
     Future<void> refresh() async {
+      ref.read(quickCartControllerProvider.notifier).reload();
       ref.invalidate(appSettingsProvider);
       ref.invalidate(homeSliderProvider);
       ref.invalidate(categoriesProvider);
@@ -103,6 +105,8 @@ class HomePage extends ConsumerWidget {
                               products: products,
                               onTap: (product) =>
                                   context.push(Routes.product(product.id)),
+                              onUnavailable: () =>
+                                  ref.invalidate(featuredProductsProvider),
                             ),
                     ),
                   ],

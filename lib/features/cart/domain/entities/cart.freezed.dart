@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Cart {
 
- List<LineItem> get items; String? get formattedSubTotal; num? get subTotalDiscount; String? get formattedSubTotalDiscount; List<AppliedCoupon> get appliedCoupons; int get totalShoppingCartProducts; List<String> get warnings; bool get isCheckoutAllowed;
+ List<LineItem> get items; String? get formattedSubTotal; num? get subTotalDiscount; String? get formattedSubTotalDiscount; num? get totalBeforeShipping; String? get formattedTotalBeforeShipping; num? get amountToOrderMinimum; String? get formattedAmountToOrderMinimum; num? get freeShippingOverAmount; num? get amountToFreeShipping; String? get formattedAmountToFreeShipping; bool get isFreeShipping; List<AppliedCoupon> get appliedCoupons; int get totalShoppingCartProducts; List<String> get warnings; bool get isCheckoutAllowed;
 /// Create a copy of Cart
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $CartCopyWith<Cart> get copyWith => _$CartCopyWithImpl<Cart>(this as Cart, _$ide
 @override
 bool operator ==(Object other) {
   final _this = this as Cart;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Cart&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.formattedSubTotal, _this.formattedSubTotal) || other.formattedSubTotal == _this.formattedSubTotal)&&(identical(other.subTotalDiscount, _this.subTotalDiscount) || other.subTotalDiscount == _this.subTotalDiscount)&&(identical(other.formattedSubTotalDiscount, _this.formattedSubTotalDiscount) || other.formattedSubTotalDiscount == _this.formattedSubTotalDiscount)&&const DeepCollectionEquality().equals(other.appliedCoupons, _this.appliedCoupons)&&(identical(other.totalShoppingCartProducts, _this.totalShoppingCartProducts) || other.totalShoppingCartProducts == _this.totalShoppingCartProducts)&&const DeepCollectionEquality().equals(other.warnings, _this.warnings)&&(identical(other.isCheckoutAllowed, _this.isCheckoutAllowed) || other.isCheckoutAllowed == _this.isCheckoutAllowed));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Cart&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.formattedSubTotal, _this.formattedSubTotal) || other.formattedSubTotal == _this.formattedSubTotal)&&(identical(other.subTotalDiscount, _this.subTotalDiscount) || other.subTotalDiscount == _this.subTotalDiscount)&&(identical(other.formattedSubTotalDiscount, _this.formattedSubTotalDiscount) || other.formattedSubTotalDiscount == _this.formattedSubTotalDiscount)&&(identical(other.totalBeforeShipping, _this.totalBeforeShipping) || other.totalBeforeShipping == _this.totalBeforeShipping)&&(identical(other.formattedTotalBeforeShipping, _this.formattedTotalBeforeShipping) || other.formattedTotalBeforeShipping == _this.formattedTotalBeforeShipping)&&(identical(other.amountToOrderMinimum, _this.amountToOrderMinimum) || other.amountToOrderMinimum == _this.amountToOrderMinimum)&&(identical(other.formattedAmountToOrderMinimum, _this.formattedAmountToOrderMinimum) || other.formattedAmountToOrderMinimum == _this.formattedAmountToOrderMinimum)&&(identical(other.freeShippingOverAmount, _this.freeShippingOverAmount) || other.freeShippingOverAmount == _this.freeShippingOverAmount)&&(identical(other.amountToFreeShipping, _this.amountToFreeShipping) || other.amountToFreeShipping == _this.amountToFreeShipping)&&(identical(other.formattedAmountToFreeShipping, _this.formattedAmountToFreeShipping) || other.formattedAmountToFreeShipping == _this.formattedAmountToFreeShipping)&&(identical(other.isFreeShipping, _this.isFreeShipping) || other.isFreeShipping == _this.isFreeShipping)&&const DeepCollectionEquality().equals(other.appliedCoupons, _this.appliedCoupons)&&(identical(other.totalShoppingCartProducts, _this.totalShoppingCartProducts) || other.totalShoppingCartProducts == _this.totalShoppingCartProducts)&&const DeepCollectionEquality().equals(other.warnings, _this.warnings)&&(identical(other.isCheckoutAllowed, _this.isCheckoutAllowed) || other.isCheckoutAllowed == _this.isCheckoutAllowed));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Cart;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),_this.formattedSubTotal,_this.subTotalDiscount,_this.formattedSubTotalDiscount,const DeepCollectionEquality().hash(_this.appliedCoupons),_this.totalShoppingCartProducts,const DeepCollectionEquality().hash(_this.warnings),_this.isCheckoutAllowed);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),_this.formattedSubTotal,_this.subTotalDiscount,_this.formattedSubTotalDiscount,_this.totalBeforeShipping,_this.formattedTotalBeforeShipping,_this.amountToOrderMinimum,_this.formattedAmountToOrderMinimum,_this.freeShippingOverAmount,_this.amountToFreeShipping,_this.formattedAmountToFreeShipping,_this.isFreeShipping,const DeepCollectionEquality().hash(_this.appliedCoupons),_this.totalShoppingCartProducts,const DeepCollectionEquality().hash(_this.warnings),_this.isCheckoutAllowed);
 }
 
 @override
 String toString() {
   final _this = this as Cart;
-  return 'Cart(items: ${_this.items}, formattedSubTotal: ${_this.formattedSubTotal}, subTotalDiscount: ${_this.subTotalDiscount}, formattedSubTotalDiscount: ${_this.formattedSubTotalDiscount}, appliedCoupons: ${_this.appliedCoupons}, totalShoppingCartProducts: ${_this.totalShoppingCartProducts}, warnings: ${_this.warnings}, isCheckoutAllowed: ${_this.isCheckoutAllowed})';
+  return 'Cart(items: ${_this.items}, formattedSubTotal: ${_this.formattedSubTotal}, subTotalDiscount: ${_this.subTotalDiscount}, formattedSubTotalDiscount: ${_this.formattedSubTotalDiscount}, totalBeforeShipping: ${_this.totalBeforeShipping}, formattedTotalBeforeShipping: ${_this.formattedTotalBeforeShipping}, amountToOrderMinimum: ${_this.amountToOrderMinimum}, formattedAmountToOrderMinimum: ${_this.formattedAmountToOrderMinimum}, freeShippingOverAmount: ${_this.freeShippingOverAmount}, amountToFreeShipping: ${_this.amountToFreeShipping}, formattedAmountToFreeShipping: ${_this.formattedAmountToFreeShipping}, isFreeShipping: ${_this.isFreeShipping}, appliedCoupons: ${_this.appliedCoupons}, totalShoppingCartProducts: ${_this.totalShoppingCartProducts}, warnings: ${_this.warnings}, isCheckoutAllowed: ${_this.isCheckoutAllowed})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $CartCopyWith<$Res>  {
   factory $CartCopyWith(Cart value, $Res Function(Cart) _then) = _$CartCopyWithImpl;
 @useResult
 $Res call({
- List<LineItem> items, String? formattedSubTotal, num? subTotalDiscount, String? formattedSubTotalDiscount, List<AppliedCoupon> appliedCoupons, int totalShoppingCartProducts, List<String> warnings, bool isCheckoutAllowed
+ List<LineItem> items, String? formattedSubTotal, num? subTotalDiscount, String? formattedSubTotalDiscount, num? totalBeforeShipping, String? formattedTotalBeforeShipping, num? amountToOrderMinimum, String? formattedAmountToOrderMinimum, num? freeShippingOverAmount, num? amountToFreeShipping, String? formattedAmountToFreeShipping, bool isFreeShipping, List<AppliedCoupon> appliedCoupons, int totalShoppingCartProducts, List<String> warnings, bool isCheckoutAllowed
 });
 
 
@@ -71,13 +71,21 @@ class _$CartCopyWithImpl<$Res>
 
 /// Create a copy of Cart
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? formattedSubTotal = freezed,Object? subTotalDiscount = freezed,Object? formattedSubTotalDiscount = freezed,Object? appliedCoupons = null,Object? totalShoppingCartProducts = null,Object? warnings = null,Object? isCheckoutAllowed = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? formattedSubTotal = freezed,Object? subTotalDiscount = freezed,Object? formattedSubTotalDiscount = freezed,Object? totalBeforeShipping = freezed,Object? formattedTotalBeforeShipping = freezed,Object? amountToOrderMinimum = freezed,Object? formattedAmountToOrderMinimum = freezed,Object? freeShippingOverAmount = freezed,Object? amountToFreeShipping = freezed,Object? formattedAmountToFreeShipping = freezed,Object? isFreeShipping = null,Object? appliedCoupons = null,Object? totalShoppingCartProducts = null,Object? warnings = null,Object? isCheckoutAllowed = null,}) {
   return _then(Cart(
 items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<LineItem>,formattedSubTotal: freezed == formattedSubTotal ? _self.formattedSubTotal : formattedSubTotal // ignore: cast_nullable_to_non_nullable
 as String?,subTotalDiscount: freezed == subTotalDiscount ? _self.subTotalDiscount : subTotalDiscount // ignore: cast_nullable_to_non_nullable
 as num?,formattedSubTotalDiscount: freezed == formattedSubTotalDiscount ? _self.formattedSubTotalDiscount : formattedSubTotalDiscount // ignore: cast_nullable_to_non_nullable
-as String?,appliedCoupons: null == appliedCoupons ? _self.appliedCoupons : appliedCoupons // ignore: cast_nullable_to_non_nullable
+as String?,totalBeforeShipping: freezed == totalBeforeShipping ? _self.totalBeforeShipping : totalBeforeShipping // ignore: cast_nullable_to_non_nullable
+as num?,formattedTotalBeforeShipping: freezed == formattedTotalBeforeShipping ? _self.formattedTotalBeforeShipping : formattedTotalBeforeShipping // ignore: cast_nullable_to_non_nullable
+as String?,amountToOrderMinimum: freezed == amountToOrderMinimum ? _self.amountToOrderMinimum : amountToOrderMinimum // ignore: cast_nullable_to_non_nullable
+as num?,formattedAmountToOrderMinimum: freezed == formattedAmountToOrderMinimum ? _self.formattedAmountToOrderMinimum : formattedAmountToOrderMinimum // ignore: cast_nullable_to_non_nullable
+as String?,freeShippingOverAmount: freezed == freeShippingOverAmount ? _self.freeShippingOverAmount : freeShippingOverAmount // ignore: cast_nullable_to_non_nullable
+as num?,amountToFreeShipping: freezed == amountToFreeShipping ? _self.amountToFreeShipping : amountToFreeShipping // ignore: cast_nullable_to_non_nullable
+as num?,formattedAmountToFreeShipping: freezed == formattedAmountToFreeShipping ? _self.formattedAmountToFreeShipping : formattedAmountToFreeShipping // ignore: cast_nullable_to_non_nullable
+as String?,isFreeShipping: null == isFreeShipping ? _self.isFreeShipping : isFreeShipping // ignore: cast_nullable_to_non_nullable
+as bool,appliedCoupons: null == appliedCoupons ? _self.appliedCoupons : appliedCoupons // ignore: cast_nullable_to_non_nullable
 as List<AppliedCoupon>,totalShoppingCartProducts: null == totalShoppingCartProducts ? _self.totalShoppingCartProducts : totalShoppingCartProducts // ignore: cast_nullable_to_non_nullable
 as int,warnings: null == warnings ? _self.warnings : warnings // ignore: cast_nullable_to_non_nullable
 as List<String>,isCheckoutAllowed: null == isCheckoutAllowed ? _self.isCheckoutAllowed : isCheckoutAllowed // ignore: cast_nullable_to_non_nullable
@@ -166,10 +174,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<LineItem> items,  String? formattedSubTotal,  num? subTotalDiscount,  String? formattedSubTotalDiscount,  List<AppliedCoupon> appliedCoupons,  int totalShoppingCartProducts,  List<String> warnings,  bool isCheckoutAllowed)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<LineItem> items,  String? formattedSubTotal,  num? subTotalDiscount,  String? formattedSubTotalDiscount,  num? totalBeforeShipping,  String? formattedTotalBeforeShipping,  num? amountToOrderMinimum,  String? formattedAmountToOrderMinimum,  num? freeShippingOverAmount,  num? amountToFreeShipping,  String? formattedAmountToFreeShipping,  bool isFreeShipping,  List<AppliedCoupon> appliedCoupons,  int totalShoppingCartProducts,  List<String> warnings,  bool isCheckoutAllowed)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Cart() when $default != null:
-return $default(_that.items,_that.formattedSubTotal,_that.subTotalDiscount,_that.formattedSubTotalDiscount,_that.appliedCoupons,_that.totalShoppingCartProducts,_that.warnings,_that.isCheckoutAllowed);case _:
+return $default(_that.items,_that.formattedSubTotal,_that.subTotalDiscount,_that.formattedSubTotalDiscount,_that.totalBeforeShipping,_that.formattedTotalBeforeShipping,_that.amountToOrderMinimum,_that.formattedAmountToOrderMinimum,_that.freeShippingOverAmount,_that.amountToFreeShipping,_that.formattedAmountToFreeShipping,_that.isFreeShipping,_that.appliedCoupons,_that.totalShoppingCartProducts,_that.warnings,_that.isCheckoutAllowed);case _:
   return orElse();
 
 }
@@ -187,10 +195,10 @@ return $default(_that.items,_that.formattedSubTotal,_that.subTotalDiscount,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<LineItem> items,  String? formattedSubTotal,  num? subTotalDiscount,  String? formattedSubTotalDiscount,  List<AppliedCoupon> appliedCoupons,  int totalShoppingCartProducts,  List<String> warnings,  bool isCheckoutAllowed)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<LineItem> items,  String? formattedSubTotal,  num? subTotalDiscount,  String? formattedSubTotalDiscount,  num? totalBeforeShipping,  String? formattedTotalBeforeShipping,  num? amountToOrderMinimum,  String? formattedAmountToOrderMinimum,  num? freeShippingOverAmount,  num? amountToFreeShipping,  String? formattedAmountToFreeShipping,  bool isFreeShipping,  List<AppliedCoupon> appliedCoupons,  int totalShoppingCartProducts,  List<String> warnings,  bool isCheckoutAllowed)  $default,) {final _that = this;
 switch (_that) {
 case _Cart():
-return $default(_that.items,_that.formattedSubTotal,_that.subTotalDiscount,_that.formattedSubTotalDiscount,_that.appliedCoupons,_that.totalShoppingCartProducts,_that.warnings,_that.isCheckoutAllowed);case _:
+return $default(_that.items,_that.formattedSubTotal,_that.subTotalDiscount,_that.formattedSubTotalDiscount,_that.totalBeforeShipping,_that.formattedTotalBeforeShipping,_that.amountToOrderMinimum,_that.formattedAmountToOrderMinimum,_that.freeShippingOverAmount,_that.amountToFreeShipping,_that.formattedAmountToFreeShipping,_that.isFreeShipping,_that.appliedCoupons,_that.totalShoppingCartProducts,_that.warnings,_that.isCheckoutAllowed);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +215,10 @@ return $default(_that.items,_that.formattedSubTotal,_that.subTotalDiscount,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<LineItem> items,  String? formattedSubTotal,  num? subTotalDiscount,  String? formattedSubTotalDiscount,  List<AppliedCoupon> appliedCoupons,  int totalShoppingCartProducts,  List<String> warnings,  bool isCheckoutAllowed)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<LineItem> items,  String? formattedSubTotal,  num? subTotalDiscount,  String? formattedSubTotalDiscount,  num? totalBeforeShipping,  String? formattedTotalBeforeShipping,  num? amountToOrderMinimum,  String? formattedAmountToOrderMinimum,  num? freeShippingOverAmount,  num? amountToFreeShipping,  String? formattedAmountToFreeShipping,  bool isFreeShipping,  List<AppliedCoupon> appliedCoupons,  int totalShoppingCartProducts,  List<String> warnings,  bool isCheckoutAllowed)?  $default,) {final _that = this;
 switch (_that) {
 case _Cart() when $default != null:
-return $default(_that.items,_that.formattedSubTotal,_that.subTotalDiscount,_that.formattedSubTotalDiscount,_that.appliedCoupons,_that.totalShoppingCartProducts,_that.warnings,_that.isCheckoutAllowed);case _:
+return $default(_that.items,_that.formattedSubTotal,_that.subTotalDiscount,_that.formattedSubTotalDiscount,_that.totalBeforeShipping,_that.formattedTotalBeforeShipping,_that.amountToOrderMinimum,_that.formattedAmountToOrderMinimum,_that.freeShippingOverAmount,_that.amountToFreeShipping,_that.formattedAmountToFreeShipping,_that.isFreeShipping,_that.appliedCoupons,_that.totalShoppingCartProducts,_that.warnings,_that.isCheckoutAllowed);case _:
   return null;
 
 }
@@ -222,7 +230,7 @@ return $default(_that.items,_that.formattedSubTotal,_that.subTotalDiscount,_that
 @JsonSerializable()
 
 class _Cart implements Cart {
-  const _Cart({ List<LineItem> items = const <LineItem>[], this.formattedSubTotal, this.subTotalDiscount, this.formattedSubTotalDiscount,  List<AppliedCoupon> appliedCoupons = const <AppliedCoupon>[], this.totalShoppingCartProducts = 0,  List<String> warnings = const <String>[], this.isCheckoutAllowed = false}): _items = items,_appliedCoupons = appliedCoupons,_warnings = warnings;
+  const _Cart({ List<LineItem> items = const <LineItem>[], this.formattedSubTotal, this.subTotalDiscount, this.formattedSubTotalDiscount, this.totalBeforeShipping, this.formattedTotalBeforeShipping, this.amountToOrderMinimum, this.formattedAmountToOrderMinimum, this.freeShippingOverAmount, this.amountToFreeShipping, this.formattedAmountToFreeShipping, this.isFreeShipping = false,  List<AppliedCoupon> appliedCoupons = const <AppliedCoupon>[], this.totalShoppingCartProducts = 0,  List<String> warnings = const <String>[], this.isCheckoutAllowed = false}): _items = items,_appliedCoupons = appliedCoupons,_warnings = warnings;
   factory _Cart.fromJson(Map<String, dynamic> json) => _$CartFromJson(json);
 
  final  List<LineItem> _items;
@@ -235,6 +243,14 @@ class _Cart implements Cart {
 @override final  String? formattedSubTotal;
 @override final  num? subTotalDiscount;
 @override final  String? formattedSubTotalDiscount;
+@override final  num? totalBeforeShipping;
+@override final  String? formattedTotalBeforeShipping;
+@override final  num? amountToOrderMinimum;
+@override final  String? formattedAmountToOrderMinimum;
+@override final  num? freeShippingOverAmount;
+@override final  num? amountToFreeShipping;
+@override final  String? formattedAmountToFreeShipping;
+@override@JsonKey() final  bool isFreeShipping;
  final  List<AppliedCoupon> _appliedCoupons;
 @override@JsonKey() List<AppliedCoupon> get appliedCoupons {
   if (_appliedCoupons is EqualUnmodifiableListView) return _appliedCoupons;
@@ -265,18 +281,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Cart&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.subTotalDiscount, subTotalDiscount) || other.subTotalDiscount == subTotalDiscount)&&(identical(other.formattedSubTotalDiscount, formattedSubTotalDiscount) || other.formattedSubTotalDiscount == formattedSubTotalDiscount)&&const DeepCollectionEquality().equals(other.appliedCoupons, _appliedCoupons)&&(identical(other.totalShoppingCartProducts, totalShoppingCartProducts) || other.totalShoppingCartProducts == totalShoppingCartProducts)&&const DeepCollectionEquality().equals(other.warnings, _warnings)&&(identical(other.isCheckoutAllowed, isCheckoutAllowed) || other.isCheckoutAllowed == isCheckoutAllowed));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Cart&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.subTotalDiscount, subTotalDiscount) || other.subTotalDiscount == subTotalDiscount)&&(identical(other.formattedSubTotalDiscount, formattedSubTotalDiscount) || other.formattedSubTotalDiscount == formattedSubTotalDiscount)&&(identical(other.totalBeforeShipping, totalBeforeShipping) || other.totalBeforeShipping == totalBeforeShipping)&&(identical(other.formattedTotalBeforeShipping, formattedTotalBeforeShipping) || other.formattedTotalBeforeShipping == formattedTotalBeforeShipping)&&(identical(other.amountToOrderMinimum, amountToOrderMinimum) || other.amountToOrderMinimum == amountToOrderMinimum)&&(identical(other.formattedAmountToOrderMinimum, formattedAmountToOrderMinimum) || other.formattedAmountToOrderMinimum == formattedAmountToOrderMinimum)&&(identical(other.freeShippingOverAmount, freeShippingOverAmount) || other.freeShippingOverAmount == freeShippingOverAmount)&&(identical(other.amountToFreeShipping, amountToFreeShipping) || other.amountToFreeShipping == amountToFreeShipping)&&(identical(other.formattedAmountToFreeShipping, formattedAmountToFreeShipping) || other.formattedAmountToFreeShipping == formattedAmountToFreeShipping)&&(identical(other.isFreeShipping, isFreeShipping) || other.isFreeShipping == isFreeShipping)&&const DeepCollectionEquality().equals(other.appliedCoupons, _appliedCoupons)&&(identical(other.totalShoppingCartProducts, totalShoppingCartProducts) || other.totalShoppingCartProducts == totalShoppingCartProducts)&&const DeepCollectionEquality().equals(other.warnings, _warnings)&&(identical(other.isCheckoutAllowed, isCheckoutAllowed) || other.isCheckoutAllowed == isCheckoutAllowed));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),formattedSubTotal,subTotalDiscount,formattedSubTotalDiscount,const DeepCollectionEquality().hash(_appliedCoupons),totalShoppingCartProducts,const DeepCollectionEquality().hash(_warnings),isCheckoutAllowed);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),formattedSubTotal,subTotalDiscount,formattedSubTotalDiscount,totalBeforeShipping,formattedTotalBeforeShipping,amountToOrderMinimum,formattedAmountToOrderMinimum,freeShippingOverAmount,amountToFreeShipping,formattedAmountToFreeShipping,isFreeShipping,const DeepCollectionEquality().hash(_appliedCoupons),totalShoppingCartProducts,const DeepCollectionEquality().hash(_warnings),isCheckoutAllowed);
 }
 
 @override
 String toString() {
-    return 'Cart(items: $items, formattedSubTotal: $formattedSubTotal, subTotalDiscount: $subTotalDiscount, formattedSubTotalDiscount: $formattedSubTotalDiscount, appliedCoupons: $appliedCoupons, totalShoppingCartProducts: $totalShoppingCartProducts, warnings: $warnings, isCheckoutAllowed: $isCheckoutAllowed)';
+    return 'Cart(items: $items, formattedSubTotal: $formattedSubTotal, subTotalDiscount: $subTotalDiscount, formattedSubTotalDiscount: $formattedSubTotalDiscount, totalBeforeShipping: $totalBeforeShipping, formattedTotalBeforeShipping: $formattedTotalBeforeShipping, amountToOrderMinimum: $amountToOrderMinimum, formattedAmountToOrderMinimum: $formattedAmountToOrderMinimum, freeShippingOverAmount: $freeShippingOverAmount, amountToFreeShipping: $amountToFreeShipping, formattedAmountToFreeShipping: $formattedAmountToFreeShipping, isFreeShipping: $isFreeShipping, appliedCoupons: $appliedCoupons, totalShoppingCartProducts: $totalShoppingCartProducts, warnings: $warnings, isCheckoutAllowed: $isCheckoutAllowed)';
 }
 
 
@@ -287,7 +303,7 @@ abstract mixin class _$CartCopyWith<$Res> implements $CartCopyWith<$Res> {
   factory _$CartCopyWith(_Cart value, $Res Function(_Cart) _then) = __$CartCopyWithImpl;
 @override @useResult
 $Res call({
- List<LineItem> items, String? formattedSubTotal, num? subTotalDiscount, String? formattedSubTotalDiscount, List<AppliedCoupon> appliedCoupons, int totalShoppingCartProducts, List<String> warnings, bool isCheckoutAllowed
+ List<LineItem> items, String? formattedSubTotal, num? subTotalDiscount, String? formattedSubTotalDiscount, num? totalBeforeShipping, String? formattedTotalBeforeShipping, num? amountToOrderMinimum, String? formattedAmountToOrderMinimum, num? freeShippingOverAmount, num? amountToFreeShipping, String? formattedAmountToFreeShipping, bool isFreeShipping, List<AppliedCoupon> appliedCoupons, int totalShoppingCartProducts, List<String> warnings, bool isCheckoutAllowed
 });
 
 
@@ -304,13 +320,21 @@ class __$CartCopyWithImpl<$Res>
 
 /// Create a copy of Cart
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? formattedSubTotal = freezed,Object? subTotalDiscount = freezed,Object? formattedSubTotalDiscount = freezed,Object? appliedCoupons = null,Object? totalShoppingCartProducts = null,Object? warnings = null,Object? isCheckoutAllowed = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? formattedSubTotal = freezed,Object? subTotalDiscount = freezed,Object? formattedSubTotalDiscount = freezed,Object? totalBeforeShipping = freezed,Object? formattedTotalBeforeShipping = freezed,Object? amountToOrderMinimum = freezed,Object? formattedAmountToOrderMinimum = freezed,Object? freeShippingOverAmount = freezed,Object? amountToFreeShipping = freezed,Object? formattedAmountToFreeShipping = freezed,Object? isFreeShipping = null,Object? appliedCoupons = null,Object? totalShoppingCartProducts = null,Object? warnings = null,Object? isCheckoutAllowed = null,}) {
   return _then(_Cart(
 items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
 as List<LineItem>,formattedSubTotal: freezed == formattedSubTotal ? _self.formattedSubTotal : formattedSubTotal // ignore: cast_nullable_to_non_nullable
 as String?,subTotalDiscount: freezed == subTotalDiscount ? _self.subTotalDiscount : subTotalDiscount // ignore: cast_nullable_to_non_nullable
 as num?,formattedSubTotalDiscount: freezed == formattedSubTotalDiscount ? _self.formattedSubTotalDiscount : formattedSubTotalDiscount // ignore: cast_nullable_to_non_nullable
-as String?,appliedCoupons: null == appliedCoupons ? _self._appliedCoupons : appliedCoupons // ignore: cast_nullable_to_non_nullable
+as String?,totalBeforeShipping: freezed == totalBeforeShipping ? _self.totalBeforeShipping : totalBeforeShipping // ignore: cast_nullable_to_non_nullable
+as num?,formattedTotalBeforeShipping: freezed == formattedTotalBeforeShipping ? _self.formattedTotalBeforeShipping : formattedTotalBeforeShipping // ignore: cast_nullable_to_non_nullable
+as String?,amountToOrderMinimum: freezed == amountToOrderMinimum ? _self.amountToOrderMinimum : amountToOrderMinimum // ignore: cast_nullable_to_non_nullable
+as num?,formattedAmountToOrderMinimum: freezed == formattedAmountToOrderMinimum ? _self.formattedAmountToOrderMinimum : formattedAmountToOrderMinimum // ignore: cast_nullable_to_non_nullable
+as String?,freeShippingOverAmount: freezed == freeShippingOverAmount ? _self.freeShippingOverAmount : freeShippingOverAmount // ignore: cast_nullable_to_non_nullable
+as num?,amountToFreeShipping: freezed == amountToFreeShipping ? _self.amountToFreeShipping : amountToFreeShipping // ignore: cast_nullable_to_non_nullable
+as num?,formattedAmountToFreeShipping: freezed == formattedAmountToFreeShipping ? _self.formattedAmountToFreeShipping : formattedAmountToFreeShipping // ignore: cast_nullable_to_non_nullable
+as String?,isFreeShipping: null == isFreeShipping ? _self.isFreeShipping : isFreeShipping // ignore: cast_nullable_to_non_nullable
+as bool,appliedCoupons: null == appliedCoupons ? _self._appliedCoupons : appliedCoupons // ignore: cast_nullable_to_non_nullable
 as List<AppliedCoupon>,totalShoppingCartProducts: null == totalShoppingCartProducts ? _self.totalShoppingCartProducts : totalShoppingCartProducts // ignore: cast_nullable_to_non_nullable
 as int,warnings: null == warnings ? _self._warnings : warnings // ignore: cast_nullable_to_non_nullable
 as List<String>,isCheckoutAllowed: null == isCheckoutAllowed ? _self.isCheckoutAllowed : isCheckoutAllowed // ignore: cast_nullable_to_non_nullable

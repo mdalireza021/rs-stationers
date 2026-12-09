@@ -58,6 +58,7 @@ _Order _$OrderFromJson(Map<String, dynamic> json) => _Order(
           .toList() ??
       const <OrderNote>[],
   isCancellable: json['IsCancellable'] as bool? ?? false,
+  isInvoiceAvailable: json['IsInvoiceAvailable'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$OrderToJson(_Order instance) => <String, dynamic>{
@@ -90,6 +91,7 @@ Map<String, dynamic> _$OrderToJson(_Order instance) => <String, dynamic>{
   'CustomerNote': instance.customerNote,
   'Notes': instance.notes.map((e) => e.toJson()).toList(),
   'IsCancellable': instance.isCancellable,
+  'IsInvoiceAvailable': instance.isInvoiceAvailable,
 };
 
 _OrderStatusStep _$OrderStatusStepFromJson(Map<String, dynamic> json) =>

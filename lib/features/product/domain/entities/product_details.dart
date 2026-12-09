@@ -45,7 +45,6 @@ abstract class ProductDetails with _$ProductDetails {
     String? fullDescription,
     @Default(<Picture>[]) List<Picture> pictureModels,
     @Default(false) bool isFreeShipping,
-    String? deliveryDate,
     String? returnPolicy,
     @Default(<Manufacturer>[]) List<Manufacturer> manufacturers,
     @Default(<Specification>[]) List<Specification> specifications,

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 
 import '../error/failure_mapper.dart';
@@ -44,6 +46,31 @@ class ApiClient {
       _send('PUT', path, data: data);
 
   Future<ApiResponse> delete(String path) => _send('DELETE', path);
+
+  /// For a file, which comes without the envelope.
+  Future<List<int>> getBytes(String path) async {
+    try {
+      final response = await _dio.get<List<int>>(
+        path,
+        options: Options(responseType: ResponseType.bytes),
+      );
+      return response.data ?? const [];
+    } catch (error, stackTrace) {
+      if (error is DioException) _decodeError(error.response);
+      Error.throwWithStackTrace(mapToFailure(error), stackTrace);
+    }
+  }
+
+  /// An error asked for as bytes still holds the JSON envelope.
+  static void _decodeError(Response<dynamic>? response) {
+    final body = response?.data;
+    if (body is! List<int>) return;
+    try {
+      response!.data = jsonDecode(utf8.decode(body));
+    } on FormatException {
+      // Not JSON, for example a proxy's error page: the status still counts.
+    }
+  }
 
   Future<ApiResponse> _send(
     String method,

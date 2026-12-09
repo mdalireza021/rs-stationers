@@ -201,11 +201,6 @@ class _ProductBody extends ConsumerWidget {
                               icon: Icons.local_shipping_outlined,
                               text: 'Free delivery',
                             ),
-                          if (product.deliveryDate != null)
-                            _InfoRow(
-                              icon: Icons.schedule,
-                              text: 'Delivery in ${product.deliveryDate}',
-                            ),
                           if (product.returnPolicy != null)
                             _InfoRow(
                               icon: Icons.assignment_return_outlined,
