@@ -135,7 +135,12 @@ Map<String, dynamic> addressFormJson({bool emailEnabled = true}) => {
   'ZipPostalCodeRequired': false,
 };
 
-Map<String, dynamic> orderJson({num total = 2960, bool placed = false}) => {
+Map<String, dynamic> orderJson({
+  num total = 2960,
+  bool placed = false,
+  String quote = 'quote-1',
+}) => {
+  if (!placed) 'ShippingQuote': quote,
   'OrderTotal': total,
   'FormattedOrderTotal': 'tk $total',
   'FormattedSubTotal': 'tk 2,900.00',

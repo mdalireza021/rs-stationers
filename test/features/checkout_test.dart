@@ -11,20 +11,17 @@ import '../support/fixtures.dart';
 import '../support/pump_app.dart';
 
 void main() {
-  const form = CheckoutForm(
-    shipping: CheckoutAddress.saved(1),
-    shippingMethodId: 1,
-  );
+  const form = CheckoutForm(shipping: CheckoutAddress.saved(1));
 
   test('sends an address id or a whole address, never both', () {
     expect(form.toBody(), {
       'ShippingAddressId': 1,
-      'ShippingMethodId': 1,
       'PaymentMethod': 'Payments.CashOnDelivery',
     });
     final typed = form
         .copyWith(shipping: const CheckoutAddress.typed(Address(fullName: 'A')))
-        .toBody(expectedTotal: 10);
+        .toBody(shippingQuote: 'q', expectedTotal: 10);
+    expect(typed['ShippingQuote'], 'q');
     expect(typed.containsKey('ShippingAddressId'), isFalse);
     expect((typed['ShippingAddress'] as Map)['FullName'], 'A');
     expect(typed['ExpectedTotal'], 10);
@@ -83,11 +80,32 @@ void main() {
 
       await expectLater(place(form.toBody()), throwsA(isA<Failure>()));
       await expectLater(
-        place(form.copyWith(shippingMethodId: 2).toBody()),
+        place(form.copyWith(shipping: const CheckoutAddress.saved(2)).toBody()),
         throwsA(isA<Failure>()),
       );
 
       expect(keys.toSet(), hasLength(2));
+    });
+
+    test('is reused when only the shipping quote is newer', () async {
+      keys = [];
+      final api = FakeApi((_, request) {
+        keys.add(request.headers['Idempotency-Key'] as String);
+        return FakeReply.error(503, []);
+      });
+      final container = fakeContainer(api);
+      addTearDown(container.dispose);
+      final place = container.read(placeOrderProvider);
+
+      for (final quote in ['a', 'b']) {
+        await expectLater(
+          place(form.toBody(shippingQuote: quote, expectedTotal: 10)),
+          throwsA(isA<Failure>()),
+        );
+      }
+
+      expect(keys.toSet(), hasLength(1));
+      expect(place.isRetryPending, isTrue);
     });
 
     test('a double tap sends one request', () async {
@@ -102,59 +120,103 @@ void main() {
     });
   });
 
-  testWidgets('asks before ordering at a changed total', (tester) async {
-    var confirms = 0;
+  Future<FakeApi> openCheckout(
+    WidgetTester tester, {
+    required FakeReply Function() summary,
+    FakeReply Function()? confirm,
+  }) async {
     final api = storeApi(
       (route, _) => switch (route) {
         'GET /shoppingcart' => FakeReply.ok(cartJson(items: [lineJson()])),
         'GET /customer/addresses' => FakeReply.ok({
           'Addresses': [addressJson()],
         }),
-        'GET /shoppingcart/estimateshipping' => FakeReply.ok({
-          'ShippingOptions': [
-            {
-              'ShippingMethodId': 1,
-              'Name': 'Standard delivery',
-              'FormattedRate': 'tk 60.00',
-            },
-          ],
-        }),
-        'POST /checkout/summary' => FakeReply.ok(orderJson()),
-        'POST /checkout/confirm' =>
-          confirms++ == 0
-              ? FakeReply.error(409, [
-                  'The total changed',
-                ], data: orderJson(total: 3000))
-              : FakeReply.ok(orderJson(total: 3000, placed: true)),
+        'POST /checkout/summary' => summary(),
+        'POST /checkout/confirm' => confirm!(),
         _ => null,
       },
     );
     await pumpApp(tester, api, store: MemoryTokenStore('jwt'));
-
     await tester.tap(find.byIcon(Icons.shopping_cart_outlined));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Checkout'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Place order · tk 2960'));
-    await tester.pumpAndSettle();
+    return api;
+  }
 
-    expect(find.text('The total has changed'), findsOneWidget);
-    await tester.tap(find.widgetWithText(FilledButton, 'Place order').last);
-    await tester.pumpAndSettle();
+  for (final (status, code, title) in [
+    (409, null, 'The total has changed'),
+    (409, 'SHIPPING_PRICE_CHANGED', 'The delivery charge has changed'),
+    (400, 'SHIPPING_QUOTE_INVALID', 'Please confirm again'),
+  ]) {
+    testWidgets('asks before ordering again after $status $code', (
+      tester,
+    ) async {
+      var confirms = 0;
+      final api = await openCheckout(
+        tester,
+        summary: () => FakeReply.ok(orderJson()),
+        confirm: () => confirms++ == 0
+            ? FakeReply.error(
+                status,
+                ['No'],
+                data: orderJson(total: 3000, quote: 'quote-2'),
+                code: code,
+              )
+            : FakeReply.ok(orderJson(total: 3000, placed: true)),
+      );
 
-    expect(find.text('Order RS-000001'), findsOneWidget);
-    final estimate = api.requests.firstWhere(
-      (r) => r.path == '/shoppingcart/estimateshipping',
+      await tester.tap(find.text('Place order · tk 2960'));
+      await tester.pumpAndSettle();
+      expect(find.text(title), findsOneWidget);
+      expect(confirms, 1);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Place order').last);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Order RS-000001'), findsOneWidget);
+      final sent = [
+        for (final r in api.requests)
+          if (r.path == '/checkout/confirm') r,
+      ];
+      Map<String, dynamic> body(int i) =>
+          (sent[i].data as Map)['Data'] as Map<String, dynamic>;
+      expect(body(0)['ShippingQuote'], 'quote-1');
+      expect(body(1)['ShippingQuote'], 'quote-2');
+      expect(body(1)['ExpectedTotal'], 3000);
+      expect(body(1).containsKey('ShippingMethodId'), isFalse);
+      expect(
+        sent.last.headers['Idempotency-Key'],
+        isNot(sent.first.headers['Idempotency-Key']),
+      );
+      expect(
+        api.requests.where((r) => r.path == '/shoppingcart/estimateshipping'),
+        isEmpty,
+      );
+    });
+  }
+
+  testWidgets('blocks the order when delivery is not available', (
+    tester,
+  ) async {
+    await openCheckout(
+      tester,
+      summary: () => FakeReply.error(
+        422,
+        ['No shipping method is set for this district'],
+        message: 'Delivery is not available for this district',
+        code: 'SHIPPING_NOT_CONFIGURED',
+      ),
     );
-    expect(estimate.queryParameters, {'DistrictId': 14, 'AreaId': 6});
-    final sent = api.requests
-        .where((r) => r.path == '/checkout/confirm')
-        .toList();
-    expect((sent.last.data as Map)['Data']['ExpectedTotal'], 3000);
+
     expect(
-      sent.last.headers['Idempotency-Key'],
-      isNot(sent.first.headers['Idempotency-Key']),
+      find.text('Delivery is not available for this district'),
+      findsOneWidget,
     );
+    final button = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, 'Place order'),
+    );
+    expect(button.onPressed, isNull);
   });
 
   testWidgets('asks a guest to sign in when guest checkout is off', (
@@ -168,11 +230,6 @@ void main() {
           'GET /directory/addressform' => FakeReply.ok(addressFormJson()),
           'GET /district/getareasbydistrictid' => FakeReply.ok({
             'AvailableAreas': optionsJson({}),
-          }),
-          'GET /shoppingcart/estimateshipping' => FakeReply.ok({
-            'ShippingOptions': [
-              {'ShippingMethodId': 1, 'Name': 'Standard delivery'},
-            ],
           }),
           'POST /checkout/summary' => FakeReply.error(401, ['Sign in']),
           _ => null,
@@ -194,8 +251,10 @@ void main() {
     await type('Full name', 'Jane Doe');
     await type('Phone', '01700000000');
     await type('Street address', 'Road 1');
+    // Let the scroll that follows typing finish before moving on.
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.widgetWithText(TextFormField, 'District'));
-    await tester.pump();
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextFormField, 'District'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Dhaka'));

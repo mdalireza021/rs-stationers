@@ -50,6 +50,11 @@ _Order _$OrderFromJson(Map<String, dynamic> json) => _Order(
       ? null
       : Address.fromJson(json['BillingAddress'] as Map<String, dynamic>),
   shippingMethodName: json['ShippingMethodName'] as String?,
+  isFreeShipping: json['IsFreeShipping'] as bool? ?? false,
+  shippingQuote: json['ShippingQuote'] as String?,
+  shippingQuoteExpiresAt: json['ShippingQuoteExpiresAt'] == null
+      ? null
+      : DateTime.parse(json['ShippingQuoteExpiresAt'] as String),
   paymentMethodName: json['PaymentMethodName'] as String?,
   customerNote: json['CustomerNote'] as String?,
   notes:
@@ -87,6 +92,9 @@ Map<String, dynamic> _$OrderToJson(_Order instance) => <String, dynamic>{
   'ShippingAddress': instance.shippingAddress?.toJson(),
   'BillingAddress': instance.billingAddress?.toJson(),
   'ShippingMethodName': instance.shippingMethodName,
+  'IsFreeShipping': instance.isFreeShipping,
+  'ShippingQuote': instance.shippingQuote,
+  'ShippingQuoteExpiresAt': instance.shippingQuoteExpiresAt?.toIso8601String(),
   'PaymentMethodName': instance.paymentMethodName,
   'CustomerNote': instance.customerNote,
   'Notes': instance.notes.map((e) => e.toJson()).toList(),

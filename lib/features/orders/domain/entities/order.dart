@@ -33,6 +33,11 @@ abstract class Order with _$Order {
     Address? shippingAddress,
     Address? billingAddress,
     String? shippingMethodName,
+    @Default(false) bool isFreeShipping,
+
+    /// Only on a checkout summary: sent back to place the order.
+    String? shippingQuote,
+    DateTime? shippingQuoteExpiresAt,
     String? paymentMethodName,
     String? customerNote,
     @Default(<OrderNote>[]) List<OrderNote> notes,

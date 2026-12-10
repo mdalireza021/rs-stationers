@@ -321,7 +321,7 @@ $AddressCopyWith<$Res> get address {
 mixin _$CheckoutForm {
 
  CheckoutAddress get shipping;/// Null bills the delivery address.
- CheckoutAddress? get billing; int get shippingMethodId; String? get customerNote;
+ CheckoutAddress? get billing; String? get customerNote;
 /// Create a copy of CheckoutForm
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -333,20 +333,20 @@ $CheckoutFormCopyWith<CheckoutForm> get copyWith => _$CheckoutFormCopyWithImpl<C
 @override
 bool operator ==(Object other) {
   final _this = this as CheckoutForm;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CheckoutForm&&(identical(other.shipping, _this.shipping) || other.shipping == _this.shipping)&&(identical(other.billing, _this.billing) || other.billing == _this.billing)&&(identical(other.shippingMethodId, _this.shippingMethodId) || other.shippingMethodId == _this.shippingMethodId)&&(identical(other.customerNote, _this.customerNote) || other.customerNote == _this.customerNote));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CheckoutForm&&(identical(other.shipping, _this.shipping) || other.shipping == _this.shipping)&&(identical(other.billing, _this.billing) || other.billing == _this.billing)&&(identical(other.customerNote, _this.customerNote) || other.customerNote == _this.customerNote));
 }
 
 
 @override
 int get hashCode {
   final _this = this as CheckoutForm;
-  return Object.hash(runtimeType,_this.shipping,_this.billing,_this.shippingMethodId,_this.customerNote);
+  return Object.hash(runtimeType,_this.shipping,_this.billing,_this.customerNote);
 }
 
 @override
 String toString() {
   final _this = this as CheckoutForm;
-  return 'CheckoutForm(shipping: ${_this.shipping}, billing: ${_this.billing}, shippingMethodId: ${_this.shippingMethodId}, customerNote: ${_this.customerNote})';
+  return 'CheckoutForm(shipping: ${_this.shipping}, billing: ${_this.billing}, customerNote: ${_this.customerNote})';
 }
 
 
@@ -357,7 +357,7 @@ abstract mixin class $CheckoutFormCopyWith<$Res>  {
   factory $CheckoutFormCopyWith(CheckoutForm value, $Res Function(CheckoutForm) _then) = _$CheckoutFormCopyWithImpl;
 @useResult
 $Res call({
- CheckoutAddress shipping, CheckoutAddress? billing, int shippingMethodId, String? customerNote
+ CheckoutAddress shipping, CheckoutAddress? billing, String? customerNote
 });
 
 
@@ -374,12 +374,11 @@ class _$CheckoutFormCopyWithImpl<$Res>
 
 /// Create a copy of CheckoutForm
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? shipping = null,Object? billing = freezed,Object? shippingMethodId = null,Object? customerNote = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? shipping = null,Object? billing = freezed,Object? customerNote = freezed,}) {
   return _then(CheckoutForm(
 shipping: null == shipping ? _self.shipping : shipping // ignore: cast_nullable_to_non_nullable
 as CheckoutAddress,billing: freezed == billing ? _self.billing : billing // ignore: cast_nullable_to_non_nullable
-as CheckoutAddress?,shippingMethodId: null == shippingMethodId ? _self.shippingMethodId : shippingMethodId // ignore: cast_nullable_to_non_nullable
-as int,customerNote: freezed == customerNote ? _self.customerNote : customerNote // ignore: cast_nullable_to_non_nullable
+as CheckoutAddress?,customerNote: freezed == customerNote ? _self.customerNote : customerNote // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -486,10 +485,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CheckoutAddress shipping,  CheckoutAddress? billing,  int shippingMethodId,  String? customerNote)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CheckoutAddress shipping,  CheckoutAddress? billing,  String? customerNote)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CheckoutForm() when $default != null:
-return $default(_that.shipping,_that.billing,_that.shippingMethodId,_that.customerNote);case _:
+return $default(_that.shipping,_that.billing,_that.customerNote);case _:
   return orElse();
 
 }
@@ -507,10 +506,10 @@ return $default(_that.shipping,_that.billing,_that.shippingMethodId,_that.custom
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CheckoutAddress shipping,  CheckoutAddress? billing,  int shippingMethodId,  String? customerNote)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CheckoutAddress shipping,  CheckoutAddress? billing,  String? customerNote)  $default,) {final _that = this;
 switch (_that) {
 case _CheckoutForm():
-return $default(_that.shipping,_that.billing,_that.shippingMethodId,_that.customerNote);case _:
+return $default(_that.shipping,_that.billing,_that.customerNote);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -527,10 +526,10 @@ return $default(_that.shipping,_that.billing,_that.shippingMethodId,_that.custom
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CheckoutAddress shipping,  CheckoutAddress? billing,  int shippingMethodId,  String? customerNote)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CheckoutAddress shipping,  CheckoutAddress? billing,  String? customerNote)?  $default,) {final _that = this;
 switch (_that) {
 case _CheckoutForm() when $default != null:
-return $default(_that.shipping,_that.billing,_that.shippingMethodId,_that.customerNote);case _:
+return $default(_that.shipping,_that.billing,_that.customerNote);case _:
   return null;
 
 }
@@ -542,13 +541,12 @@ return $default(_that.shipping,_that.billing,_that.shippingMethodId,_that.custom
 
 
 class _CheckoutForm extends CheckoutForm {
-  const _CheckoutForm({required this.shipping, this.billing, required this.shippingMethodId, this.customerNote}): super._();
+  const _CheckoutForm({required this.shipping, this.billing, this.customerNote}): super._();
   
 
 @override final  CheckoutAddress shipping;
 /// Null bills the delivery address.
 @override final  CheckoutAddress? billing;
-@override final  int shippingMethodId;
 @override final  String? customerNote;
 
 /// Create a copy of CheckoutForm
@@ -561,18 +559,18 @@ _$CheckoutFormCopyWith<_CheckoutForm> get copyWith => __$CheckoutFormCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CheckoutForm&&(identical(other.shipping, shipping) || other.shipping == shipping)&&(identical(other.billing, billing) || other.billing == billing)&&(identical(other.shippingMethodId, shippingMethodId) || other.shippingMethodId == shippingMethodId)&&(identical(other.customerNote, customerNote) || other.customerNote == customerNote));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CheckoutForm&&(identical(other.shipping, shipping) || other.shipping == shipping)&&(identical(other.billing, billing) || other.billing == billing)&&(identical(other.customerNote, customerNote) || other.customerNote == customerNote));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,shipping,billing,shippingMethodId,customerNote);
+    return Object.hash(runtimeType,shipping,billing,customerNote);
 }
 
 @override
 String toString() {
-    return 'CheckoutForm(shipping: $shipping, billing: $billing, shippingMethodId: $shippingMethodId, customerNote: $customerNote)';
+    return 'CheckoutForm(shipping: $shipping, billing: $billing, customerNote: $customerNote)';
 }
 
 
@@ -583,7 +581,7 @@ abstract mixin class _$CheckoutFormCopyWith<$Res> implements $CheckoutFormCopyWi
   factory _$CheckoutFormCopyWith(_CheckoutForm value, $Res Function(_CheckoutForm) _then) = __$CheckoutFormCopyWithImpl;
 @override @useResult
 $Res call({
- CheckoutAddress shipping, CheckoutAddress? billing, int shippingMethodId, String? customerNote
+ CheckoutAddress shipping, CheckoutAddress? billing, String? customerNote
 });
 
 
@@ -600,12 +598,11 @@ class __$CheckoutFormCopyWithImpl<$Res>
 
 /// Create a copy of CheckoutForm
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? shipping = null,Object? billing = freezed,Object? shippingMethodId = null,Object? customerNote = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? shipping = null,Object? billing = freezed,Object? customerNote = freezed,}) {
   return _then(_CheckoutForm(
 shipping: null == shipping ? _self.shipping : shipping // ignore: cast_nullable_to_non_nullable
 as CheckoutAddress,billing: freezed == billing ? _self.billing : billing // ignore: cast_nullable_to_non_nullable
-as CheckoutAddress?,shippingMethodId: null == shippingMethodId ? _self.shippingMethodId : shippingMethodId // ignore: cast_nullable_to_non_nullable
-as int,customerNote: freezed == customerNote ? _self.customerNote : customerNote // ignore: cast_nullable_to_non_nullable
+as CheckoutAddress?,customerNote: freezed == customerNote ? _self.customerNote : customerNote // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

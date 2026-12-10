@@ -22,12 +22,13 @@ abstract class CheckoutForm with _$CheckoutForm {
 
     /// Null bills the delivery address.
     CheckoutAddress? billing,
-    required int shippingMethodId,
     String? customerNote,
   }) = _CheckoutForm;
 
   /// The request body. Each address is sent as an id or whole, never both.
-  Map<String, dynamic> toBody({num? expectedTotal}) {
+  ///
+  /// Confirming also takes the summary's [shippingQuote] and total.
+  Map<String, dynamic> toBody({String? shippingQuote, num? expectedTotal}) {
     Map<String, dynamic> address(String name, CheckoutAddress value) =>
         switch (value) {
           SavedAddress(:final id) => {'${name}Id': id},
@@ -37,9 +38,9 @@ abstract class CheckoutForm with _$CheckoutForm {
     return {
       ...address('ShippingAddress', shipping),
       if (billing != null) ...address('BillingAddress', billing!),
-      'ShippingMethodId': shippingMethodId,
       'PaymentMethod': cashOnDelivery,
       if (note != null && note.isNotEmpty) 'CustomerNote': note,
+      'ShippingQuote': ?shippingQuote,
       'ExpectedTotal': ?expectedTotal,
     };
   }

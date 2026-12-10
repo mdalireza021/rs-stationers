@@ -2,13 +2,19 @@
 ///
 /// Logic branches on the type (from the status code), never on the text.
 sealed class Failure implements Exception {
-  const Failure(this.message, {this.errors = const []});
+  const Failure(this.message, {this.errors = const [], this.code, this.data});
 
   /// Safe to show to the user.
   final String message;
 
   /// The server's `ErrorList`, one entry per problem.
   final List<String> errors;
+
+  /// The server's `ErrorCode`, which only some errors have.
+  final String? code;
+
+  /// The envelope's `Data`: a new checkout summary when an order was refused.
+  final Object? data;
 
   @override
   String toString() => '$runtimeType: $message';
@@ -25,7 +31,9 @@ final class ValidationFailure extends Failure {
   const ValidationFailure([
     super.message = 'Please check the details and try again.',
     List<String> errors = const [],
-  ]) : super(errors: errors);
+    String? code,
+    Object? data,
+  ]) : super(errors: errors, code: code, data: data);
 }
 
 final class UnauthorizedFailure extends Failure {
@@ -33,23 +41,36 @@ final class UnauthorizedFailure extends Failure {
 }
 
 final class ForbiddenFailure extends Failure {
-  const ForbiddenFailure([super.message = 'This account is not allowed.']);
+  const ForbiddenFailure([
+    super.message = 'This account is not allowed.',
+    String? code,
+  ]) : super(code: code);
 }
 
 final class NotFoundFailure extends Failure {
-  const NotFoundFailure([super.message = 'This is no longer available.']);
+  const NotFoundFailure([
+    super.message = 'This is no longer available.',
+    String? code,
+  ]) : super(code: code);
 }
 
 /// 409: the state changed. [data] holds the new checkout summary when the
-/// total changed.
+/// total or the delivery changed.
 final class ConflictFailure extends Failure {
   const ConflictFailure([
     super.message = 'Something changed. Please review and try again.',
     List<String> errors = const [],
-    this.data,
-  ]) : super(errors: errors);
+    Object? data,
+    String? code,
+  ]) : super(errors: errors, code: code, data: data);
+}
 
-  final Object? data;
+/// 422 with a code: the store cannot deliver to the chosen address.
+final class DeliveryFailure extends Failure {
+  const DeliveryFailure([
+    super.message = 'Delivery is not available for this address.',
+    String? code,
+  ]) : super(code: code);
 }
 
 /// 422: the idempotency key was already used with a different body.

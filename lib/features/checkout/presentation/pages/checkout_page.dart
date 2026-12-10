@@ -6,18 +6,17 @@ import '../../../../app/router/routes.dart';
 import '../../../../core/error/failure_mapper.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/session/session.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/async_view.dart';
 import '../../../../core/widgets/banners.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../../addresses/domain/entities/address.dart';
+import '../../../addresses/presentation/providers/address_providers.dart';
 import '../../../cart/presentation/providers/cart_providers.dart';
 import '../../../orders/domain/entities/order.dart';
 import '../../../orders/presentation/widgets/order_breakdown.dart';
 import '../../checkout_injection.dart';
 import '../../domain/entities/checkout_form.dart';
-import '../../domain/entities/shipping_estimate.dart';
 import '../../domain/usecases/place_order.dart';
 import '../providers/checkout_providers.dart';
 import '../widgets/address_section.dart';
@@ -34,25 +33,47 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
   (CheckoutAddress, Address)? _shipping;
   (CheckoutAddress, Address)? _billing;
   var _billToDelivery = true;
-  int? _methodId;
   var _placing = false;
   String? _error;
 
+  late final AppLifecycleListener _lifecycle;
+
+  /// The form on screen, once it is complete.
+  CheckoutForm? _form;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _refreshExpiredQuote);
+  }
+
   @override
   void dispose() {
+    _lifecycle.dispose();
     _note.dispose();
     super.dispose();
   }
 
-  /// The delivery method in effect: the chosen one, else the first offered.
-  int? _method(ShippingEstimate? estimate) {
-    final options = estimate?.shippingOptions ?? const <ShippingOption>[];
-    return options.any((o) => o.shippingMethodId == _methodId)
-        ? _methodId
-        : options.firstOrNull?.shippingMethodId;
+  /// A quote lasts a short while; a customer coming back gets a new one.
+  void _refreshExpiredQuote() {
+    final form = _form;
+    // A retry must stay possible: the cart is empty if the order went through.
+    if (form == null ||
+        _placing ||
+        ref.read(placeOrderProvider).isRetryPending) {
+      return;
+    }
+    final expiresAt = ref
+        .read(checkoutSummaryProvider(form))
+        .value
+        ?.shippingQuoteExpiresAt;
+    if (expiresAt != null && !DateTime.now().isBefore(expiresAt)) {
+      ref.invalidate(checkoutSummaryProvider(form));
+    }
   }
 
-  Future<void> _place(CheckoutForm form, num expectedTotal) async {
+  /// Orders what [summary] shows.
+  Future<void> _place(CheckoutForm form, Order summary) async {
     if (_placing) return;
     final placeOrder = ref.read(placeOrderProvider);
     final cart = ref.read(cartControllerProvider.notifier);
@@ -64,19 +85,22 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
       final order = await placeOrder(
         form
             .copyWith(customerNote: _note.text)
-            .toBody(expectedTotal: expectedTotal),
+            .toBody(
+              shippingQuote: summary.shippingQuote,
+              expectedTotal: summary.orderTotal,
+            ),
       );
       cart.reload();
       if (mounted) context.pushReplacement(Routes.orderPlaced, extra: order);
       return;
-    } on ConflictFailure catch (failure) {
-      if (!mounted) return;
-      setState(() => _placing = false);
-      await _handleConflict(form, failure);
-      return;
     } catch (error) {
       if (!mounted) return;
       final failure = mapToFailure(error);
+      if (failure is ConflictFailure || failure.data != null) {
+        setState(() => _placing = false);
+        await _handleRefusal(form, failure);
+        return;
+      }
       setState(
         () => _error = PlaceOrder.isOutcomeUnknown(failure)
             ? '${failure.message}\nWe could not confirm your order. Tap '
@@ -93,13 +117,9 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     if (mounted) setState(() => _placing = false);
   }
 
-  /// The total changed, or stock ran out. Nothing was ordered.
-  Future<void> _handleConflict(
-    CheckoutForm form,
-    ConflictFailure failure,
-  ) async {
+  /// The total or the delivery changed, or stock ran out. Nothing was ordered.
+  Future<void> _handleRefusal(CheckoutForm form, Failure failure) async {
     ref.invalidate(checkoutSummaryProvider);
-    ref.invalidate(shippingEstimateProvider);
     final data = failure.data;
     if (data is! Map<String, dynamic> || data['OrderTotal'] == null) {
       ref.read(cartControllerProvider.notifier).reload();
@@ -107,13 +127,32 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
       return;
     }
     final updated = Order.fromJson(data);
+    final (title, reason) = switch (failure.code) {
+      'SHIPPING_PRICE_CHANGED' => (
+        'The delivery charge has changed',
+        'The delivery charge changed.',
+      ),
+      'SHIPPING_METHOD_CHANGED' => (
+        'Delivery has changed',
+        'The delivery for this address changed.',
+      ),
+      'SHIPPING_QUOTE_EXPIRED' ||
+      'SHIPPING_QUOTE_REQUIRED' ||
+      'SHIPPING_QUOTE_INVALID' => (
+        'Please confirm again',
+        'The delivery charge was checked again.',
+      ),
+      _ => ('The total has changed', 'Prices or delivery changed.'),
+    };
     final accepted = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('The total has changed'),
+        title: Text(title),
         content: Text(
-          'Prices or delivery changed. The new total is '
-          '${updated.formattedOrderTotal}. Nothing has been ordered yet.',
+          '$reason Delivery is '
+          '${updated.isFreeShipping ? 'free' : updated.formattedShipping} and '
+          'the total is ${updated.formattedOrderTotal}. Nothing has been '
+          'ordered yet.',
         ),
         actions: [
           TextButton(
@@ -128,7 +167,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
       ),
     );
     if ((accepted ?? false) && mounted) {
-      await _place(form, updated.orderTotal);
+      await _place(form, updated);
     }
   }
 
@@ -144,26 +183,25 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
       });
     });
 
-    final address = _shipping?.$2;
-    final district = address?.districtId;
-    final estimate = district == null
-        ? null
-        : ref.watch(shippingEstimateProvider(district, address!.areaId));
-    final methodId = _method(estimate?.value);
-
-    final form =
-        _shipping == null ||
-            methodId == null ||
-            (!_billToDelivery && _billing == null)
+    final form = _shipping == null || (!_billToDelivery && _billing == null)
         ? null
         : CheckoutForm(
             shipping: _shipping!.$1,
             billing: _billToDelivery ? null : _billing!.$1,
-            shippingMethodId: methodId,
           );
+    _form = form;
     final summary = form == null
         ? null
         : ref.watch(checkoutSummaryProvider(form));
+    if (form != null) {
+      // The saved address was deleted elsewhere: read the address book again.
+      ref.listen(checkoutSummaryProvider(form), (_, next) {
+        final error = next.error;
+        if (error != null && mapToFailure(error).code == 'ADDRESS_NOT_FOUND') {
+          ref.invalidate(addressBookControllerProvider);
+        }
+      });
+    }
     final order = summary?.value;
     // The store may not take orders from guests.
     final mustSignIn =
@@ -171,7 +209,12 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
         summary != null &&
         summary.hasError &&
         mapToFailure(summary.error!) is UnauthorizedFailure;
-    final ready = form != null && order != null && !summary!.isLoading;
+    // An earlier answer is kept through a failed reload; do not order from it.
+    final ready =
+        form != null &&
+        order != null &&
+        !summary!.isLoading &&
+        !summary.hasError;
 
     return PopScope(
       canPop: !_placing,
@@ -225,21 +268,6 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                         onChanged: (value) => setState(() => _billing = value),
                       ),
                     ),
-                  CheckoutSection(
-                    title: 'Delivery method',
-                    child: estimate == null
-                        ? const Text('Choose a delivery address first.')
-                        : AsyncView(
-                            value: estimate,
-                            onRetry: () =>
-                                ref.invalidate(shippingEstimateProvider),
-                            data: (data) => _DeliveryOptions(
-                              estimate: data,
-                              selected: methodId,
-                              onChanged: (id) => setState(() => _methodId = id),
-                            ),
-                          ),
-                  ),
                   const CheckoutSection(
                     title: 'Payment',
                     child: Row(
@@ -284,7 +312,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                 ? 'Place order · ${order.formattedOrderTotal ?? ''}'
                 : 'Place order',
             busy: _placing,
-            onPressed: ready ? () => _place(form, order.orderTotal) : null,
+            onPressed: ready ? () => _place(form, order) : null,
           ),
         ),
       ),
@@ -303,67 +331,4 @@ class _SignInToOrder extends StatelessWidget {
       child: const Text('Sign in'),
     ),
   );
-}
-
-class _DeliveryOptions extends StatelessWidget {
-  const _DeliveryOptions({
-    required this.estimate,
-    required this.selected,
-    required this.onChanged,
-  });
-
-  final ShippingEstimate estimate;
-  final int? selected;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final missing = estimate.amountToFreeShipping ?? 0;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Space.sm,
-      children: [
-        if (estimate.isFreeShipping)
-          const NoticeBanner(
-            tone: BannerTone.success,
-            message: 'You get free delivery.',
-          )
-        else if (missing > 0)
-          NoticeBanner(
-            tone: BannerTone.info,
-            message:
-                'Add ${estimate.formattedAmountToFreeShipping} more for free '
-                'delivery.',
-          ),
-        if (estimate.warnings.isNotEmpty)
-          NoticeBanner(
-            tone: BannerTone.warning,
-            message: estimate.warnings.join('\n'),
-          ),
-        RadioGroup<int>(
-          groupValue: selected,
-          onChanged: (id) {
-            if (id != null) onChanged(id);
-          },
-          child: Column(
-            children: [
-              for (final option in estimate.shippingOptions)
-                RadioListTile<int>(
-                  contentPadding: EdgeInsets.zero,
-                  value: option.shippingMethodId,
-                  title: Text(option.name),
-                  subtitle: option.description == null
-                      ? null
-                      : Text(option.description!),
-                  secondary: Text(
-                    option.formattedRate ?? '',
-                    style: context.texts.titleSmall,
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
 }

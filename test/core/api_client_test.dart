@@ -107,6 +107,28 @@ void main() {
     });
   });
 
+  test('maps a 422 with an ErrorCode to DeliveryFailure', () async {
+    final api = FakeApi(
+      (_, _) => FakeReply.error(
+        422,
+        ['No shipping method'],
+        message: 'Delivery is paused',
+        code: 'SHIPPING_METHOD_INACTIVE',
+      ),
+    );
+    final container = fakeContainer(api);
+    addTearDown(container.dispose);
+
+    await expectLater(
+      container.read(apiClientProvider).get('/thing'),
+      throwsA(
+        isA<DeliveryFailure>()
+            .having((f) => f.message, 'message', 'Delivery is paused')
+            .having((f) => f.code, 'code', 'SHIPPING_METHOD_INACTIVE'),
+      ),
+    );
+  });
+
   test('maps a lost connection to NetworkFailure', () async {
     final api = FakeApi(
       (_, request) => throw DioException.connectionError(

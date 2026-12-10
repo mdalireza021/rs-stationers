@@ -29,8 +29,15 @@ class FakeReply {
     List<String> errors, {
     Object? data,
     Map<String, String> headers = const {},
+    String message = '',
+    String? code,
   }) : this(
-         {'Data': data, 'Message': '', 'ErrorList': errors},
+         {
+           'Data': data,
+           'Message': message,
+           'ErrorList': errors,
+           'ErrorCode': ?code,
+         },
          status: status,
          headers: headers,
        );

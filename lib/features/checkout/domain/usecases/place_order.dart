@@ -9,7 +9,7 @@ import '../repositories/checkout_repository.dart';
 /// When the outcome is unknown (timeout, lost response, busy store), trying
 /// again with the same body reuses the idempotency key, so the server returns
 /// the order it may already have placed. A changed form, or a clear refusal,
-/// gets a new key.
+/// gets a new key. A newer shipping quote alone is not a change.
 class PlaceOrder {
   PlaceOrder(this._repository, this._newKey);
 
@@ -20,8 +20,11 @@ class PlaceOrder {
   String? _body;
   Future<Order>? _inFlight;
 
+  /// Whether an order may have been placed without the app hearing of it.
+  bool get isRetryPending => _key != null && _inFlight == null;
+
   Future<Order> call(Map<String, dynamic> body) {
-    final encoded = jsonEncode(body);
+    final encoded = jsonEncode({...body}..remove('ShippingQuote'));
     // A double tap joins the request already on its way.
     if (_inFlight != null && encoded == _body) return _inFlight!;
     if (encoded != _body) {

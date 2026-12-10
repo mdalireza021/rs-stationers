@@ -1,22 +1,12 @@
 import '../../../core/network/api_client.dart';
 import '../../../core/network/endpoints.dart';
 import '../../orders/domain/entities/order.dart';
-import '../domain/entities/shipping_estimate.dart';
 import '../domain/repositories/checkout_repository.dart';
 
 class CheckoutRepositoryImpl implements CheckoutRepository {
   const CheckoutRepositoryImpl(this._api);
 
   final ApiClient _api;
-
-  @override
-  Future<ShippingEstimate> estimateShipping(int districtId, int? areaId) async {
-    final response = await _api.get(
-      Endpoints.estimateShipping,
-      query: {'DistrictId': districtId, 'AreaId': areaId},
-    );
-    return ShippingEstimate.fromJson(response.object);
-  }
 
   @override
   Future<Order> getSummary(Map<String, dynamic> body) async => Order.fromJson(
