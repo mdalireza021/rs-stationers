@@ -117,8 +117,6 @@ message for a bad input). Show `ErrorList` to the user where it is meant for the
 | `GET`    | [`/shoppingcart/estimateshipping`](shopping-cart.md#get-shoppingcartestimateshipping)                         | Estimate shipping                                   | `optional` |
 | `PUT`    | [`/shoppingcart/items/{itemId}`](shopping-cart.md#put-shoppingcartitemsitemid)                                | Change the quantity of a cart line                  | `optional` |
 | `DELETE` | [`/shoppingcart/items/{itemId}`](shopping-cart.md#delete-shoppingcartitemsitemid)                             | Remove a cart line                                  | `optional` |
-| `POST`   | [`/shoppingcart/applycoupon`](shopping-cart.md#post-shoppingcartapplycoupon)                                  | Apply a coupon code                                 | `optional` |
-| `DELETE` | [`/shoppingcart/coupon/{couponCode}`](shopping-cart.md#delete-shoppingcartcouponcouponcode)                   | Remove a coupon code                                | `optional` |
 | `POST`   | [`/shoppingcart/items`](shopping-cart.md#post-shoppingcartitems)                                              | Add a product to the cart                           | `optional` |
 | `GET`    | [`/wishlist`](wishlist.md#get-wishlist)                                                                       | Get the wishlist                                    | `optional` |
 | `POST`   | [`/wishlist/items`](wishlist.md#post-wishlistitems)                                                           | Add a product to the wishlist                       | `optional` |

@@ -77,14 +77,6 @@ class LineItemCard extends StatelessWidget {
                             color: context.colors.primary,
                           ),
                         ),
-                        if ((item.discount ?? 0) > 0 &&
-                            item.formattedDiscount != null)
-                          Text(
-                            'You save ${item.formattedDiscount}',
-                            style: context.texts.labelSmall?.copyWith(
-                              color: context.store.success,
-                            ),
-                          ),
                       ],
                     ),
                   ),

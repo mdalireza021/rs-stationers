@@ -39,9 +39,6 @@ abstract final class Endpoints {
   static const cartItems = '$cart/items';
   static String cartItem(String id) => '$cartItems/${Uri.encodeComponent(id)}';
   static String moveToWishlist(String id) => '${cartItem(id)}/movetowishlist';
-  static const applyCoupon = '$cart/applycoupon';
-  static String coupon(String code) =>
-      '$cart/coupon/${Uri.encodeComponent(code)}';
 
   // Checkout
   static const checkoutSummary = '/checkout/summary';

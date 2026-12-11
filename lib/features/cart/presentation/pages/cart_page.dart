@@ -16,7 +16,6 @@ import '../../../../core/widgets/summary_row.dart';
 import '../../domain/entities/cart.dart';
 import '../../../home/presentation/providers/home_providers.dart';
 import '../providers/cart_providers.dart';
-import '../widgets/coupon_section.dart';
 import '../widgets/line_item_card.dart';
 
 class CartPage extends ConsumerStatefulWidget {
@@ -247,7 +246,6 @@ class _CartPageState extends ConsumerState<CartPage> {
                     ),
                   ),
                 ),
-              CouponSection(coupons: cart.appliedCoupons),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(Space.lg),
@@ -258,12 +256,6 @@ class _CartPageState extends ConsumerState<CartPage> {
                         label: 'Subtotal',
                         value: cart.formattedSubTotal ?? '',
                       ),
-                      if ((cart.subTotalDiscount ?? 0) > 0)
-                        SummaryRow(
-                          label: 'Discount',
-                          value: '-${cart.formattedSubTotalDiscount ?? ''}',
-                          valueColor: context.store.success,
-                        ),
                       if (total != null)
                         SummaryRow(
                           label: 'Total',

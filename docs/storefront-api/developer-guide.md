@@ -48,7 +48,7 @@ Request bodies are wrapped the same way: `{ "Data": { ... } }`. Query strings ar
 | 404    | The thing is gone or unpublished: refresh the list                                                            |
 | 409    | The state changed (stock, order status, total). Show `ErrorList`; at checkout see section 5.6                 |
 | 422    | Idempotency key reused with a different body: generate a new key                                              |
-| 429    | Wait `Retry-After` seconds, then let the shopper retry (login, register, coupon, checkout are limited)        |
+| 429    | Wait `Retry-After` seconds, then let the shopper retry (login, register, checkout are limited)                |
 | 503    | Temporary (email or the store is busy). Retry later, honouring `Retry-After` when present                     |
 
 Never parse `ErrorList` text for logic: use the status code. A 500 hides its message in production.
@@ -136,7 +136,6 @@ cart" while a required option is missing or the stock is 0.
 | Show            | `GET /shoppingcart`                                                           |
 | Change quantity | `PUT /shoppingcart/items/{itemId}` with `{ "Data": { "Quantity": 3 } }`       |
 | Remove / empty  | `DELETE /shoppingcart/items/{itemId}` / `DELETE /shoppingcart`                |
-| Coupon          | `POST /shoppingcart/applycoupon` / `DELETE /shoppingcart/coupon/{couponCode}` |
 
 Every cart change returns the whole updated cart: replace the screen state with it. Adding the same
 product and options again raises the existing line. The badge count comes from the cart (and the
@@ -204,7 +203,7 @@ address, so editing or deleting one never changes a placed order.
 | 1         | HTTP client, `deviceId`, envelope, error handling; home                 |
 | 2         | Menu, category / brand lists with paging and filters, search            |
 | 3         | Product page with options and `attributechange`                         |
-| 4         | Guest cart, coupon, wishlist                                            |
+| 4         | Guest cart, wishlist                                                    |
 | 5         | Register, login, logout, token storage; guest cart merge                |
 | 6         | Address book, directory, shipping estimate                              |
 | 7         | Checkout summary and confirm with idempotency; order history and detail |
