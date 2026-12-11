@@ -16,7 +16,7 @@ final class ProductControllerProvider
     extends $AsyncNotifierProvider<ProductController, ProductViewState> {
   ProductControllerProvider._({
     required ProductControllerFamily super.from,
-    required int super.argument,
+    required String super.argument,
   }) : super(
          retry: null,
          name: r'productControllerProvider',
@@ -50,7 +50,7 @@ final class ProductControllerProvider
   }
 }
 
-String _$productControllerHash() => r'57abb40dcbcfb0cf800b1278bd3b435f30f79a75';
+String _$productControllerHash() => r'9d8e328919f7924020a7e12e90c8f8a1cb5eb505';
 
 final class ProductControllerFamily extends $Family
     with
@@ -59,7 +59,7 @@ final class ProductControllerFamily extends $Family
           AsyncValue<ProductViewState>,
           ProductViewState,
           FutureOr<ProductViewState>,
-          int
+          String
         > {
   ProductControllerFamily._()
     : super(
@@ -70,18 +70,18 @@ final class ProductControllerFamily extends $Family
         isAutoDispose: true,
       );
 
-  ProductControllerProvider call(int productId) =>
-      ProductControllerProvider._(argument: productId, from: this);
+  ProductControllerProvider call(String slug) =>
+      ProductControllerProvider._(argument: slug, from: this);
 
   @override
   String toString() => r'productControllerProvider';
 }
 
 abstract class _$ProductController extends $AsyncNotifier<ProductViewState> {
-  late final _$args = ref.$arg as int;
-  int get productId => _$args;
+  late final _$args = ref.$arg as String;
+  String get slug => _$args;
 
-  FutureOr<ProductViewState> build(int productId);
+  FutureOr<ProductViewState> build(String slug);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {

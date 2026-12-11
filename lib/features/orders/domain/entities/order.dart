@@ -65,6 +65,7 @@ abstract class OrderStatusStep with _$OrderStatusStep {
 abstract class OrderItem with _$OrderItem {
   const factory OrderItem({
     required int productId,
+    String? productSeName,
     required String productName,
     String? pictureUrl,
     String? attributeInfo,

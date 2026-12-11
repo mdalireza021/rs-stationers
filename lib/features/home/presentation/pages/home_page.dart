@@ -9,7 +9,7 @@ import '../../../../core/utils/open_link.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../../../core/widgets/state_views.dart';
-import '../../../cart/presentation/providers/quick_cart_providers.dart';
+import '../../../cart/presentation/providers/cart_providers.dart';
 import '../../../catalog/domain/entities/category.dart';
 import '../../../catalog/presentation/providers/category_providers.dart';
 import '../../../catalog/presentation/widgets/product_grid.dart';
@@ -35,7 +35,7 @@ class HomePage extends ConsumerWidget {
     final highlighted = _highlighted(categories ?? const []);
 
     Future<void> refresh() async {
-      ref.read(quickCartControllerProvider.notifier).reload();
+      ref.read(cartControllerProvider.notifier).reload();
       ref.invalidate(appSettingsProvider);
       ref.invalidate(homeSliderProvider);
       ref.invalidate(categoriesProvider);
@@ -104,7 +104,7 @@ class HomePage extends ConsumerWidget {
                           : SliverProductGrid(
                               products: products,
                               onTap: (product) =>
-                                  context.push(Routes.product(product.id)),
+                                  context.push(Routes.product(product.slug)),
                               onUnavailable: () =>
                                   ref.invalidate(featuredProductsProvider),
                             ),
@@ -122,7 +122,7 @@ class HomePage extends ConsumerWidget {
     Iterable<Category> walk(List<Category> nodes) sync* {
       for (final node in nodes) {
         yield node;
-        yield* walk(node.subCategories);
+        yield* walk(node.children);
       }
     }
 
@@ -141,8 +141,8 @@ class HomePage extends ConsumerWidget {
     final id = slide.entityId;
     final seName = slide.seName;
     final path = switch (slide.linkType?.toLowerCase()) {
-      'product' when id != null => Routes.product(id),
-      'category' when id != null => Routes.category(id),
+      'product' when seName != null => Routes.product(seName),
+      'category' when seName != null => Routes.category(seName),
       'manufacturer' || 'brand' when id != null => Routes.brand(id),
       'topic' when seName != null => Routes.page(seName),
       _ => null,
@@ -211,7 +211,7 @@ class _CategoryStrip extends StatelessWidget {
           final category = categories[index];
           return InkWell(
             borderRadius: BorderRadius.circular(Corner.md),
-            onTap: () => context.push(Routes.category(category.id)),
+            onTap: () => context.push(Routes.category(category.slug)),
             child: SizedBox(
               width: 84,
               child: Column(
@@ -219,7 +219,7 @@ class _CategoryStrip extends StatelessWidget {
                   ClipOval(
                     child: SizedBox.square(
                       dimension: 68,
-                      child: category.pictureUrl == null
+                      child: category.imageUrl == null
                           ? ColoredBox(
                               color: context.colors.primaryContainer,
                               child: Icon(
@@ -227,7 +227,7 @@ class _CategoryStrip extends StatelessWidget {
                                 color: context.colors.onPrimaryContainer,
                               ),
                             )
-                          : AppNetworkImage(url: category.pictureUrl),
+                          : AppNetworkImage(url: category.imageUrl),
                     ),
                   ),
                   const SizedBox(height: Space.sm),

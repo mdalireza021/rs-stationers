@@ -6,20 +6,17 @@ import 'product_summary.dart';
 part 'listing.freezed.dart';
 part 'listing.g.dart';
 
-/// One page of a category, brand or search result.
+/// What a category, brand or search screen shows: its heading, one page of
+/// products and the filter choices.
 @freezed
 abstract class Listing with _$Listing {
   const factory Listing({
     String? name,
-    String? description,
-    @Default(<Category>[]) List<Category> breadcrumb,
+    @Default(<CategoryLink>[]) List<CategoryLink> breadcrumb,
     @Default(<Category>[]) List<Category> subCategories,
     required ProductPage products,
     ListingFilters? filters,
   }) = _Listing;
-
-  factory Listing.fromJson(Map<String, dynamic> json) =>
-      _$ListingFromJson(json);
 }
 
 @freezed
@@ -27,7 +24,7 @@ abstract class ProductPage with _$ProductPage {
   const factory ProductPage({
     @Default(<ProductSummary>[]) List<ProductSummary> items,
     @Default(1) int pageNumber,
-    @Default(0) int totalItems,
+    @Default(0) int totalCount,
     @Default(0) int totalPages,
   }) = _ProductPage;
 
@@ -35,13 +32,12 @@ abstract class ProductPage with _$ProductPage {
       _$ProductPageFromJson(json);
 }
 
-/// Every choice over the whole list, whatever is applied.
 @freezed
 abstract class ListingFilters with _$ListingFilters {
   const factory ListingFilters({
     PriceRange? priceRange,
-    @Default(<FilterBrand>[]) List<FilterBrand> manufacturers,
-    @Default(<FilterSpecification>[]) List<FilterSpecification> specifications,
+    @Default(<FilterBrand>[]) List<FilterBrand> brands,
+    @Default(<FilterAttribute>[]) List<FilterAttribute> attributes,
   }) = _ListingFilters;
 
   factory ListingFilters.fromJson(Map<String, dynamic> json) =>
@@ -50,7 +46,8 @@ abstract class ListingFilters with _$ListingFilters {
 
 @freezed
 abstract class PriceRange with _$PriceRange {
-  const factory PriceRange({required num min, required num max}) = _PriceRange;
+  const factory PriceRange({required String min, required String max}) =
+      _PriceRange;
 
   factory PriceRange.fromJson(Map<String, dynamic> json) =>
       _$PriceRangeFromJson(json);
@@ -58,20 +55,37 @@ abstract class PriceRange with _$PriceRange {
 
 @freezed
 abstract class FilterBrand with _$FilterBrand {
-  const factory FilterBrand({required int id, required String name}) =
-      _FilterBrand;
+  const factory FilterBrand({
+    required int brandId,
+    required String name,
+    @Default(0) int count,
+  }) = _FilterBrand;
 
   factory FilterBrand.fromJson(Map<String, dynamic> json) =>
       _$FilterBrandFromJson(json);
 }
 
 @freezed
-abstract class FilterSpecification with _$FilterSpecification {
-  const factory FilterSpecification({
+abstract class FilterAttribute with _$FilterAttribute {
+  const factory FilterAttribute({
+    required String key,
     required String name,
-    @Default(<String>[]) List<String> values,
-  }) = _FilterSpecification;
+    String? unit,
+    @Default(<FilterValue>[]) List<FilterValue> values,
+  }) = _FilterAttribute;
 
-  factory FilterSpecification.fromJson(Map<String, dynamic> json) =>
-      _$FilterSpecificationFromJson(json);
+  factory FilterAttribute.fromJson(Map<String, dynamic> json) =>
+      _$FilterAttributeFromJson(json);
+}
+
+@freezed
+abstract class FilterValue with _$FilterValue {
+  const factory FilterValue({
+    required String value,
+    required String label,
+    @Default(0) int count,
+  }) = _FilterValue;
+
+  factory FilterValue.fromJson(Map<String, dynamic> json) =>
+      _$FilterValueFromJson(json);
 }

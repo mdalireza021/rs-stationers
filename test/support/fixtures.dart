@@ -1,15 +1,31 @@
 Map<String, dynamic> productJson({int id = 1, String name = 'A5 Notebook'}) => {
-  'Id': id,
+  'ProductId': id,
   'Name': name,
-  'SeName': 'a5-notebook',
-  'DefaultPictureModel': null,
-  'Price': 108,
-  'FormattedPrice': 'tk 108.00',
-  'OldPrice': 120,
-  'FormattedOldPrice': 'tk 120.00',
-  'Discount': 10,
-  'InStock': true,
+  'Slug': 'a5-notebook',
+  'ImageUrl': null,
+  'Price': '108.00',
+  'RegularPrice': '120.00',
+  'OnSale': true,
+  'Currency': 'tk',
+  'Availability': 'IN_STOCK',
+  'MaxPrice': '108.00',
+  'HasOptions': false,
+  'DefaultVariantId': 5001,
   'MarkAsNew': true,
+};
+
+/// A page of the product list.
+Map<String, dynamic> pageJson(
+  List<Map<String, dynamic>> items, {
+  int page = 1,
+  int totalPages = 1,
+  int? total,
+}) => {
+  'Items': items,
+  'PageNumber': page,
+  'PageSize': 20,
+  'TotalCount': total ?? items.length,
+  'TotalPages': totalPages,
 };
 
 Map<String, dynamic> categoryJson({
@@ -17,49 +33,64 @@ Map<String, dynamic> categoryJson({
   String name = 'Stationery',
   List<Map<String, dynamic>> children = const [],
 }) => {
-  'Id': id,
+  'CategoryId': id,
   'Name': name,
-  'SeName': name.toLowerCase(),
-  'PictureUrl': null,
+  'Slug': name.toLowerCase(),
+  'ImageUrl': null,
   'ShowOnHomepage': true,
-  'SubCategories': children,
+  'Children': children,
 };
 
-Map<String, dynamic> offerJson({
-  num price = 1450,
-  bool complete = true,
-  int stock = 7,
+Map<String, dynamic> variantJson(
+  int id,
+  List<int> options, {
+  String price = '1450.00',
+  String availability = 'IN_STOCK',
+  int max = 10,
 }) => {
-  'Sku': 'SNK',
+  'VariantId': id,
+  'Sku': 'SNK-$id',
+  'OptionIds': options,
   'Price': price,
-  'FormattedPrice': 'tk $price',
-  'InStock': stock > 0,
-  'StockQuantity': stock,
-  'StockAvailability': '$stock in stock',
-  'IsSelectionComplete': complete,
-  'MissingAttributeIds': complete ? <int>[] : <int>[1],
+  'RegularPrice': price,
+  'OnSale': false,
+  'Currency': 'tk',
+  'Availability': availability,
+  'Images': <Object>[],
+  'MinQuantity': 1,
+  'MaxQuantity': max,
 };
 
+/// A shoe in two sizes and two colours; there is no black XL.
 Map<String, dynamic> detailsJson({int id = 1001}) => {
-  ...offerJson(),
-  'Id': id,
   'ProductId': id,
   'Name': 'Canvas Sneaker',
-  'FullDescription': '<p>Breathable.</p>',
-  'Attributes': [
+  'Slug': 'canvas-sneaker',
+  'Description': '<p>Breathable.</p>',
+  'Options': [
     {
-      'Id': 1,
+      'AttributeId': 1,
       'Name': 'Size',
-      'ControlType': 'RadioList',
-      'IsRequired': true,
       'Values': [
-        {'Id': 11, 'Name': 'M', 'IsPreSelected': true},
-        {'Id': 13, 'Name': 'XL', 'IsPreSelected': false},
+        {'OptionId': 11, 'Value': 'M'},
+        {'OptionId': 13, 'Value': 'XL'},
+      ],
+    },
+    {
+      'AttributeId': 2,
+      'Name': 'Colour',
+      'Values': [
+        {'OptionId': 21, 'Value': 'Black'},
+        {'OptionId': 22, 'Value': 'White'},
       ],
     },
   ],
-  'OrderMinimumQuantity': 1,
-  'OrderMaximumQuantity': 10,
+  'Variants': [
+    variantJson(5001, [11, 21]),
+    variantJson(5002, [13, 22], price: '1550.00', max: 3),
+    variantJson(5003, [11, 22], availability: 'OUT_OF_STOCK'),
+  ],
+  'SelectedVariantId': 5001,
 };
 
 Map<String, dynamic> lineJson({String id = 'a1', int quantity = 2}) => {

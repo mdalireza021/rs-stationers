@@ -57,13 +57,25 @@ GoRouter appRouter(Ref ref) {
         builder: (context, state) => const SearchPage(),
       ),
       GoRoute(
-        path: '/product/:id',
-        builder: (context, state) => ProductPage(
-          productId: int.tryParse(state.pathParameters['id'] ?? ''),
+        path: '/product/:slug',
+        builder: (context, state) =>
+            ProductPage(slug: state.pathParameters['slug']!),
+      ),
+      GoRoute(
+        path: '/category/:slug',
+        builder: (context, state) => ListingPage(
+          source: ListingSource.category(state.pathParameters['slug']!),
         ),
       ),
-      _listing('/category/:id', ListingSource.category),
-      _listing('/brand/:id', ListingSource.brand),
+      GoRoute(
+        path: '/brand/:id',
+        builder: (context, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '');
+          return ListingPage(
+            source: id == null ? null : ListingSource.brand(id),
+          );
+        },
+      ),
       _page(Routes.profile, const ProfilePage()),
       _page(Routes.changePassword, const ChangePasswordPage()),
       GoRoute(
@@ -102,14 +114,6 @@ GoRouter appRouter(Ref ref) {
   ref.onDispose(router.dispose);
   return router;
 }
-
-GoRoute _listing(String path, ListingSource Function(int id) source) => GoRoute(
-  path: path,
-  builder: (context, state) {
-    final id = int.tryParse(state.pathParameters['id'] ?? '');
-    return ListingPage(source: id == null ? null : source(id));
-  },
-);
 
 GoRoute _page(String path, Widget page) =>
     GoRoute(path: path, builder: (context, state) => page);

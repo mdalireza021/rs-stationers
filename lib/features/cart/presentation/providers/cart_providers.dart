@@ -10,7 +10,6 @@ import '../../../wishlist/presentation/providers/wishlist_providers.dart';
 import '../../cart_injection.dart';
 import '../../domain/entities/cart.dart';
 import '../../domain/repositories/cart_repository.dart';
-import 'quick_cart_providers.dart';
 
 part 'cart_providers.g.dart';
 
@@ -36,14 +35,51 @@ class CartController extends _$CartController {
     int productId,
     int quantity,
     List<AttributeSelection> attributes,
-  ) {
-    final added = _queue.add(
-      () => _repository.add(productId, quantity, attributes),
-      // Adding answers with a count only, so read the cart again.
-      hold: _reread,
+  ) => _queue.add(
+    () => _repository.add(productId, quantity, attributes),
+    // Adding answers with a count only, so read the cart again.
+    hold: _reread,
+  );
+
+  Future<String> addVariant(int variantId, int quantity) => _queue.add(
+    () => _repository.addVariant(variantId, quantity),
+    hold: _reread,
+  );
+
+  /// Brings the variant's line to the quantity [wanted] answers when this
+  /// change's turn comes; 0 removes it. Completes with what was asked, or null
+  /// when [wanted] has nothing more to ask.
+  Future<int?> setVariantQuantity(int variantId, int? Function() wanted) {
+    var failed = false;
+    return _queue.add(
+      () async {
+        final quantity = wanted();
+        if (quantity == null) return null;
+        try {
+          final line = (await future).variantLine(variantId);
+          if (line == null) {
+            if (quantity > 0) {
+              await _repository.addVariant(variantId, quantity);
+              // The card needs the new line before it stops showing its own
+              // number. Failing to read it is not failing to add.
+              await settled(_reread());
+            }
+          } else {
+            final cart = quantity == 0
+                ? await _repository.remove(line.id)
+                : await _repository.setQuantity(line.id, quantity);
+            if (ref.mounted) state = AsyncData(cart);
+          }
+        } catch (_) {
+          failed = true;
+          rethrow;
+        }
+        return quantity;
+      },
+      hold: () async {
+        if (failed) await _reread();
+      },
     );
-    _syncCards();
-    return added;
   }
 
   Future<void> setQuantity(String itemId, int quantity) =>
@@ -66,21 +102,11 @@ class CartController extends _$CartController {
       _change(() => _repository.removeCoupon(code));
 
   /// Reads the cart again, for example after an order.
-  Future<void> reload() {
-    final read = refresh();
-    _syncCards();
-    return read;
-  }
-
-  /// [reload] without the product cards, for a change one of them made.
-  Future<void> refresh() => settled(_queue.add(_reread));
-
-  /// Queued behind whatever changed the cart, so it reads the result.
-  void _syncCards() => ref.read(quickCartControllerProvider.notifier).reload();
+  Future<void> reload() => settled(_queue.add(_reread));
 
   Future<void> _change(Future<Cart> Function() action) {
     var failed = false;
-    final changed = _queue.add(
+    return _queue.add(
       () async {
         try {
           final cart = await action();
@@ -95,8 +121,6 @@ class CartController extends _$CartController {
         if (failed) await _reread();
       },
     );
-    _syncCards();
-    return changed;
   }
 
   Future<void> _reread() async {
@@ -106,8 +130,7 @@ class CartController extends _$CartController {
   }
 }
 
-/// The number on the cart tab: what the server said last, whether it answered
-/// the cart or a product card.
+/// The number on the cart tab: what the server said last.
 @riverpod
 class CartCount extends _$CartCount {
   @override
@@ -116,15 +139,9 @@ class CartCount extends _$CartCount {
     final cart = cartControllerProvider.select(
       (value) => value.current?.totalShoppingCartProducts,
     );
-    final cards = quickCartControllerProvider.select(
-      (value) => value.current?.total,
-    );
-    void take(int? _, int? total) {
+    ref.listen<int?>(cart, (_, total) {
       if (total != null) state = total;
-    }
-
-    ref.listen<int?>(cart, take);
-    ref.listen<int?>(cards, take);
-    return ref.read(cards) ?? ref.read(cart) ?? 0;
+    });
+    return ref.read(cart) ?? 0;
   }
 }

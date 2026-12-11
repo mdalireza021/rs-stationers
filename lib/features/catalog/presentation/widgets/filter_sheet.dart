@@ -68,8 +68,8 @@ class _FilterSheetState extends State<_FilterSheet> {
   Widget build(BuildContext context) {
     final filters = widget.filters;
     final range = filters.priceRange;
-    final min = range?.min.floor() ?? 0;
-    final max = range?.max.ceil() ?? 0;
+    final min = num.tryParse(range?.min ?? '')?.floor() ?? 0;
+    final max = num.tryParse(range?.max ?? '')?.ceil() ?? 0;
 
     Widget heading(String text) => Padding(
       padding: const EdgeInsets.only(top: Space.lg, bottom: Space.sm),
@@ -89,7 +89,7 @@ class _FilterSheetState extends State<_FilterSheet> {
               children: [
                 Text('Filters', style: context.texts.titleLarge),
                 if (range != null && max > min) ...[
-                  heading('Price (tk)'),
+                  heading('Price'),
                   Builder(
                     builder: (context) {
                       final values = RangeValues(
@@ -123,40 +123,45 @@ class _FilterSheetState extends State<_FilterSheet> {
                     },
                   ),
                 ],
-                if (filters.manufacturers.isNotEmpty) ...[
+                if (filters.brands.isNotEmpty) ...[
                   heading('Brand'),
                   Wrap(
                     spacing: Space.sm,
                     children: [
-                      for (final brand in filters.manufacturers)
+                      for (final brand in filters.brands)
                         FilterChip(
                           label: Text(brand.name),
-                          selected: _query.brandIds.contains(brand.id),
+                          selected: _query.brandIds.contains(brand.brandId),
                           onSelected: (_) => setState(
                             () => _query = _query.copyWith(
-                              brandIds: _toggle(_query.brandIds, brand.id),
+                              brandIds: _toggle(_query.brandIds, brand.brandId),
                             ),
                           ),
                         ),
                     ],
                   ),
                 ],
-                for (final spec in filters.specifications) ...[
-                  heading(spec.name),
+                for (final attribute in filters.attributes) ...[
+                  heading(
+                    [
+                      attribute.name,
+                      if (attribute.unit != null) '(${attribute.unit})',
+                    ].join(' '),
+                  ),
                   Wrap(
                     spacing: Space.sm,
                     children: [
-                      for (final value in spec.values)
+                      for (final value in attribute.values)
                         FilterChip(
-                          label: Text(value),
-                          selected: _query.specs.contains(
-                            '${spec.name}:$value',
+                          label: Text(value.label),
+                          selected: _query.attributes.contains(
+                            '${attribute.key}:${value.value}',
                           ),
                           onSelected: (_) => setState(
                             () => _query = _query.copyWith(
-                              specs: _toggle(
-                                _query.specs,
-                                '${spec.name}:$value',
+                              attributes: _toggle(
+                                _query.attributes,
+                                '${attribute.key}:${value.value}',
                               ),
                             ),
                           ),

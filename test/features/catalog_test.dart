@@ -7,50 +7,63 @@ import '../support/fake_api.dart';
 import '../support/fixtures.dart';
 import '../support/pump_app.dart';
 
-Map<String, dynamic> listingJson(int page, {int totalPages = 2}) => {
-  'Name': 'Notebooks',
-  'Products': {
-    'Items': [productJson(id: page, name: 'Product $page')],
-    'PageNumber': page,
-    'TotalItems': totalPages,
-    'TotalPages': totalPages,
-  },
-  'Filters': {'PriceRange': null, 'Manufacturers': [], 'Specifications': []},
-};
+Map<String, dynamic> listingJson(int page, {int totalPages = 2}) => pageJson(
+  [productJson(id: page, name: 'Product $page')],
+  page: page,
+  totalPages: totalPages,
+  total: totalPages,
+);
+
+const filtersJson = {'PriceRange': null, 'Brands': [], 'Attributes': []};
 
 void main() {
-  const source = ListingSource.category(4);
+  const source = ListingSource.category('notebooks');
 
-  test('sends only the chosen filters', () {
+  test('sends only the chosen filters, grouped by attribute', () {
     expect(const ListingQuery().toParameters(), isEmpty);
     expect(
       const ListingQuery(
         sort: ProductSort.priceLowToHigh,
         priceMin: 10,
         brandIds: {1, 2},
-        specs: {'Material:Canvas'},
+        attributes: {'colour:red', 'size:a4', 'colour:blue'},
       ).toParameters(),
       {
-        'OrderBy': 10,
-        'PriceMin': 10,
-        'ManufacturerIds': '1,2',
-        'Spec': ['Material:Canvas'],
+        'SortBy': 'priceAsc',
+        'PriceMin': '10',
+        'BrandIds': '1,2',
+        'Attributes': ['colour:red,blue', 'size:a4'],
       },
     );
   });
 
   test('appends pages and restarts when the sort changes', () async {
     final api = FakeApi(
-      (_, request) => FakeReply.ok(
-        listingJson(request.queryParameters['PageNumber'] as int),
-      ),
+      (route, request) => switch (route) {
+        'GET /storefront/categories/notebooks' => FakeReply.ok({
+          'CategoryId': 4,
+          'Name': 'Notebooks',
+          'Slug': 'notebooks',
+        }),
+        'GET /storefront/filters' => FakeReply.ok(filtersJson),
+        _ => FakeReply.ok(
+          listingJson(request.queryParameters['PageNumber'] as int),
+        ),
+      },
     );
     final container = fakeContainer(api);
     addTearDown(container.dispose);
     final provider = listingControllerProvider(source);
     container.listen(provider, (_, _) {});
 
-    await container.read(provider.future);
+    final first = await container.read(provider.future);
+    expect(first.listing.name, 'Notebooks');
+    expect(
+      api.requests
+          .singleWhere((r) => r.path == '/storefront/filters')
+          .queryParameters,
+      {'CategoryId': 4},
+    );
     await container.read(provider.notifier).loadMore();
     await container.read(provider.notifier).loadMore();
 
@@ -58,7 +71,8 @@ void main() {
       'Product 1',
       'Product 2',
     ]);
-    expect(api.requests, hasLength(2));
+    // The heading and filters come with the first page only.
+    expect(api.requests, hasLength(4));
 
     container
         .read(listingQueryControllerProvider(source).notifier)
@@ -66,14 +80,23 @@ void main() {
     await container.read(provider.future);
 
     expect(container.read(provider).value!.items, hasLength(1));
-    expect(api.requests.last.queryParameters['OrderBy'], 15);
+    expect(
+      api.requests
+          .lastWhere((r) => r.path.endsWith('/products'))
+          .queryParameters['SortBy'],
+      'newest',
+    );
   });
 
   testWidgets('searches after typing and lists results', (tester) async {
     final api = storeApi(
-      (route, _) => route == 'GET /catalog/search'
-          ? FakeReply.ok(listingJson(1, totalPages: 1))
-          : null,
+      (route, _) => switch (route) {
+        'GET /storefront/products' => FakeReply.ok(
+          listingJson(1, totalPages: 1),
+        ),
+        'GET /storefront/filters' => FakeReply.ok(filtersJson),
+        _ => null,
+      },
     );
     await pumpApp(tester, api);
 
@@ -85,5 +108,11 @@ void main() {
 
     expect(find.text('Product 1'), findsOneWidget);
     expect(find.text('1 product'), findsOneWidget);
+    expect(
+      api.requests
+          .singleWhere((r) => r.path == '/storefront/products')
+          .queryParameters['Search'],
+      'note',
+    );
   });
 }

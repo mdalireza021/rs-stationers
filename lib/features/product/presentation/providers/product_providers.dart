@@ -1,9 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../../core/error/failure_mapper.dart';
-import '../../../../core/error/failures.dart';
 import '../../../../core/session/session.dart';
-import '../../domain/entities/attribute_selection.dart';
 import '../../domain/entities/product_details.dart';
 import '../../product_injection.dart';
 
@@ -12,127 +9,101 @@ part 'product_providers.g.dart';
 class ProductViewState {
   const ProductViewState({
     required this.product,
-    required this.offer,
     required this.selected,
-    this.quantity = 1,
-    this.updating = false,
-    this.offerError,
+    required this.quantity,
   });
 
   final ProductDetails product;
-  final ProductOffer offer;
 
-  /// Chosen value ids by attribute id.
-  final Map<int, Set<int>> selected;
+  /// Chosen option id by attribute id.
+  final Map<int, int> selected;
   final int quantity;
-  final bool updating;
 
-  /// Set when the price for the current selection could not be fetched.
-  final Failure? offerError;
+  /// The variant made of exactly the chosen options.
+  ProductVariant? get variant {
+    final wanted = selected.values.toSet();
+    return product.variants
+        .where(
+          (v) =>
+              v.optionIds.length == wanted.length &&
+              wanted.containsAll(v.optionIds),
+        )
+        .firstOrNull;
+  }
 
-  List<AttributeSelection> get selection => [
-    for (final entry in selected.entries)
-      if (entry.value.isNotEmpty)
-        AttributeSelection(
-          attributeId: entry.key,
-          valueIds: entry.value.toList(),
-        ),
-  ];
-
-  bool get canBuy =>
-      !product.disableBuyButton &&
-      product.shoppingCartEnabled &&
-      offer.isAvailable &&
-      offer.isSelectionComplete &&
-      !updating &&
-      offerError == null;
-
-  ProductViewState copyWith({
-    ProductOffer? offer,
-    Map<int, Set<int>>? selected,
-    int? quantity,
-    bool? updating,
-    Failure? offerError,
-    bool clearError = false,
-  }) => ProductViewState(
-    product: product,
-    offer: offer ?? this.offer,
-    selected: selected ?? this.selected,
-    quantity: quantity ?? this.quantity,
-    updating: updating ?? this.updating,
-    offerError: clearError ? null : offerError ?? this.offerError,
-  );
+  bool get canBuy => variant?.isAvailable ?? false;
 }
 
 @riverpod
 class ProductController extends _$ProductController {
-  var _request = 0;
-
   @override
-  Future<ProductViewState> build(int productId) async {
+  Future<ProductViewState> build(String slug) async {
     ref.watch(sessionProvider);
-    final (product, offer) = await ref
-        .watch(productRepositoryProvider)
-        .getProduct(productId);
+    final product = await ref.watch(productRepositoryProvider).getProduct(slug);
+    final first =
+        product.variants
+            .where((v) => v.variantId == product.selectedVariantId)
+            .firstOrNull ??
+        product.variants.firstOrNull;
     return ProductViewState(
       product: product,
-      offer: offer,
-      selected: {
-        for (final attribute in product.attributes)
-          attribute.id: {
-            for (final value in attribute.values)
-              if (value.isPreSelected) value.id,
-          },
-      },
-      quantity: product.orderMinimumQuantity,
+      selected: _optionsOf(product, first),
+      quantity: first?.minimum ?? 1,
     );
   }
 
-  Future<void> select(ProductAttribute attribute, int valueId) async {
+  /// Picks an option. When no variant has it together with the other choices,
+  /// they move to the variant that keeps the most of them.
+  void select(int attributeId, int optionId) {
     final current = state.value;
     if (current == null) return;
-    final values = {...?current.selected[attribute.id]};
-    if (attribute.isMultiple) {
-      values.contains(valueId) ? values.remove(valueId) : values.add(valueId);
-    } else {
-      final again = values.contains(valueId) && values.length == 1;
-      if (again && attribute.isRequired) return;
-      values.clear();
-      if (!again) values.add(valueId);
+    var selected = {...current.selected, attributeId: optionId};
+    if (_with(current, selected).variant == null) {
+      int kept(ProductVariant v) =>
+          v.optionIds.where(selected.values.contains).length;
+      ProductVariant? nearest;
+      for (final v in current.product.variants) {
+        if (!v.optionIds.contains(optionId)) continue;
+        if (nearest == null || kept(v) > kept(nearest)) nearest = v;
+      }
+      if (nearest == null) return;
+      selected = _optionsOf(current.product, nearest);
     }
-    state = AsyncData(
-      current.copyWith(selected: {...current.selected, attribute.id: values}),
-    );
-    await reprice();
-  }
-
-  Future<void> reprice() async {
-    final current = state.value;
-    if (current == null) return;
-    final request = ++_request;
-    state = AsyncData(current.copyWith(updating: true, clearError: true));
-    try {
-      final offer = await ref
-          .read(productRepositoryProvider)
-          .getOffer(productId, current.selection);
-      // Only the answer for the latest selection counts.
-      if (!ref.mounted || request != _request) return;
-      state = AsyncData(state.value!.copyWith(offer: offer, updating: false));
-    } catch (error) {
-      if (!ref.mounted || request != _request) return;
-      state = AsyncData(
-        state.value!.copyWith(updating: false, offerError: mapToFailure(error)),
-      );
-    }
+    state = AsyncData(_with(current, selected));
+    // The new variant may have other limits.
+    setQuantity(current.quantity);
   }
 
   void setQuantity(int quantity) {
     final current = state.value;
     if (current == null) return;
-    final min = current.product.orderMinimumQuantity;
-    final max = current.product.orderMaximumQuantity ?? 10000;
+    final min = current.variant?.minimum ?? 1;
+    final max = current.variant?.maximum ?? 10000;
     state = AsyncData(
-      current.copyWith(quantity: quantity.clamp(min, max < min ? min : max)),
+      ProductViewState(
+        product: current.product,
+        selected: current.selected,
+        quantity: quantity.clamp(min, max < min ? min : max),
+      ),
     );
   }
+
+  static ProductViewState _with(
+    ProductViewState state,
+    Map<int, int> selected,
+  ) => ProductViewState(
+    product: state.product,
+    selected: selected,
+    quantity: state.quantity,
+  );
+
+  static Map<int, int> _optionsOf(
+    ProductDetails product,
+    ProductVariant? variant,
+  ) => {
+    for (final option in product.options)
+      for (final value in option.values)
+        if (variant?.optionIds.contains(value.optionId) ?? false)
+          option.attributeId: value.optionId,
+  };
 }

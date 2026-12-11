@@ -6,162 +6,159 @@ part of 'product_details.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_ProductOffer _$ProductOfferFromJson(Map<String, dynamic> json) =>
-    _ProductOffer(
-      sku: json['Sku'] as String?,
-      price: json['Price'] as num?,
-      formattedPrice: json['FormattedPrice'] as String?,
-      oldPrice: json['OldPrice'] as num?,
-      formattedOldPrice: json['FormattedOldPrice'] as String?,
-      discount: json['Discount'] as num?,
-      formattedDiscountValue: json['FormattedDiscountValue'] as String?,
-      inStock: json['InStock'] as bool? ?? true,
-      stockQuantity: (json['StockQuantity'] as num?)?.toInt(),
-      stockAvailability: json['StockAvailability'] as String?,
-      defaultPictureModel: json['DefaultPictureModel'] == null
-          ? null
-          : Picture.fromJson(
-              json['DefaultPictureModel'] as Map<String, dynamic>,
-            ),
-      isSelectionComplete: json['IsSelectionComplete'] as bool? ?? true,
-      missingAttributeIds:
-          (json['MissingAttributeIds'] as List<dynamic>?)
-              ?.map((e) => (e as num).toInt())
-              .toList() ??
-          const <int>[],
-    );
-
-Map<String, dynamic> _$ProductOfferToJson(_ProductOffer instance) =>
-    <String, dynamic>{
-      'Sku': instance.sku,
-      'Price': instance.price,
-      'FormattedPrice': instance.formattedPrice,
-      'OldPrice': instance.oldPrice,
-      'FormattedOldPrice': instance.formattedOldPrice,
-      'Discount': instance.discount,
-      'FormattedDiscountValue': instance.formattedDiscountValue,
-      'InStock': instance.inStock,
-      'StockQuantity': instance.stockQuantity,
-      'StockAvailability': instance.stockAvailability,
-      'DefaultPictureModel': instance.defaultPictureModel?.toJson(),
-      'IsSelectionComplete': instance.isSelectionComplete,
-      'MissingAttributeIds': instance.missingAttributeIds,
-    };
-
 _ProductDetails _$ProductDetailsFromJson(Map<String, dynamic> json) =>
     _ProductDetails(
-      id: (json['Id'] as num).toInt(),
+      productId: (json['ProductId'] as num).toInt(),
       name: json['Name'] as String,
+      slug: json['Slug'] as String,
       shortDescription: json['ShortDescription'] as String?,
-      fullDescription: json['FullDescription'] as String?,
-      pictureModels:
-          (json['PictureModels'] as List<dynamic>?)
-              ?.map((e) => Picture.fromJson(e as Map<String, dynamic>))
+      description: json['Description'] as String?,
+      brand: json['Brand'] == null
+          ? null
+          : Brand.fromJson(json['Brand'] as Map<String, dynamic>),
+      images:
+          (json['Images'] as List<dynamic>?)
+              ?.map((e) => ProductImage.fromJson(e as Map<String, dynamic>))
               .toList() ??
-          const <Picture>[],
-      isFreeShipping: json['IsFreeShipping'] as bool? ?? false,
-      returnPolicy: json['ReturnPolicy'] as String?,
-      manufacturers:
-          (json['Manufacturers'] as List<dynamic>?)
-              ?.map((e) => Manufacturer.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const <Manufacturer>[],
+          const <ProductImage>[],
       specifications:
           (json['Specifications'] as List<dynamic>?)
               ?.map((e) => Specification.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const <Specification>[],
-      productTags:
-          (json['ProductTags'] as List<dynamic>?)
-              ?.map((e) => ProductTag.fromJson(e as Map<String, dynamic>))
+      options:
+          (json['Options'] as List<dynamic>?)
+              ?.map((e) => ProductOption.fromJson(e as Map<String, dynamic>))
               .toList() ??
-          const <ProductTag>[],
-      attributes:
-          (json['Attributes'] as List<dynamic>?)
-              ?.map((e) => ProductAttribute.fromJson(e as Map<String, dynamic>))
+          const <ProductOption>[],
+      variants:
+          (json['Variants'] as List<dynamic>?)
+              ?.map((e) => ProductVariant.fromJson(e as Map<String, dynamic>))
               .toList() ??
-          const <ProductAttribute>[],
-      orderMinimumQuantity:
-          (json['OrderMinimumQuantity'] as num?)?.toInt() ?? 1,
-      orderMaximumQuantity: (json['OrderMaximumQuantity'] as num?)?.toInt(),
-      isInWishlist: json['IsInWishlist'] as bool? ?? false,
-      wishlistEnabled: json['WishlistEnabled'] as bool? ?? true,
-      shoppingCartEnabled: json['ShoppingCartEnabled'] as bool? ?? true,
-      disableBuyButton: json['DisableBuyButton'] as bool? ?? false,
+          const <ProductVariant>[],
+      selectedVariantId: (json['SelectedVariantId'] as num?)?.toInt(),
+      isFreeShipping: json['IsFreeShipping'] as bool? ?? false,
+      deliveryEstimate: json['DeliveryEstimate'] as String?,
+      tags:
+          (json['Tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+          const <String>[],
     );
 
 Map<String, dynamic> _$ProductDetailsToJson(_ProductDetails instance) =>
     <String, dynamic>{
-      'Id': instance.id,
+      'ProductId': instance.productId,
       'Name': instance.name,
+      'Slug': instance.slug,
       'ShortDescription': instance.shortDescription,
-      'FullDescription': instance.fullDescription,
-      'PictureModels': instance.pictureModels.map((e) => e.toJson()).toList(),
-      'IsFreeShipping': instance.isFreeShipping,
-      'ReturnPolicy': instance.returnPolicy,
-      'Manufacturers': instance.manufacturers.map((e) => e.toJson()).toList(),
+      'Description': instance.description,
+      'Brand': instance.brand?.toJson(),
+      'Images': instance.images.map((e) => e.toJson()).toList(),
       'Specifications': instance.specifications.map((e) => e.toJson()).toList(),
-      'ProductTags': instance.productTags.map((e) => e.toJson()).toList(),
-      'Attributes': instance.attributes.map((e) => e.toJson()).toList(),
-      'OrderMinimumQuantity': instance.orderMinimumQuantity,
-      'OrderMaximumQuantity': instance.orderMaximumQuantity,
-      'IsInWishlist': instance.isInWishlist,
-      'WishlistEnabled': instance.wishlistEnabled,
-      'ShoppingCartEnabled': instance.shoppingCartEnabled,
-      'DisableBuyButton': instance.disableBuyButton,
+      'Options': instance.options.map((e) => e.toJson()).toList(),
+      'Variants': instance.variants.map((e) => e.toJson()).toList(),
+      'SelectedVariantId': instance.selectedVariantId,
+      'IsFreeShipping': instance.isFreeShipping,
+      'DeliveryEstimate': instance.deliveryEstimate,
+      'Tags': instance.tags,
     };
 
-_ProductAttribute _$ProductAttributeFromJson(Map<String, dynamic> json) =>
-    _ProductAttribute(
-      id: (json['Id'] as num).toInt(),
-      name: json['Name'] as String,
-      controlType: json['ControlType'] as String?,
-      isRequired: json['IsRequired'] as bool? ?? false,
-      values:
-          (json['Values'] as List<dynamic>?)
-              ?.map((e) => AttributeValue.fromJson(e as Map<String, dynamic>))
+_ProductVariant _$ProductVariantFromJson(Map<String, dynamic> json) =>
+    _ProductVariant(
+      variantId: (json['VariantId'] as num).toInt(),
+      sku: json['Sku'] as String? ?? '',
+      optionIds:
+          (json['OptionIds'] as List<dynamic>?)
+              ?.map((e) => (e as num).toInt())
               .toList() ??
-          const <AttributeValue>[],
+          const <int>[],
+      price: json['Price'] as String? ?? '',
+      regularPrice: json['RegularPrice'] as String? ?? '',
+      onSale: json['OnSale'] as bool? ?? false,
+      currency: json['Currency'] as String? ?? '',
+      availability: json['Availability'] as String? ?? 'IN_STOCK',
+      images:
+          (json['Images'] as List<dynamic>?)
+              ?.map((e) => ProductImage.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <ProductImage>[],
+      minQuantity: (json['MinQuantity'] as num?)?.toInt() ?? 0,
+      maxQuantity: (json['MaxQuantity'] as num?)?.toInt() ?? 0,
     );
 
-Map<String, dynamic> _$ProductAttributeToJson(_ProductAttribute instance) =>
+Map<String, dynamic> _$ProductVariantToJson(_ProductVariant instance) =>
     <String, dynamic>{
-      'Id': instance.id,
+      'VariantId': instance.variantId,
+      'Sku': instance.sku,
+      'OptionIds': instance.optionIds,
+      'Price': instance.price,
+      'RegularPrice': instance.regularPrice,
+      'OnSale': instance.onSale,
+      'Currency': instance.currency,
+      'Availability': instance.availability,
+      'Images': instance.images.map((e) => e.toJson()).toList(),
+      'MinQuantity': instance.minQuantity,
+      'MaxQuantity': instance.maxQuantity,
+    };
+
+_ProductOption _$ProductOptionFromJson(Map<String, dynamic> json) =>
+    _ProductOption(
+      attributeId: (json['AttributeId'] as num).toInt(),
+      name: json['Name'] as String,
+      values:
+          (json['Values'] as List<dynamic>?)
+              ?.map((e) => OptionValue.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <OptionValue>[],
+    );
+
+Map<String, dynamic> _$ProductOptionToJson(_ProductOption instance) =>
+    <String, dynamic>{
+      'AttributeId': instance.attributeId,
       'Name': instance.name,
-      'ControlType': instance.controlType,
-      'IsRequired': instance.isRequired,
       'Values': instance.values.map((e) => e.toJson()).toList(),
     };
 
-_AttributeValue _$AttributeValueFromJson(Map<String, dynamic> json) =>
-    _AttributeValue(
-      id: (json['Id'] as num).toInt(),
-      name: json['Name'] as String,
-      colorRgb: json['ColorRgb'] as String?,
-      formattedPriceAdjustment: json['FormattedPriceAdjustment'] as String?,
-      isPreSelected: json['IsPreSelected'] as bool? ?? false,
+_OptionValue _$OptionValueFromJson(Map<String, dynamic> json) => _OptionValue(
+  optionId: (json['OptionId'] as num).toInt(),
+  value: json['Value'] as String,
+  swatchHex: json['SwatchHex'] as String?,
+);
+
+Map<String, dynamic> _$OptionValueToJson(_OptionValue instance) =>
+    <String, dynamic>{
+      'OptionId': instance.optionId,
+      'Value': instance.value,
+      'SwatchHex': instance.swatchHex,
+    };
+
+_ProductImage _$ProductImageFromJson(Map<String, dynamic> json) =>
+    _ProductImage(
+      url: json['Url'] as String,
+      fullSizeUrl: json['FullSizeUrl'] as String?,
+      altText: json['AltText'] as String?,
     );
 
-Map<String, dynamic> _$AttributeValueToJson(_AttributeValue instance) =>
+Map<String, dynamic> _$ProductImageToJson(_ProductImage instance) =>
     <String, dynamic>{
-      'Id': instance.id,
-      'Name': instance.name,
-      'ColorRgb': instance.colorRgb,
-      'FormattedPriceAdjustment': instance.formattedPriceAdjustment,
-      'IsPreSelected': instance.isPreSelected,
+      'Url': instance.url,
+      'FullSizeUrl': instance.fullSizeUrl,
+      'AltText': instance.altText,
     };
 
 _Specification _$SpecificationFromJson(Map<String, dynamic> json) =>
     _Specification(
       name: json['Name'] as String,
-      value: json['Value'] as String,
+      unit: json['Unit'] as String?,
+      values:
+          (json['Values'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
     );
 
 Map<String, dynamic> _$SpecificationToJson(_Specification instance) =>
-    <String, dynamic>{'Name': instance.name, 'Value': instance.value};
-
-_ProductTag _$ProductTagFromJson(Map<String, dynamic> json) =>
-    _ProductTag(name: json['Name'] as String);
-
-Map<String, dynamic> _$ProductTagToJson(_ProductTag instance) =>
-    <String, dynamic>{'Name': instance.name};
+    <String, dynamic>{
+      'Name': instance.name,
+      'Unit': instance.unit,
+      'Values': instance.values,
+    };

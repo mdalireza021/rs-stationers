@@ -4,7 +4,6 @@ import '../../../../core/utils/settled.dart';
 import '../../../../core/session/session.dart';
 import '../../../../core/utils/serial_queue.dart';
 import '../../../cart/presentation/providers/cart_providers.dart';
-import '../../../product/domain/entities/attribute_selection.dart';
 import '../../domain/entities/wishlist.dart';
 import '../../domain/repositories/wishlist_repository.dart';
 import '../../wishlist_injection.dart';
@@ -21,21 +20,6 @@ class WishlistController extends _$WishlistController {
   Future<Wishlist> build() {
     ref.watch(sessionProvider);
     return ref.watch(wishlistRepositoryProvider).getWishlist();
-  }
-
-  Future<void> add(
-    int productId,
-    int quantity,
-    List<AttributeSelection> attributes,
-  ) async {
-    final added = _queue.add(
-      () => _repository.add(productId, quantity, attributes),
-      hold: _reread,
-    );
-    // The heart reads the list, so stay busy until it has been read again.
-    final read = _queue.add(() async {});
-    await added;
-    await read;
   }
 
   Future<void> reload() => settled(_queue.add(_reread));

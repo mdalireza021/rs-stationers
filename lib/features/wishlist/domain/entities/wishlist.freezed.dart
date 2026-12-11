@@ -215,8 +215,8 @@ return $default(_that.items,_that.totalWishlistProducts);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _Wishlist extends Wishlist {
-  const _Wishlist({ List<LineItem> items = const <LineItem>[], this.totalWishlistProducts = 0}): _items = items,super._();
+class _Wishlist implements Wishlist {
+  const _Wishlist({ List<LineItem> items = const <LineItem>[], this.totalWishlistProducts = 0}): _items = items;
   factory _Wishlist.fromJson(Map<String, dynamic> json) => _$WishlistFromJson(json);
 
  final  List<LineItem> _items;

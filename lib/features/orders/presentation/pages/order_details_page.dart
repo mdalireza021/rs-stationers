@@ -259,7 +259,10 @@ class _DetailsState extends ConsumerState<_Details> {
           ]),
         OrderBreakdown(
           order: order,
-          onOpenItem: (item) => context.push(Routes.product(item.productId)),
+          onOpenItem: (item) {
+            final slug = item.productSeName;
+            if (slug != null) context.push(Routes.product(slug));
+          },
         ),
         if (order.shippingAddress != null)
           card('Delivery address', [

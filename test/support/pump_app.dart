@@ -21,8 +21,10 @@ FakeApi storeApi([
       switch (route) {
         'GET /home/applandingsettings' => FakeReply.ok(<String, dynamic>{}),
         'GET /home/sliders' => FakeReply.ok({'IsEnabled': true, 'Sliders': []}),
-        'GET /home/featuredproducts' => FakeReply.ok([productJson()]),
-        'GET /catalog/categories' => FakeReply.ok([categoryJson()]),
+        'GET /storefront/collections/featured' => FakeReply.ok(
+          pageJson([productJson()]),
+        ),
+        'GET /storefront/categories' => FakeReply.ok([categoryJson()]),
         'GET /shoppingcart' => FakeReply.ok(cartJson()),
         'GET /wishlist' => FakeReply.ok({'Items': <Object>[]}),
         'GET /topics' => FakeReply.ok(<Object>[]),

@@ -60,6 +60,9 @@ Map<String, dynamic> _$CartToJson(_Cart instance) => <String, dynamic>{
 _LineItem _$LineItemFromJson(Map<String, dynamic> json) => _LineItem(
   id: json['Id'] as String,
   productId: (json['ProductId'] as num).toInt(),
+  variantId: (json['VariantId'] as num?)?.toInt(),
+  catalogProductId: (json['CatalogProductId'] as num?)?.toInt(),
+  productSeName: json['ProductSeName'] as String?,
   productName: json['ProductName'] as String,
   picture: json['Picture'] == null
       ? null
@@ -84,6 +87,9 @@ _LineItem _$LineItemFromJson(Map<String, dynamic> json) => _LineItem(
 Map<String, dynamic> _$LineItemToJson(_LineItem instance) => <String, dynamic>{
   'Id': instance.id,
   'ProductId': instance.productId,
+  'VariantId': instance.variantId,
+  'CatalogProductId': instance.catalogProductId,
+  'ProductSeName': instance.productSeName,
   'ProductName': instance.productName,
   'Picture': instance.picture?.toJson(),
   'AttributeInfo': instance.attributeInfo,

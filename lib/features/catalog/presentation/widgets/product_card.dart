@@ -22,7 +22,6 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final discount = product.discount?.round() ?? 0;
     return Semantics(
       button: true,
       child: Card(
@@ -38,7 +37,7 @@ class ProductCard extends StatelessWidget {
                   children: [
                     AppNetworkImage(
                       url: product.imageUrl,
-                      label: product.defaultPictureModel?.alternateText,
+                      label: product.name,
                       fallbackIcon: Icons.edit_note,
                     ),
                     Positioned(
@@ -47,9 +46,9 @@ class ProductCard extends StatelessWidget {
                       child: Row(
                         spacing: Space.xs,
                         children: [
-                          if (discount > 0)
+                          if (product.onSale)
                             _Badge(
-                              label: '-$discount%',
+                              label: 'SALE',
                               color: context.store.offer,
                               textColor: context.store.onOffer,
                             ),
@@ -91,9 +90,9 @@ class ProductCard extends StatelessWidget {
                         style: context.texts.titleSmall,
                       ),
                       const Spacer(),
-                      if (product.hasOldPrice)
+                      if (product.onSale)
                         Text(
-                          product.formattedOldPrice ?? '',
+                          product.regularPriceLabel,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: context.texts.bodySmall?.copyWith(
@@ -102,7 +101,7 @@ class ProductCard extends StatelessWidget {
                           ),
                         ),
                       Text(
-                        product.formattedPrice ?? '',
+                        product.priceLabel,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.texts.titleMedium?.copyWith(

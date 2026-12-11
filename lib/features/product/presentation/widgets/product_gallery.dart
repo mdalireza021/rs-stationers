@@ -3,42 +3,21 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/app_network_image.dart';
-import '../../../catalog/domain/entities/picture.dart';
+import '../../domain/entities/product_details.dart';
 
-/// Swipeable pictures; tap to zoom. Follows the picture of the chosen option.
+/// Swipeable pictures; tap to zoom.
 class ProductGallery extends StatefulWidget {
-  const ProductGallery({super.key, required this.pictures, this.selectedId});
+  const ProductGallery({super.key, required this.pictures});
 
-  final List<Picture> pictures;
-  final int? selectedId;
+  final List<ProductImage> pictures;
 
   @override
   State<ProductGallery> createState() => _ProductGalleryState();
 }
 
 class _ProductGalleryState extends State<ProductGallery> {
-  late var _page = _indexOf(widget.selectedId) ?? 0;
-  late final _controller = PageController(initialPage: _page);
-
-  int? _indexOf(int? id) {
-    if (id == null) return null;
-    final index = widget.pictures.indexWhere((p) => p.id == id);
-    return index < 0 ? null : index;
-  }
-
-  @override
-  void didUpdateWidget(ProductGallery oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.selectedId == widget.selectedId) return;
-    final index = _indexOf(widget.selectedId);
-    if (index != null && _controller.hasClients) {
-      _controller.animateToPage(
-        index,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeOut,
-      );
-    }
-  }
+  var _page = 0;
+  final _controller = PageController();
 
   @override
   void dispose() {
@@ -46,7 +25,7 @@ class _ProductGalleryState extends State<ProductGallery> {
     super.dispose();
   }
 
-  void _zoom(Picture picture) {
+  void _zoom(ProductImage picture) {
     showDialog<void>(
       context: context,
       builder: (context) => Dialog.fullscreen(
@@ -56,8 +35,8 @@ class _ProductGalleryState extends State<ProductGallery> {
             maxScale: 5,
             child: Center(
               child: AppNetworkImage(
-                url: picture.fullSizeImageUrl ?? picture.imageUrl,
-                label: picture.alternateText,
+                url: picture.fullSizeUrl ?? picture.url,
+                label: picture.altText,
                 fit: BoxFit.contain,
               ),
             ),
@@ -83,8 +62,8 @@ class _ProductGalleryState extends State<ProductGallery> {
                   itemBuilder: (context, index) => GestureDetector(
                     onTap: () => _zoom(pictures[index]),
                     child: AppNetworkImage(
-                      url: pictures[index].imageUrl,
-                      label: pictures[index].alternateText,
+                      url: pictures[index].url,
+                      label: pictures[index].altText,
                     ),
                   ),
                 ),

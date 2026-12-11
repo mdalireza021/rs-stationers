@@ -13,9 +13,10 @@ import '../providers/cart_providers.dart';
 
 /// Quantity and "Add to cart" at the bottom of the product page.
 class AddToCartBar extends ConsumerStatefulWidget {
-  const AddToCartBar({super.key, required this.state});
+  const AddToCartBar({super.key, required this.state, required this.slug});
 
   final ProductViewState state;
+  final String slug;
 
   @override
   ConsumerState<AddToCartBar> createState() => _AddToCartBarState();
@@ -26,12 +27,14 @@ class _AddToCartBarState extends ConsumerState<AddToCartBar> {
 
   Future<void> _add() async {
     final state = widget.state;
+    final variant = state.variant;
+    if (variant == null) return;
     final router = GoRouter.of(context);
     setState(() => _busy = true);
     try {
       final message = await ref
           .read(cartControllerProvider.notifier)
-          .add(state.product.id, state.quantity, state.selection);
+          .addVariant(variant.variantId, state.quantity);
       if (!mounted) return;
       showMessage(
         context,
@@ -51,8 +54,8 @@ class _AddToCartBarState extends ConsumerState<AddToCartBar> {
   @override
   Widget build(BuildContext context) {
     final state = widget.state;
-    final product = state.product;
-    if (!ref.watch(cartOnProvider) || !product.shoppingCartEnabled) {
+    final variant = state.variant;
+    if (!ref.watch(cartOnProvider)) {
       return const SizedBox.shrink();
     }
     return BottomActionBar(
@@ -60,20 +63,16 @@ class _AddToCartBarState extends ConsumerState<AddToCartBar> {
         children: [
           QuantityStepper(
             value: state.quantity,
-            min: product.orderMinimumQuantity,
-            max: product.orderMaximumQuantity,
+            min: variant?.minimum ?? 1,
+            max: variant?.maximum,
             onChanged: ref
-                .read(productControllerProvider(product.id).notifier)
+                .read(productControllerProvider(widget.slug).notifier)
                 .setQuantity,
           ),
           const SizedBox(width: Space.md),
           Expanded(
             child: SubmitButton(
-              label: !state.offer.isAvailable
-                  ? 'Out of stock'
-                  : !state.offer.isSelectionComplete
-                  ? 'Choose options'
-                  : 'Add to cart',
+              label: state.canBuy ? 'Add to cart' : 'Out of stock',
               icon: Icons.add_shopping_cart,
               busy: _busy,
               onPressed: state.canBuy ? _add : null,

@@ -9,6 +9,8 @@ part 'cart.g.dart';
 /// The cart as the server priced it. Totals are never computed on the device.
 @freezed
 abstract class Cart with _$Cart {
+  const Cart._();
+
   const factory Cart({
     @Default(<LineItem>[]) List<LineItem> items,
     String? formattedSubTotal,
@@ -30,6 +32,14 @@ abstract class Cart with _$Cart {
   }) = _Cart;
 
   factory Cart.fromJson(Map<String, dynamic> json) => _$CartFromJson(json);
+
+  LineItem? variantLine(int variantId) =>
+      items.where((item) => item.variantId == variantId).firstOrNull;
+
+  /// How many of a product the cart holds, over all its variants.
+  int productQuantity(int productId) => items
+      .where((item) => item.catalogProductId == productId)
+      .fold(0, (sum, item) => sum + item.quantity);
 }
 
 /// A line of the cart or of the wishlist.
@@ -38,6 +48,11 @@ abstract class LineItem with _$LineItem {
   const factory LineItem({
     required String id,
     required int productId,
+
+    /// Set on the line of a variant, whose [productId] is 0.
+    int? variantId,
+    int? catalogProductId,
+    String? productSeName,
     required String productName,
     Picture? picture,
     String? attributeInfo,

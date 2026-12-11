@@ -81,7 +81,7 @@ final class CartControllerProvider
   CartController create() => CartController();
 }
 
-String _$cartControllerHash() => r'f8eb7b99471dd46f31a42bf91839760962f944c6';
+String _$cartControllerHash() => r'0c42b88a2cc926443f416ff9596210e470a6d394';
 
 abstract class _$CartController extends $AsyncNotifier<Cart> {
   FutureOr<Cart> build();
@@ -101,17 +101,14 @@ abstract class _$CartController extends $AsyncNotifier<Cart> {
   }
 }
 
-/// The number on the cart tab: what the server said last, whether it answered
-/// the cart or a product card.
+/// The number on the cart tab: what the server said last.
 
 @ProviderFor(CartCount)
 final cartCountProvider = CartCountProvider._();
 
-/// The number on the cart tab: what the server said last, whether it answered
-/// the cart or a product card.
+/// The number on the cart tab: what the server said last.
 final class CartCountProvider extends $NotifierProvider<CartCount, int> {
-  /// The number on the cart tab: what the server said last, whether it answered
-  /// the cart or a product card.
+  /// The number on the cart tab: what the server said last.
   CartCountProvider._()
     : super(
         from: null,
@@ -139,10 +136,9 @@ final class CartCountProvider extends $NotifierProvider<CartCount, int> {
   }
 }
 
-String _$cartCountHash() => r'746d414602d63d8ba95aa24172188140f60f4e12';
+String _$cartCountHash() => r'1d3859a3fd00151bdfb1afc9098fbab069ea5816';
 
-/// The number on the cart tab: what the server said last, whether it answered
-/// the cart or a product card.
+/// The number on the cart tab: what the server said last.
 
 abstract class _$CartCount extends $Notifier<int> {
   int build();

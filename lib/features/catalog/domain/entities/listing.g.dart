@@ -6,34 +6,6 @@ part of 'listing.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_Listing _$ListingFromJson(Map<String, dynamic> json) => _Listing(
-  name: json['Name'] as String?,
-  description: json['Description'] as String?,
-  breadcrumb:
-      (json['Breadcrumb'] as List<dynamic>?)
-          ?.map((e) => Category.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const <Category>[],
-  subCategories:
-      (json['SubCategories'] as List<dynamic>?)
-          ?.map((e) => Category.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const <Category>[],
-  products: ProductPage.fromJson(json['Products'] as Map<String, dynamic>),
-  filters: json['Filters'] == null
-      ? null
-      : ListingFilters.fromJson(json['Filters'] as Map<String, dynamic>),
-);
-
-Map<String, dynamic> _$ListingToJson(_Listing instance) => <String, dynamic>{
-  'Name': instance.name,
-  'Description': instance.description,
-  'Breadcrumb': instance.breadcrumb.map((e) => e.toJson()).toList(),
-  'SubCategories': instance.subCategories.map((e) => e.toJson()).toList(),
-  'Products': instance.products.toJson(),
-  'Filters': instance.filters?.toJson(),
-};
-
 _ProductPage _$ProductPageFromJson(Map<String, dynamic> json) => _ProductPage(
   items:
       (json['Items'] as List<dynamic>?)
@@ -41,7 +13,7 @@ _ProductPage _$ProductPageFromJson(Map<String, dynamic> json) => _ProductPage(
           .toList() ??
       const <ProductSummary>[],
   pageNumber: (json['PageNumber'] as num?)?.toInt() ?? 1,
-  totalItems: (json['TotalItems'] as num?)?.toInt() ?? 0,
+  totalCount: (json['TotalCount'] as num?)?.toInt() ?? 0,
   totalPages: (json['TotalPages'] as num?)?.toInt() ?? 0,
 );
 
@@ -49,7 +21,7 @@ Map<String, dynamic> _$ProductPageToJson(_ProductPage instance) =>
     <String, dynamic>{
       'Items': instance.items.map((e) => e.toJson()).toList(),
       'PageNumber': instance.pageNumber,
-      'TotalItems': instance.totalItems,
+      'TotalCount': instance.totalCount,
       'TotalPages': instance.totalPages,
     };
 
@@ -58,49 +30,73 @@ _ListingFilters _$ListingFiltersFromJson(Map<String, dynamic> json) =>
       priceRange: json['PriceRange'] == null
           ? null
           : PriceRange.fromJson(json['PriceRange'] as Map<String, dynamic>),
-      manufacturers:
-          (json['Manufacturers'] as List<dynamic>?)
+      brands:
+          (json['Brands'] as List<dynamic>?)
               ?.map((e) => FilterBrand.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const <FilterBrand>[],
-      specifications:
-          (json['Specifications'] as List<dynamic>?)
-              ?.map(
-                (e) => FilterSpecification.fromJson(e as Map<String, dynamic>),
-              )
+      attributes:
+          (json['Attributes'] as List<dynamic>?)
+              ?.map((e) => FilterAttribute.fromJson(e as Map<String, dynamic>))
               .toList() ??
-          const <FilterSpecification>[],
+          const <FilterAttribute>[],
     );
 
 Map<String, dynamic> _$ListingFiltersToJson(_ListingFilters instance) =>
     <String, dynamic>{
       'PriceRange': instance.priceRange?.toJson(),
-      'Manufacturers': instance.manufacturers.map((e) => e.toJson()).toList(),
-      'Specifications': instance.specifications.map((e) => e.toJson()).toList(),
+      'Brands': instance.brands.map((e) => e.toJson()).toList(),
+      'Attributes': instance.attributes.map((e) => e.toJson()).toList(),
     };
 
 _PriceRange _$PriceRangeFromJson(Map<String, dynamic> json) =>
-    _PriceRange(min: json['Min'] as num, max: json['Max'] as num);
+    _PriceRange(min: json['Min'] as String, max: json['Max'] as String);
 
 Map<String, dynamic> _$PriceRangeToJson(_PriceRange instance) =>
     <String, dynamic>{'Min': instance.min, 'Max': instance.max};
 
-_FilterBrand _$FilterBrandFromJson(Map<String, dynamic> json) =>
-    _FilterBrand(id: (json['Id'] as num).toInt(), name: json['Name'] as String);
+_FilterBrand _$FilterBrandFromJson(Map<String, dynamic> json) => _FilterBrand(
+  brandId: (json['BrandId'] as num).toInt(),
+  name: json['Name'] as String,
+  count: (json['Count'] as num?)?.toInt() ?? 0,
+);
 
 Map<String, dynamic> _$FilterBrandToJson(_FilterBrand instance) =>
-    <String, dynamic>{'Id': instance.id, 'Name': instance.name};
+    <String, dynamic>{
+      'BrandId': instance.brandId,
+      'Name': instance.name,
+      'Count': instance.count,
+    };
 
-_FilterSpecification _$FilterSpecificationFromJson(Map<String, dynamic> json) =>
-    _FilterSpecification(
+_FilterAttribute _$FilterAttributeFromJson(Map<String, dynamic> json) =>
+    _FilterAttribute(
+      key: json['Key'] as String,
       name: json['Name'] as String,
+      unit: json['Unit'] as String?,
       values:
           (json['Values'] as List<dynamic>?)
-              ?.map((e) => e as String)
+              ?.map((e) => FilterValue.fromJson(e as Map<String, dynamic>))
               .toList() ??
-          const <String>[],
+          const <FilterValue>[],
     );
 
-Map<String, dynamic> _$FilterSpecificationToJson(
-  _FilterSpecification instance,
-) => <String, dynamic>{'Name': instance.name, 'Values': instance.values};
+Map<String, dynamic> _$FilterAttributeToJson(_FilterAttribute instance) =>
+    <String, dynamic>{
+      'Key': instance.key,
+      'Name': instance.name,
+      'Unit': instance.unit,
+      'Values': instance.values.map((e) => e.toJson()).toList(),
+    };
+
+_FilterValue _$FilterValueFromJson(Map<String, dynamic> json) => _FilterValue(
+  value: json['Value'] as String,
+  label: json['Label'] as String,
+  count: (json['Count'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$FilterValueToJson(_FilterValue instance) =>
+    <String, dynamic>{
+      'Value': instance.value,
+      'Label': instance.label,
+      'Count': instance.count,
+    };

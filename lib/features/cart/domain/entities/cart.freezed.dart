@@ -229,8 +229,8 @@ return $default(_that.items,_that.formattedSubTotal,_that.subTotalDiscount,_that
 /// @nodoc
 @JsonSerializable()
 
-class _Cart implements Cart {
-  const _Cart({ List<LineItem> items = const <LineItem>[], this.formattedSubTotal, this.subTotalDiscount, this.formattedSubTotalDiscount, this.totalBeforeShipping, this.formattedTotalBeforeShipping, this.amountToOrderMinimum, this.formattedAmountToOrderMinimum, this.freeShippingOverAmount, this.amountToFreeShipping, this.formattedAmountToFreeShipping, this.isFreeShipping = false,  List<AppliedCoupon> appliedCoupons = const <AppliedCoupon>[], this.totalShoppingCartProducts = 0,  List<String> warnings = const <String>[], this.isCheckoutAllowed = false}): _items = items,_appliedCoupons = appliedCoupons,_warnings = warnings;
+class _Cart extends Cart {
+  const _Cart({ List<LineItem> items = const <LineItem>[], this.formattedSubTotal, this.subTotalDiscount, this.formattedSubTotalDiscount, this.totalBeforeShipping, this.formattedTotalBeforeShipping, this.amountToOrderMinimum, this.formattedAmountToOrderMinimum, this.freeShippingOverAmount, this.amountToFreeShipping, this.formattedAmountToFreeShipping, this.isFreeShipping = false,  List<AppliedCoupon> appliedCoupons = const <AppliedCoupon>[], this.totalShoppingCartProducts = 0,  List<String> warnings = const <String>[], this.isCheckoutAllowed = false}): _items = items,_appliedCoupons = appliedCoupons,_warnings = warnings,super._();
   factory _Cart.fromJson(Map<String, dynamic> json) => _$CartFromJson(json);
 
  final  List<LineItem> _items;
@@ -349,7 +349,8 @@ as bool,
 /// @nodoc
 mixin _$LineItem {
 
- String get id; int get productId; String get productName; Picture? get picture; String? get attributeInfo; List<AttributeSelection>? get attributes; String? get formattedUnitPrice; String? get formattedSubTotal; num? get discount; String? get formattedDiscount; int get quantity; int get orderMinimumQuantity; int? get orderMaximumQuantity; List<String> get warnings; bool get inStock;
+ String get id; int get productId;/// Set on the line of a variant, whose [productId] is 0.
+ int? get variantId; int? get catalogProductId; String? get productSeName; String get productName; Picture? get picture; String? get attributeInfo; List<AttributeSelection>? get attributes; String? get formattedUnitPrice; String? get formattedSubTotal; num? get discount; String? get formattedDiscount; int get quantity; int get orderMinimumQuantity; int? get orderMaximumQuantity; List<String> get warnings; bool get inStock;
 /// Create a copy of LineItem
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -363,20 +364,20 @@ $LineItemCopyWith<LineItem> get copyWith => _$LineItemCopyWithImpl<LineItem>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as LineItem;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LineItem&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.productId, _this.productId) || other.productId == _this.productId)&&(identical(other.productName, _this.productName) || other.productName == _this.productName)&&(identical(other.picture, _this.picture) || other.picture == _this.picture)&&(identical(other.attributeInfo, _this.attributeInfo) || other.attributeInfo == _this.attributeInfo)&&const DeepCollectionEquality().equals(other.attributes, _this.attributes)&&(identical(other.formattedUnitPrice, _this.formattedUnitPrice) || other.formattedUnitPrice == _this.formattedUnitPrice)&&(identical(other.formattedSubTotal, _this.formattedSubTotal) || other.formattedSubTotal == _this.formattedSubTotal)&&(identical(other.discount, _this.discount) || other.discount == _this.discount)&&(identical(other.formattedDiscount, _this.formattedDiscount) || other.formattedDiscount == _this.formattedDiscount)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity)&&(identical(other.orderMinimumQuantity, _this.orderMinimumQuantity) || other.orderMinimumQuantity == _this.orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, _this.orderMaximumQuantity) || other.orderMaximumQuantity == _this.orderMaximumQuantity)&&const DeepCollectionEquality().equals(other.warnings, _this.warnings)&&(identical(other.inStock, _this.inStock) || other.inStock == _this.inStock));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LineItem&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.productId, _this.productId) || other.productId == _this.productId)&&(identical(other.variantId, _this.variantId) || other.variantId == _this.variantId)&&(identical(other.catalogProductId, _this.catalogProductId) || other.catalogProductId == _this.catalogProductId)&&(identical(other.productSeName, _this.productSeName) || other.productSeName == _this.productSeName)&&(identical(other.productName, _this.productName) || other.productName == _this.productName)&&(identical(other.picture, _this.picture) || other.picture == _this.picture)&&(identical(other.attributeInfo, _this.attributeInfo) || other.attributeInfo == _this.attributeInfo)&&const DeepCollectionEquality().equals(other.attributes, _this.attributes)&&(identical(other.formattedUnitPrice, _this.formattedUnitPrice) || other.formattedUnitPrice == _this.formattedUnitPrice)&&(identical(other.formattedSubTotal, _this.formattedSubTotal) || other.formattedSubTotal == _this.formattedSubTotal)&&(identical(other.discount, _this.discount) || other.discount == _this.discount)&&(identical(other.formattedDiscount, _this.formattedDiscount) || other.formattedDiscount == _this.formattedDiscount)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity)&&(identical(other.orderMinimumQuantity, _this.orderMinimumQuantity) || other.orderMinimumQuantity == _this.orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, _this.orderMaximumQuantity) || other.orderMaximumQuantity == _this.orderMaximumQuantity)&&const DeepCollectionEquality().equals(other.warnings, _this.warnings)&&(identical(other.inStock, _this.inStock) || other.inStock == _this.inStock));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LineItem;
-  return Object.hash(runtimeType,_this.id,_this.productId,_this.productName,_this.picture,_this.attributeInfo,const DeepCollectionEquality().hash(_this.attributes),_this.formattedUnitPrice,_this.formattedSubTotal,_this.discount,_this.formattedDiscount,_this.quantity,_this.orderMinimumQuantity,_this.orderMaximumQuantity,const DeepCollectionEquality().hash(_this.warnings),_this.inStock);
+  return Object.hash(runtimeType,_this.id,_this.productId,_this.variantId,_this.catalogProductId,_this.productSeName,_this.productName,_this.picture,_this.attributeInfo,const DeepCollectionEquality().hash(_this.attributes),_this.formattedUnitPrice,_this.formattedSubTotal,_this.discount,_this.formattedDiscount,_this.quantity,_this.orderMinimumQuantity,_this.orderMaximumQuantity,const DeepCollectionEquality().hash(_this.warnings),_this.inStock);
 }
 
 @override
 String toString() {
   final _this = this as LineItem;
-  return 'LineItem(id: ${_this.id}, productId: ${_this.productId}, productName: ${_this.productName}, picture: ${_this.picture}, attributeInfo: ${_this.attributeInfo}, attributes: ${_this.attributes}, formattedUnitPrice: ${_this.formattedUnitPrice}, formattedSubTotal: ${_this.formattedSubTotal}, discount: ${_this.discount}, formattedDiscount: ${_this.formattedDiscount}, quantity: ${_this.quantity}, orderMinimumQuantity: ${_this.orderMinimumQuantity}, orderMaximumQuantity: ${_this.orderMaximumQuantity}, warnings: ${_this.warnings}, inStock: ${_this.inStock})';
+  return 'LineItem(id: ${_this.id}, productId: ${_this.productId}, variantId: ${_this.variantId}, catalogProductId: ${_this.catalogProductId}, productSeName: ${_this.productSeName}, productName: ${_this.productName}, picture: ${_this.picture}, attributeInfo: ${_this.attributeInfo}, attributes: ${_this.attributes}, formattedUnitPrice: ${_this.formattedUnitPrice}, formattedSubTotal: ${_this.formattedSubTotal}, discount: ${_this.discount}, formattedDiscount: ${_this.formattedDiscount}, quantity: ${_this.quantity}, orderMinimumQuantity: ${_this.orderMinimumQuantity}, orderMaximumQuantity: ${_this.orderMaximumQuantity}, warnings: ${_this.warnings}, inStock: ${_this.inStock})';
 }
 
 
@@ -387,7 +388,7 @@ abstract mixin class $LineItemCopyWith<$Res>  {
   factory $LineItemCopyWith(LineItem value, $Res Function(LineItem) _then) = _$LineItemCopyWithImpl;
 @useResult
 $Res call({
- String id, int productId, String productName, Picture? picture, String? attributeInfo, List<AttributeSelection>? attributes, String? formattedUnitPrice, String? formattedSubTotal, num? discount, String? formattedDiscount, int quantity, int orderMinimumQuantity, int? orderMaximumQuantity, List<String> warnings, bool inStock
+ String id, int productId, int? variantId, int? catalogProductId, String? productSeName, String productName, Picture? picture, String? attributeInfo, List<AttributeSelection>? attributes, String? formattedUnitPrice, String? formattedSubTotal, num? discount, String? formattedDiscount, int quantity, int orderMinimumQuantity, int? orderMaximumQuantity, List<String> warnings, bool inStock
 });
 
 
@@ -404,11 +405,14 @@ class _$LineItemCopyWithImpl<$Res>
 
 /// Create a copy of LineItem
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? productId = null,Object? productName = null,Object? picture = freezed,Object? attributeInfo = freezed,Object? attributes = freezed,Object? formattedUnitPrice = freezed,Object? formattedSubTotal = freezed,Object? discount = freezed,Object? formattedDiscount = freezed,Object? quantity = null,Object? orderMinimumQuantity = null,Object? orderMaximumQuantity = freezed,Object? warnings = null,Object? inStock = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? productId = null,Object? variantId = freezed,Object? catalogProductId = freezed,Object? productSeName = freezed,Object? productName = null,Object? picture = freezed,Object? attributeInfo = freezed,Object? attributes = freezed,Object? formattedUnitPrice = freezed,Object? formattedSubTotal = freezed,Object? discount = freezed,Object? formattedDiscount = freezed,Object? quantity = null,Object? orderMinimumQuantity = null,Object? orderMaximumQuantity = freezed,Object? warnings = null,Object? inStock = null,}) {
   return _then(LineItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
-as int,productName: null == productName ? _self.productName : productName // ignore: cast_nullable_to_non_nullable
+as int,variantId: freezed == variantId ? _self.variantId : variantId // ignore: cast_nullable_to_non_nullable
+as int?,catalogProductId: freezed == catalogProductId ? _self.catalogProductId : catalogProductId // ignore: cast_nullable_to_non_nullable
+as int?,productSeName: freezed == productSeName ? _self.productSeName : productSeName // ignore: cast_nullable_to_non_nullable
+as String?,productName: null == productName ? _self.productName : productName // ignore: cast_nullable_to_non_nullable
 as String,picture: freezed == picture ? _self.picture : picture // ignore: cast_nullable_to_non_nullable
 as Picture?,attributeInfo: freezed == attributeInfo ? _self.attributeInfo : attributeInfo // ignore: cast_nullable_to_non_nullable
 as String?,attributes: freezed == attributes ? _self.attributes : attributes // ignore: cast_nullable_to_non_nullable
@@ -518,10 +522,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int productId,  String productName,  Picture? picture,  String? attributeInfo,  List<AttributeSelection>? attributes,  String? formattedUnitPrice,  String? formattedSubTotal,  num? discount,  String? formattedDiscount,  int quantity,  int orderMinimumQuantity,  int? orderMaximumQuantity,  List<String> warnings,  bool inStock)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int productId,  int? variantId,  int? catalogProductId,  String? productSeName,  String productName,  Picture? picture,  String? attributeInfo,  List<AttributeSelection>? attributes,  String? formattedUnitPrice,  String? formattedSubTotal,  num? discount,  String? formattedDiscount,  int quantity,  int orderMinimumQuantity,  int? orderMaximumQuantity,  List<String> warnings,  bool inStock)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LineItem() when $default != null:
-return $default(_that.id,_that.productId,_that.productName,_that.picture,_that.attributeInfo,_that.attributes,_that.formattedUnitPrice,_that.formattedSubTotal,_that.discount,_that.formattedDiscount,_that.quantity,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.warnings,_that.inStock);case _:
+return $default(_that.id,_that.productId,_that.variantId,_that.catalogProductId,_that.productSeName,_that.productName,_that.picture,_that.attributeInfo,_that.attributes,_that.formattedUnitPrice,_that.formattedSubTotal,_that.discount,_that.formattedDiscount,_that.quantity,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.warnings,_that.inStock);case _:
   return orElse();
 
 }
@@ -539,10 +543,10 @@ return $default(_that.id,_that.productId,_that.productName,_that.picture,_that.a
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int productId,  String productName,  Picture? picture,  String? attributeInfo,  List<AttributeSelection>? attributes,  String? formattedUnitPrice,  String? formattedSubTotal,  num? discount,  String? formattedDiscount,  int quantity,  int orderMinimumQuantity,  int? orderMaximumQuantity,  List<String> warnings,  bool inStock)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int productId,  int? variantId,  int? catalogProductId,  String? productSeName,  String productName,  Picture? picture,  String? attributeInfo,  List<AttributeSelection>? attributes,  String? formattedUnitPrice,  String? formattedSubTotal,  num? discount,  String? formattedDiscount,  int quantity,  int orderMinimumQuantity,  int? orderMaximumQuantity,  List<String> warnings,  bool inStock)  $default,) {final _that = this;
 switch (_that) {
 case _LineItem():
-return $default(_that.id,_that.productId,_that.productName,_that.picture,_that.attributeInfo,_that.attributes,_that.formattedUnitPrice,_that.formattedSubTotal,_that.discount,_that.formattedDiscount,_that.quantity,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.warnings,_that.inStock);case _:
+return $default(_that.id,_that.productId,_that.variantId,_that.catalogProductId,_that.productSeName,_that.productName,_that.picture,_that.attributeInfo,_that.attributes,_that.formattedUnitPrice,_that.formattedSubTotal,_that.discount,_that.formattedDiscount,_that.quantity,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.warnings,_that.inStock);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -559,10 +563,10 @@ return $default(_that.id,_that.productId,_that.productName,_that.picture,_that.a
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int productId,  String productName,  Picture? picture,  String? attributeInfo,  List<AttributeSelection>? attributes,  String? formattedUnitPrice,  String? formattedSubTotal,  num? discount,  String? formattedDiscount,  int quantity,  int orderMinimumQuantity,  int? orderMaximumQuantity,  List<String> warnings,  bool inStock)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int productId,  int? variantId,  int? catalogProductId,  String? productSeName,  String productName,  Picture? picture,  String? attributeInfo,  List<AttributeSelection>? attributes,  String? formattedUnitPrice,  String? formattedSubTotal,  num? discount,  String? formattedDiscount,  int quantity,  int orderMinimumQuantity,  int? orderMaximumQuantity,  List<String> warnings,  bool inStock)?  $default,) {final _that = this;
 switch (_that) {
 case _LineItem() when $default != null:
-return $default(_that.id,_that.productId,_that.productName,_that.picture,_that.attributeInfo,_that.attributes,_that.formattedUnitPrice,_that.formattedSubTotal,_that.discount,_that.formattedDiscount,_that.quantity,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.warnings,_that.inStock);case _:
+return $default(_that.id,_that.productId,_that.variantId,_that.catalogProductId,_that.productSeName,_that.productName,_that.picture,_that.attributeInfo,_that.attributes,_that.formattedUnitPrice,_that.formattedSubTotal,_that.discount,_that.formattedDiscount,_that.quantity,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.warnings,_that.inStock);case _:
   return null;
 
 }
@@ -574,11 +578,15 @@ return $default(_that.id,_that.productId,_that.productName,_that.picture,_that.a
 @JsonSerializable()
 
 class _LineItem implements LineItem {
-  const _LineItem({required this.id, required this.productId, required this.productName, this.picture, this.attributeInfo,  List<AttributeSelection>? attributes, this.formattedUnitPrice, this.formattedSubTotal, this.discount, this.formattedDiscount, this.quantity = 1, this.orderMinimumQuantity = 1, this.orderMaximumQuantity,  List<String> warnings = const <String>[], this.inStock = true}): _attributes = attributes,_warnings = warnings;
+  const _LineItem({required this.id, required this.productId, this.variantId, this.catalogProductId, this.productSeName, required this.productName, this.picture, this.attributeInfo,  List<AttributeSelection>? attributes, this.formattedUnitPrice, this.formattedSubTotal, this.discount, this.formattedDiscount, this.quantity = 1, this.orderMinimumQuantity = 1, this.orderMaximumQuantity,  List<String> warnings = const <String>[], this.inStock = true}): _attributes = attributes,_warnings = warnings;
   factory _LineItem.fromJson(Map<String, dynamic> json) => _$LineItemFromJson(json);
 
 @override final  String id;
 @override final  int productId;
+/// Set on the line of a variant, whose [productId] is 0.
+@override final  int? variantId;
+@override final  int? catalogProductId;
+@override final  String? productSeName;
 @override final  String productName;
 @override final  Picture? picture;
 @override final  String? attributeInfo;
@@ -620,18 +628,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LineItem&&(identical(other.id, id) || other.id == id)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.picture, picture) || other.picture == picture)&&(identical(other.attributeInfo, attributeInfo) || other.attributeInfo == attributeInfo)&&const DeepCollectionEquality().equals(other.attributes, _attributes)&&(identical(other.formattedUnitPrice, formattedUnitPrice) || other.formattedUnitPrice == formattedUnitPrice)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.formattedDiscount, formattedDiscount) || other.formattedDiscount == formattedDiscount)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.orderMinimumQuantity, orderMinimumQuantity) || other.orderMinimumQuantity == orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, orderMaximumQuantity) || other.orderMaximumQuantity == orderMaximumQuantity)&&const DeepCollectionEquality().equals(other.warnings, _warnings)&&(identical(other.inStock, inStock) || other.inStock == inStock));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LineItem&&(identical(other.id, id) || other.id == id)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.variantId, variantId) || other.variantId == variantId)&&(identical(other.catalogProductId, catalogProductId) || other.catalogProductId == catalogProductId)&&(identical(other.productSeName, productSeName) || other.productSeName == productSeName)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.picture, picture) || other.picture == picture)&&(identical(other.attributeInfo, attributeInfo) || other.attributeInfo == attributeInfo)&&const DeepCollectionEquality().equals(other.attributes, _attributes)&&(identical(other.formattedUnitPrice, formattedUnitPrice) || other.formattedUnitPrice == formattedUnitPrice)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.formattedDiscount, formattedDiscount) || other.formattedDiscount == formattedDiscount)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.orderMinimumQuantity, orderMinimumQuantity) || other.orderMinimumQuantity == orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, orderMaximumQuantity) || other.orderMaximumQuantity == orderMaximumQuantity)&&const DeepCollectionEquality().equals(other.warnings, _warnings)&&(identical(other.inStock, inStock) || other.inStock == inStock));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,productId,productName,picture,attributeInfo,const DeepCollectionEquality().hash(_attributes),formattedUnitPrice,formattedSubTotal,discount,formattedDiscount,quantity,orderMinimumQuantity,orderMaximumQuantity,const DeepCollectionEquality().hash(_warnings),inStock);
+    return Object.hash(runtimeType,id,productId,variantId,catalogProductId,productSeName,productName,picture,attributeInfo,const DeepCollectionEquality().hash(_attributes),formattedUnitPrice,formattedSubTotal,discount,formattedDiscount,quantity,orderMinimumQuantity,orderMaximumQuantity,const DeepCollectionEquality().hash(_warnings),inStock);
 }
 
 @override
 String toString() {
-    return 'LineItem(id: $id, productId: $productId, productName: $productName, picture: $picture, attributeInfo: $attributeInfo, attributes: $attributes, formattedUnitPrice: $formattedUnitPrice, formattedSubTotal: $formattedSubTotal, discount: $discount, formattedDiscount: $formattedDiscount, quantity: $quantity, orderMinimumQuantity: $orderMinimumQuantity, orderMaximumQuantity: $orderMaximumQuantity, warnings: $warnings, inStock: $inStock)';
+    return 'LineItem(id: $id, productId: $productId, variantId: $variantId, catalogProductId: $catalogProductId, productSeName: $productSeName, productName: $productName, picture: $picture, attributeInfo: $attributeInfo, attributes: $attributes, formattedUnitPrice: $formattedUnitPrice, formattedSubTotal: $formattedSubTotal, discount: $discount, formattedDiscount: $formattedDiscount, quantity: $quantity, orderMinimumQuantity: $orderMinimumQuantity, orderMaximumQuantity: $orderMaximumQuantity, warnings: $warnings, inStock: $inStock)';
 }
 
 
@@ -642,7 +650,7 @@ abstract mixin class _$LineItemCopyWith<$Res> implements $LineItemCopyWith<$Res>
   factory _$LineItemCopyWith(_LineItem value, $Res Function(_LineItem) _then) = __$LineItemCopyWithImpl;
 @override @useResult
 $Res call({
- String id, int productId, String productName, Picture? picture, String? attributeInfo, List<AttributeSelection>? attributes, String? formattedUnitPrice, String? formattedSubTotal, num? discount, String? formattedDiscount, int quantity, int orderMinimumQuantity, int? orderMaximumQuantity, List<String> warnings, bool inStock
+ String id, int productId, int? variantId, int? catalogProductId, String? productSeName, String productName, Picture? picture, String? attributeInfo, List<AttributeSelection>? attributes, String? formattedUnitPrice, String? formattedSubTotal, num? discount, String? formattedDiscount, int quantity, int orderMinimumQuantity, int? orderMaximumQuantity, List<String> warnings, bool inStock
 });
 
 
@@ -659,11 +667,14 @@ class __$LineItemCopyWithImpl<$Res>
 
 /// Create a copy of LineItem
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? productId = null,Object? productName = null,Object? picture = freezed,Object? attributeInfo = freezed,Object? attributes = freezed,Object? formattedUnitPrice = freezed,Object? formattedSubTotal = freezed,Object? discount = freezed,Object? formattedDiscount = freezed,Object? quantity = null,Object? orderMinimumQuantity = null,Object? orderMaximumQuantity = freezed,Object? warnings = null,Object? inStock = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? productId = null,Object? variantId = freezed,Object? catalogProductId = freezed,Object? productSeName = freezed,Object? productName = null,Object? picture = freezed,Object? attributeInfo = freezed,Object? attributes = freezed,Object? formattedUnitPrice = freezed,Object? formattedSubTotal = freezed,Object? discount = freezed,Object? formattedDiscount = freezed,Object? quantity = null,Object? orderMinimumQuantity = null,Object? orderMaximumQuantity = freezed,Object? warnings = null,Object? inStock = null,}) {
   return _then(_LineItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
-as int,productName: null == productName ? _self.productName : productName // ignore: cast_nullable_to_non_nullable
+as int,variantId: freezed == variantId ? _self.variantId : variantId // ignore: cast_nullable_to_non_nullable
+as int?,catalogProductId: freezed == catalogProductId ? _self.catalogProductId : catalogProductId // ignore: cast_nullable_to_non_nullable
+as int?,productSeName: freezed == productSeName ? _self.productSeName : productSeName // ignore: cast_nullable_to_non_nullable
+as String?,productName: null == productName ? _self.productName : productName // ignore: cast_nullable_to_non_nullable
 as String,picture: freezed == picture ? _self.picture : picture // ignore: cast_nullable_to_non_nullable
 as Picture?,attributeInfo: freezed == attributeInfo ? _self.attributeInfo : attributeInfo // ignore: cast_nullable_to_non_nullable
 as String?,attributes: freezed == attributes ? _self._attributes : attributes // ignore: cast_nullable_to_non_nullable

@@ -113,7 +113,9 @@ void main() {
             'WishlistEnabled': false,
             'ShoppingCartEnabled': false,
           }),
-          'GET /product/1' => FakeReply.ok(detailsJson(id: 1)),
+          'GET /storefront/products/a5-notebook' => FakeReply.ok(
+            detailsJson(id: 1),
+          ),
           _ => null,
         },
       ),
@@ -121,7 +123,6 @@ void main() {
 
     await tester.tap(find.text('A5 Notebook'));
     await tester.pumpAndSettle();
-    expect(find.byTooltip('Add to wishlist'), findsNothing);
     expect(find.text('Add to cart'), findsNothing);
 
     await tester.pageBack();

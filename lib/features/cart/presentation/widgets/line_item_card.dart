@@ -18,7 +18,7 @@ class LineItemCard extends StatelessWidget {
   });
 
   final LineItem item;
-  final VoidCallback onOpen;
+  final VoidCallback? onOpen;
   final Widget actions;
   final bool busy;
 

@@ -20,8 +20,9 @@ abstract final class Routes {
 
   static String address(int id) => '/addresses/$id';
   static String order(int id) => '/orders/$id';
-  static String product(int id) => '/product/$id';
-  static String category(int id) => '/category/$id';
+  static String product(String slug) => '/product/${Uri.encodeComponent(slug)}';
+  static String category(String slug) =>
+      '/category/${Uri.encodeComponent(slug)}';
   static String brand(int id) => '/brand/$id';
   static String page(String seName) => '/page/${Uri.encodeComponent(seName)}';
 }

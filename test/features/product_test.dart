@@ -5,46 +5,31 @@ import '../support/fake_api.dart';
 import '../support/fixtures.dart';
 
 void main() {
-  test('reprices for the selection and limits the quantity', () async {
-    var fail = false;
-    final api = FakeApi((route, _) {
-      if (route == 'GET /product/1001') return FakeReply.ok(detailsJson());
-      return fail
-          ? FakeReply.error(500, [])
-          : FakeReply.ok(offerJson(price: 1550));
-    });
+  test('chooses the variant and its limits on the device', () async {
+    final api = FakeApi((_, _) => FakeReply.ok(detailsJson()));
     final container = fakeContainer(api);
     addTearDown(container.dispose);
-    final provider = productControllerProvider(1001);
+    final provider = productControllerProvider('canvas-sneaker');
     container.listen(provider, (_, _) {});
+    ProductViewState state() => container.read(provider).value!;
 
-    final first = await container.read(provider.future);
-    expect(first.selected, {
-      1: {11},
-    });
-    expect(first.canBuy, isTrue);
-
+    await container.read(provider.future);
+    expect(state().variant!.variantId, 5001);
+    expect(state().canBuy, isTrue);
     final controller = container.read(provider.notifier);
-    await controller.select(first.product.attributes.single, 13);
-
-    expect(api.requests.last.data, {
-      'Data': {
-        'Attributes': [
-          {
-            'AttributeId': 1,
-            'ValueIds': [13],
-          },
-        ],
-      },
-    });
-    expect(container.read(provider).value!.offer.formattedPrice, 'tk 1550');
-
     controller.setQuantity(99);
-    expect(container.read(provider).value!.quantity, 10);
+    expect(state().quantity, 10);
 
-    // A price that could not be refreshed must not be bought.
-    fail = true;
-    await controller.select(first.product.attributes.single, 11);
-    expect(container.read(provider).value!.canBuy, isFalse);
+    // No black XL exists, so the colour moves with the size.
+    controller.select(1, 13);
+    expect(state().variant!.variantId, 5002);
+    expect(state().selected, {1: 13, 2: 22});
+    expect(state().quantity, 3);
+
+    // White M is sold out.
+    controller.select(1, 11);
+    expect(state().variant!.variantId, 5003);
+    expect(state().canBuy, isFalse);
+    expect(api.requests, hasLength(1));
   });
 }

@@ -6,7 +6,7 @@ abstract final class Endpoints {
   // Home
   static const appLandingSettings = '/home/applandingsettings';
   static const sliders = '/home/sliders';
-  static const featuredProducts = '/home/featuredproducts';
+  static const featuredProducts = '/storefront/collections/featured';
 
   // Customer
   static const login = '/customer/login';
@@ -23,22 +23,20 @@ abstract final class Endpoints {
   static const areas = '/district/getareasbydistrictid';
 
   // Catalog
-  static const categories = '/catalog/categories';
-  static const manufacturers = '/catalog/manufacturers';
-  static const search = '/catalog/search';
-  static String categoryProducts(int id) => '/catalog/category/$id/products';
-  static String manufacturerProducts(int id) =>
-      '/catalog/manufacturer/$id/products';
-
-  // Product
-  static String product(int id) => '/product/$id';
-  static String attributeChange(int id) => '${product(id)}/attributechange';
+  static const _store = '/storefront';
+  static const categories = '$_store/categories';
+  static String category(String slug) =>
+      '$categories/${Uri.encodeComponent(slug)}';
+  static String categoryProducts(String slug) => '${category(slug)}/products';
+  static const brands = '$_store/brands';
+  static const products = '$_store/products';
+  static String product(String slug) =>
+      '$products/${Uri.encodeComponent(slug)}';
+  static const filters = '$_store/filters';
 
   // Cart
   static const cart = '/shoppingcart';
   static const cartItems = '$cart/items';
-  static const cartProducts = '$cart/products';
-  static String cartProduct(int productId) => '$cartProducts/$productId';
   static String cartItem(String id) => '$cartItems/${Uri.encodeComponent(id)}';
   static String moveToWishlist(String id) => '${cartItem(id)}/movetowishlist';
   static const applyCoupon = '$cart/applycoupon';

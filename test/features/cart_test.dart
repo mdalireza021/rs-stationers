@@ -124,7 +124,9 @@ void main() {
   testWidgets('adds the selected product from its page', (tester) async {
     final api = storeApi(
       (route, _) => switch (route) {
-        'GET /product/1' => FakeReply.ok(detailsJson(id: 1)),
+        'GET /storefront/products/a5-notebook' => FakeReply.ok(
+          detailsJson(id: 1),
+        ),
         'POST /shoppingcart/items' => FakeReply.ok({}, message: 'Added'),
         _ => null,
       },
@@ -139,16 +141,7 @@ void main() {
     final add = api.requests.singleWhere(
       (r) => r.path == '/shoppingcart/items',
     );
-    expect((add.data as Map)['Data'], {
-      'ProductId': 1,
-      'Quantity': 1,
-      'Attributes': [
-        {
-          'AttributeId': 1,
-          'ValueIds': [11],
-        },
-      ],
-    });
+    expect((add.data as Map)['Data'], {'VariantId': 5001, 'Quantity': 1});
     expect(find.text('View cart'), findsOneWidget);
   });
 
@@ -351,11 +344,8 @@ void main() {
       expect(data['ProductId'], lineJson()['ProductId']);
       expect(data['Quantity'], 2);
       expect(data['Attributes'], lineJson()['Attributes'] ?? isEmpty);
-      // The cart is read again, then the quantities on the product cards.
-      expect(api.routes.reversed.take(2), [
-        'GET /shoppingcart/products',
-        'GET /shoppingcart',
-      ]);
+      // The cart is read again.
+      expect(api.routes.last, 'GET /shoppingcart');
       if (refusal != null) expect(find.text(refusal), findsOneWidget);
     });
   }

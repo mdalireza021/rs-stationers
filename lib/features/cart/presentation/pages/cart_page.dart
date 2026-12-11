@@ -57,12 +57,17 @@ class _CartPageState extends ConsumerState<CartPage> {
 
   Future<void> _restore(LineItem item) async {
     if (!mounted) return;
-    await _change(
-      'undo',
-      () => ref
-          .read(cartControllerProvider.notifier)
-          .add(item.productId, item.quantity, item.attributes ?? const []),
-    );
+    await _change('undo', () {
+      final cart = ref.read(cartControllerProvider.notifier);
+      final variantId = item.variantId;
+      return variantId != null
+          ? cart.addVariant(variantId, item.quantity)
+          : cart.add(
+              item.productId,
+              item.quantity,
+              item.attributes ?? const [],
+            );
+    });
   }
 
   Future<void> _empty() async {
@@ -200,7 +205,10 @@ class _CartPageState extends ConsumerState<CartPage> {
                   key: ValueKey(item.id),
                   item: item,
                   busy: _busy.contains(item.id),
-                  onOpen: () => context.push(Routes.product(item.productId)),
+                  onOpen: switch (item.productSeName) {
+                    final slug? => () => context.push(Routes.product(slug)),
+                    null => null,
+                  },
                   actions: SizedBox(
                     width: double.infinity,
                     // The buttons move to a second row on a narrow phone.

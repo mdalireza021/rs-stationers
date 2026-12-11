@@ -1,113 +1,124 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../catalog/domain/entities/manufacturer.dart';
-import '../../../catalog/domain/entities/picture.dart';
+import '../../../../core/utils/money.dart';
+import '../../../catalog/domain/entities/brand.dart';
 
 part 'product_details.freezed.dart';
 part 'product_details.g.dart';
 
-/// What changes with the selected options: price, stock and picture.
-@freezed
-abstract class ProductOffer with _$ProductOffer {
-  const ProductOffer._();
-
-  const factory ProductOffer({
-    String? sku,
-    num? price,
-    String? formattedPrice,
-    num? oldPrice,
-    String? formattedOldPrice,
-    num? discount,
-    String? formattedDiscountValue,
-    @Default(true) bool inStock,
-    int? stockQuantity,
-    String? stockAvailability,
-    Picture? defaultPictureModel,
-    @Default(true) bool isSelectionComplete,
-    @Default(<int>[]) List<int> missingAttributeIds,
-  }) = _ProductOffer;
-
-  factory ProductOffer.fromJson(Map<String, dynamic> json) =>
-      _$ProductOfferFromJson(json);
-
-  bool get hasOldPrice => (oldPrice ?? 0) > (price ?? 0);
-
-  bool get isAvailable => inStock && stockQuantity != 0;
-}
-
-/// The product page. Its first [ProductOffer] comes from the same JSON.
+/// The product page.
 @freezed
 abstract class ProductDetails with _$ProductDetails {
   const factory ProductDetails({
-    required int id,
+    required int productId,
     required String name,
+    required String slug,
     String? shortDescription,
-    String? fullDescription,
-    @Default(<Picture>[]) List<Picture> pictureModels,
-    @Default(false) bool isFreeShipping,
-    String? returnPolicy,
-    @Default(<Manufacturer>[]) List<Manufacturer> manufacturers,
+    String? description,
+    Brand? brand,
+    @Default(<ProductImage>[]) List<ProductImage> images,
     @Default(<Specification>[]) List<Specification> specifications,
-    @Default(<ProductTag>[]) List<ProductTag> productTags,
-    @Default(<ProductAttribute>[]) List<ProductAttribute> attributes,
-    @Default(1) int orderMinimumQuantity,
-    int? orderMaximumQuantity,
-    @Default(false) bool isInWishlist,
-    @Default(true) bool wishlistEnabled,
-    @Default(true) bool shoppingCartEnabled,
-    @Default(false) bool disableBuyButton,
+    @Default(<ProductOption>[]) List<ProductOption> options,
+    @Default(<ProductVariant>[]) List<ProductVariant> variants,
+    int? selectedVariantId,
+    @Default(false) bool isFreeShipping,
+    String? deliveryEstimate,
+    @Default(<String>[]) List<String> tags,
   }) = _ProductDetails;
 
   factory ProductDetails.fromJson(Map<String, dynamic> json) =>
       _$ProductDetailsFromJson(json);
 }
 
+/// One buyable combination of option values.
 @freezed
-abstract class ProductAttribute with _$ProductAttribute {
-  const ProductAttribute._();
+abstract class ProductVariant with _$ProductVariant {
+  const ProductVariant._();
 
-  const factory ProductAttribute({
-    required int id,
+  const factory ProductVariant({
+    required int variantId,
+    @Default('') String sku,
+    @Default(<int>[]) List<int> optionIds,
+    @Default('') String price,
+    @Default('') String regularPrice,
+    @Default(false) bool onSale,
+    @Default('') String currency,
+    @Default('IN_STOCK') String availability,
+    @Default(<ProductImage>[]) List<ProductImage> images,
+    @Default(0) int minQuantity,
+    @Default(0) int maxQuantity,
+  }) = _ProductVariant;
+
+  factory ProductVariant.fromJson(Map<String, dynamic> json) =>
+      _$ProductVariantFromJson(json);
+
+  String get priceLabel => formatMoney(currency, price);
+
+  String get regularPriceLabel => formatMoney(currency, regularPrice);
+
+  bool get isAvailable => availability != 'OUT_OF_STOCK';
+
+  String get availabilityLabel => switch (availability) {
+    'OUT_OF_STOCK' => 'Out of stock',
+    'BACKORDER' => 'Available on backorder',
+    _ => 'In stock',
+  };
+
+  int get minimum => minQuantity < 1 ? 1 : minQuantity;
+
+  /// Null when there is no limit.
+  int? get maximum => maxQuantity < 1 ? null : maxQuantity;
+}
+
+/// A choice such as colour or size.
+@freezed
+abstract class ProductOption with _$ProductOption {
+  const factory ProductOption({
+    required int attributeId,
     required String name,
-    String? controlType,
-    @Default(false) bool isRequired,
-    @Default(<AttributeValue>[]) List<AttributeValue> values,
-  }) = _ProductAttribute;
+    @Default(<OptionValue>[]) List<OptionValue> values,
+  }) = _ProductOption;
 
-  factory ProductAttribute.fromJson(Map<String, dynamic> json) =>
-      _$ProductAttributeFromJson(json);
-
-  /// Only checkboxes take several values.
-  bool get isMultiple => controlType == 'Checkboxes';
+  factory ProductOption.fromJson(Map<String, dynamic> json) =>
+      _$ProductOptionFromJson(json);
 }
 
 @freezed
-abstract class AttributeValue with _$AttributeValue {
-  const factory AttributeValue({
-    required int id,
-    required String name,
-    String? colorRgb,
-    String? formattedPriceAdjustment,
-    @Default(false) bool isPreSelected,
-  }) = _AttributeValue;
+abstract class OptionValue with _$OptionValue {
+  const factory OptionValue({
+    required int optionId,
+    required String value,
+    String? swatchHex,
+  }) = _OptionValue;
 
-  factory AttributeValue.fromJson(Map<String, dynamic> json) =>
-      _$AttributeValueFromJson(json);
+  factory OptionValue.fromJson(Map<String, dynamic> json) =>
+      _$OptionValueFromJson(json);
+}
+
+@freezed
+abstract class ProductImage with _$ProductImage {
+  const factory ProductImage({
+    required String url,
+    String? fullSizeUrl,
+    String? altText,
+  }) = _ProductImage;
+
+  factory ProductImage.fromJson(Map<String, dynamic> json) =>
+      _$ProductImageFromJson(json);
 }
 
 @freezed
 abstract class Specification with _$Specification {
-  const factory Specification({required String name, required String value}) =
-      _Specification;
+  const Specification._();
+
+  const factory Specification({
+    required String name,
+    String? unit,
+    @Default(<String>[]) List<String> values,
+  }) = _Specification;
 
   factory Specification.fromJson(Map<String, dynamic> json) =>
       _$SpecificationFromJson(json);
-}
 
-@freezed
-abstract class ProductTag with _$ProductTag {
-  const factory ProductTag({required String name}) = _ProductTag;
-
-  factory ProductTag.fromJson(Map<String, dynamic> json) =>
-      _$ProductTagFromJson(json);
+  String get label => [values.join(', '), ?unit].join(' ');
 }

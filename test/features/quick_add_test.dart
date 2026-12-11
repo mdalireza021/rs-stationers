@@ -19,17 +19,21 @@ const less = 'Decrease quantity of A5 Notebook';
 const remove = 'Remove A5 Notebook from cart';
 const choose = 'Choose options for A5 Notebook';
 
-/// A server that remembers one product's quantity.
+/// A server that remembers one variant's quantity.
 class Shop {
   Shop({
     this.quantity = 0,
     this.product = const {},
+    this.line = const {},
     this.hasOptions = false,
     this.settings = const {},
   });
 
   int quantity;
   final Map<String, dynamic> product;
+
+  /// Overrides on the cart line, for its limits.
+  final Map<String, dynamic> line;
   final bool hasOptions;
   final Map<String, dynamic> settings;
 
@@ -42,38 +46,44 @@ class Shop {
 
   late final api = storeApi(_handle);
 
+  /// The quantities asked for, 0 being a removal.
   List<int> get sent => [
     for (final request in api.requests)
-      if (request.method == 'PUT')
-        ((request.data as Map)['Data'] as Map)['Quantity'] as int,
+      if (request.method != 'GET')
+        request.method == 'DELETE'
+            ? 0
+            : ((request.data as Map)['Data'] as Map)['Quantity'] as int,
   ];
+
+  Map<String, dynamic> _cart() => cartJson(
+    items: [
+      if (quantity > 0)
+        {
+          ...lineJson(quantity: quantity),
+          'ProductId': 0,
+          'VariantId': 5001,
+          'CatalogProductId': 1,
+          'OrderMaximumQuantity': null,
+          ...line,
+        },
+    ],
+  );
 
   FakeReply? _handle(String route, RequestOptions request) {
     switch (route) {
       case 'GET /home/applandingsettings':
         return FakeReply.ok(settings);
-      case 'GET /home/featuredproducts':
-        return FakeReply.ok([
-          {...productJson(), ...product},
-        ]);
-      case 'GET /shoppingcart/products':
-        return FakeReply.ok({
-          'Items': [
-            if (quantity > 0)
-              {
-                'ProductId': 1,
-                'Quantity': quantity,
-                'RedirectToProductDetails': hasOptions,
-              },
-          ],
-          'TotalShoppingCartProducts': quantity,
-        });
+      case 'GET /storefront/collections/featured':
+        return FakeReply.ok(
+          pageJson([
+            {...productJson(), 'HasOptions': hasOptions, ...product},
+          ]),
+        );
       case 'GET /shoppingcart':
-        return FakeReply.ok({
-          ...cartJson(),
-          'TotalShoppingCartProducts': quantity,
-        });
-      case 'PUT /shoppingcart/products/1':
+        return FakeReply.ok(_cart());
+      case 'POST /shoppingcart/items':
+      case 'PUT /shoppingcart/items/a1':
+      case 'DELETE /shoppingcart/items/a1':
         if (offline) {
           throw DioException.connectionError(
             requestOptions: request,
@@ -85,16 +95,14 @@ class Shop {
           refusal = null;
           return refused;
         }
-        if (!hasOptions) {
-          quantity = ((request.data as Map)['Data'] as Map)['Quantity'] as int;
-        }
-        return FakeReply.ok({
-          'ProductId': 1,
-          'Quantity': quantity,
-          'RedirectToProductDetails': hasOptions,
-          'TotalShoppingCartProducts': quantity,
-        }, wait: slow?.future);
-      case 'GET /product/1':
+        quantity = request.method == 'DELETE'
+            ? 0
+            : ((request.data as Map)['Data'] as Map)['Quantity'] as int;
+        return FakeReply.ok(
+          request.method == 'POST' ? {} : _cart(),
+          wait: slow?.future,
+        );
+      case 'GET /storefront/products/a5-notebook':
         return FakeReply.ok(detailsJson(id: 1));
       default:
         return null;
@@ -140,21 +148,20 @@ void main() {
     expect(find.byType(ProductPage), findsNothing);
   });
 
-  testWidgets('starts at the minimum and stops at the maximum', (tester) async {
+  testWidgets('keeps within the limits of the cart line', (tester) async {
     final shop = Shop(
-      product: {'OrderMinimumQuantity': 2, 'OrderMaximumQuantity': 3},
+      quantity: 2,
+      line: {'OrderMinimumQuantity': 2, 'OrderMaximumQuantity': 3},
     );
     await pumpApp(tester, shop.api);
 
-    await tap(tester, add);
     await tap(tester, more);
     await tap(tester, more);
     expect(shown(3), findsOneWidget);
-    expect(find.byType(ProductPage), findsNothing);
 
     await tap(tester, less);
     await tap(tester, remove);
-    expect(shop.sent, [2, 3, 2, 0]);
+    expect(shop.sent, [3, 2, 0]);
   });
 
   testWidgets('fast taps send only the latest number', (tester) async {
@@ -219,8 +226,9 @@ void main() {
     final shop = Shop()
       ..refusal = FakeReply.error(404, ['Product is not available']);
     await pumpApp(tester, shop.api);
-    int lists() =>
-        shop.api.routes.where((r) => r == 'GET /home/featuredproducts').length;
+    int lists() => shop.api.routes
+        .where((r) => r == 'GET /storefront/collections/featured')
+        .length;
     final before = lists();
 
     await tap(tester, add);
@@ -229,44 +237,14 @@ void main() {
     expect(lists(), before + 1);
   });
 
-  testWidgets('required options open the product without a change', (
-    tester,
-  ) async {
-    final shop = Shop(product: {'RequiresAttributes': true});
+  testWidgets('a product with options opens its page', (tester) async {
+    final shop = Shop(hasOptions: true);
     await pumpApp(tester, shop.api);
 
     await tap(tester, choose);
 
     expect(find.byType(ProductPage), findsOneWidget);
     expect(shop.sent, isEmpty);
-  });
-
-  testWidgets('optional options open the product when the server says so', (
-    tester,
-  ) async {
-    final shop = Shop(hasOptions: true);
-    await pumpApp(tester, shop.api);
-
-    await tap(tester, add);
-
-    expect(find.byType(ProductPage), findsOneWidget);
-    expect(shop.sent, [1]);
-    expect(shop.quantity, 0);
-  });
-
-  testWidgets('does not open the product once the shopper has moved on', (
-    tester,
-  ) async {
-    final shop = Shop(hasOptions: true)..slow = Completer();
-    await pumpApp(tester, shop.api);
-
-    await tap(tester, add);
-    await tester.tap(find.text('Cart'));
-    await tester.pumpAndSettle();
-    shop.slow!.complete();
-    await tester.pumpAndSettle();
-
-    expect(find.byType(ProductPage), findsNothing);
   });
 
   testWidgets('a product with options in the cart shows its count', (
@@ -281,36 +259,23 @@ void main() {
     expect(find.byType(ProductPage), findsOneWidget);
   });
 
-  for (final blocked in [
-    {'InStock': false},
-    {'DisableBuyButton': true},
-  ]) {
-    testWidgets('$blocked can only be taken out', (tester) async {
-      final shop = Shop(quantity: 1, product: blocked);
-      await pumpApp(tester, shop.api);
+  testWidgets('an out of stock product can only be taken out', (tester) async {
+    final shop = Shop(quantity: 1, product: {'Availability': 'OUT_OF_STOCK'});
+    await pumpApp(tester, shop.api);
 
-      await tester.tap(find.byTooltip(more), warnIfMissed: false);
-      await tester.pumpAndSettle();
-      expect(shop.sent, isEmpty);
-      expect(find.byType(ProductPage), findsNothing);
+    await tester.tap(find.byTooltip(more), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(shop.sent, isEmpty);
+    expect(find.byType(ProductPage), findsNothing);
 
-      await tap(tester, remove);
-      expect(find.byTooltip(add), findsNothing);
-    });
-  }
+    await tap(tester, remove);
+    expect(find.byTooltip(add), findsNothing);
+  });
 
   testWidgets('a store without a cart has no control', (tester) async {
     final shop = Shop(settings: {'ShoppingCartEnabled': false});
     await pumpApp(tester, shop.api);
 
-    expect(find.byTooltip(add), findsNothing);
-  });
-
-  testWidgets('a server without the new route has no control', (tester) async {
-    // The default fake answers it with 404.
-    await pumpApp(tester, storeApi());
-
-    expect(find.text('A5 Notebook'), findsOneWidget);
     expect(find.byTooltip(add), findsNothing);
   });
 
@@ -325,38 +290,24 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  test('a change on the cart page reaches the cards', () async {
-    final shop = Shop(quantity: 2);
-    final container = fakeContainer(shop.api);
-    addTearDown(container.dispose);
-    container.listen(quickCartControllerProvider, (_, _) {});
-    await container.read(quickCartControllerProvider.future);
-
-    shop.quantity = 7;
-    await container.read(cartControllerProvider.notifier).reload();
-    await pumpEventQueue();
-
-    final cards = container.read(quickCartControllerProvider).value!;
-    expect(cards.quantityOf(1), 7);
-  });
-
   test('taps never carry over to the next shopper', () async {
     final shop = Shop()..slow = Completer();
     final container = fakeContainer(shop.api);
     addTearDown(container.dispose);
     container.listen(quickCartControllerProvider, (_, _) {});
-    await container.read(quickCartControllerProvider.future);
+    container.listen(cartControllerProvider, (_, _) {});
+    await container.read(cartControllerProvider.future);
     final cards = container.read(quickCartControllerProvider.notifier);
 
-    final first = cards.setQuantity(1, 1);
+    final first = cards.setQuantity(5001, 1);
     await pumpEventQueue();
-    cards.setQuantity(1, 5);
+    cards.setQuantity(5001, 5);
     await container.read(sessionProvider.notifier).signIn('token');
     shop.slow!.complete();
     await first;
     await pumpEventQueue();
 
     expect(shop.sent, [1]);
-    expect(container.read(quickCartControllerProvider).value!.targets, isEmpty);
+    expect(container.read(quickCartControllerProvider), isEmpty);
   });
 }

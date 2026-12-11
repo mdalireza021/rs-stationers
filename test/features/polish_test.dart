@@ -5,37 +5,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rs_stationers/core/utils/validators.dart';
 import 'package:rs_stationers/features/catalog/domain/entities/listing_query.dart';
 import 'package:rs_stationers/features/catalog/presentation/widgets/filter_sheet.dart';
-import 'package:rs_stationers/features/product/presentation/providers/product_providers.dart';
 
-import '../support/fake_api.dart';
 import '../support/fixtures.dart';
+import '../support/fake_api.dart';
 import '../support/pump_app.dart';
 
 void main() {
   test('limits the password length', () {
     expect(Validators.newPassword('a' * 128), isNull);
     expect(Validators.newPassword('a' * 129), isNotNull);
-  });
-
-  test('an optional choice can be taken back', () async {
-    final details = detailsJson();
-    ((details['Attributes'] as List).single as Map)['IsRequired'] = false;
-    final api = FakeApi(
-      (route, _) => route == 'GET /product/1001'
-          ? FakeReply.ok(details)
-          : FakeReply.ok(offerJson()),
-    );
-    final container = fakeContainer(api);
-    addTearDown(container.dispose);
-    final provider = productControllerProvider(1001);
-    container.listen(provider, (_, _) {});
-    final first = await container.read(provider.future);
-
-    await container
-        .read(provider.notifier)
-        .select(first.product.attributes.single, 11);
-
-    expect(container.read(provider).value!.selected[1], isEmpty);
   });
 
   testWidgets('choosing the current sort closes the sheet', (tester) async {

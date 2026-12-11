@@ -123,10 +123,10 @@ return search(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int id)?  category,TResult Function( int id)?  brand,TResult Function( String words)?  search,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String slug)?  category,TResult Function( int id)?  brand,TResult Function( String words)?  search,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case CategorySource() when category != null:
-return category(_that.id);case BrandSource() when brand != null:
+return category(_that.slug);case BrandSource() when brand != null:
 return brand(_that.id);case SearchSource() when search != null:
 return search(_that.words);case _:
   return orElse();
@@ -146,10 +146,10 @@ return search(_that.words);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int id)  category,required TResult Function( int id)  brand,required TResult Function( String words)  search,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String slug)  category,required TResult Function( int id)  brand,required TResult Function( String words)  search,}) {final _that = this;
 switch (_that) {
 case CategorySource():
-return category(_that.id);case BrandSource():
+return category(_that.slug);case BrandSource():
 return brand(_that.id);case SearchSource():
 return search(_that.words);}
 }
@@ -165,10 +165,10 @@ return search(_that.words);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int id)?  category,TResult? Function( int id)?  brand,TResult? Function( String words)?  search,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String slug)?  category,TResult? Function( int id)?  brand,TResult? Function( String words)?  search,}) {final _that = this;
 switch (_that) {
 case CategorySource() when category != null:
-return category(_that.id);case BrandSource() when brand != null:
+return category(_that.slug);case BrandSource() when brand != null:
 return brand(_that.id);case SearchSource() when search != null:
 return search(_that.words);case _:
   return null;
@@ -182,10 +182,10 @@ return search(_that.words);case _:
 
 
 class CategorySource implements ListingSource {
-  const CategorySource(this.id);
+  const CategorySource(this.slug);
   
 
- final  int id;
+ final  String slug;
 
 /// Create a copy of ListingSource
 /// with the given fields replaced by the non-null parameter values.
@@ -197,18 +197,18 @@ $CategorySourceCopyWith<CategorySource> get copyWith => _$CategorySourceCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is CategorySource&&(identical(other.id, id) || other.id == id));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CategorySource&&(identical(other.slug, slug) || other.slug == slug));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id);
+    return Object.hash(runtimeType,slug);
 }
 
 @override
 String toString() {
-    return 'ListingSource.category(id: $id)';
+    return 'ListingSource.category(slug: $slug)';
 }
 
 
@@ -219,7 +219,7 @@ abstract mixin class $CategorySourceCopyWith<$Res> implements $ListingSourceCopy
   factory $CategorySourceCopyWith(CategorySource value, $Res Function(CategorySource) _then) = _$CategorySourceCopyWithImpl;
 @useResult
 $Res call({
- int id
+ String slug
 });
 
 
@@ -236,10 +236,10 @@ class _$CategorySourceCopyWithImpl<$Res>
 
 /// Create a copy of ListingSource
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? id = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? slug = null,}) {
   return _then(CategorySource(
-null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,
+null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 
@@ -385,8 +385,8 @@ as String,
 /// @nodoc
 mixin _$ListingQuery {
 
- ProductSort get sort; int? get priceMin; int? get priceMax; Set<int> get brandIds;/// `Name:Value` pairs.
- Set<String> get specs;
+ ProductSort get sort; int? get priceMin; int? get priceMax; Set<int> get brandIds;/// `key:value` pairs.
+ Set<String> get attributes;
 /// Create a copy of ListingQuery
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -398,20 +398,20 @@ $ListingQueryCopyWith<ListingQuery> get copyWith => _$ListingQueryCopyWithImpl<L
 @override
 bool operator ==(Object other) {
   final _this = this as ListingQuery;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingQuery&&(identical(other.sort, _this.sort) || other.sort == _this.sort)&&(identical(other.priceMin, _this.priceMin) || other.priceMin == _this.priceMin)&&(identical(other.priceMax, _this.priceMax) || other.priceMax == _this.priceMax)&&const DeepCollectionEquality().equals(other.brandIds, _this.brandIds)&&const DeepCollectionEquality().equals(other.specs, _this.specs));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingQuery&&(identical(other.sort, _this.sort) || other.sort == _this.sort)&&(identical(other.priceMin, _this.priceMin) || other.priceMin == _this.priceMin)&&(identical(other.priceMax, _this.priceMax) || other.priceMax == _this.priceMax)&&const DeepCollectionEquality().equals(other.brandIds, _this.brandIds)&&const DeepCollectionEquality().equals(other.attributes, _this.attributes));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ListingQuery;
-  return Object.hash(runtimeType,_this.sort,_this.priceMin,_this.priceMax,const DeepCollectionEquality().hash(_this.brandIds),const DeepCollectionEquality().hash(_this.specs));
+  return Object.hash(runtimeType,_this.sort,_this.priceMin,_this.priceMax,const DeepCollectionEquality().hash(_this.brandIds),const DeepCollectionEquality().hash(_this.attributes));
 }
 
 @override
 String toString() {
   final _this = this as ListingQuery;
-  return 'ListingQuery(sort: ${_this.sort}, priceMin: ${_this.priceMin}, priceMax: ${_this.priceMax}, brandIds: ${_this.brandIds}, specs: ${_this.specs})';
+  return 'ListingQuery(sort: ${_this.sort}, priceMin: ${_this.priceMin}, priceMax: ${_this.priceMax}, brandIds: ${_this.brandIds}, attributes: ${_this.attributes})';
 }
 
 
@@ -422,7 +422,7 @@ abstract mixin class $ListingQueryCopyWith<$Res>  {
   factory $ListingQueryCopyWith(ListingQuery value, $Res Function(ListingQuery) _then) = _$ListingQueryCopyWithImpl;
 @useResult
 $Res call({
- ProductSort sort, int? priceMin, int? priceMax, Set<int> brandIds, Set<String> specs
+ ProductSort sort, int? priceMin, int? priceMax, Set<int> brandIds, Set<String> attributes
 });
 
 
@@ -439,13 +439,13 @@ class _$ListingQueryCopyWithImpl<$Res>
 
 /// Create a copy of ListingQuery
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? sort = null,Object? priceMin = freezed,Object? priceMax = freezed,Object? brandIds = null,Object? specs = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? sort = null,Object? priceMin = freezed,Object? priceMax = freezed,Object? brandIds = null,Object? attributes = null,}) {
   return _then(ListingQuery(
 sort: null == sort ? _self.sort : sort // ignore: cast_nullable_to_non_nullable
 as ProductSort,priceMin: freezed == priceMin ? _self.priceMin : priceMin // ignore: cast_nullable_to_non_nullable
 as int?,priceMax: freezed == priceMax ? _self.priceMax : priceMax // ignore: cast_nullable_to_non_nullable
 as int?,brandIds: null == brandIds ? _self.brandIds : brandIds // ignore: cast_nullable_to_non_nullable
-as Set<int>,specs: null == specs ? _self.specs : specs // ignore: cast_nullable_to_non_nullable
+as Set<int>,attributes: null == attributes ? _self.attributes : attributes // ignore: cast_nullable_to_non_nullable
 as Set<String>,
   ));
 }
@@ -531,10 +531,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ProductSort sort,  int? priceMin,  int? priceMax,  Set<int> brandIds,  Set<String> specs)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ProductSort sort,  int? priceMin,  int? priceMax,  Set<int> brandIds,  Set<String> attributes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ListingQuery() when $default != null:
-return $default(_that.sort,_that.priceMin,_that.priceMax,_that.brandIds,_that.specs);case _:
+return $default(_that.sort,_that.priceMin,_that.priceMax,_that.brandIds,_that.attributes);case _:
   return orElse();
 
 }
@@ -552,10 +552,10 @@ return $default(_that.sort,_that.priceMin,_that.priceMax,_that.brandIds,_that.sp
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ProductSort sort,  int? priceMin,  int? priceMax,  Set<int> brandIds,  Set<String> specs)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ProductSort sort,  int? priceMin,  int? priceMax,  Set<int> brandIds,  Set<String> attributes)  $default,) {final _that = this;
 switch (_that) {
 case _ListingQuery():
-return $default(_that.sort,_that.priceMin,_that.priceMax,_that.brandIds,_that.specs);case _:
+return $default(_that.sort,_that.priceMin,_that.priceMax,_that.brandIds,_that.attributes);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -572,10 +572,10 @@ return $default(_that.sort,_that.priceMin,_that.priceMax,_that.brandIds,_that.sp
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ProductSort sort,  int? priceMin,  int? priceMax,  Set<int> brandIds,  Set<String> specs)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ProductSort sort,  int? priceMin,  int? priceMax,  Set<int> brandIds,  Set<String> attributes)?  $default,) {final _that = this;
 switch (_that) {
 case _ListingQuery() when $default != null:
-return $default(_that.sort,_that.priceMin,_that.priceMax,_that.brandIds,_that.specs);case _:
+return $default(_that.sort,_that.priceMin,_that.priceMax,_that.brandIds,_that.attributes);case _:
   return null;
 
 }
@@ -587,7 +587,7 @@ return $default(_that.sort,_that.priceMin,_that.priceMax,_that.brandIds,_that.sp
 
 
 class _ListingQuery extends ListingQuery {
-  const _ListingQuery({this.sort = ProductSort.recommended, this.priceMin, this.priceMax,  Set<int> brandIds = const <int>{},  Set<String> specs = const <String>{}}): _brandIds = brandIds,_specs = specs,super._();
+  const _ListingQuery({this.sort = ProductSort.recommended, this.priceMin, this.priceMax,  Set<int> brandIds = const <int>{},  Set<String> attributes = const <String>{}}): _brandIds = brandIds,_attributes = attributes,super._();
   
 
 @override@JsonKey() final  ProductSort sort;
@@ -600,13 +600,13 @@ class _ListingQuery extends ListingQuery {
   return EqualUnmodifiableSetView(_brandIds);
 }
 
-/// `Name:Value` pairs.
- final  Set<String> _specs;
-/// `Name:Value` pairs.
-@override@JsonKey() Set<String> get specs {
-  if (_specs is EqualUnmodifiableSetView) return _specs;
+/// `key:value` pairs.
+ final  Set<String> _attributes;
+/// `key:value` pairs.
+@override@JsonKey() Set<String> get attributes {
+  if (_attributes is EqualUnmodifiableSetView) return _attributes;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableSetView(_specs);
+  return EqualUnmodifiableSetView(_attributes);
 }
 
 
@@ -620,18 +620,18 @@ _$ListingQueryCopyWith<_ListingQuery> get copyWith => __$ListingQueryCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListingQuery&&(identical(other.sort, sort) || other.sort == sort)&&(identical(other.priceMin, priceMin) || other.priceMin == priceMin)&&(identical(other.priceMax, priceMax) || other.priceMax == priceMax)&&const DeepCollectionEquality().equals(other.brandIds, _brandIds)&&const DeepCollectionEquality().equals(other.specs, _specs));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListingQuery&&(identical(other.sort, sort) || other.sort == sort)&&(identical(other.priceMin, priceMin) || other.priceMin == priceMin)&&(identical(other.priceMax, priceMax) || other.priceMax == priceMax)&&const DeepCollectionEquality().equals(other.brandIds, _brandIds)&&const DeepCollectionEquality().equals(other.attributes, _attributes));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,sort,priceMin,priceMax,const DeepCollectionEquality().hash(_brandIds),const DeepCollectionEquality().hash(_specs));
+    return Object.hash(runtimeType,sort,priceMin,priceMax,const DeepCollectionEquality().hash(_brandIds),const DeepCollectionEquality().hash(_attributes));
 }
 
 @override
 String toString() {
-    return 'ListingQuery(sort: $sort, priceMin: $priceMin, priceMax: $priceMax, brandIds: $brandIds, specs: $specs)';
+    return 'ListingQuery(sort: $sort, priceMin: $priceMin, priceMax: $priceMax, brandIds: $brandIds, attributes: $attributes)';
 }
 
 
@@ -642,7 +642,7 @@ abstract mixin class _$ListingQueryCopyWith<$Res> implements $ListingQueryCopyWi
   factory _$ListingQueryCopyWith(_ListingQuery value, $Res Function(_ListingQuery) _then) = __$ListingQueryCopyWithImpl;
 @override @useResult
 $Res call({
- ProductSort sort, int? priceMin, int? priceMax, Set<int> brandIds, Set<String> specs
+ ProductSort sort, int? priceMin, int? priceMax, Set<int> brandIds, Set<String> attributes
 });
 
 
@@ -659,13 +659,13 @@ class __$ListingQueryCopyWithImpl<$Res>
 
 /// Create a copy of ListingQuery
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? sort = null,Object? priceMin = freezed,Object? priceMax = freezed,Object? brandIds = null,Object? specs = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? sort = null,Object? priceMin = freezed,Object? priceMax = freezed,Object? brandIds = null,Object? attributes = null,}) {
   return _then(_ListingQuery(
 sort: null == sort ? _self.sort : sort // ignore: cast_nullable_to_non_nullable
 as ProductSort,priceMin: freezed == priceMin ? _self.priceMin : priceMin // ignore: cast_nullable_to_non_nullable
 as int?,priceMax: freezed == priceMax ? _self.priceMax : priceMax // ignore: cast_nullable_to_non_nullable
 as int?,brandIds: null == brandIds ? _self._brandIds : brandIds // ignore: cast_nullable_to_non_nullable
-as Set<int>,specs: null == specs ? _self._specs : specs // ignore: cast_nullable_to_non_nullable
+as Set<int>,attributes: null == attributes ? _self._attributes : attributes // ignore: cast_nullable_to_non_nullable
 as Set<String>,
   ));
 }

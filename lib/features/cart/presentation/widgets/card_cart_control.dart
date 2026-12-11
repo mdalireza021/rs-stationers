@@ -1,6 +1,5 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/error/failure_mapper.dart';
@@ -11,6 +10,7 @@ import '../../../../core/widgets/async_view.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../catalog/domain/entities/product_summary.dart';
 import '../../../home/presentation/providers/home_providers.dart';
+import '../providers/cart_providers.dart';
 import '../providers/quick_cart_providers.dart';
 
 /// The cart button of a product card: "+", then "− quantity +".
@@ -33,24 +33,41 @@ class CardCartControl extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (!ref.watch(cartOnProvider)) return const SizedBox.shrink();
-    final id = product.id;
+    final hasOptions = product.hasOptions;
+    final variantId = product.defaultVariantId;
+    final target = ref.watch(
+      quickCartControllerProvider.select((targets) => targets[variantId]),
+    );
     final line = ref.watch(
-      quickCartControllerProvider.select((value) {
+      cartControllerProvider.select((value) {
         final cart = value.current;
-        return cart == null
-            ? null
-            : (
-                quantity: cart.quantityOf(id),
-                hasOptions: cart.needsDetails(id),
-              );
+        if (cart == null) return null;
+        final item = variantId == null ? null : cart.variantLine(variantId);
+        return (
+          quantity: hasOptions
+              ? cart.productQuantity(product.productId)
+              : item?.quantity ?? 0,
+          minimum: item?.orderMinimumQuantity ?? 1,
+          maximum: item?.orderMaximumQuantity,
+        );
       }),
     );
-    if (line == null) return const SizedBox.shrink();
+    // Nothing until the cart is known, or without a variant to add.
+    if (line == null || (!hasOptions && variantId == null)) {
+      return const SizedBox.shrink();
+    }
 
-    final quantity = line.quantity;
-    final hasOptions = line.hasOptions || product.requiresAttributes;
-    final canBuy = product.inStock && !product.disableBuyButton;
+    final quantity = hasOptions ? line.quantity : target ?? line.quantity;
+    final minimum = line.minimum;
+    final maximum = line.maximum;
+    final canBuy = product.inStock;
     final name = product.name;
+
+    /// One step down; below the minimum there is only "none".
+    int below() {
+      if (quantity <= minimum) return 0;
+      return maximum != null && quantity > maximum ? maximum : quantity - 1;
+    }
 
     final Widget control;
     if (quantity == 0) {
@@ -63,7 +80,7 @@ class CardCartControl extends ConsumerWidget {
                   : 'Add $name to cart',
               onPressed: hasOptions
                   ? onOpen
-                  : () => _set(context, from: 0, to: _minimum),
+                  : () => _set(context, from: 0, to: minimum),
               icon: const Icon(Icons.add),
             );
     } else if (hasOptions) {
@@ -82,7 +99,6 @@ class CardCartControl extends ConsumerWidget {
         ),
       );
     } else {
-      final maximum = product.orderMaximumQuantity;
       final color = context.colors.onPrimary;
       final style = IconButton.styleFrom(
         foregroundColor: color,
@@ -98,11 +114,10 @@ class CardCartControl extends ConsumerWidget {
           children: [
             IconButton(
               style: style,
-              tooltip: quantity <= _minimum
+              tooltip: quantity <= minimum
                   ? 'Remove $name from cart'
                   : 'Decrease quantity of $name',
-              onPressed: () =>
-                  _set(context, from: quantity, to: _below(quantity)),
+              onPressed: () => _set(context, from: quantity, to: below()),
               icon: const Icon(Icons.remove),
             ),
             ConstrainedBox(
@@ -118,7 +133,7 @@ class CardCartControl extends ConsumerWidget {
               style: style,
               tooltip: 'Increase quantity of $name',
               onPressed: canBuy && (maximum == null || quantity < maximum)
-                  ? () => _set(context, from: quantity, to: _above(quantity))
+                  ? () => _set(context, from: quantity, to: quantity + 1)
                   : null,
               icon: const Icon(Icons.add),
             ),
@@ -145,26 +160,13 @@ class CardCartControl extends ConsumerWidget {
     );
   }
 
-  int get _minimum => product.orderMinimumQuantity;
-
-  /// One step down; below the minimum there is only "none".
-  int _below(int quantity) {
-    if (quantity <= _minimum) return 0;
-    final maximum = product.orderMaximumQuantity;
-    return maximum != null && quantity > maximum ? maximum : quantity - 1;
-  }
-
-  int _above(int quantity) => quantity < _minimum ? _minimum : quantity + 1;
-
   void _set(BuildContext context, {required int from, required int to}) {
     HapticFeedback.selectionClick();
     _Change(
       context: context,
       container: ProviderScope.containerOf(context, listen: false),
       messenger: ScaffoldMessenger.of(context),
-      router: GoRouter.of(context),
-      productId: product.id,
-      onOpen: onOpen,
+      variantId: product.defaultVariantId!,
       onUnavailable: onUnavailable,
     ).send(to, decrease: to < from);
   }
@@ -177,30 +179,21 @@ class _Change {
     required this.context,
     required this.container,
     required this.messenger,
-    required this.router,
-    required this.productId,
-    required this.onOpen,
+    required this.variantId,
     required this.onUnavailable,
   });
 
   final BuildContext context;
   final ProviderContainer container;
   final ScaffoldMessengerState messenger;
-  final GoRouter router;
-  final int productId;
-  final VoidCallback onOpen;
+  final int variantId;
   final VoidCallback? onUnavailable;
 
   Future<void> send(int quantity, {required bool decrease}) async {
-    final screen = router.routerDelegate.currentConfiguration;
     try {
-      final hasOptions = await container
+      await container
           .read(quickCartControllerProvider.notifier)
-          .setQuantity(productId, quantity);
-      // Not if the shopper has moved on meanwhile.
-      if (hasOptions && router.routerDelegate.currentConfiguration == screen) {
-        onOpen();
-      }
+          .setQuantity(variantId, quantity);
     } catch (error) {
       if (!messenger.mounted) return;
       final failure = mapToFailure(error);

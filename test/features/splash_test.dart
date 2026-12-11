@@ -63,7 +63,10 @@ void main() {
     expect(find.bySemanticsLabel('Rs Stationers'), findsOneWidget);
     expect(server.routes, contains(settings));
     expect(messaging.wasAsked, isTrue);
-    expect(server.routes, isNot(contains('GET /home/featuredproducts')));
+    expect(
+      server.routes,
+      isNot(contains('GET /storefront/collections/featured')),
+    );
 
     reply.complete();
     messaging.answer.complete('fcm-1');

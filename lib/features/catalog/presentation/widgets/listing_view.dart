@@ -7,7 +7,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/async_view.dart';
 import '../../../../core/widgets/state_views.dart';
-import '../../../cart/presentation/providers/quick_cart_providers.dart';
+import '../../../cart/presentation/providers/cart_providers.dart';
 import '../../domain/entities/listing_query.dart';
 import '../providers/listing_providers.dart';
 import 'filter_sheet.dart';
@@ -40,7 +40,7 @@ class ListingView extends ConsumerWidget {
       data: (state) {
         final listing = state.listing;
         final filters = listing.filters;
-        final total = listing.products.totalItems;
+        final total = listing.products.totalCount;
         return NotificationListener<ScrollNotification>(
           onNotification: (notification) {
             if (notification.metrics.axis == Axis.vertical &&
@@ -52,7 +52,7 @@ class ListingView extends ConsumerWidget {
           },
           child: RefreshIndicator(
             onRefresh: () async {
-              ref.read(quickCartControllerProvider.notifier).reload();
+              ref.read(cartControllerProvider.notifier).reload();
               ref.invalidate(provider);
               try {
                 await ref.read(provider.future);
@@ -97,7 +97,7 @@ class ListingView extends ConsumerWidget {
                             ActionChip(
                               label: Text(sub.name),
                               onPressed: () =>
-                                  context.push(Routes.category(sub.id)),
+                                  context.push(Routes.category(sub.slug)),
                             ),
                         ],
                       ),
@@ -175,7 +175,7 @@ class ListingView extends ConsumerWidget {
                   SliverProductGrid(
                     products: state.items,
                     onTap: (product) =>
-                        context.push(Routes.product(product.id)),
+                        context.push(Routes.product(product.slug)),
                     onUnavailable: () => ref.invalidate(provider),
                   ),
                 SliverToBoxAdapter(

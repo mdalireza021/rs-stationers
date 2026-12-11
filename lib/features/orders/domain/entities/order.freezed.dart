@@ -732,7 +732,7 @@ as bool,
 /// @nodoc
 mixin _$OrderItem {
 
- int get productId; String get productName; String? get pictureUrl; String? get attributeInfo; int get quantity; String? get formattedUnitPrice; String? get formattedSubTotal;
+ int get productId; String? get productSeName; String get productName; String? get pictureUrl; String? get attributeInfo; int get quantity; String? get formattedUnitPrice; String? get formattedSubTotal;
 /// Create a copy of OrderItem
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -746,20 +746,20 @@ $OrderItemCopyWith<OrderItem> get copyWith => _$OrderItemCopyWithImpl<OrderItem>
 @override
 bool operator ==(Object other) {
   final _this = this as OrderItem;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderItem&&(identical(other.productId, _this.productId) || other.productId == _this.productId)&&(identical(other.productName, _this.productName) || other.productName == _this.productName)&&(identical(other.pictureUrl, _this.pictureUrl) || other.pictureUrl == _this.pictureUrl)&&(identical(other.attributeInfo, _this.attributeInfo) || other.attributeInfo == _this.attributeInfo)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity)&&(identical(other.formattedUnitPrice, _this.formattedUnitPrice) || other.formattedUnitPrice == _this.formattedUnitPrice)&&(identical(other.formattedSubTotal, _this.formattedSubTotal) || other.formattedSubTotal == _this.formattedSubTotal));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderItem&&(identical(other.productId, _this.productId) || other.productId == _this.productId)&&(identical(other.productSeName, _this.productSeName) || other.productSeName == _this.productSeName)&&(identical(other.productName, _this.productName) || other.productName == _this.productName)&&(identical(other.pictureUrl, _this.pictureUrl) || other.pictureUrl == _this.pictureUrl)&&(identical(other.attributeInfo, _this.attributeInfo) || other.attributeInfo == _this.attributeInfo)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity)&&(identical(other.formattedUnitPrice, _this.formattedUnitPrice) || other.formattedUnitPrice == _this.formattedUnitPrice)&&(identical(other.formattedSubTotal, _this.formattedSubTotal) || other.formattedSubTotal == _this.formattedSubTotal));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as OrderItem;
-  return Object.hash(runtimeType,_this.productId,_this.productName,_this.pictureUrl,_this.attributeInfo,_this.quantity,_this.formattedUnitPrice,_this.formattedSubTotal);
+  return Object.hash(runtimeType,_this.productId,_this.productSeName,_this.productName,_this.pictureUrl,_this.attributeInfo,_this.quantity,_this.formattedUnitPrice,_this.formattedSubTotal);
 }
 
 @override
 String toString() {
   final _this = this as OrderItem;
-  return 'OrderItem(productId: ${_this.productId}, productName: ${_this.productName}, pictureUrl: ${_this.pictureUrl}, attributeInfo: ${_this.attributeInfo}, quantity: ${_this.quantity}, formattedUnitPrice: ${_this.formattedUnitPrice}, formattedSubTotal: ${_this.formattedSubTotal})';
+  return 'OrderItem(productId: ${_this.productId}, productSeName: ${_this.productSeName}, productName: ${_this.productName}, pictureUrl: ${_this.pictureUrl}, attributeInfo: ${_this.attributeInfo}, quantity: ${_this.quantity}, formattedUnitPrice: ${_this.formattedUnitPrice}, formattedSubTotal: ${_this.formattedSubTotal})';
 }
 
 
@@ -770,7 +770,7 @@ abstract mixin class $OrderItemCopyWith<$Res>  {
   factory $OrderItemCopyWith(OrderItem value, $Res Function(OrderItem) _then) = _$OrderItemCopyWithImpl;
 @useResult
 $Res call({
- int productId, String productName, String? pictureUrl, String? attributeInfo, int quantity, String? formattedUnitPrice, String? formattedSubTotal
+ int productId, String? productSeName, String productName, String? pictureUrl, String? attributeInfo, int quantity, String? formattedUnitPrice, String? formattedSubTotal
 });
 
 
@@ -787,10 +787,11 @@ class _$OrderItemCopyWithImpl<$Res>
 
 /// Create a copy of OrderItem
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? productId = null,Object? productName = null,Object? pictureUrl = freezed,Object? attributeInfo = freezed,Object? quantity = null,Object? formattedUnitPrice = freezed,Object? formattedSubTotal = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? productId = null,Object? productSeName = freezed,Object? productName = null,Object? pictureUrl = freezed,Object? attributeInfo = freezed,Object? quantity = null,Object? formattedUnitPrice = freezed,Object? formattedSubTotal = freezed,}) {
   return _then(OrderItem(
 productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
-as int,productName: null == productName ? _self.productName : productName // ignore: cast_nullable_to_non_nullable
+as int,productSeName: freezed == productSeName ? _self.productSeName : productSeName // ignore: cast_nullable_to_non_nullable
+as String?,productName: null == productName ? _self.productName : productName // ignore: cast_nullable_to_non_nullable
 as String,pictureUrl: freezed == pictureUrl ? _self.pictureUrl : pictureUrl // ignore: cast_nullable_to_non_nullable
 as String?,attributeInfo: freezed == attributeInfo ? _self.attributeInfo : attributeInfo // ignore: cast_nullable_to_non_nullable
 as String?,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
@@ -881,10 +882,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int productId,  String productName,  String? pictureUrl,  String? attributeInfo,  int quantity,  String? formattedUnitPrice,  String? formattedSubTotal)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int productId,  String? productSeName,  String productName,  String? pictureUrl,  String? attributeInfo,  int quantity,  String? formattedUnitPrice,  String? formattedSubTotal)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderItem() when $default != null:
-return $default(_that.productId,_that.productName,_that.pictureUrl,_that.attributeInfo,_that.quantity,_that.formattedUnitPrice,_that.formattedSubTotal);case _:
+return $default(_that.productId,_that.productSeName,_that.productName,_that.pictureUrl,_that.attributeInfo,_that.quantity,_that.formattedUnitPrice,_that.formattedSubTotal);case _:
   return orElse();
 
 }
@@ -902,10 +903,10 @@ return $default(_that.productId,_that.productName,_that.pictureUrl,_that.attribu
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int productId,  String productName,  String? pictureUrl,  String? attributeInfo,  int quantity,  String? formattedUnitPrice,  String? formattedSubTotal)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int productId,  String? productSeName,  String productName,  String? pictureUrl,  String? attributeInfo,  int quantity,  String? formattedUnitPrice,  String? formattedSubTotal)  $default,) {final _that = this;
 switch (_that) {
 case _OrderItem():
-return $default(_that.productId,_that.productName,_that.pictureUrl,_that.attributeInfo,_that.quantity,_that.formattedUnitPrice,_that.formattedSubTotal);case _:
+return $default(_that.productId,_that.productSeName,_that.productName,_that.pictureUrl,_that.attributeInfo,_that.quantity,_that.formattedUnitPrice,_that.formattedSubTotal);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -922,10 +923,10 @@ return $default(_that.productId,_that.productName,_that.pictureUrl,_that.attribu
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int productId,  String productName,  String? pictureUrl,  String? attributeInfo,  int quantity,  String? formattedUnitPrice,  String? formattedSubTotal)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int productId,  String? productSeName,  String productName,  String? pictureUrl,  String? attributeInfo,  int quantity,  String? formattedUnitPrice,  String? formattedSubTotal)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderItem() when $default != null:
-return $default(_that.productId,_that.productName,_that.pictureUrl,_that.attributeInfo,_that.quantity,_that.formattedUnitPrice,_that.formattedSubTotal);case _:
+return $default(_that.productId,_that.productSeName,_that.productName,_that.pictureUrl,_that.attributeInfo,_that.quantity,_that.formattedUnitPrice,_that.formattedSubTotal);case _:
   return null;
 
 }
@@ -937,10 +938,11 @@ return $default(_that.productId,_that.productName,_that.pictureUrl,_that.attribu
 @JsonSerializable()
 
 class _OrderItem implements OrderItem {
-  const _OrderItem({required this.productId, required this.productName, this.pictureUrl, this.attributeInfo, this.quantity = 1, this.formattedUnitPrice, this.formattedSubTotal});
+  const _OrderItem({required this.productId, this.productSeName, required this.productName, this.pictureUrl, this.attributeInfo, this.quantity = 1, this.formattedUnitPrice, this.formattedSubTotal});
   factory _OrderItem.fromJson(Map<String, dynamic> json) => _$OrderItemFromJson(json);
 
 @override final  int productId;
+@override final  String? productSeName;
 @override final  String productName;
 @override final  String? pictureUrl;
 @override final  String? attributeInfo;
@@ -961,18 +963,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderItem&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.attributeInfo, attributeInfo) || other.attributeInfo == attributeInfo)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.formattedUnitPrice, formattedUnitPrice) || other.formattedUnitPrice == formattedUnitPrice)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderItem&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.productSeName, productSeName) || other.productSeName == productSeName)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.pictureUrl, pictureUrl) || other.pictureUrl == pictureUrl)&&(identical(other.attributeInfo, attributeInfo) || other.attributeInfo == attributeInfo)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.formattedUnitPrice, formattedUnitPrice) || other.formattedUnitPrice == formattedUnitPrice)&&(identical(other.formattedSubTotal, formattedSubTotal) || other.formattedSubTotal == formattedSubTotal));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,productId,productName,pictureUrl,attributeInfo,quantity,formattedUnitPrice,formattedSubTotal);
+    return Object.hash(runtimeType,productId,productSeName,productName,pictureUrl,attributeInfo,quantity,formattedUnitPrice,formattedSubTotal);
 }
 
 @override
 String toString() {
-    return 'OrderItem(productId: $productId, productName: $productName, pictureUrl: $pictureUrl, attributeInfo: $attributeInfo, quantity: $quantity, formattedUnitPrice: $formattedUnitPrice, formattedSubTotal: $formattedSubTotal)';
+    return 'OrderItem(productId: $productId, productSeName: $productSeName, productName: $productName, pictureUrl: $pictureUrl, attributeInfo: $attributeInfo, quantity: $quantity, formattedUnitPrice: $formattedUnitPrice, formattedSubTotal: $formattedSubTotal)';
 }
 
 
@@ -983,7 +985,7 @@ abstract mixin class _$OrderItemCopyWith<$Res> implements $OrderItemCopyWith<$Re
   factory _$OrderItemCopyWith(_OrderItem value, $Res Function(_OrderItem) _then) = __$OrderItemCopyWithImpl;
 @override @useResult
 $Res call({
- int productId, String productName, String? pictureUrl, String? attributeInfo, int quantity, String? formattedUnitPrice, String? formattedSubTotal
+ int productId, String? productSeName, String productName, String? pictureUrl, String? attributeInfo, int quantity, String? formattedUnitPrice, String? formattedSubTotal
 });
 
 
@@ -1000,10 +1002,11 @@ class __$OrderItemCopyWithImpl<$Res>
 
 /// Create a copy of OrderItem
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? productId = null,Object? productName = null,Object? pictureUrl = freezed,Object? attributeInfo = freezed,Object? quantity = null,Object? formattedUnitPrice = freezed,Object? formattedSubTotal = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? productId = null,Object? productSeName = freezed,Object? productName = null,Object? pictureUrl = freezed,Object? attributeInfo = freezed,Object? quantity = null,Object? formattedUnitPrice = freezed,Object? formattedSubTotal = freezed,}) {
   return _then(_OrderItem(
 productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
-as int,productName: null == productName ? _self.productName : productName // ignore: cast_nullable_to_non_nullable
+as int,productSeName: freezed == productSeName ? _self.productSeName : productSeName // ignore: cast_nullable_to_non_nullable
+as String?,productName: null == productName ? _self.productName : productName // ignore: cast_nullable_to_non_nullable
 as String,pictureUrl: freezed == pictureUrl ? _self.pictureUrl : pictureUrl // ignore: cast_nullable_to_non_nullable
 as String?,attributeInfo: freezed == attributeInfo ? _self.attributeInfo : attributeInfo // ignore: cast_nullable_to_non_nullable
 as String?,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable

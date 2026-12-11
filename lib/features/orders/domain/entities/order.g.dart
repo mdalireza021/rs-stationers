@@ -122,6 +122,7 @@ Map<String, dynamic> _$OrderStatusStepToJson(_OrderStatusStep instance) =>
 
 _OrderItem _$OrderItemFromJson(Map<String, dynamic> json) => _OrderItem(
   productId: (json['ProductId'] as num).toInt(),
+  productSeName: json['ProductSeName'] as String?,
   productName: json['ProductName'] as String,
   pictureUrl: json['PictureUrl'] as String?,
   attributeInfo: json['AttributeInfo'] as String?,
@@ -133,6 +134,7 @@ _OrderItem _$OrderItemFromJson(Map<String, dynamic> json) => _OrderItem(
 Map<String, dynamic> _$OrderItemToJson(_OrderItem instance) =>
     <String, dynamic>{
       'ProductId': instance.productId,
+      'ProductSeName': instance.productSeName,
       'ProductName': instance.productName,
       'PictureUrl': instance.pictureUrl,
       'AttributeInfo': instance.attributeInfo,

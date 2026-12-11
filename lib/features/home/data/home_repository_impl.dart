@@ -1,5 +1,6 @@
 import '../../../core/network/api_client.dart';
 import '../../../core/network/endpoints.dart';
+import '../../catalog/domain/entities/listing.dart';
 import '../../catalog/domain/entities/product_summary.dart';
 import '../domain/entities/app_settings.dart';
 import '../domain/entities/home_slider.dart';
@@ -30,6 +31,6 @@ class HomeRepositoryImpl implements HomeRepository {
   @override
   Future<List<ProductSummary>> getFeaturedProducts() async {
     final response = await _api.get(Endpoints.featuredProducts);
-    return response.list.map(ProductSummary.fromJson).toList();
+    return ProductPage.fromJson(response.object).items;
   }
 }

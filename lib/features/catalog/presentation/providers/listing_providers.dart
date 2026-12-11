@@ -6,15 +6,15 @@ import '../../../../core/session/session.dart';
 import '../../catalog_injection.dart';
 import '../../domain/entities/listing.dart';
 import '../../domain/entities/listing_query.dart';
-import '../../domain/entities/manufacturer.dart';
+import '../../domain/entities/brand.dart';
 import '../../domain/entities/product_summary.dart';
 
 part 'listing_providers.g.dart';
 
 @Riverpod(keepAlive: true)
-Future<List<Manufacturer>> manufacturers(Ref ref) {
+Future<List<Brand>> brands(Ref ref) {
   ref.watch(sessionProvider);
-  return ref.watch(catalogRepositoryProvider).getManufacturers();
+  return ref.watch(catalogRepositoryProvider).getBrands();
 }
 
 @riverpod

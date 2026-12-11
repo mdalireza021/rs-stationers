@@ -44,7 +44,7 @@ class SliverProductGrid extends StatelessWidget {
         itemCount: products.length,
         itemBuilder: (context, index) => ProductCard(
           // The card follows its product when the list is sorted or filtered.
-          key: ValueKey(products[index].id),
+          key: ValueKey(products[index].productId),
           product: products[index],
           onTap: () => onTap(products[index]),
           onUnavailable: onUnavailable,

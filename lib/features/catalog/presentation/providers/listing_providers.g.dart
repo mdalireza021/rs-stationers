@@ -9,46 +9,44 @@ part of 'listing_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(manufacturers)
-final manufacturersProvider = ManufacturersProvider._();
+@ProviderFor(brands)
+final brandsProvider = BrandsProvider._();
 
-final class ManufacturersProvider
+final class BrandsProvider
     extends
         $FunctionalProvider<
-          AsyncValue<List<Manufacturer>>,
-          List<Manufacturer>,
-          FutureOr<List<Manufacturer>>
+          AsyncValue<List<Brand>>,
+          List<Brand>,
+          FutureOr<List<Brand>>
         >
-    with
-        $FutureModifier<List<Manufacturer>>,
-        $FutureProvider<List<Manufacturer>> {
-  ManufacturersProvider._()
+    with $FutureModifier<List<Brand>>, $FutureProvider<List<Brand>> {
+  BrandsProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'manufacturersProvider',
+        name: r'brandsProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$manufacturersHash();
+  String debugGetCreateSourceHash() => _$brandsHash();
 
   @$internal
   @override
-  $FutureProviderElement<List<Manufacturer>> $createElement(
+  $FutureProviderElement<List<Brand>> $createElement(
     $ProviderPointer pointer,
   ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<List<Manufacturer>> create(Ref ref) {
-    return manufacturers(ref);
+  FutureOr<List<Brand>> create(Ref ref) {
+    return brands(ref);
   }
 }
 
-String _$manufacturersHash() => r'f6a1a616cf054c05ea103f45a208443cdff3319d';
+String _$brandsHash() => r'f365f00f95efd0fad4d299276d4ad10f1928b1f0';
 
 @ProviderFor(ListingQueryController)
 final listingQueryControllerProvider = ListingQueryControllerFamily._();

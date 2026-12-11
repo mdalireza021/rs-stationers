@@ -64,14 +64,14 @@ class CategoriesPage extends ConsumerWidget {
                     ),
             ),
             AsyncView(
-              value: ref.watch(manufacturersProvider),
-              onRetry: () => ref.invalidate(manufacturersProvider),
+              value: ref.watch(brandsProvider),
+              onRetry: () => ref.invalidate(brandsProvider),
               loading: const ListSkeleton(rowHeight: 64),
               data: (brands) => brands.isEmpty
                   ? const EmptyView(title: 'No brands yet')
                   : RefreshIndicator(
                       onRefresh: () =>
-                          settled(ref.refresh(manufacturersProvider.future)),
+                          settled(ref.refresh(brandsProvider.future)),
                       child: ListView.separated(
                         padding: const EdgeInsets.all(Space.lg),
                         itemCount: brands.length,
@@ -83,13 +83,13 @@ class CategoriesPage extends ConsumerWidget {
                             child: Card(
                               child: ListTile(
                                 leading: _Thumb(
-                                  url: brand.pictureUrl,
+                                  url: brand.imageUrl,
                                   initial: brand.name,
                                 ),
                                 title: Text(brand.name),
                                 trailing: const Icon(Icons.chevron_right),
                                 onTap: () =>
-                                    context.push(Routes.brand(brand.id)),
+                                    context.push(Routes.brand(brand.brandId)),
                               ),
                             ),
                           );
@@ -112,10 +112,10 @@ class _CategoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final leading = _Thumb(url: category.pictureUrl, initial: category.name);
-    void open() => context.push(Routes.category(category.id));
+    final leading = _Thumb(url: category.imageUrl, initial: category.name);
+    void open() => context.push(Routes.category(category.slug));
 
-    if (category.subCategories.isEmpty) {
+    if (category.children.isEmpty) {
       return ListTile(
         leading: leading,
         title: Text(category.name),
@@ -133,7 +133,7 @@ class _CategoryTile extends StatelessWidget {
           trailing: const Icon(Icons.chevron_right),
           onTap: open,
         ),
-        for (final sub in category.subCategories)
+        for (final sub in category.children)
           Padding(
             padding: const EdgeInsets.only(left: Space.lg),
             child: _CategoryTile(category: sub),

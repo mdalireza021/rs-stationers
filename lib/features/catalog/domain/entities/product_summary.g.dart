@@ -6,45 +6,42 @@ part of 'product_summary.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_ProductSummary _$ProductSummaryFromJson(
-  Map<String, dynamic> json,
-) => _ProductSummary(
-  id: (json['Id'] as num).toInt(),
-  name: json['Name'] as String,
-  shortDescription: json['ShortDescription'] as String?,
-  defaultPictureModel: json['DefaultPictureModel'] == null
-      ? null
-      : Picture.fromJson(json['DefaultPictureModel'] as Map<String, dynamic>),
-  price: json['Price'] as num?,
-  formattedPrice: json['FormattedPrice'] as String?,
-  oldPrice: json['OldPrice'] as num?,
-  formattedOldPrice: json['FormattedOldPrice'] as String?,
-  discount: json['Discount'] as num?,
-  inStock: json['InStock'] as bool? ?? true,
-  markAsNew: json['MarkAsNew'] as bool? ?? false,
-  isFreeShipping: json['IsFreeShipping'] as bool? ?? false,
-  disableBuyButton: json['DisableBuyButton'] as bool? ?? false,
-  requiresAttributes: json['RequiresAttributes'] as bool? ?? false,
-  orderMinimumQuantity: (json['OrderMinimumQuantity'] as num?)?.toInt() ?? 1,
-  orderMaximumQuantity: (json['OrderMaximumQuantity'] as num?)?.toInt(),
-);
+_ProductSummary _$ProductSummaryFromJson(Map<String, dynamic> json) =>
+    _ProductSummary(
+      productId: (json['ProductId'] as num).toInt(),
+      name: json['Name'] as String,
+      slug: json['Slug'] as String,
+      brand: json['Brand'] == null
+          ? null
+          : Brand.fromJson(json['Brand'] as Map<String, dynamic>),
+      imageUrl: json['ImageUrl'] as String?,
+      price: json['Price'] as String? ?? '',
+      regularPrice: json['RegularPrice'] as String? ?? '',
+      onSale: json['OnSale'] as bool? ?? false,
+      currency: json['Currency'] as String? ?? '',
+      availability: json['Availability'] as String? ?? 'IN_STOCK',
+      maxPrice: json['MaxPrice'] as String? ?? '',
+      hasOptions: json['HasOptions'] as bool? ?? false,
+      defaultVariantId: (json['DefaultVariantId'] as num?)?.toInt(),
+      isFreeShipping: json['IsFreeShipping'] as bool? ?? false,
+      markAsNew: json['MarkAsNew'] as bool? ?? false,
+    );
 
 Map<String, dynamic> _$ProductSummaryToJson(_ProductSummary instance) =>
     <String, dynamic>{
-      'Id': instance.id,
+      'ProductId': instance.productId,
       'Name': instance.name,
-      'ShortDescription': instance.shortDescription,
-      'DefaultPictureModel': instance.defaultPictureModel?.toJson(),
+      'Slug': instance.slug,
+      'Brand': instance.brand?.toJson(),
+      'ImageUrl': instance.imageUrl,
       'Price': instance.price,
-      'FormattedPrice': instance.formattedPrice,
-      'OldPrice': instance.oldPrice,
-      'FormattedOldPrice': instance.formattedOldPrice,
-      'Discount': instance.discount,
-      'InStock': instance.inStock,
-      'MarkAsNew': instance.markAsNew,
+      'RegularPrice': instance.regularPrice,
+      'OnSale': instance.onSale,
+      'Currency': instance.currency,
+      'Availability': instance.availability,
+      'MaxPrice': instance.maxPrice,
+      'HasOptions': instance.hasOptions,
+      'DefaultVariantId': instance.defaultVariantId,
       'IsFreeShipping': instance.isFreeShipping,
-      'DisableBuyButton': instance.disableBuyButton,
-      'RequiresAttributes': instance.requiresAttributes,
-      'OrderMinimumQuantity': instance.orderMinimumQuantity,
-      'OrderMaximumQuantity': instance.orderMaximumQuantity,
+      'MarkAsNew': instance.markAsNew,
     };

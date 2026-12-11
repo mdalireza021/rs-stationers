@@ -4,27 +4,23 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../domain/entities/product_details.dart';
 
-/// One product option: chips, colour swatches, checkboxes or a dropdown.
+/// One product option, as colour swatches when every value has a colour and as
+/// chips otherwise.
 class AttributePicker extends StatelessWidget {
   const AttributePicker({
     super.key,
-    required this.attribute,
+    required this.option,
     required this.selected,
-    required this.missing,
+    required this.available,
     required this.onSelect,
   });
 
-  final ProductAttribute attribute;
-  final Set<int> selected;
-  final bool missing;
-  final void Function(int valueId) onSelect;
+  final ProductOption option;
+  final int? selected;
 
-  static const _none = -1;
-
-  static String _label(AttributeValue value) {
-    final adjustment = value.formattedPriceAdjustment;
-    return adjustment == null ? value.name : '${value.name} ($adjustment)';
-  }
+  /// Whether any variant has this value.
+  final bool Function(int optionId) available;
+  final void Function(int optionId) onSelect;
 
   static Color? _color(String? rgb) {
     final hex = rgb?.replaceFirst('#', '');
@@ -35,86 +31,48 @@ class AttributePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final chosen = attribute.values
-        .where((v) => selected.contains(v.id))
-        .map((v) => v.name)
-        .join(', ');
-
-    final control = switch (attribute.controlType) {
-      'DropdownList' => DropdownButtonFormField<int>(
-        key: ValueKey(selected.firstOrNull),
-        initialValue: selected.firstOrNull,
-        isExpanded: true,
-        hint: const Text('Select'),
-        items: [
-          if (!attribute.isRequired && selected.isNotEmpty)
-            const DropdownMenuItem(value: _none, child: Text('None')),
-          for (final value in attribute.values)
-            DropdownMenuItem(value: value.id, child: Text(_label(value))),
-        ],
-        onChanged: (id) {
-          if (id == null) return;
-          // Choosing the selected value again takes it back.
-          onSelect(id == _none ? selected.first : id);
-        },
-      ),
-      'ColorSquares' => Wrap(
-        spacing: Space.sm,
-        runSpacing: Space.sm,
-        children: [
-          for (final value in attribute.values)
-            _Swatch(
-              color: _color(value.colorRgb) ?? context.colors.outline,
-              label: _label(value),
-              selected: selected.contains(value.id),
-              onTap: () => onSelect(value.id),
-            ),
-        ],
-      ),
-      _ => Wrap(
-        spacing: Space.sm,
-        children: [
-          for (final value in attribute.values)
-            attribute.isMultiple
-                ? FilterChip(
-                    label: Text(_label(value)),
-                    selected: selected.contains(value.id),
-                    onSelected: (_) => onSelect(value.id),
-                  )
-                : ChoiceChip(
-                    label: Text(_label(value)),
-                    selected: selected.contains(value.id),
-                    onSelected: (_) => onSelect(value.id),
-                  ),
-        ],
-      ),
-    };
+    final chosen = option.values
+        .where((v) => v.optionId == selected)
+        .map((v) => v.value)
+        .firstOrNull;
+    final swatches = option.values.every((v) => _color(v.swatchHex) != null);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text.rich(
           TextSpan(
-            text: attribute.name,
+            text: option.name,
             style: context.texts.titleSmall,
             children: [
-              if (chosen.isNotEmpty)
+              if (chosen != null)
                 TextSpan(text: ':  $chosen', style: context.texts.bodyMedium),
             ],
           ),
         ),
         const SizedBox(height: Space.sm),
-        control,
-        if (missing)
-          Padding(
-            padding: const EdgeInsets.only(top: Space.xs),
-            child: Text(
-              'Please choose an option',
-              style: context.texts.bodySmall?.copyWith(
-                color: context.colors.error,
-              ),
-            ),
-          ),
+        Wrap(
+          spacing: Space.sm,
+          runSpacing: swatches ? Space.sm : 0,
+          children: [
+            for (final value in option.values)
+              if (swatches && available(value.optionId))
+                _Swatch(
+                  color: _color(value.swatchHex)!,
+                  label: value.value,
+                  selected: value.optionId == selected,
+                  onTap: () => onSelect(value.optionId),
+                )
+              else
+                ChoiceChip(
+                  label: Text(value.value),
+                  selected: value.optionId == selected,
+                  onSelected: available(value.optionId)
+                      ? (_) => onSelect(value.optionId)
+                      : null,
+                ),
+          ],
+        ),
       ],
     );
   }

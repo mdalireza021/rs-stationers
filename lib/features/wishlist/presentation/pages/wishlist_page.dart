@@ -85,8 +85,12 @@ class _WishlistPageState extends ConsumerState<WishlistPage> {
                         key: ValueKey(item.id),
                         item: item,
                         busy: busy,
-                        onOpen: () =>
-                            context.push(Routes.product(item.productId)),
+                        onOpen: switch (item.productSeName) {
+                          final slug? => () => context.push(
+                            Routes.product(slug),
+                          ),
+                          null => null,
+                        },
                         actions: Row(
                           children: [
                             if (!item.inStock)

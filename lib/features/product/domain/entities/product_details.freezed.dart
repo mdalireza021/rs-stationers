@@ -14,345 +14,9 @@ part of 'product_details.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
-mixin _$ProductOffer {
-
- String? get sku; num? get price; String? get formattedPrice; num? get oldPrice; String? get formattedOldPrice; num? get discount; String? get formattedDiscountValue; bool get inStock; int? get stockQuantity; String? get stockAvailability; Picture? get defaultPictureModel; bool get isSelectionComplete; List<int> get missingAttributeIds;
-/// Create a copy of ProductOffer
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$ProductOfferCopyWith<ProductOffer> get copyWith => _$ProductOfferCopyWithImpl<ProductOffer>(this as ProductOffer, _$identity);
-
-  /// Serializes this ProductOffer to a JSON map.
-  Map<String, dynamic> toJson();
-
-
-@override
-bool operator ==(Object other) {
-  final _this = this as ProductOffer;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductOffer&&(identical(other.sku, _this.sku) || other.sku == _this.sku)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.formattedPrice, _this.formattedPrice) || other.formattedPrice == _this.formattedPrice)&&(identical(other.oldPrice, _this.oldPrice) || other.oldPrice == _this.oldPrice)&&(identical(other.formattedOldPrice, _this.formattedOldPrice) || other.formattedOldPrice == _this.formattedOldPrice)&&(identical(other.discount, _this.discount) || other.discount == _this.discount)&&(identical(other.formattedDiscountValue, _this.formattedDiscountValue) || other.formattedDiscountValue == _this.formattedDiscountValue)&&(identical(other.inStock, _this.inStock) || other.inStock == _this.inStock)&&(identical(other.stockQuantity, _this.stockQuantity) || other.stockQuantity == _this.stockQuantity)&&(identical(other.stockAvailability, _this.stockAvailability) || other.stockAvailability == _this.stockAvailability)&&(identical(other.defaultPictureModel, _this.defaultPictureModel) || other.defaultPictureModel == _this.defaultPictureModel)&&(identical(other.isSelectionComplete, _this.isSelectionComplete) || other.isSelectionComplete == _this.isSelectionComplete)&&const DeepCollectionEquality().equals(other.missingAttributeIds, _this.missingAttributeIds));
-}
-
-@JsonKey(includeFromJson: false, includeToJson: false)
-@override
-int get hashCode {
-  final _this = this as ProductOffer;
-  return Object.hash(runtimeType,_this.sku,_this.price,_this.formattedPrice,_this.oldPrice,_this.formattedOldPrice,_this.discount,_this.formattedDiscountValue,_this.inStock,_this.stockQuantity,_this.stockAvailability,_this.defaultPictureModel,_this.isSelectionComplete,const DeepCollectionEquality().hash(_this.missingAttributeIds));
-}
-
-@override
-String toString() {
-  final _this = this as ProductOffer;
-  return 'ProductOffer(sku: ${_this.sku}, price: ${_this.price}, formattedPrice: ${_this.formattedPrice}, oldPrice: ${_this.oldPrice}, formattedOldPrice: ${_this.formattedOldPrice}, discount: ${_this.discount}, formattedDiscountValue: ${_this.formattedDiscountValue}, inStock: ${_this.inStock}, stockQuantity: ${_this.stockQuantity}, stockAvailability: ${_this.stockAvailability}, defaultPictureModel: ${_this.defaultPictureModel}, isSelectionComplete: ${_this.isSelectionComplete}, missingAttributeIds: ${_this.missingAttributeIds})';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $ProductOfferCopyWith<$Res>  {
-  factory $ProductOfferCopyWith(ProductOffer value, $Res Function(ProductOffer) _then) = _$ProductOfferCopyWithImpl;
-@useResult
-$Res call({
- String? sku, num? price, String? formattedPrice, num? oldPrice, String? formattedOldPrice, num? discount, String? formattedDiscountValue, bool inStock, int? stockQuantity, String? stockAvailability, Picture? defaultPictureModel, bool isSelectionComplete, List<int> missingAttributeIds
-});
-
-
-$PictureCopyWith<$Res>? get defaultPictureModel;
-
-}
-/// @nodoc
-class _$ProductOfferCopyWithImpl<$Res>
-    implements $ProductOfferCopyWith<$Res> {
-  _$ProductOfferCopyWithImpl(this._self, this._then);
-
-  final ProductOffer _self;
-  final $Res Function(ProductOffer) _then;
-
-/// Create a copy of ProductOffer
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? sku = freezed,Object? price = freezed,Object? formattedPrice = freezed,Object? oldPrice = freezed,Object? formattedOldPrice = freezed,Object? discount = freezed,Object? formattedDiscountValue = freezed,Object? inStock = null,Object? stockQuantity = freezed,Object? stockAvailability = freezed,Object? defaultPictureModel = freezed,Object? isSelectionComplete = null,Object? missingAttributeIds = null,}) {
-  return _then(ProductOffer(
-sku: freezed == sku ? _self.sku : sku // ignore: cast_nullable_to_non_nullable
-as String?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as num?,formattedPrice: freezed == formattedPrice ? _self.formattedPrice : formattedPrice // ignore: cast_nullable_to_non_nullable
-as String?,oldPrice: freezed == oldPrice ? _self.oldPrice : oldPrice // ignore: cast_nullable_to_non_nullable
-as num?,formattedOldPrice: freezed == formattedOldPrice ? _self.formattedOldPrice : formattedOldPrice // ignore: cast_nullable_to_non_nullable
-as String?,discount: freezed == discount ? _self.discount : discount // ignore: cast_nullable_to_non_nullable
-as num?,formattedDiscountValue: freezed == formattedDiscountValue ? _self.formattedDiscountValue : formattedDiscountValue // ignore: cast_nullable_to_non_nullable
-as String?,inStock: null == inStock ? _self.inStock : inStock // ignore: cast_nullable_to_non_nullable
-as bool,stockQuantity: freezed == stockQuantity ? _self.stockQuantity : stockQuantity // ignore: cast_nullable_to_non_nullable
-as int?,stockAvailability: freezed == stockAvailability ? _self.stockAvailability : stockAvailability // ignore: cast_nullable_to_non_nullable
-as String?,defaultPictureModel: freezed == defaultPictureModel ? _self.defaultPictureModel : defaultPictureModel // ignore: cast_nullable_to_non_nullable
-as Picture?,isSelectionComplete: null == isSelectionComplete ? _self.isSelectionComplete : isSelectionComplete // ignore: cast_nullable_to_non_nullable
-as bool,missingAttributeIds: null == missingAttributeIds ? _self.missingAttributeIds : missingAttributeIds // ignore: cast_nullable_to_non_nullable
-as List<int>,
-  ));
-}
-/// Create a copy of ProductOffer
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$PictureCopyWith<$Res>? get defaultPictureModel {
-    if (_self.defaultPictureModel == null) {
-    return null;
-  }
-
-  return $PictureCopyWith<$Res>(_self.defaultPictureModel!, (value) {
-    return _then(_self.copyWith(defaultPictureModel: value));
-  });
-}
-}
-
-
-/// Adds pattern-matching-related methods to [ProductOffer].
-extension ProductOfferPatterns on ProductOffer {
-/// A variant of `map` that fallback to returning `orElse`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProductOffer value)?  $default,{required TResult orElse(),}){
-final _that = this;
-switch (_that) {
-case _ProductOffer() when $default != null:
-return $default(_that);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// Callbacks receives the raw object, upcasted.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case final Subclass2 value:
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProductOffer value)  $default,){
-final _that = this;
-switch (_that) {
-case _ProductOffer():
-return $default(_that);case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `map` that fallback to returning `null`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProductOffer value)?  $default,){
-final _that = this;
-switch (_that) {
-case _ProductOffer() when $default != null:
-return $default(_that);case _:
-  return null;
-
-}
-}
-/// A variant of `when` that fallback to an `orElse` callback.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? sku,  num? price,  String? formattedPrice,  num? oldPrice,  String? formattedOldPrice,  num? discount,  String? formattedDiscountValue,  bool inStock,  int? stockQuantity,  String? stockAvailability,  Picture? defaultPictureModel,  bool isSelectionComplete,  List<int> missingAttributeIds)?  $default,{required TResult orElse(),}) {final _that = this;
-switch (_that) {
-case _ProductOffer() when $default != null:
-return $default(_that.sku,_that.price,_that.formattedPrice,_that.oldPrice,_that.formattedOldPrice,_that.discount,_that.formattedDiscountValue,_that.inStock,_that.stockQuantity,_that.stockAvailability,_that.defaultPictureModel,_that.isSelectionComplete,_that.missingAttributeIds);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// As opposed to `map`, this offers destructuring.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case Subclass2(:final field2):
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? sku,  num? price,  String? formattedPrice,  num? oldPrice,  String? formattedOldPrice,  num? discount,  String? formattedDiscountValue,  bool inStock,  int? stockQuantity,  String? stockAvailability,  Picture? defaultPictureModel,  bool isSelectionComplete,  List<int> missingAttributeIds)  $default,) {final _that = this;
-switch (_that) {
-case _ProductOffer():
-return $default(_that.sku,_that.price,_that.formattedPrice,_that.oldPrice,_that.formattedOldPrice,_that.discount,_that.formattedDiscountValue,_that.inStock,_that.stockQuantity,_that.stockAvailability,_that.defaultPictureModel,_that.isSelectionComplete,_that.missingAttributeIds);case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `when` that fallback to returning `null`
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? sku,  num? price,  String? formattedPrice,  num? oldPrice,  String? formattedOldPrice,  num? discount,  String? formattedDiscountValue,  bool inStock,  int? stockQuantity,  String? stockAvailability,  Picture? defaultPictureModel,  bool isSelectionComplete,  List<int> missingAttributeIds)?  $default,) {final _that = this;
-switch (_that) {
-case _ProductOffer() when $default != null:
-return $default(_that.sku,_that.price,_that.formattedPrice,_that.oldPrice,_that.formattedOldPrice,_that.discount,_that.formattedDiscountValue,_that.inStock,_that.stockQuantity,_that.stockAvailability,_that.defaultPictureModel,_that.isSelectionComplete,_that.missingAttributeIds);case _:
-  return null;
-
-}
-}
-
-}
-
-/// @nodoc
-@JsonSerializable()
-
-class _ProductOffer extends ProductOffer {
-  const _ProductOffer({this.sku, this.price, this.formattedPrice, this.oldPrice, this.formattedOldPrice, this.discount, this.formattedDiscountValue, this.inStock = true, this.stockQuantity, this.stockAvailability, this.defaultPictureModel, this.isSelectionComplete = true,  List<int> missingAttributeIds = const <int>[]}): _missingAttributeIds = missingAttributeIds,super._();
-  factory _ProductOffer.fromJson(Map<String, dynamic> json) => _$ProductOfferFromJson(json);
-
-@override final  String? sku;
-@override final  num? price;
-@override final  String? formattedPrice;
-@override final  num? oldPrice;
-@override final  String? formattedOldPrice;
-@override final  num? discount;
-@override final  String? formattedDiscountValue;
-@override@JsonKey() final  bool inStock;
-@override final  int? stockQuantity;
-@override final  String? stockAvailability;
-@override final  Picture? defaultPictureModel;
-@override@JsonKey() final  bool isSelectionComplete;
- final  List<int> _missingAttributeIds;
-@override@JsonKey() List<int> get missingAttributeIds {
-  if (_missingAttributeIds is EqualUnmodifiableListView) return _missingAttributeIds;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_missingAttributeIds);
-}
-
-
-/// Create a copy of ProductOffer
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$ProductOfferCopyWith<_ProductOffer> get copyWith => __$ProductOfferCopyWithImpl<_ProductOffer>(this, _$identity);
-
-@override
-Map<String, dynamic> toJson() {
-  return _$ProductOfferToJson(this, );
-}
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductOffer&&(identical(other.sku, sku) || other.sku == sku)&&(identical(other.price, price) || other.price == price)&&(identical(other.formattedPrice, formattedPrice) || other.formattedPrice == formattedPrice)&&(identical(other.oldPrice, oldPrice) || other.oldPrice == oldPrice)&&(identical(other.formattedOldPrice, formattedOldPrice) || other.formattedOldPrice == formattedOldPrice)&&(identical(other.discount, discount) || other.discount == discount)&&(identical(other.formattedDiscountValue, formattedDiscountValue) || other.formattedDiscountValue == formattedDiscountValue)&&(identical(other.inStock, inStock) || other.inStock == inStock)&&(identical(other.stockQuantity, stockQuantity) || other.stockQuantity == stockQuantity)&&(identical(other.stockAvailability, stockAvailability) || other.stockAvailability == stockAvailability)&&(identical(other.defaultPictureModel, defaultPictureModel) || other.defaultPictureModel == defaultPictureModel)&&(identical(other.isSelectionComplete, isSelectionComplete) || other.isSelectionComplete == isSelectionComplete)&&const DeepCollectionEquality().equals(other.missingAttributeIds, _missingAttributeIds));
-}
-
-@JsonKey(includeFromJson: false, includeToJson: false)
-@override
-int get hashCode {
-    return Object.hash(runtimeType,sku,price,formattedPrice,oldPrice,formattedOldPrice,discount,formattedDiscountValue,inStock,stockQuantity,stockAvailability,defaultPictureModel,isSelectionComplete,const DeepCollectionEquality().hash(_missingAttributeIds));
-}
-
-@override
-String toString() {
-    return 'ProductOffer(sku: $sku, price: $price, formattedPrice: $formattedPrice, oldPrice: $oldPrice, formattedOldPrice: $formattedOldPrice, discount: $discount, formattedDiscountValue: $formattedDiscountValue, inStock: $inStock, stockQuantity: $stockQuantity, stockAvailability: $stockAvailability, defaultPictureModel: $defaultPictureModel, isSelectionComplete: $isSelectionComplete, missingAttributeIds: $missingAttributeIds)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$ProductOfferCopyWith<$Res> implements $ProductOfferCopyWith<$Res> {
-  factory _$ProductOfferCopyWith(_ProductOffer value, $Res Function(_ProductOffer) _then) = __$ProductOfferCopyWithImpl;
-@override @useResult
-$Res call({
- String? sku, num? price, String? formattedPrice, num? oldPrice, String? formattedOldPrice, num? discount, String? formattedDiscountValue, bool inStock, int? stockQuantity, String? stockAvailability, Picture? defaultPictureModel, bool isSelectionComplete, List<int> missingAttributeIds
-});
-
-
-@override $PictureCopyWith<$Res>? get defaultPictureModel;
-
-}
-/// @nodoc
-class __$ProductOfferCopyWithImpl<$Res>
-    implements _$ProductOfferCopyWith<$Res> {
-  __$ProductOfferCopyWithImpl(this._self, this._then);
-
-  final _ProductOffer _self;
-  final $Res Function(_ProductOffer) _then;
-
-/// Create a copy of ProductOffer
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? sku = freezed,Object? price = freezed,Object? formattedPrice = freezed,Object? oldPrice = freezed,Object? formattedOldPrice = freezed,Object? discount = freezed,Object? formattedDiscountValue = freezed,Object? inStock = null,Object? stockQuantity = freezed,Object? stockAvailability = freezed,Object? defaultPictureModel = freezed,Object? isSelectionComplete = null,Object? missingAttributeIds = null,}) {
-  return _then(_ProductOffer(
-sku: freezed == sku ? _self.sku : sku // ignore: cast_nullable_to_non_nullable
-as String?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as num?,formattedPrice: freezed == formattedPrice ? _self.formattedPrice : formattedPrice // ignore: cast_nullable_to_non_nullable
-as String?,oldPrice: freezed == oldPrice ? _self.oldPrice : oldPrice // ignore: cast_nullable_to_non_nullable
-as num?,formattedOldPrice: freezed == formattedOldPrice ? _self.formattedOldPrice : formattedOldPrice // ignore: cast_nullable_to_non_nullable
-as String?,discount: freezed == discount ? _self.discount : discount // ignore: cast_nullable_to_non_nullable
-as num?,formattedDiscountValue: freezed == formattedDiscountValue ? _self.formattedDiscountValue : formattedDiscountValue // ignore: cast_nullable_to_non_nullable
-as String?,inStock: null == inStock ? _self.inStock : inStock // ignore: cast_nullable_to_non_nullable
-as bool,stockQuantity: freezed == stockQuantity ? _self.stockQuantity : stockQuantity // ignore: cast_nullable_to_non_nullable
-as int?,stockAvailability: freezed == stockAvailability ? _self.stockAvailability : stockAvailability // ignore: cast_nullable_to_non_nullable
-as String?,defaultPictureModel: freezed == defaultPictureModel ? _self.defaultPictureModel : defaultPictureModel // ignore: cast_nullable_to_non_nullable
-as Picture?,isSelectionComplete: null == isSelectionComplete ? _self.isSelectionComplete : isSelectionComplete // ignore: cast_nullable_to_non_nullable
-as bool,missingAttributeIds: null == missingAttributeIds ? _self._missingAttributeIds : missingAttributeIds // ignore: cast_nullable_to_non_nullable
-as List<int>,
-  ));
-}
-
-/// Create a copy of ProductOffer
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$PictureCopyWith<$Res>? get defaultPictureModel {
-    if (_self.defaultPictureModel == null) {
-    return null;
-  }
-
-  return $PictureCopyWith<$Res>(_self.defaultPictureModel!, (value) {
-    return _then(_self.copyWith(defaultPictureModel: value));
-  });
-}
-}
-
-
-/// @nodoc
 mixin _$ProductDetails {
 
- int get id; String get name; String? get shortDescription; String? get fullDescription; List<Picture> get pictureModels; bool get isFreeShipping; String? get returnPolicy; List<Manufacturer> get manufacturers; List<Specification> get specifications; List<ProductTag> get productTags; List<ProductAttribute> get attributes; int get orderMinimumQuantity; int? get orderMaximumQuantity; bool get isInWishlist; bool get wishlistEnabled; bool get shoppingCartEnabled; bool get disableBuyButton;
+ int get productId; String get name; String get slug; String? get shortDescription; String? get description; Brand? get brand; List<ProductImage> get images; List<Specification> get specifications; List<ProductOption> get options; List<ProductVariant> get variants; int? get selectedVariantId; bool get isFreeShipping; String? get deliveryEstimate; List<String> get tags;
 /// Create a copy of ProductDetails
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -366,20 +30,20 @@ $ProductDetailsCopyWith<ProductDetails> get copyWith => _$ProductDetailsCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as ProductDetails;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetails&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.shortDescription, _this.shortDescription) || other.shortDescription == _this.shortDescription)&&(identical(other.fullDescription, _this.fullDescription) || other.fullDescription == _this.fullDescription)&&const DeepCollectionEquality().equals(other.pictureModels, _this.pictureModels)&&(identical(other.isFreeShipping, _this.isFreeShipping) || other.isFreeShipping == _this.isFreeShipping)&&(identical(other.returnPolicy, _this.returnPolicy) || other.returnPolicy == _this.returnPolicy)&&const DeepCollectionEquality().equals(other.manufacturers, _this.manufacturers)&&const DeepCollectionEquality().equals(other.specifications, _this.specifications)&&const DeepCollectionEquality().equals(other.productTags, _this.productTags)&&const DeepCollectionEquality().equals(other.attributes, _this.attributes)&&(identical(other.orderMinimumQuantity, _this.orderMinimumQuantity) || other.orderMinimumQuantity == _this.orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, _this.orderMaximumQuantity) || other.orderMaximumQuantity == _this.orderMaximumQuantity)&&(identical(other.isInWishlist, _this.isInWishlist) || other.isInWishlist == _this.isInWishlist)&&(identical(other.wishlistEnabled, _this.wishlistEnabled) || other.wishlistEnabled == _this.wishlistEnabled)&&(identical(other.shoppingCartEnabled, _this.shoppingCartEnabled) || other.shoppingCartEnabled == _this.shoppingCartEnabled)&&(identical(other.disableBuyButton, _this.disableBuyButton) || other.disableBuyButton == _this.disableBuyButton));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetails&&(identical(other.productId, _this.productId) || other.productId == _this.productId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&(identical(other.shortDescription, _this.shortDescription) || other.shortDescription == _this.shortDescription)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.brand, _this.brand) || other.brand == _this.brand)&&const DeepCollectionEquality().equals(other.images, _this.images)&&const DeepCollectionEquality().equals(other.specifications, _this.specifications)&&const DeepCollectionEquality().equals(other.options, _this.options)&&const DeepCollectionEquality().equals(other.variants, _this.variants)&&(identical(other.selectedVariantId, _this.selectedVariantId) || other.selectedVariantId == _this.selectedVariantId)&&(identical(other.isFreeShipping, _this.isFreeShipping) || other.isFreeShipping == _this.isFreeShipping)&&(identical(other.deliveryEstimate, _this.deliveryEstimate) || other.deliveryEstimate == _this.deliveryEstimate)&&const DeepCollectionEquality().equals(other.tags, _this.tags));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ProductDetails;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.shortDescription,_this.fullDescription,const DeepCollectionEquality().hash(_this.pictureModels),_this.isFreeShipping,_this.returnPolicy,const DeepCollectionEquality().hash(_this.manufacturers),const DeepCollectionEquality().hash(_this.specifications),const DeepCollectionEquality().hash(_this.productTags),const DeepCollectionEquality().hash(_this.attributes),_this.orderMinimumQuantity,_this.orderMaximumQuantity,_this.isInWishlist,_this.wishlistEnabled,_this.shoppingCartEnabled,_this.disableBuyButton);
+  return Object.hash(runtimeType,_this.productId,_this.name,_this.slug,_this.shortDescription,_this.description,_this.brand,const DeepCollectionEquality().hash(_this.images),const DeepCollectionEquality().hash(_this.specifications),const DeepCollectionEquality().hash(_this.options),const DeepCollectionEquality().hash(_this.variants),_this.selectedVariantId,_this.isFreeShipping,_this.deliveryEstimate,const DeepCollectionEquality().hash(_this.tags));
 }
 
 @override
 String toString() {
   final _this = this as ProductDetails;
-  return 'ProductDetails(id: ${_this.id}, name: ${_this.name}, shortDescription: ${_this.shortDescription}, fullDescription: ${_this.fullDescription}, pictureModels: ${_this.pictureModels}, isFreeShipping: ${_this.isFreeShipping}, returnPolicy: ${_this.returnPolicy}, manufacturers: ${_this.manufacturers}, specifications: ${_this.specifications}, productTags: ${_this.productTags}, attributes: ${_this.attributes}, orderMinimumQuantity: ${_this.orderMinimumQuantity}, orderMaximumQuantity: ${_this.orderMaximumQuantity}, isInWishlist: ${_this.isInWishlist}, wishlistEnabled: ${_this.wishlistEnabled}, shoppingCartEnabled: ${_this.shoppingCartEnabled}, disableBuyButton: ${_this.disableBuyButton})';
+  return 'ProductDetails(productId: ${_this.productId}, name: ${_this.name}, slug: ${_this.slug}, shortDescription: ${_this.shortDescription}, description: ${_this.description}, brand: ${_this.brand}, images: ${_this.images}, specifications: ${_this.specifications}, options: ${_this.options}, variants: ${_this.variants}, selectedVariantId: ${_this.selectedVariantId}, isFreeShipping: ${_this.isFreeShipping}, deliveryEstimate: ${_this.deliveryEstimate}, tags: ${_this.tags})';
 }
 
 
@@ -390,11 +54,11 @@ abstract mixin class $ProductDetailsCopyWith<$Res>  {
   factory $ProductDetailsCopyWith(ProductDetails value, $Res Function(ProductDetails) _then) = _$ProductDetailsCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, String? shortDescription, String? fullDescription, List<Picture> pictureModels, bool isFreeShipping, String? returnPolicy, List<Manufacturer> manufacturers, List<Specification> specifications, List<ProductTag> productTags, List<ProductAttribute> attributes, int orderMinimumQuantity, int? orderMaximumQuantity, bool isInWishlist, bool wishlistEnabled, bool shoppingCartEnabled, bool disableBuyButton
+ int productId, String name, String slug, String? shortDescription, String? description, Brand? brand, List<ProductImage> images, List<Specification> specifications, List<ProductOption> options, List<ProductVariant> variants, int? selectedVariantId, bool isFreeShipping, String? deliveryEstimate, List<String> tags
 });
 
 
-
+$BrandCopyWith<$Res>? get brand;
 
 }
 /// @nodoc
@@ -407,29 +71,38 @@ class _$ProductDetailsCopyWithImpl<$Res>
 
 /// Create a copy of ProductDetails
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? shortDescription = freezed,Object? fullDescription = freezed,Object? pictureModels = null,Object? isFreeShipping = null,Object? returnPolicy = freezed,Object? manufacturers = null,Object? specifications = null,Object? productTags = null,Object? attributes = null,Object? orderMinimumQuantity = null,Object? orderMaximumQuantity = freezed,Object? isInWishlist = null,Object? wishlistEnabled = null,Object? shoppingCartEnabled = null,Object? disableBuyButton = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? productId = null,Object? name = null,Object? slug = null,Object? shortDescription = freezed,Object? description = freezed,Object? brand = freezed,Object? images = null,Object? specifications = null,Object? options = null,Object? variants = null,Object? selectedVariantId = freezed,Object? isFreeShipping = null,Object? deliveryEstimate = freezed,Object? tags = null,}) {
   return _then(ProductDetails(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
 as String,shortDescription: freezed == shortDescription ? _self.shortDescription : shortDescription // ignore: cast_nullable_to_non_nullable
-as String?,fullDescription: freezed == fullDescription ? _self.fullDescription : fullDescription // ignore: cast_nullable_to_non_nullable
-as String?,pictureModels: null == pictureModels ? _self.pictureModels : pictureModels // ignore: cast_nullable_to_non_nullable
-as List<Picture>,isFreeShipping: null == isFreeShipping ? _self.isFreeShipping : isFreeShipping // ignore: cast_nullable_to_non_nullable
-as bool,returnPolicy: freezed == returnPolicy ? _self.returnPolicy : returnPolicy // ignore: cast_nullable_to_non_nullable
-as String?,manufacturers: null == manufacturers ? _self.manufacturers : manufacturers // ignore: cast_nullable_to_non_nullable
-as List<Manufacturer>,specifications: null == specifications ? _self.specifications : specifications // ignore: cast_nullable_to_non_nullable
-as List<Specification>,productTags: null == productTags ? _self.productTags : productTags // ignore: cast_nullable_to_non_nullable
-as List<ProductTag>,attributes: null == attributes ? _self.attributes : attributes // ignore: cast_nullable_to_non_nullable
-as List<ProductAttribute>,orderMinimumQuantity: null == orderMinimumQuantity ? _self.orderMinimumQuantity : orderMinimumQuantity // ignore: cast_nullable_to_non_nullable
-as int,orderMaximumQuantity: freezed == orderMaximumQuantity ? _self.orderMaximumQuantity : orderMaximumQuantity // ignore: cast_nullable_to_non_nullable
-as int?,isInWishlist: null == isInWishlist ? _self.isInWishlist : isInWishlist // ignore: cast_nullable_to_non_nullable
-as bool,wishlistEnabled: null == wishlistEnabled ? _self.wishlistEnabled : wishlistEnabled // ignore: cast_nullable_to_non_nullable
-as bool,shoppingCartEnabled: null == shoppingCartEnabled ? _self.shoppingCartEnabled : shoppingCartEnabled // ignore: cast_nullable_to_non_nullable
-as bool,disableBuyButton: null == disableBuyButton ? _self.disableBuyButton : disableBuyButton // ignore: cast_nullable_to_non_nullable
-as bool,
+as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,brand: freezed == brand ? _self.brand : brand // ignore: cast_nullable_to_non_nullable
+as Brand?,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
+as List<ProductImage>,specifications: null == specifications ? _self.specifications : specifications // ignore: cast_nullable_to_non_nullable
+as List<Specification>,options: null == options ? _self.options : options // ignore: cast_nullable_to_non_nullable
+as List<ProductOption>,variants: null == variants ? _self.variants : variants // ignore: cast_nullable_to_non_nullable
+as List<ProductVariant>,selectedVariantId: freezed == selectedVariantId ? _self.selectedVariantId : selectedVariantId // ignore: cast_nullable_to_non_nullable
+as int?,isFreeShipping: null == isFreeShipping ? _self.isFreeShipping : isFreeShipping // ignore: cast_nullable_to_non_nullable
+as bool,deliveryEstimate: freezed == deliveryEstimate ? _self.deliveryEstimate : deliveryEstimate // ignore: cast_nullable_to_non_nullable
+as String?,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
+/// Create a copy of ProductDetails
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BrandCopyWith<$Res>? get brand {
+    if (_self.brand == null) {
+    return null;
+  }
 
+  return $BrandCopyWith<$Res>(_self.brand!, (value) {
+    return _then(_self.copyWith(brand: value));
+  });
+}
 }
 
 
@@ -511,10 +184,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? shortDescription,  String? fullDescription,  List<Picture> pictureModels,  bool isFreeShipping,  String? returnPolicy,  List<Manufacturer> manufacturers,  List<Specification> specifications,  List<ProductTag> productTags,  List<ProductAttribute> attributes,  int orderMinimumQuantity,  int? orderMaximumQuantity,  bool isInWishlist,  bool wishlistEnabled,  bool shoppingCartEnabled,  bool disableBuyButton)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int productId,  String name,  String slug,  String? shortDescription,  String? description,  Brand? brand,  List<ProductImage> images,  List<Specification> specifications,  List<ProductOption> options,  List<ProductVariant> variants,  int? selectedVariantId,  bool isFreeShipping,  String? deliveryEstimate,  List<String> tags)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductDetails() when $default != null:
-return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription,_that.pictureModels,_that.isFreeShipping,_that.returnPolicy,_that.manufacturers,_that.specifications,_that.productTags,_that.attributes,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.isInWishlist,_that.wishlistEnabled,_that.shoppingCartEnabled,_that.disableBuyButton);case _:
+return $default(_that.productId,_that.name,_that.slug,_that.shortDescription,_that.description,_that.brand,_that.images,_that.specifications,_that.options,_that.variants,_that.selectedVariantId,_that.isFreeShipping,_that.deliveryEstimate,_that.tags);case _:
   return orElse();
 
 }
@@ -532,10 +205,10 @@ return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? shortDescription,  String? fullDescription,  List<Picture> pictureModels,  bool isFreeShipping,  String? returnPolicy,  List<Manufacturer> manufacturers,  List<Specification> specifications,  List<ProductTag> productTags,  List<ProductAttribute> attributes,  int orderMinimumQuantity,  int? orderMaximumQuantity,  bool isInWishlist,  bool wishlistEnabled,  bool shoppingCartEnabled,  bool disableBuyButton)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int productId,  String name,  String slug,  String? shortDescription,  String? description,  Brand? brand,  List<ProductImage> images,  List<Specification> specifications,  List<ProductOption> options,  List<ProductVariant> variants,  int? selectedVariantId,  bool isFreeShipping,  String? deliveryEstimate,  List<String> tags)  $default,) {final _that = this;
 switch (_that) {
 case _ProductDetails():
-return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription,_that.pictureModels,_that.isFreeShipping,_that.returnPolicy,_that.manufacturers,_that.specifications,_that.productTags,_that.attributes,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.isInWishlist,_that.wishlistEnabled,_that.shoppingCartEnabled,_that.disableBuyButton);case _:
+return $default(_that.productId,_that.name,_that.slug,_that.shortDescription,_that.description,_that.brand,_that.images,_that.specifications,_that.options,_that.variants,_that.selectedVariantId,_that.isFreeShipping,_that.deliveryEstimate,_that.tags);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -552,10 +225,10 @@ return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? shortDescription,  String? fullDescription,  List<Picture> pictureModels,  bool isFreeShipping,  String? returnPolicy,  List<Manufacturer> manufacturers,  List<Specification> specifications,  List<ProductTag> productTags,  List<ProductAttribute> attributes,  int orderMinimumQuantity,  int? orderMaximumQuantity,  bool isInWishlist,  bool wishlistEnabled,  bool shoppingCartEnabled,  bool disableBuyButton)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int productId,  String name,  String slug,  String? shortDescription,  String? description,  Brand? brand,  List<ProductImage> images,  List<Specification> specifications,  List<ProductOption> options,  List<ProductVariant> variants,  int? selectedVariantId,  bool isFreeShipping,  String? deliveryEstimate,  List<String> tags)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductDetails() when $default != null:
-return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription,_that.pictureModels,_that.isFreeShipping,_that.returnPolicy,_that.manufacturers,_that.specifications,_that.productTags,_that.attributes,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.isInWishlist,_that.wishlistEnabled,_that.shoppingCartEnabled,_that.disableBuyButton);case _:
+return $default(_that.productId,_that.name,_that.slug,_that.shortDescription,_that.description,_that.brand,_that.images,_that.specifications,_that.options,_that.variants,_that.selectedVariantId,_that.isFreeShipping,_that.deliveryEstimate,_that.tags);case _:
   return null;
 
 }
@@ -567,27 +240,20 @@ return $default(_that.id,_that.name,_that.shortDescription,_that.fullDescription
 @JsonSerializable()
 
 class _ProductDetails implements ProductDetails {
-  const _ProductDetails({required this.id, required this.name, this.shortDescription, this.fullDescription,  List<Picture> pictureModels = const <Picture>[], this.isFreeShipping = false, this.returnPolicy,  List<Manufacturer> manufacturers = const <Manufacturer>[],  List<Specification> specifications = const <Specification>[],  List<ProductTag> productTags = const <ProductTag>[],  List<ProductAttribute> attributes = const <ProductAttribute>[], this.orderMinimumQuantity = 1, this.orderMaximumQuantity, this.isInWishlist = false, this.wishlistEnabled = true, this.shoppingCartEnabled = true, this.disableBuyButton = false}): _pictureModels = pictureModels,_manufacturers = manufacturers,_specifications = specifications,_productTags = productTags,_attributes = attributes;
+  const _ProductDetails({required this.productId, required this.name, required this.slug, this.shortDescription, this.description, this.brand,  List<ProductImage> images = const <ProductImage>[],  List<Specification> specifications = const <Specification>[],  List<ProductOption> options = const <ProductOption>[],  List<ProductVariant> variants = const <ProductVariant>[], this.selectedVariantId, this.isFreeShipping = false, this.deliveryEstimate,  List<String> tags = const <String>[]}): _images = images,_specifications = specifications,_options = options,_variants = variants,_tags = tags;
   factory _ProductDetails.fromJson(Map<String, dynamic> json) => _$ProductDetailsFromJson(json);
 
-@override final  int id;
+@override final  int productId;
 @override final  String name;
+@override final  String slug;
 @override final  String? shortDescription;
-@override final  String? fullDescription;
- final  List<Picture> _pictureModels;
-@override@JsonKey() List<Picture> get pictureModels {
-  if (_pictureModels is EqualUnmodifiableListView) return _pictureModels;
+@override final  String? description;
+@override final  Brand? brand;
+ final  List<ProductImage> _images;
+@override@JsonKey() List<ProductImage> get images {
+  if (_images is EqualUnmodifiableListView) return _images;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_pictureModels);
-}
-
-@override@JsonKey() final  bool isFreeShipping;
-@override final  String? returnPolicy;
- final  List<Manufacturer> _manufacturers;
-@override@JsonKey() List<Manufacturer> get manufacturers {
-  if (_manufacturers is EqualUnmodifiableListView) return _manufacturers;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_manufacturers);
+  return EqualUnmodifiableListView(_images);
 }
 
  final  List<Specification> _specifications;
@@ -597,26 +263,30 @@ class _ProductDetails implements ProductDetails {
   return EqualUnmodifiableListView(_specifications);
 }
 
- final  List<ProductTag> _productTags;
-@override@JsonKey() List<ProductTag> get productTags {
-  if (_productTags is EqualUnmodifiableListView) return _productTags;
+ final  List<ProductOption> _options;
+@override@JsonKey() List<ProductOption> get options {
+  if (_options is EqualUnmodifiableListView) return _options;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_productTags);
+  return EqualUnmodifiableListView(_options);
 }
 
- final  List<ProductAttribute> _attributes;
-@override@JsonKey() List<ProductAttribute> get attributes {
-  if (_attributes is EqualUnmodifiableListView) return _attributes;
+ final  List<ProductVariant> _variants;
+@override@JsonKey() List<ProductVariant> get variants {
+  if (_variants is EqualUnmodifiableListView) return _variants;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_attributes);
+  return EqualUnmodifiableListView(_variants);
 }
 
-@override@JsonKey() final  int orderMinimumQuantity;
-@override final  int? orderMaximumQuantity;
-@override@JsonKey() final  bool isInWishlist;
-@override@JsonKey() final  bool wishlistEnabled;
-@override@JsonKey() final  bool shoppingCartEnabled;
-@override@JsonKey() final  bool disableBuyButton;
+@override final  int? selectedVariantId;
+@override@JsonKey() final  bool isFreeShipping;
+@override final  String? deliveryEstimate;
+ final  List<String> _tags;
+@override@JsonKey() List<String> get tags {
+  if (_tags is EqualUnmodifiableListView) return _tags;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_tags);
+}
+
 
 /// Create a copy of ProductDetails
 /// with the given fields replaced by the non-null parameter values.
@@ -631,18 +301,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductDetails&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.shortDescription, shortDescription) || other.shortDescription == shortDescription)&&(identical(other.fullDescription, fullDescription) || other.fullDescription == fullDescription)&&const DeepCollectionEquality().equals(other.pictureModels, _pictureModels)&&(identical(other.isFreeShipping, isFreeShipping) || other.isFreeShipping == isFreeShipping)&&(identical(other.returnPolicy, returnPolicy) || other.returnPolicy == returnPolicy)&&const DeepCollectionEquality().equals(other.manufacturers, _manufacturers)&&const DeepCollectionEquality().equals(other.specifications, _specifications)&&const DeepCollectionEquality().equals(other.productTags, _productTags)&&const DeepCollectionEquality().equals(other.attributes, _attributes)&&(identical(other.orderMinimumQuantity, orderMinimumQuantity) || other.orderMinimumQuantity == orderMinimumQuantity)&&(identical(other.orderMaximumQuantity, orderMaximumQuantity) || other.orderMaximumQuantity == orderMaximumQuantity)&&(identical(other.isInWishlist, isInWishlist) || other.isInWishlist == isInWishlist)&&(identical(other.wishlistEnabled, wishlistEnabled) || other.wishlistEnabled == wishlistEnabled)&&(identical(other.shoppingCartEnabled, shoppingCartEnabled) || other.shoppingCartEnabled == shoppingCartEnabled)&&(identical(other.disableBuyButton, disableBuyButton) || other.disableBuyButton == disableBuyButton));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductDetails&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.shortDescription, shortDescription) || other.shortDescription == shortDescription)&&(identical(other.description, description) || other.description == description)&&(identical(other.brand, brand) || other.brand == brand)&&const DeepCollectionEquality().equals(other.images, _images)&&const DeepCollectionEquality().equals(other.specifications, _specifications)&&const DeepCollectionEquality().equals(other.options, _options)&&const DeepCollectionEquality().equals(other.variants, _variants)&&(identical(other.selectedVariantId, selectedVariantId) || other.selectedVariantId == selectedVariantId)&&(identical(other.isFreeShipping, isFreeShipping) || other.isFreeShipping == isFreeShipping)&&(identical(other.deliveryEstimate, deliveryEstimate) || other.deliveryEstimate == deliveryEstimate)&&const DeepCollectionEquality().equals(other.tags, _tags));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,shortDescription,fullDescription,const DeepCollectionEquality().hash(_pictureModels),isFreeShipping,returnPolicy,const DeepCollectionEquality().hash(_manufacturers),const DeepCollectionEquality().hash(_specifications),const DeepCollectionEquality().hash(_productTags),const DeepCollectionEquality().hash(_attributes),orderMinimumQuantity,orderMaximumQuantity,isInWishlist,wishlistEnabled,shoppingCartEnabled,disableBuyButton);
+    return Object.hash(runtimeType,productId,name,slug,shortDescription,description,brand,const DeepCollectionEquality().hash(_images),const DeepCollectionEquality().hash(_specifications),const DeepCollectionEquality().hash(_options),const DeepCollectionEquality().hash(_variants),selectedVariantId,isFreeShipping,deliveryEstimate,const DeepCollectionEquality().hash(_tags));
 }
 
 @override
 String toString() {
-    return 'ProductDetails(id: $id, name: $name, shortDescription: $shortDescription, fullDescription: $fullDescription, pictureModels: $pictureModels, isFreeShipping: $isFreeShipping, returnPolicy: $returnPolicy, manufacturers: $manufacturers, specifications: $specifications, productTags: $productTags, attributes: $attributes, orderMinimumQuantity: $orderMinimumQuantity, orderMaximumQuantity: $orderMaximumQuantity, isInWishlist: $isInWishlist, wishlistEnabled: $wishlistEnabled, shoppingCartEnabled: $shoppingCartEnabled, disableBuyButton: $disableBuyButton)';
+    return 'ProductDetails(productId: $productId, name: $name, slug: $slug, shortDescription: $shortDescription, description: $description, brand: $brand, images: $images, specifications: $specifications, options: $options, variants: $variants, selectedVariantId: $selectedVariantId, isFreeShipping: $isFreeShipping, deliveryEstimate: $deliveryEstimate, tags: $tags)';
 }
 
 
@@ -653,11 +323,11 @@ abstract mixin class _$ProductDetailsCopyWith<$Res> implements $ProductDetailsCo
   factory _$ProductDetailsCopyWith(_ProductDetails value, $Res Function(_ProductDetails) _then) = __$ProductDetailsCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, String? shortDescription, String? fullDescription, List<Picture> pictureModels, bool isFreeShipping, String? returnPolicy, List<Manufacturer> manufacturers, List<Specification> specifications, List<ProductTag> productTags, List<ProductAttribute> attributes, int orderMinimumQuantity, int? orderMaximumQuantity, bool isInWishlist, bool wishlistEnabled, bool shoppingCartEnabled, bool disableBuyButton
+ int productId, String name, String slug, String? shortDescription, String? description, Brand? brand, List<ProductImage> images, List<Specification> specifications, List<ProductOption> options, List<ProductVariant> variants, int? selectedVariantId, bool isFreeShipping, String? deliveryEstimate, List<String> tags
 });
 
 
-
+@override $BrandCopyWith<$Res>? get brand;
 
 }
 /// @nodoc
@@ -670,75 +340,84 @@ class __$ProductDetailsCopyWithImpl<$Res>
 
 /// Create a copy of ProductDetails
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? shortDescription = freezed,Object? fullDescription = freezed,Object? pictureModels = null,Object? isFreeShipping = null,Object? returnPolicy = freezed,Object? manufacturers = null,Object? specifications = null,Object? productTags = null,Object? attributes = null,Object? orderMinimumQuantity = null,Object? orderMaximumQuantity = freezed,Object? isInWishlist = null,Object? wishlistEnabled = null,Object? shoppingCartEnabled = null,Object? disableBuyButton = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? productId = null,Object? name = null,Object? slug = null,Object? shortDescription = freezed,Object? description = freezed,Object? brand = freezed,Object? images = null,Object? specifications = null,Object? options = null,Object? variants = null,Object? selectedVariantId = freezed,Object? isFreeShipping = null,Object? deliveryEstimate = freezed,Object? tags = null,}) {
   return _then(_ProductDetails(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
 as String,shortDescription: freezed == shortDescription ? _self.shortDescription : shortDescription // ignore: cast_nullable_to_non_nullable
-as String?,fullDescription: freezed == fullDescription ? _self.fullDescription : fullDescription // ignore: cast_nullable_to_non_nullable
-as String?,pictureModels: null == pictureModels ? _self._pictureModels : pictureModels // ignore: cast_nullable_to_non_nullable
-as List<Picture>,isFreeShipping: null == isFreeShipping ? _self.isFreeShipping : isFreeShipping // ignore: cast_nullable_to_non_nullable
-as bool,returnPolicy: freezed == returnPolicy ? _self.returnPolicy : returnPolicy // ignore: cast_nullable_to_non_nullable
-as String?,manufacturers: null == manufacturers ? _self._manufacturers : manufacturers // ignore: cast_nullable_to_non_nullable
-as List<Manufacturer>,specifications: null == specifications ? _self._specifications : specifications // ignore: cast_nullable_to_non_nullable
-as List<Specification>,productTags: null == productTags ? _self._productTags : productTags // ignore: cast_nullable_to_non_nullable
-as List<ProductTag>,attributes: null == attributes ? _self._attributes : attributes // ignore: cast_nullable_to_non_nullable
-as List<ProductAttribute>,orderMinimumQuantity: null == orderMinimumQuantity ? _self.orderMinimumQuantity : orderMinimumQuantity // ignore: cast_nullable_to_non_nullable
-as int,orderMaximumQuantity: freezed == orderMaximumQuantity ? _self.orderMaximumQuantity : orderMaximumQuantity // ignore: cast_nullable_to_non_nullable
-as int?,isInWishlist: null == isInWishlist ? _self.isInWishlist : isInWishlist // ignore: cast_nullable_to_non_nullable
-as bool,wishlistEnabled: null == wishlistEnabled ? _self.wishlistEnabled : wishlistEnabled // ignore: cast_nullable_to_non_nullable
-as bool,shoppingCartEnabled: null == shoppingCartEnabled ? _self.shoppingCartEnabled : shoppingCartEnabled // ignore: cast_nullable_to_non_nullable
-as bool,disableBuyButton: null == disableBuyButton ? _self.disableBuyButton : disableBuyButton // ignore: cast_nullable_to_non_nullable
-as bool,
+as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,brand: freezed == brand ? _self.brand : brand // ignore: cast_nullable_to_non_nullable
+as Brand?,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
+as List<ProductImage>,specifications: null == specifications ? _self._specifications : specifications // ignore: cast_nullable_to_non_nullable
+as List<Specification>,options: null == options ? _self._options : options // ignore: cast_nullable_to_non_nullable
+as List<ProductOption>,variants: null == variants ? _self._variants : variants // ignore: cast_nullable_to_non_nullable
+as List<ProductVariant>,selectedVariantId: freezed == selectedVariantId ? _self.selectedVariantId : selectedVariantId // ignore: cast_nullable_to_non_nullable
+as int?,isFreeShipping: null == isFreeShipping ? _self.isFreeShipping : isFreeShipping // ignore: cast_nullable_to_non_nullable
+as bool,deliveryEstimate: freezed == deliveryEstimate ? _self.deliveryEstimate : deliveryEstimate // ignore: cast_nullable_to_non_nullable
+as String?,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
+/// Create a copy of ProductDetails
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BrandCopyWith<$Res>? get brand {
+    if (_self.brand == null) {
+    return null;
+  }
 
+  return $BrandCopyWith<$Res>(_self.brand!, (value) {
+    return _then(_self.copyWith(brand: value));
+  });
+}
 }
 
 
 /// @nodoc
-mixin _$ProductAttribute {
+mixin _$ProductVariant {
 
- int get id; String get name; String? get controlType; bool get isRequired; List<AttributeValue> get values;
-/// Create a copy of ProductAttribute
+ int get variantId; String get sku; List<int> get optionIds; String get price; String get regularPrice; bool get onSale; String get currency; String get availability; List<ProductImage> get images; int get minQuantity; int get maxQuantity;
+/// Create a copy of ProductVariant
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$ProductAttributeCopyWith<ProductAttribute> get copyWith => _$ProductAttributeCopyWithImpl<ProductAttribute>(this as ProductAttribute, _$identity);
+$ProductVariantCopyWith<ProductVariant> get copyWith => _$ProductVariantCopyWithImpl<ProductVariant>(this as ProductVariant, _$identity);
 
-  /// Serializes this ProductAttribute to a JSON map.
+  /// Serializes this ProductVariant to a JSON map.
   Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  final _this = this as ProductAttribute;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductAttribute&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.controlType, _this.controlType) || other.controlType == _this.controlType)&&(identical(other.isRequired, _this.isRequired) || other.isRequired == _this.isRequired)&&const DeepCollectionEquality().equals(other.values, _this.values));
+  final _this = this as ProductVariant;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductVariant&&(identical(other.variantId, _this.variantId) || other.variantId == _this.variantId)&&(identical(other.sku, _this.sku) || other.sku == _this.sku)&&const DeepCollectionEquality().equals(other.optionIds, _this.optionIds)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.regularPrice, _this.regularPrice) || other.regularPrice == _this.regularPrice)&&(identical(other.onSale, _this.onSale) || other.onSale == _this.onSale)&&(identical(other.currency, _this.currency) || other.currency == _this.currency)&&(identical(other.availability, _this.availability) || other.availability == _this.availability)&&const DeepCollectionEquality().equals(other.images, _this.images)&&(identical(other.minQuantity, _this.minQuantity) || other.minQuantity == _this.minQuantity)&&(identical(other.maxQuantity, _this.maxQuantity) || other.maxQuantity == _this.maxQuantity));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-  final _this = this as ProductAttribute;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.controlType,_this.isRequired,const DeepCollectionEquality().hash(_this.values));
+  final _this = this as ProductVariant;
+  return Object.hash(runtimeType,_this.variantId,_this.sku,const DeepCollectionEquality().hash(_this.optionIds),_this.price,_this.regularPrice,_this.onSale,_this.currency,_this.availability,const DeepCollectionEquality().hash(_this.images),_this.minQuantity,_this.maxQuantity);
 }
 
 @override
 String toString() {
-  final _this = this as ProductAttribute;
-  return 'ProductAttribute(id: ${_this.id}, name: ${_this.name}, controlType: ${_this.controlType}, isRequired: ${_this.isRequired}, values: ${_this.values})';
+  final _this = this as ProductVariant;
+  return 'ProductVariant(variantId: ${_this.variantId}, sku: ${_this.sku}, optionIds: ${_this.optionIds}, price: ${_this.price}, regularPrice: ${_this.regularPrice}, onSale: ${_this.onSale}, currency: ${_this.currency}, availability: ${_this.availability}, images: ${_this.images}, minQuantity: ${_this.minQuantity}, maxQuantity: ${_this.maxQuantity})';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $ProductAttributeCopyWith<$Res>  {
-  factory $ProductAttributeCopyWith(ProductAttribute value, $Res Function(ProductAttribute) _then) = _$ProductAttributeCopyWithImpl;
+abstract mixin class $ProductVariantCopyWith<$Res>  {
+  factory $ProductVariantCopyWith(ProductVariant value, $Res Function(ProductVariant) _then) = _$ProductVariantCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, String? controlType, bool isRequired, List<AttributeValue> values
+ int variantId, String sku, List<int> optionIds, String price, String regularPrice, bool onSale, String currency, String availability, List<ProductImage> images, int minQuantity, int maxQuantity
 });
 
 
@@ -746,31 +425,37 @@ $Res call({
 
 }
 /// @nodoc
-class _$ProductAttributeCopyWithImpl<$Res>
-    implements $ProductAttributeCopyWith<$Res> {
-  _$ProductAttributeCopyWithImpl(this._self, this._then);
+class _$ProductVariantCopyWithImpl<$Res>
+    implements $ProductVariantCopyWith<$Res> {
+  _$ProductVariantCopyWithImpl(this._self, this._then);
 
-  final ProductAttribute _self;
-  final $Res Function(ProductAttribute) _then;
+  final ProductVariant _self;
+  final $Res Function(ProductVariant) _then;
 
-/// Create a copy of ProductAttribute
+/// Create a copy of ProductVariant
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? controlType = freezed,Object? isRequired = null,Object? values = null,}) {
-  return _then(ProductAttribute(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,controlType: freezed == controlType ? _self.controlType : controlType // ignore: cast_nullable_to_non_nullable
-as String?,isRequired: null == isRequired ? _self.isRequired : isRequired // ignore: cast_nullable_to_non_nullable
-as bool,values: null == values ? _self.values : values // ignore: cast_nullable_to_non_nullable
-as List<AttributeValue>,
+@pragma('vm:prefer-inline') @override $Res call({Object? variantId = null,Object? sku = null,Object? optionIds = null,Object? price = null,Object? regularPrice = null,Object? onSale = null,Object? currency = null,Object? availability = null,Object? images = null,Object? minQuantity = null,Object? maxQuantity = null,}) {
+  return _then(ProductVariant(
+variantId: null == variantId ? _self.variantId : variantId // ignore: cast_nullable_to_non_nullable
+as int,sku: null == sku ? _self.sku : sku // ignore: cast_nullable_to_non_nullable
+as String,optionIds: null == optionIds ? _self.optionIds : optionIds // ignore: cast_nullable_to_non_nullable
+as List<int>,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as String,regularPrice: null == regularPrice ? _self.regularPrice : regularPrice // ignore: cast_nullable_to_non_nullable
+as String,onSale: null == onSale ? _self.onSale : onSale // ignore: cast_nullable_to_non_nullable
+as bool,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
+as String,availability: null == availability ? _self.availability : availability // ignore: cast_nullable_to_non_nullable
+as String,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
+as List<ProductImage>,minQuantity: null == minQuantity ? _self.minQuantity : minQuantity // ignore: cast_nullable_to_non_nullable
+as int,maxQuantity: null == maxQuantity ? _self.maxQuantity : maxQuantity // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
 }
 
 
-/// Adds pattern-matching-related methods to [ProductAttribute].
-extension ProductAttributePatterns on ProductAttribute {
+/// Adds pattern-matching-related methods to [ProductVariant].
+extension ProductVariantPatterns on ProductVariant {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -783,10 +468,10 @@ extension ProductAttributePatterns on ProductAttribute {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProductAttribute value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProductVariant value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _ProductAttribute() when $default != null:
+case _ProductVariant() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -805,10 +490,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProductAttribute value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProductVariant value)  $default,){
 final _that = this;
 switch (_that) {
-case _ProductAttribute():
+case _ProductVariant():
 return $default(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -826,10 +511,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProductAttribute value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProductVariant value)?  $default,){
 final _that = this;
 switch (_that) {
-case _ProductAttribute() when $default != null:
+case _ProductVariant() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -847,10 +532,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? controlType,  bool isRequired,  List<AttributeValue> values)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int variantId,  String sku,  List<int> optionIds,  String price,  String regularPrice,  bool onSale,  String currency,  String availability,  List<ProductImage> images,  int minQuantity,  int maxQuantity)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _ProductAttribute() when $default != null:
-return $default(_that.id,_that.name,_that.controlType,_that.isRequired,_that.values);case _:
+case _ProductVariant() when $default != null:
+return $default(_that.variantId,_that.sku,_that.optionIds,_that.price,_that.regularPrice,_that.onSale,_that.currency,_that.availability,_that.images,_that.minQuantity,_that.maxQuantity);case _:
   return orElse();
 
 }
@@ -868,10 +553,10 @@ return $default(_that.id,_that.name,_that.controlType,_that.isRequired,_that.val
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? controlType,  bool isRequired,  List<AttributeValue> values)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int variantId,  String sku,  List<int> optionIds,  String price,  String regularPrice,  bool onSale,  String currency,  String availability,  List<ProductImage> images,  int minQuantity,  int maxQuantity)  $default,) {final _that = this;
 switch (_that) {
-case _ProductAttribute():
-return $default(_that.id,_that.name,_that.controlType,_that.isRequired,_that.values);case _:
+case _ProductVariant():
+return $default(_that.variantId,_that.sku,_that.optionIds,_that.price,_that.regularPrice,_that.onSale,_that.currency,_that.availability,_that.images,_that.minQuantity,_that.maxQuantity);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -888,10 +573,10 @@ return $default(_that.id,_that.name,_that.controlType,_that.isRequired,_that.val
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? controlType,  bool isRequired,  List<AttributeValue> values)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int variantId,  String sku,  List<int> optionIds,  String price,  String regularPrice,  bool onSale,  String currency,  String availability,  List<ProductImage> images,  int minQuantity,  int maxQuantity)?  $default,) {final _that = this;
 switch (_that) {
-case _ProductAttribute() when $default != null:
-return $default(_that.id,_that.name,_that.controlType,_that.isRequired,_that.values);case _:
+case _ProductVariant() when $default != null:
+return $default(_that.variantId,_that.sku,_that.optionIds,_that.price,_that.regularPrice,_that.onSale,_that.currency,_that.availability,_that.images,_that.minQuantity,_that.maxQuantity);case _:
   return null;
 
 }
@@ -902,58 +587,360 @@ return $default(_that.id,_that.name,_that.controlType,_that.isRequired,_that.val
 /// @nodoc
 @JsonSerializable()
 
-class _ProductAttribute extends ProductAttribute {
-  const _ProductAttribute({required this.id, required this.name, this.controlType, this.isRequired = false,  List<AttributeValue> values = const <AttributeValue>[]}): _values = values,super._();
-  factory _ProductAttribute.fromJson(Map<String, dynamic> json) => _$ProductAttributeFromJson(json);
+class _ProductVariant extends ProductVariant {
+  const _ProductVariant({required this.variantId, this.sku = '',  List<int> optionIds = const <int>[], this.price = '', this.regularPrice = '', this.onSale = false, this.currency = '', this.availability = 'IN_STOCK',  List<ProductImage> images = const <ProductImage>[], this.minQuantity = 0, this.maxQuantity = 0}): _optionIds = optionIds,_images = images,super._();
+  factory _ProductVariant.fromJson(Map<String, dynamic> json) => _$ProductVariantFromJson(json);
 
-@override final  int id;
+@override final  int variantId;
+@override@JsonKey() final  String sku;
+ final  List<int> _optionIds;
+@override@JsonKey() List<int> get optionIds {
+  if (_optionIds is EqualUnmodifiableListView) return _optionIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_optionIds);
+}
+
+@override@JsonKey() final  String price;
+@override@JsonKey() final  String regularPrice;
+@override@JsonKey() final  bool onSale;
+@override@JsonKey() final  String currency;
+@override@JsonKey() final  String availability;
+ final  List<ProductImage> _images;
+@override@JsonKey() List<ProductImage> get images {
+  if (_images is EqualUnmodifiableListView) return _images;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_images);
+}
+
+@override@JsonKey() final  int minQuantity;
+@override@JsonKey() final  int maxQuantity;
+
+/// Create a copy of ProductVariant
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ProductVariantCopyWith<_ProductVariant> get copyWith => __$ProductVariantCopyWithImpl<_ProductVariant>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ProductVariantToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductVariant&&(identical(other.variantId, variantId) || other.variantId == variantId)&&(identical(other.sku, sku) || other.sku == sku)&&const DeepCollectionEquality().equals(other.optionIds, _optionIds)&&(identical(other.price, price) || other.price == price)&&(identical(other.regularPrice, regularPrice) || other.regularPrice == regularPrice)&&(identical(other.onSale, onSale) || other.onSale == onSale)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.availability, availability) || other.availability == availability)&&const DeepCollectionEquality().equals(other.images, _images)&&(identical(other.minQuantity, minQuantity) || other.minQuantity == minQuantity)&&(identical(other.maxQuantity, maxQuantity) || other.maxQuantity == maxQuantity));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,variantId,sku,const DeepCollectionEquality().hash(_optionIds),price,regularPrice,onSale,currency,availability,const DeepCollectionEquality().hash(_images),minQuantity,maxQuantity);
+}
+
+@override
+String toString() {
+    return 'ProductVariant(variantId: $variantId, sku: $sku, optionIds: $optionIds, price: $price, regularPrice: $regularPrice, onSale: $onSale, currency: $currency, availability: $availability, images: $images, minQuantity: $minQuantity, maxQuantity: $maxQuantity)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ProductVariantCopyWith<$Res> implements $ProductVariantCopyWith<$Res> {
+  factory _$ProductVariantCopyWith(_ProductVariant value, $Res Function(_ProductVariant) _then) = __$ProductVariantCopyWithImpl;
+@override @useResult
+$Res call({
+ int variantId, String sku, List<int> optionIds, String price, String regularPrice, bool onSale, String currency, String availability, List<ProductImage> images, int minQuantity, int maxQuantity
+});
+
+
+
+
+}
+/// @nodoc
+class __$ProductVariantCopyWithImpl<$Res>
+    implements _$ProductVariantCopyWith<$Res> {
+  __$ProductVariantCopyWithImpl(this._self, this._then);
+
+  final _ProductVariant _self;
+  final $Res Function(_ProductVariant) _then;
+
+/// Create a copy of ProductVariant
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? variantId = null,Object? sku = null,Object? optionIds = null,Object? price = null,Object? regularPrice = null,Object? onSale = null,Object? currency = null,Object? availability = null,Object? images = null,Object? minQuantity = null,Object? maxQuantity = null,}) {
+  return _then(_ProductVariant(
+variantId: null == variantId ? _self.variantId : variantId // ignore: cast_nullable_to_non_nullable
+as int,sku: null == sku ? _self.sku : sku // ignore: cast_nullable_to_non_nullable
+as String,optionIds: null == optionIds ? _self._optionIds : optionIds // ignore: cast_nullable_to_non_nullable
+as List<int>,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as String,regularPrice: null == regularPrice ? _self.regularPrice : regularPrice // ignore: cast_nullable_to_non_nullable
+as String,onSale: null == onSale ? _self.onSale : onSale // ignore: cast_nullable_to_non_nullable
+as bool,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
+as String,availability: null == availability ? _self.availability : availability // ignore: cast_nullable_to_non_nullable
+as String,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
+as List<ProductImage>,minQuantity: null == minQuantity ? _self.minQuantity : minQuantity // ignore: cast_nullable_to_non_nullable
+as int,maxQuantity: null == maxQuantity ? _self.maxQuantity : maxQuantity // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$ProductOption {
+
+ int get attributeId; String get name; List<OptionValue> get values;
+/// Create a copy of ProductOption
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProductOptionCopyWith<ProductOption> get copyWith => _$ProductOptionCopyWithImpl<ProductOption>(this as ProductOption, _$identity);
+
+  /// Serializes this ProductOption to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ProductOption;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductOption&&(identical(other.attributeId, _this.attributeId) || other.attributeId == _this.attributeId)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.values, _this.values));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ProductOption;
+  return Object.hash(runtimeType,_this.attributeId,_this.name,const DeepCollectionEquality().hash(_this.values));
+}
+
+@override
+String toString() {
+  final _this = this as ProductOption;
+  return 'ProductOption(attributeId: ${_this.attributeId}, name: ${_this.name}, values: ${_this.values})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProductOptionCopyWith<$Res>  {
+  factory $ProductOptionCopyWith(ProductOption value, $Res Function(ProductOption) _then) = _$ProductOptionCopyWithImpl;
+@useResult
+$Res call({
+ int attributeId, String name, List<OptionValue> values
+});
+
+
+
+
+}
+/// @nodoc
+class _$ProductOptionCopyWithImpl<$Res>
+    implements $ProductOptionCopyWith<$Res> {
+  _$ProductOptionCopyWithImpl(this._self, this._then);
+
+  final ProductOption _self;
+  final $Res Function(ProductOption) _then;
+
+/// Create a copy of ProductOption
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? attributeId = null,Object? name = null,Object? values = null,}) {
+  return _then(ProductOption(
+attributeId: null == attributeId ? _self.attributeId : attributeId // ignore: cast_nullable_to_non_nullable
+as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,values: null == values ? _self.values : values // ignore: cast_nullable_to_non_nullable
+as List<OptionValue>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ProductOption].
+extension ProductOptionPatterns on ProductOption {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProductOption value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ProductOption() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProductOption value)  $default,){
+final _that = this;
+switch (_that) {
+case _ProductOption():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProductOption value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ProductOption() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int attributeId,  String name,  List<OptionValue> values)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ProductOption() when $default != null:
+return $default(_that.attributeId,_that.name,_that.values);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int attributeId,  String name,  List<OptionValue> values)  $default,) {final _that = this;
+switch (_that) {
+case _ProductOption():
+return $default(_that.attributeId,_that.name,_that.values);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int attributeId,  String name,  List<OptionValue> values)?  $default,) {final _that = this;
+switch (_that) {
+case _ProductOption() when $default != null:
+return $default(_that.attributeId,_that.name,_that.values);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _ProductOption implements ProductOption {
+  const _ProductOption({required this.attributeId, required this.name,  List<OptionValue> values = const <OptionValue>[]}): _values = values;
+  factory _ProductOption.fromJson(Map<String, dynamic> json) => _$ProductOptionFromJson(json);
+
+@override final  int attributeId;
 @override final  String name;
-@override final  String? controlType;
-@override@JsonKey() final  bool isRequired;
- final  List<AttributeValue> _values;
-@override@JsonKey() List<AttributeValue> get values {
+ final  List<OptionValue> _values;
+@override@JsonKey() List<OptionValue> get values {
   if (_values is EqualUnmodifiableListView) return _values;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_values);
 }
 
 
-/// Create a copy of ProductAttribute
+/// Create a copy of ProductOption
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$ProductAttributeCopyWith<_ProductAttribute> get copyWith => __$ProductAttributeCopyWithImpl<_ProductAttribute>(this, _$identity);
+_$ProductOptionCopyWith<_ProductOption> get copyWith => __$ProductOptionCopyWithImpl<_ProductOption>(this, _$identity);
 
 @override
 Map<String, dynamic> toJson() {
-  return _$ProductAttributeToJson(this, );
+  return _$ProductOptionToJson(this, );
 }
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductAttribute&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.controlType, controlType) || other.controlType == controlType)&&(identical(other.isRequired, isRequired) || other.isRequired == isRequired)&&const DeepCollectionEquality().equals(other.values, _values));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductOption&&(identical(other.attributeId, attributeId) || other.attributeId == attributeId)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.values, _values));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,controlType,isRequired,const DeepCollectionEquality().hash(_values));
+    return Object.hash(runtimeType,attributeId,name,const DeepCollectionEquality().hash(_values));
 }
 
 @override
 String toString() {
-    return 'ProductAttribute(id: $id, name: $name, controlType: $controlType, isRequired: $isRequired, values: $values)';
+    return 'ProductOption(attributeId: $attributeId, name: $name, values: $values)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$ProductAttributeCopyWith<$Res> implements $ProductAttributeCopyWith<$Res> {
-  factory _$ProductAttributeCopyWith(_ProductAttribute value, $Res Function(_ProductAttribute) _then) = __$ProductAttributeCopyWithImpl;
+abstract mixin class _$ProductOptionCopyWith<$Res> implements $ProductOptionCopyWith<$Res> {
+  factory _$ProductOptionCopyWith(_ProductOption value, $Res Function(_ProductOption) _then) = __$ProductOptionCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, String? controlType, bool isRequired, List<AttributeValue> values
+ int attributeId, String name, List<OptionValue> values
 });
 
 
@@ -961,23 +948,21 @@ $Res call({
 
 }
 /// @nodoc
-class __$ProductAttributeCopyWithImpl<$Res>
-    implements _$ProductAttributeCopyWith<$Res> {
-  __$ProductAttributeCopyWithImpl(this._self, this._then);
+class __$ProductOptionCopyWithImpl<$Res>
+    implements _$ProductOptionCopyWith<$Res> {
+  __$ProductOptionCopyWithImpl(this._self, this._then);
 
-  final _ProductAttribute _self;
-  final $Res Function(_ProductAttribute) _then;
+  final _ProductOption _self;
+  final $Res Function(_ProductOption) _then;
 
-/// Create a copy of ProductAttribute
+/// Create a copy of ProductOption
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? controlType = freezed,Object? isRequired = null,Object? values = null,}) {
-  return _then(_ProductAttribute(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+@override @pragma('vm:prefer-inline') $Res call({Object? attributeId = null,Object? name = null,Object? values = null,}) {
+  return _then(_ProductOption(
+attributeId: null == attributeId ? _self.attributeId : attributeId // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,controlType: freezed == controlType ? _self.controlType : controlType // ignore: cast_nullable_to_non_nullable
-as String?,isRequired: null == isRequired ? _self.isRequired : isRequired // ignore: cast_nullable_to_non_nullable
-as bool,values: null == values ? _self._values : values // ignore: cast_nullable_to_non_nullable
-as List<AttributeValue>,
+as String,values: null == values ? _self._values : values // ignore: cast_nullable_to_non_nullable
+as List<OptionValue>,
   ));
 }
 
@@ -986,47 +971,47 @@ as List<AttributeValue>,
 
 
 /// @nodoc
-mixin _$AttributeValue {
+mixin _$OptionValue {
 
- int get id; String get name; String? get colorRgb; String? get formattedPriceAdjustment; bool get isPreSelected;
-/// Create a copy of AttributeValue
+ int get optionId; String get value; String? get swatchHex;
+/// Create a copy of OptionValue
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$AttributeValueCopyWith<AttributeValue> get copyWith => _$AttributeValueCopyWithImpl<AttributeValue>(this as AttributeValue, _$identity);
+$OptionValueCopyWith<OptionValue> get copyWith => _$OptionValueCopyWithImpl<OptionValue>(this as OptionValue, _$identity);
 
-  /// Serializes this AttributeValue to a JSON map.
+  /// Serializes this OptionValue to a JSON map.
   Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  final _this = this as AttributeValue;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AttributeValue&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.colorRgb, _this.colorRgb) || other.colorRgb == _this.colorRgb)&&(identical(other.formattedPriceAdjustment, _this.formattedPriceAdjustment) || other.formattedPriceAdjustment == _this.formattedPriceAdjustment)&&(identical(other.isPreSelected, _this.isPreSelected) || other.isPreSelected == _this.isPreSelected));
+  final _this = this as OptionValue;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OptionValue&&(identical(other.optionId, _this.optionId) || other.optionId == _this.optionId)&&(identical(other.value, _this.value) || other.value == _this.value)&&(identical(other.swatchHex, _this.swatchHex) || other.swatchHex == _this.swatchHex));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-  final _this = this as AttributeValue;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.colorRgb,_this.formattedPriceAdjustment,_this.isPreSelected);
+  final _this = this as OptionValue;
+  return Object.hash(runtimeType,_this.optionId,_this.value,_this.swatchHex);
 }
 
 @override
 String toString() {
-  final _this = this as AttributeValue;
-  return 'AttributeValue(id: ${_this.id}, name: ${_this.name}, colorRgb: ${_this.colorRgb}, formattedPriceAdjustment: ${_this.formattedPriceAdjustment}, isPreSelected: ${_this.isPreSelected})';
+  final _this = this as OptionValue;
+  return 'OptionValue(optionId: ${_this.optionId}, value: ${_this.value}, swatchHex: ${_this.swatchHex})';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $AttributeValueCopyWith<$Res>  {
-  factory $AttributeValueCopyWith(AttributeValue value, $Res Function(AttributeValue) _then) = _$AttributeValueCopyWithImpl;
+abstract mixin class $OptionValueCopyWith<$Res>  {
+  factory $OptionValueCopyWith(OptionValue value, $Res Function(OptionValue) _then) = _$OptionValueCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, String? colorRgb, String? formattedPriceAdjustment, bool isPreSelected
+ int optionId, String value, String? swatchHex
 });
 
 
@@ -1034,31 +1019,29 @@ $Res call({
 
 }
 /// @nodoc
-class _$AttributeValueCopyWithImpl<$Res>
-    implements $AttributeValueCopyWith<$Res> {
-  _$AttributeValueCopyWithImpl(this._self, this._then);
+class _$OptionValueCopyWithImpl<$Res>
+    implements $OptionValueCopyWith<$Res> {
+  _$OptionValueCopyWithImpl(this._self, this._then);
 
-  final AttributeValue _self;
-  final $Res Function(AttributeValue) _then;
+  final OptionValue _self;
+  final $Res Function(OptionValue) _then;
 
-/// Create a copy of AttributeValue
+/// Create a copy of OptionValue
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? colorRgb = freezed,Object? formattedPriceAdjustment = freezed,Object? isPreSelected = null,}) {
-  return _then(AttributeValue(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,colorRgb: freezed == colorRgb ? _self.colorRgb : colorRgb // ignore: cast_nullable_to_non_nullable
-as String?,formattedPriceAdjustment: freezed == formattedPriceAdjustment ? _self.formattedPriceAdjustment : formattedPriceAdjustment // ignore: cast_nullable_to_non_nullable
-as String?,isPreSelected: null == isPreSelected ? _self.isPreSelected : isPreSelected // ignore: cast_nullable_to_non_nullable
-as bool,
+@pragma('vm:prefer-inline') @override $Res call({Object? optionId = null,Object? value = null,Object? swatchHex = freezed,}) {
+  return _then(OptionValue(
+optionId: null == optionId ? _self.optionId : optionId // ignore: cast_nullable_to_non_nullable
+as int,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as String,swatchHex: freezed == swatchHex ? _self.swatchHex : swatchHex // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
 }
 
 
-/// Adds pattern-matching-related methods to [AttributeValue].
-extension AttributeValuePatterns on AttributeValue {
+/// Adds pattern-matching-related methods to [OptionValue].
+extension OptionValuePatterns on OptionValue {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -1071,10 +1054,10 @@ extension AttributeValuePatterns on AttributeValue {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AttributeValue value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OptionValue value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _AttributeValue() when $default != null:
+case _OptionValue() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -1093,10 +1076,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AttributeValue value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OptionValue value)  $default,){
 final _that = this;
 switch (_that) {
-case _AttributeValue():
+case _OptionValue():
 return $default(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -1114,10 +1097,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AttributeValue value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OptionValue value)?  $default,){
 final _that = this;
 switch (_that) {
-case _AttributeValue() when $default != null:
+case _OptionValue() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -1135,10 +1118,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? colorRgb,  String? formattedPriceAdjustment,  bool isPreSelected)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int optionId,  String value,  String? swatchHex)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _AttributeValue() when $default != null:
-return $default(_that.id,_that.name,_that.colorRgb,_that.formattedPriceAdjustment,_that.isPreSelected);case _:
+case _OptionValue() when $default != null:
+return $default(_that.optionId,_that.value,_that.swatchHex);case _:
   return orElse();
 
 }
@@ -1156,10 +1139,10 @@ return $default(_that.id,_that.name,_that.colorRgb,_that.formattedPriceAdjustmen
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? colorRgb,  String? formattedPriceAdjustment,  bool isPreSelected)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int optionId,  String value,  String? swatchHex)  $default,) {final _that = this;
 switch (_that) {
-case _AttributeValue():
-return $default(_that.id,_that.name,_that.colorRgb,_that.formattedPriceAdjustment,_that.isPreSelected);case _:
+case _OptionValue():
+return $default(_that.optionId,_that.value,_that.swatchHex);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1176,10 +1159,10 @@ return $default(_that.id,_that.name,_that.colorRgb,_that.formattedPriceAdjustmen
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? colorRgb,  String? formattedPriceAdjustment,  bool isPreSelected)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int optionId,  String value,  String? swatchHex)?  $default,) {final _that = this;
 switch (_that) {
-case _AttributeValue() when $default != null:
-return $default(_that.id,_that.name,_that.colorRgb,_that.formattedPriceAdjustment,_that.isPreSelected);case _:
+case _OptionValue() when $default != null:
+return $default(_that.optionId,_that.value,_that.swatchHex);case _:
   return null;
 
 }
@@ -1190,52 +1173,50 @@ return $default(_that.id,_that.name,_that.colorRgb,_that.formattedPriceAdjustmen
 /// @nodoc
 @JsonSerializable()
 
-class _AttributeValue implements AttributeValue {
-  const _AttributeValue({required this.id, required this.name, this.colorRgb, this.formattedPriceAdjustment, this.isPreSelected = false});
-  factory _AttributeValue.fromJson(Map<String, dynamic> json) => _$AttributeValueFromJson(json);
+class _OptionValue implements OptionValue {
+  const _OptionValue({required this.optionId, required this.value, this.swatchHex});
+  factory _OptionValue.fromJson(Map<String, dynamic> json) => _$OptionValueFromJson(json);
 
-@override final  int id;
-@override final  String name;
-@override final  String? colorRgb;
-@override final  String? formattedPriceAdjustment;
-@override@JsonKey() final  bool isPreSelected;
+@override final  int optionId;
+@override final  String value;
+@override final  String? swatchHex;
 
-/// Create a copy of AttributeValue
+/// Create a copy of OptionValue
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$AttributeValueCopyWith<_AttributeValue> get copyWith => __$AttributeValueCopyWithImpl<_AttributeValue>(this, _$identity);
+_$OptionValueCopyWith<_OptionValue> get copyWith => __$OptionValueCopyWithImpl<_OptionValue>(this, _$identity);
 
 @override
 Map<String, dynamic> toJson() {
-  return _$AttributeValueToJson(this, );
+  return _$OptionValueToJson(this, );
 }
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AttributeValue&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.colorRgb, colorRgb) || other.colorRgb == colorRgb)&&(identical(other.formattedPriceAdjustment, formattedPriceAdjustment) || other.formattedPriceAdjustment == formattedPriceAdjustment)&&(identical(other.isPreSelected, isPreSelected) || other.isPreSelected == isPreSelected));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OptionValue&&(identical(other.optionId, optionId) || other.optionId == optionId)&&(identical(other.value, value) || other.value == value)&&(identical(other.swatchHex, swatchHex) || other.swatchHex == swatchHex));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,colorRgb,formattedPriceAdjustment,isPreSelected);
+    return Object.hash(runtimeType,optionId,value,swatchHex);
 }
 
 @override
 String toString() {
-    return 'AttributeValue(id: $id, name: $name, colorRgb: $colorRgb, formattedPriceAdjustment: $formattedPriceAdjustment, isPreSelected: $isPreSelected)';
+    return 'OptionValue(optionId: $optionId, value: $value, swatchHex: $swatchHex)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$AttributeValueCopyWith<$Res> implements $AttributeValueCopyWith<$Res> {
-  factory _$AttributeValueCopyWith(_AttributeValue value, $Res Function(_AttributeValue) _then) = __$AttributeValueCopyWithImpl;
+abstract mixin class _$OptionValueCopyWith<$Res> implements $OptionValueCopyWith<$Res> {
+  factory _$OptionValueCopyWith(_OptionValue value, $Res Function(_OptionValue) _then) = __$OptionValueCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, String? colorRgb, String? formattedPriceAdjustment, bool isPreSelected
+ int optionId, String value, String? swatchHex
 });
 
 
@@ -1243,23 +1224,297 @@ $Res call({
 
 }
 /// @nodoc
-class __$AttributeValueCopyWithImpl<$Res>
-    implements _$AttributeValueCopyWith<$Res> {
-  __$AttributeValueCopyWithImpl(this._self, this._then);
+class __$OptionValueCopyWithImpl<$Res>
+    implements _$OptionValueCopyWith<$Res> {
+  __$OptionValueCopyWithImpl(this._self, this._then);
 
-  final _AttributeValue _self;
-  final $Res Function(_AttributeValue) _then;
+  final _OptionValue _self;
+  final $Res Function(_OptionValue) _then;
 
-/// Create a copy of AttributeValue
+/// Create a copy of OptionValue
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? colorRgb = freezed,Object? formattedPriceAdjustment = freezed,Object? isPreSelected = null,}) {
-  return _then(_AttributeValue(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,colorRgb: freezed == colorRgb ? _self.colorRgb : colorRgb // ignore: cast_nullable_to_non_nullable
-as String?,formattedPriceAdjustment: freezed == formattedPriceAdjustment ? _self.formattedPriceAdjustment : formattedPriceAdjustment // ignore: cast_nullable_to_non_nullable
-as String?,isPreSelected: null == isPreSelected ? _self.isPreSelected : isPreSelected // ignore: cast_nullable_to_non_nullable
-as bool,
+@override @pragma('vm:prefer-inline') $Res call({Object? optionId = null,Object? value = null,Object? swatchHex = freezed,}) {
+  return _then(_OptionValue(
+optionId: null == optionId ? _self.optionId : optionId // ignore: cast_nullable_to_non_nullable
+as int,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as String,swatchHex: freezed == swatchHex ? _self.swatchHex : swatchHex // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$ProductImage {
+
+ String get url; String? get fullSizeUrl; String? get altText;
+/// Create a copy of ProductImage
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProductImageCopyWith<ProductImage> get copyWith => _$ProductImageCopyWithImpl<ProductImage>(this as ProductImage, _$identity);
+
+  /// Serializes this ProductImage to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ProductImage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductImage&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.fullSizeUrl, _this.fullSizeUrl) || other.fullSizeUrl == _this.fullSizeUrl)&&(identical(other.altText, _this.altText) || other.altText == _this.altText));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ProductImage;
+  return Object.hash(runtimeType,_this.url,_this.fullSizeUrl,_this.altText);
+}
+
+@override
+String toString() {
+  final _this = this as ProductImage;
+  return 'ProductImage(url: ${_this.url}, fullSizeUrl: ${_this.fullSizeUrl}, altText: ${_this.altText})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProductImageCopyWith<$Res>  {
+  factory $ProductImageCopyWith(ProductImage value, $Res Function(ProductImage) _then) = _$ProductImageCopyWithImpl;
+@useResult
+$Res call({
+ String url, String? fullSizeUrl, String? altText
+});
+
+
+
+
+}
+/// @nodoc
+class _$ProductImageCopyWithImpl<$Res>
+    implements $ProductImageCopyWith<$Res> {
+  _$ProductImageCopyWithImpl(this._self, this._then);
+
+  final ProductImage _self;
+  final $Res Function(ProductImage) _then;
+
+/// Create a copy of ProductImage
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? url = null,Object? fullSizeUrl = freezed,Object? altText = freezed,}) {
+  return _then(ProductImage(
+url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
+as String,fullSizeUrl: freezed == fullSizeUrl ? _self.fullSizeUrl : fullSizeUrl // ignore: cast_nullable_to_non_nullable
+as String?,altText: freezed == altText ? _self.altText : altText // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ProductImage].
+extension ProductImagePatterns on ProductImage {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProductImage value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ProductImage() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProductImage value)  $default,){
+final _that = this;
+switch (_that) {
+case _ProductImage():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProductImage value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ProductImage() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String url,  String? fullSizeUrl,  String? altText)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ProductImage() when $default != null:
+return $default(_that.url,_that.fullSizeUrl,_that.altText);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String url,  String? fullSizeUrl,  String? altText)  $default,) {final _that = this;
+switch (_that) {
+case _ProductImage():
+return $default(_that.url,_that.fullSizeUrl,_that.altText);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String url,  String? fullSizeUrl,  String? altText)?  $default,) {final _that = this;
+switch (_that) {
+case _ProductImage() when $default != null:
+return $default(_that.url,_that.fullSizeUrl,_that.altText);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _ProductImage implements ProductImage {
+  const _ProductImage({required this.url, this.fullSizeUrl, this.altText});
+  factory _ProductImage.fromJson(Map<String, dynamic> json) => _$ProductImageFromJson(json);
+
+@override final  String url;
+@override final  String? fullSizeUrl;
+@override final  String? altText;
+
+/// Create a copy of ProductImage
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ProductImageCopyWith<_ProductImage> get copyWith => __$ProductImageCopyWithImpl<_ProductImage>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ProductImageToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductImage&&(identical(other.url, url) || other.url == url)&&(identical(other.fullSizeUrl, fullSizeUrl) || other.fullSizeUrl == fullSizeUrl)&&(identical(other.altText, altText) || other.altText == altText));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,url,fullSizeUrl,altText);
+}
+
+@override
+String toString() {
+    return 'ProductImage(url: $url, fullSizeUrl: $fullSizeUrl, altText: $altText)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ProductImageCopyWith<$Res> implements $ProductImageCopyWith<$Res> {
+  factory _$ProductImageCopyWith(_ProductImage value, $Res Function(_ProductImage) _then) = __$ProductImageCopyWithImpl;
+@override @useResult
+$Res call({
+ String url, String? fullSizeUrl, String? altText
+});
+
+
+
+
+}
+/// @nodoc
+class __$ProductImageCopyWithImpl<$Res>
+    implements _$ProductImageCopyWith<$Res> {
+  __$ProductImageCopyWithImpl(this._self, this._then);
+
+  final _ProductImage _self;
+  final $Res Function(_ProductImage) _then;
+
+/// Create a copy of ProductImage
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? url = null,Object? fullSizeUrl = freezed,Object? altText = freezed,}) {
+  return _then(_ProductImage(
+url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
+as String,fullSizeUrl: freezed == fullSizeUrl ? _self.fullSizeUrl : fullSizeUrl // ignore: cast_nullable_to_non_nullable
+as String?,altText: freezed == altText ? _self.altText : altText // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -1270,7 +1525,7 @@ as bool,
 /// @nodoc
 mixin _$Specification {
 
- String get name; String get value;
+ String get name; String? get unit; List<String> get values;
 /// Create a copy of Specification
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1284,20 +1539,20 @@ $SpecificationCopyWith<Specification> get copyWith => _$SpecificationCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as Specification;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Specification&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.value, _this.value) || other.value == _this.value));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Specification&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&const DeepCollectionEquality().equals(other.values, _this.values));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Specification;
-  return Object.hash(runtimeType,_this.name,_this.value);
+  return Object.hash(runtimeType,_this.name,_this.unit,const DeepCollectionEquality().hash(_this.values));
 }
 
 @override
 String toString() {
   final _this = this as Specification;
-  return 'Specification(name: ${_this.name}, value: ${_this.value})';
+  return 'Specification(name: ${_this.name}, unit: ${_this.unit}, values: ${_this.values})';
 }
 
 
@@ -1308,7 +1563,7 @@ abstract mixin class $SpecificationCopyWith<$Res>  {
   factory $SpecificationCopyWith(Specification value, $Res Function(Specification) _then) = _$SpecificationCopyWithImpl;
 @useResult
 $Res call({
- String name, String value
+ String name, String? unit, List<String> values
 });
 
 
@@ -1325,11 +1580,12 @@ class _$SpecificationCopyWithImpl<$Res>
 
 /// Create a copy of Specification
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? value = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? unit = freezed,Object? values = null,}) {
   return _then(Specification(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
-as String,
+as String,unit: freezed == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
+as String?,values: null == values ? _self.values : values // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -1414,10 +1670,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String value)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String? unit,  List<String> values)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Specification() when $default != null:
-return $default(_that.name,_that.value);case _:
+return $default(_that.name,_that.unit,_that.values);case _:
   return orElse();
 
 }
@@ -1435,10 +1691,10 @@ return $default(_that.name,_that.value);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String value)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String? unit,  List<String> values)  $default,) {final _that = this;
 switch (_that) {
 case _Specification():
-return $default(_that.name,_that.value);case _:
+return $default(_that.name,_that.unit,_that.values);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1455,10 +1711,10 @@ return $default(_that.name,_that.value);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String value)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String? unit,  List<String> values)?  $default,) {final _that = this;
 switch (_that) {
 case _Specification() when $default != null:
-return $default(_that.name,_that.value);case _:
+return $default(_that.name,_that.unit,_that.values);case _:
   return null;
 
 }
@@ -1469,12 +1725,19 @@ return $default(_that.name,_that.value);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _Specification implements Specification {
-  const _Specification({required this.name, required this.value});
+class _Specification extends Specification {
+  const _Specification({required this.name, this.unit,  List<String> values = const <String>[]}): _values = values,super._();
   factory _Specification.fromJson(Map<String, dynamic> json) => _$SpecificationFromJson(json);
 
 @override final  String name;
-@override final  String value;
+@override final  String? unit;
+ final  List<String> _values;
+@override@JsonKey() List<String> get values {
+  if (_values is EqualUnmodifiableListView) return _values;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_values);
+}
+
 
 /// Create a copy of Specification
 /// with the given fields replaced by the non-null parameter values.
@@ -1489,18 +1752,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Specification&&(identical(other.name, name) || other.name == name)&&(identical(other.value, value) || other.value == value));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Specification&&(identical(other.name, name) || other.name == name)&&(identical(other.unit, unit) || other.unit == unit)&&const DeepCollectionEquality().equals(other.values, _values));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,name,value);
+    return Object.hash(runtimeType,name,unit,const DeepCollectionEquality().hash(_values));
 }
 
 @override
 String toString() {
-    return 'Specification(name: $name, value: $value)';
+    return 'Specification(name: $name, unit: $unit, values: $values)';
 }
 
 
@@ -1511,7 +1774,7 @@ abstract mixin class _$SpecificationCopyWith<$Res> implements $SpecificationCopy
   factory _$SpecificationCopyWith(_Specification value, $Res Function(_Specification) _then) = __$SpecificationCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String value
+ String name, String? unit, List<String> values
 });
 
 
@@ -1528,281 +1791,12 @@ class __$SpecificationCopyWithImpl<$Res>
 
 /// Create a copy of Specification
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? value = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? unit = freezed,Object? values = null,}) {
   return _then(_Specification(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
-
-}
-
-
-/// @nodoc
-mixin _$ProductTag {
-
- String get name;
-/// Create a copy of ProductTag
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$ProductTagCopyWith<ProductTag> get copyWith => _$ProductTagCopyWithImpl<ProductTag>(this as ProductTag, _$identity);
-
-  /// Serializes this ProductTag to a JSON map.
-  Map<String, dynamic> toJson();
-
-
-@override
-bool operator ==(Object other) {
-  final _this = this as ProductTag;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductTag&&(identical(other.name, _this.name) || other.name == _this.name));
-}
-
-@JsonKey(includeFromJson: false, includeToJson: false)
-@override
-int get hashCode {
-  final _this = this as ProductTag;
-  return Object.hash(runtimeType,_this.name);
-}
-
-@override
-String toString() {
-  final _this = this as ProductTag;
-  return 'ProductTag(name: ${_this.name})';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $ProductTagCopyWith<$Res>  {
-  factory $ProductTagCopyWith(ProductTag value, $Res Function(ProductTag) _then) = _$ProductTagCopyWithImpl;
-@useResult
-$Res call({
- String name
-});
-
-
-
-
-}
-/// @nodoc
-class _$ProductTagCopyWithImpl<$Res>
-    implements $ProductTagCopyWith<$Res> {
-  _$ProductTagCopyWithImpl(this._self, this._then);
-
-  final ProductTag _self;
-  final $Res Function(ProductTag) _then;
-
-/// Create a copy of ProductTag
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,}) {
-  return _then(ProductTag(
-name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
-}
-
-
-/// Adds pattern-matching-related methods to [ProductTag].
-extension ProductTagPatterns on ProductTag {
-/// A variant of `map` that fallback to returning `orElse`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProductTag value)?  $default,{required TResult orElse(),}){
-final _that = this;
-switch (_that) {
-case _ProductTag() when $default != null:
-return $default(_that);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// Callbacks receives the raw object, upcasted.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case final Subclass2 value:
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProductTag value)  $default,){
-final _that = this;
-switch (_that) {
-case _ProductTag():
-return $default(_that);case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `map` that fallback to returning `null`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProductTag value)?  $default,){
-final _that = this;
-switch (_that) {
-case _ProductTag() when $default != null:
-return $default(_that);case _:
-  return null;
-
-}
-}
-/// A variant of `when` that fallback to an `orElse` callback.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name)?  $default,{required TResult orElse(),}) {final _that = this;
-switch (_that) {
-case _ProductTag() when $default != null:
-return $default(_that.name);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// As opposed to `map`, this offers destructuring.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case Subclass2(:final field2):
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name)  $default,) {final _that = this;
-switch (_that) {
-case _ProductTag():
-return $default(_that.name);case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `when` that fallback to returning `null`
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name)?  $default,) {final _that = this;
-switch (_that) {
-case _ProductTag() when $default != null:
-return $default(_that.name);case _:
-  return null;
-
-}
-}
-
-}
-
-/// @nodoc
-@JsonSerializable()
-
-class _ProductTag implements ProductTag {
-  const _ProductTag({required this.name});
-  factory _ProductTag.fromJson(Map<String, dynamic> json) => _$ProductTagFromJson(json);
-
-@override final  String name;
-
-/// Create a copy of ProductTag
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$ProductTagCopyWith<_ProductTag> get copyWith => __$ProductTagCopyWithImpl<_ProductTag>(this, _$identity);
-
-@override
-Map<String, dynamic> toJson() {
-  return _$ProductTagToJson(this, );
-}
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductTag&&(identical(other.name, name) || other.name == name));
-}
-
-@JsonKey(includeFromJson: false, includeToJson: false)
-@override
-int get hashCode {
-    return Object.hash(runtimeType,name);
-}
-
-@override
-String toString() {
-    return 'ProductTag(name: $name)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$ProductTagCopyWith<$Res> implements $ProductTagCopyWith<$Res> {
-  factory _$ProductTagCopyWith(_ProductTag value, $Res Function(_ProductTag) _then) = __$ProductTagCopyWithImpl;
-@override @useResult
-$Res call({
- String name
-});
-
-
-
-
-}
-/// @nodoc
-class __$ProductTagCopyWithImpl<$Res>
-    implements _$ProductTagCopyWith<$Res> {
-  __$ProductTagCopyWithImpl(this._self, this._then);
-
-  final _ProductTag _self;
-  final $Res Function(_ProductTag) _then;
-
-/// Create a copy of ProductTag
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,}) {
-  return _then(_ProductTag(
-name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,
+as String,unit: freezed == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
+as String?,values: null == values ? _self._values : values // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

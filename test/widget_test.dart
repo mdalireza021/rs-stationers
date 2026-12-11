@@ -16,7 +16,7 @@ void main() {
     expect(find.text('Stationery'), findsOneWidget);
     expect(find.text('A5 Notebook'), findsOneWidget);
     expect(find.text('tk 108.00'), findsOneWidget);
-    expect(find.text('-10%'), findsOneWidget);
+    expect(find.text('SALE'), findsOneWidget);
   });
 
   testWidgets('a closed store blocks the app', (tester) async {
@@ -37,7 +37,7 @@ void main() {
     await pumpApp(
       tester,
       storeApi(
-        (route, _) => route == 'GET /home/featuredproducts' && fail
+        (route, _) => route == 'GET /storefront/collections/featured' && fail
             ? FakeReply.error(500, [])
             : null,
       ),
