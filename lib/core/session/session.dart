@@ -34,6 +34,23 @@ class Session extends _$Session {
     state = null;
     await ref.read(tokenStoreProvider).delete();
   }
+
+  /// The server rejected the token: signs out and tells the app, which asks
+  /// the shopper to sign in again.
+  Future<void> expire() async {
+    await signOut();
+    ref.read(sessionExpiryProvider.notifier).bump();
+  }
+}
+
+/// Counts the sessions the server has ended. The app listens to show the
+/// sign-in page; a sign out the shopper chose does not count.
+@Riverpod(keepAlive: true)
+class SessionExpiry extends _$SessionExpiry {
+  @override
+  int build() => 0;
+
+  void bump() => state++;
 }
 
 @riverpod

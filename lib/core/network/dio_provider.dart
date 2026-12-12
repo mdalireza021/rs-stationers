@@ -33,7 +33,7 @@ Dio dio(Ref ref) {
       deviceId: ref.watch(deviceIdProvider),
       userAgent: Env.userAgent,
       readToken: () => ref.read(sessionProvider),
-      onTokenRejected: () => ref.read(sessionProvider.notifier).signOut(),
+      onTokenRejected: () => ref.read(sessionProvider.notifier).expire(),
     ),
   );
   if (kDebugMode && adapter == null) {

@@ -184,7 +184,7 @@ final class SessionProvider extends $NotifierProvider<Session, String?> {
   }
 }
 
-String _$sessionHash() => r'b74c1cbd37c164617a0b8fc5f7c9823846f4f945';
+String _$sessionHash() => r'38f021d8966933dfb7cc803c4cab096e9e8f9925';
 
 /// The customer token, or null for a guest.
 ///
@@ -202,6 +202,68 @@ abstract class _$Session extends $Notifier<String?> {
             as $ClassProviderElement<
               AnyNotifier<String?, String?>,
               String?,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+/// Counts the sessions the server has ended. The app listens to show the
+/// sign-in page; a sign out the shopper chose does not count.
+
+@ProviderFor(SessionExpiry)
+final sessionExpiryProvider = SessionExpiryProvider._();
+
+/// Counts the sessions the server has ended. The app listens to show the
+/// sign-in page; a sign out the shopper chose does not count.
+final class SessionExpiryProvider
+    extends $NotifierProvider<SessionExpiry, int> {
+  /// Counts the sessions the server has ended. The app listens to show the
+  /// sign-in page; a sign out the shopper chose does not count.
+  SessionExpiryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sessionExpiryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sessionExpiryHash();
+
+  @$internal
+  @override
+  SessionExpiry create() => SessionExpiry();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(int value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<int>(value),
+    );
+  }
+}
+
+String _$sessionExpiryHash() => r'82a6116794e25e19a57ba386e73b3f023a495c82';
+
+/// Counts the sessions the server has ended. The app listens to show the
+/// sign-in page; a sign out the shopper chose does not count.
+
+abstract class _$SessionExpiry extends $Notifier<int> {
+  int build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<int, int>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<int, int>,
+              int,
               Object?,
               Object?
             >;

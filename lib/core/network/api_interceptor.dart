@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 
+import 'endpoints.dart';
+
 /// Adds the store's headers and reports a rejected token.
 class ApiInterceptor extends Interceptor {
   ApiInterceptor({
@@ -36,7 +38,9 @@ class ApiInterceptor extends Interceptor {
     final sent = err.requestOptions.headers['Token'];
     // A late answer to a request made with an old token (for example just after
     // a password change) must not sign out the new session.
+    // Signing out clears the token itself, so a refused sign out is no expiry.
     if (err.response?.statusCode == 401 &&
+        err.requestOptions.path != Endpoints.logout &&
         sent != null &&
         sent == readToken()) {
       await onTokenRejected();

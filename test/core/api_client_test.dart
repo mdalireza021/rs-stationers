@@ -54,6 +54,7 @@ void main() {
 
     expect(container.read(sessionProvider), isNull);
     expect(store.token, isNull);
+    expect(container.read(sessionExpiryProvider), 1);
   });
 
   test('a 401 without a token (wrong password) changes nothing', () async {
@@ -74,6 +75,7 @@ void main() {
     );
 
     expect(store.token, 'current');
+    expect(container.read(sessionExpiryProvider), 0);
   });
 
   final cases = <int, TypeMatcher<Failure>>{
