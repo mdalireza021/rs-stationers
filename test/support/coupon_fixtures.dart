@@ -27,6 +27,7 @@ Map<String, dynamic> breakdownJson({
   num? shipping = 80,
   num payable = 440,
   Map<String, dynamic>? error,
+  List<Map<String, dynamic>>? items,
 }) => {
   'Applied': applied,
   'CouponCode': code,
@@ -44,7 +45,7 @@ Map<String, dynamic> breakdownJson({
   'TaxAmount': 0,
   'PaymentFee': 0,
   'PayableAmount': payable,
-  'Items': [
+  'Items': items ?? [
     {
       'VariantId': 5,
       'ProductId': 3,

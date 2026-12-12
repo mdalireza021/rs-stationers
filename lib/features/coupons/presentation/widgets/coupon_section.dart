@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/router/routes.dart';
+import '../../../../core/error/failure_mapper.dart';
+import '../../../../core/error/failures.dart';
 import '../../../../core/session/session.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
@@ -71,7 +73,9 @@ class _CouponSectionState extends ConsumerState<CouponSection> {
         padding: EdgeInsets.all(Space.md),
         child: LinearProgressIndicator(semanticsLabel: 'Checking coupon'),
       ),
-      error: (error, _) => ErrorView(error: error, onRetry: retry),
+      error: (error, _) => _isEmptyCart(error)
+          ? const SizedBox.shrink()
+          : ErrorView(error: error, onRetry: retry),
       data: (b) => _content(context, b, action),
     );
 
@@ -199,4 +203,12 @@ class _CouponSectionState extends ConsumerState<CouponSection> {
       ],
     );
   }
+}
+
+/// An empty cart cannot be priced (a plain 400, with no code): there is
+/// nothing to show in the coupon box, and nothing the shopper can fix here.
+bool _isEmptyCart(Object error) {
+  final failure = mapToFailure(error);
+  return failure is ValidationFailure &&
+      failure.message.toLowerCase().contains('cart is empty');
 }

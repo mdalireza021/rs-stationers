@@ -185,6 +185,12 @@ void main() {
   for (final (status, code, shown) in [
     (404, 'COUPON_NOT_FOUND', 'We could not find this coupon. Check the code.'),
     (422, 'COUPON_EXPIRED', 'This coupon has expired.'),
+    (
+      422,
+      'COUPON_NOT_APPLICABLE',
+      'This coupon cannot be applied to this order. If it changed while you '
+          'were checking out, review your order again.',
+    ),
     (422, 'COUPON_NOT_STARTED', 'This coupon cannot be used yet.'),
     (
       422,
@@ -220,6 +226,63 @@ void main() {
       expect(find.byKey(const Key('applied-coupon-code')), findsNothing);
     });
   }
+
+  testWidgets('without an address delivery is shown as not priced yet', (
+    tester,
+  ) async {
+    final server = _Server()
+      ..code = 'EID25'
+      ..appliedReply = FakeReply.ok(breakdownJson(shipping: null, payable: 360));
+    await _openCheckout(tester, server);
+    await tester.ensureVisible(find.text('Payable (without delivery)'));
+    expect(find.text('Payable (without delivery)'), findsOneWidget);
+    expect(find.text('Choose an address'), findsWidgets);
+  });
+
+  testWidgets('lines the coupon does not cover are marked', (tester) async {
+    Map<String, dynamic> line(int id, bool eligible) => {
+      'VariantId': id,
+      'ProductId': id,
+      'Quantity': 1,
+      'LineSubTotal': 200,
+      'DiscountAmount': eligible ? 40 : 0,
+      'Eligible': eligible,
+    };
+    final server = _Server()
+      ..code = 'EID25'
+      ..appliedReply = FakeReply.ok(
+        breakdownJson(items: [line(1, true), line(2, false)]),
+      );
+    await _openCheckout(tester, server);
+    await tester.ensureVisible(find.text('Not covered'));
+    expect(find.text('Not covered'), findsOneWidget);
+    expect(find.text('Item 1 × 1'), findsOneWidget);
+    expect(find.text('Item 2 × 1'), findsOneWidget);
+  });
+
+  testWidgets('an empty cart shows no error in the coupon box', (tester) async {
+    final server = _Server()
+      ..appliedReply = FakeReply.error(
+        400,
+        ['Your shopping cart is empty'],
+        message: 'Your shopping cart is empty',
+      );
+    await _openCheckout(tester, server);
+    expect(find.text('Try again'), findsNothing);
+    expect(find.text('Your shopping cart is empty'), findsNothing);
+  });
+
+  testWidgets('too many apply attempts say how long to wait', (tester) async {
+    final server = _Server()
+      ..applyReply = FakeReply.error(
+        429,
+        ['Too many requests'],
+        headers: {'retry-after': '30'},
+      );
+    await _openCheckout(tester, server);
+    await _apply(tester, 'EID25');
+    expect(find.textContaining('Try again in 30 seconds'), findsOneWidget);
+  });
 
   testWidgets('a lost connection is explained and can be retried', (
     tester,

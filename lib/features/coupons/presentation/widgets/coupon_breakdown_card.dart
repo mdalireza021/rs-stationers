@@ -26,6 +26,16 @@ class CouponBreakdownCard extends StatelessWidget {
           label: 'Eligible subtotal',
           value: formatTaka(b.eligibleSubTotal),
         ),
+        // Some lines are not covered: say which get a discount and which none.
+        if (b.applied && b.items.any((line) => !line.eligible))
+          for (final (i, line) in b.items.indexed)
+            SummaryRow(
+              label: 'Item ${i + 1} × ${line.quantity}',
+              value: line.eligible
+                  ? '-${formatTaka(line.discountAmount)}'
+                  : 'Not covered',
+              valueColor: line.eligible ? saved : null,
+            ),
         if (b.discountAmount > 0)
           SummaryRow(
             label: 'Coupon discount',
@@ -38,9 +48,11 @@ class CouponBreakdownCard extends StatelessWidget {
             value: '-${formatTaka(b.shippingDiscount)}',
             valueColor: saved,
           ),
+        // Delivery is not priced until there is an address; the server leaves
+        // it out of the payable amount then.
         SummaryRow(
           label: 'Shipping charge',
-          value: b.shippingCharge == null
+          value: b.shippingPending || b.shippingCharge == null
               ? 'Choose an address'
               : formatTaka(b.shippingCharge!),
         ),
@@ -48,7 +60,7 @@ class CouponBreakdownCard extends StatelessWidget {
           SummaryRow(label: 'Tax', value: formatTaka(b.taxAmount)),
         const Divider(height: Space.xl),
         SummaryRow(
-          label: 'Payable',
+          label: b.shippingPending ? 'Payable (without delivery)' : 'Payable',
           value: formatTaka(b.payableAmount),
           emphasized: true,
         ),

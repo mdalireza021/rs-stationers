@@ -16,6 +16,9 @@ const _messages = {
       'You have used this coupon as many times as allowed.',
   'COUPON_MINIMUM_ORDER_NOT_MET':
       'Your order is below the minimum for this coupon.',
+  'COUPON_NOT_APPLICABLE':
+      'This coupon cannot be applied to this order. If it changed while you '
+      'were checking out, review your order again.',
   'COUPON_CUSTOMER_NOT_ELIGIBLE': 'This coupon is not available to you.',
   'COUPON_PRODUCT_NOT_ELIGIBLE':
       'No item in your cart qualifies for this coupon.',
