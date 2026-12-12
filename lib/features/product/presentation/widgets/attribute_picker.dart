@@ -43,17 +43,25 @@ class AttributePicker extends StatelessWidget {
         Text.rich(
           TextSpan(
             text: option.name,
-            style: context.texts.titleSmall,
+            style: context.texts.titleSmall?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
             children: [
               if (chosen != null)
-                TextSpan(text: ':  $chosen', style: context.texts.bodyMedium),
+                TextSpan(
+                  text: ':  $chosen',
+                  style: context.texts.bodyMedium?.copyWith(
+                    color: context.colors.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
             ],
           ),
         ),
         const SizedBox(height: Space.sm),
         Wrap(
           spacing: Space.sm,
-          runSpacing: swatches ? Space.sm : 0,
+          runSpacing: Space.sm,
           children: [
             for (final value in option.values)
               if (swatches && available(value.optionId))
@@ -66,6 +74,8 @@ class AttributePicker extends StatelessWidget {
               else
                 ChoiceChip(
                   label: Text(value.value),
+                  showCheckmark: false,
+                  shape: const StadiumBorder(),
                   selected: value.optionId == selected,
                   onSelected: available(value.optionId)
                       ? (_) => onSelect(value.optionId)

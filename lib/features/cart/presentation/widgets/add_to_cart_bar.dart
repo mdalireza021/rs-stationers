@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/routes.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../../../core/widgets/quantity_stepper.dart';
 import '../../../home/presentation/providers/home_providers.dart';
+import '../../../product/domain/entities/product_details.dart';
 import '../../../product/presentation/providers/product_providers.dart';
 import '../providers/cart_providers.dart';
 
@@ -59,27 +61,64 @@ class _AddToCartBarState extends ConsumerState<AddToCartBar> {
       return const SizedBox.shrink();
     }
     return BottomActionBar(
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          QuantityStepper(
-            value: state.quantity,
-            min: variant?.minimum ?? 1,
-            max: variant?.maximum,
-            onChanged: ref
-                .read(productControllerProvider(widget.slug).notifier)
-                .setQuantity,
-          ),
-          const SizedBox(width: Space.md),
-          Expanded(
-            child: SubmitButton(
-              label: state.canBuy ? 'Add to cart' : 'Out of stock',
-              icon: Icons.add_shopping_cart,
-              busy: _busy,
-              onPressed: state.canBuy ? _add : null,
+          // Keeps the price in sight once the page scrolls past it.
+          if (variant != null) ...[
+            Row(
+              children: [
+                Flexible(
+                  child: Text(
+                    variant.priceLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.texts.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: context.colors.primary,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: Space.sm),
+                Text(
+                  '· ${variant.availabilityLabel}',
+                  maxLines: 1,
+                  style: context.texts.labelMedium?.copyWith(
+                    color: variant.isAvailable
+                        ? context.store.success
+                        : context.colors.error,
+                  ),
+                ),
+              ],
             ),
-          ),
+            const SizedBox(height: Space.sm),
+          ],
+          _buyRow(state, variant),
         ],
       ),
     );
   }
+
+  Widget _buyRow(ProductViewState state, ProductVariant? variant) => Row(
+    children: [
+      QuantityStepper(
+        value: state.quantity,
+        min: variant?.minimum ?? 1,
+        max: variant?.maximum,
+        onChanged: ref
+            .read(productControllerProvider(widget.slug).notifier)
+            .setQuantity,
+      ),
+      const SizedBox(width: Space.md),
+      Expanded(
+        child: SubmitButton(
+          label: state.canBuy ? 'Add to cart' : 'Out of stock',
+          icon: Icons.add_shopping_cart,
+          busy: _busy,
+          onPressed: state.canBuy ? _add : null,
+        ),
+      ),
+    ],
+  );
 }
