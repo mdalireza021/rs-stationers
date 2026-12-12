@@ -123,7 +123,7 @@ final class AppliedCouponProvider
   }
 }
 
-String _$appliedCouponHash() => r'a3f9aca2a5680f8c25b94ccdd0909ead59937e8a';
+String _$appliedCouponHash() => r'340c8c7d9acf7f322c7a401673fdbf0a24bf522a';
 
 /// The applied coupon, checked again by the server. It is read again when the
 /// cart changes (a product, variant or quantity), when the shopper changes and

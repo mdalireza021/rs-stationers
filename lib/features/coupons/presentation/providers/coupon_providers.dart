@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/session/session.dart';
@@ -23,7 +24,15 @@ Future<List<AvailableCoupon>> availableCoupons(Ref ref) {
 @riverpod
 Future<CouponBreakdown> appliedCoupon(Ref ref, int? shippingAddressId) {
   ref.watch(sessionProvider);
-  ref.watch(cartControllerProvider);
+  // Only what the coupon depends on: the lines and their quantities. A cart
+  // that is merely being read again does not ask the server twice.
+  ref.watch(
+    cartControllerProvider.select(
+      (cart) => cart.value?.items
+          .map((i) => '${i.id}:${i.variantId ?? i.productId}x${i.quantity}')
+          .join(','),
+    ),
+  );
   return ref
       .watch(couponsRepositoryProvider)
       .applied(shippingAddressId: shippingAddressId);
