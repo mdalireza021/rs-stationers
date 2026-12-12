@@ -39,13 +39,18 @@ abstract final class Endpoints {
   static const cartItems = '$cart/items';
   static String cartItem(String id) => '$cartItems/${Uri.encodeComponent(id)}';
   static String moveToWishlist(String id) => '${cartItem(id)}/movetowishlist';
-  static const applyCoupon = '$cart/applycoupon';
-  static String coupon(String code) =>
-      '$cart/coupon/${Uri.encodeComponent(code)}';
 
   // Checkout
   static const checkoutSummary = '/checkout/summary';
   static const checkoutConfirm = '/checkout/confirm';
+
+  // Coupons
+  static const availableCoupons = '$_store/coupons/available';
+  static const applyCoupon = '$_store/checkout/apply-coupon';
+  static const validateCoupon = '$_store/checkout/validate-coupon';
+
+  /// `GET` checks the applied coupon again, `DELETE` removes it.
+  static const appliedCoupon = '$_store/checkout/coupon';
 
   // Orders
   static const orderHistory = '/order/history';

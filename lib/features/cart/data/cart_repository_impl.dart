@@ -55,12 +55,4 @@ class CartRepositoryImpl implements CartRepository {
 
   @override
   Future<Cart> clear() async => _cart(await _api.delete(Endpoints.cart));
-
-  @override
-  Future<Cart> applyCoupon(String code) async =>
-      _cart(await _api.post(Endpoints.applyCoupon, data: {'CouponCode': code}));
-
-  @override
-  Future<Cart> removeCoupon(String code) async =>
-      _cart(await _api.delete(Endpoints.coupon(code)));
 }

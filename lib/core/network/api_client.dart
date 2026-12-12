@@ -45,7 +45,8 @@ class ApiClient {
   Future<ApiResponse> put(String path, {required Json data}) =>
       _send('PUT', path, data: data);
 
-  Future<ApiResponse> delete(String path) => _send('DELETE', path);
+  Future<ApiResponse> delete(String path, {Json? query}) =>
+      _send('DELETE', path, query: query);
 
   /// For a file, which comes without the envelope.
   Future<List<int>> getBytes(String path) async {

@@ -14,8 +14,6 @@ abstract class Cart with _$Cart {
   const factory Cart({
     @Default(<LineItem>[]) List<LineItem> items,
     String? formattedSubTotal,
-    num? subTotalDiscount,
-    String? formattedSubTotalDiscount,
     // Null from a server that does not send these yet.
     num? totalBeforeShipping,
     String? formattedTotalBeforeShipping,
@@ -25,7 +23,6 @@ abstract class Cart with _$Cart {
     num? amountToFreeShipping,
     String? formattedAmountToFreeShipping,
     @Default(false) bool isFreeShipping,
-    @Default(<AppliedCoupon>[]) List<AppliedCoupon> appliedCoupons,
     @Default(0) int totalShoppingCartProducts,
     @Default(<String>[]) List<String> warnings,
     @Default(false) bool isCheckoutAllowed,
@@ -59,8 +56,6 @@ abstract class LineItem with _$LineItem {
     List<AttributeSelection>? attributes,
     String? formattedUnitPrice,
     String? formattedSubTotal,
-    num? discount,
-    String? formattedDiscount,
     @Default(1) int quantity,
     @Default(1) int orderMinimumQuantity,
     int? orderMaximumQuantity,
@@ -70,17 +65,4 @@ abstract class LineItem with _$LineItem {
 
   factory LineItem.fromJson(Map<String, dynamic> json) =>
       _$LineItemFromJson(json);
-}
-
-@freezed
-abstract class AppliedCoupon with _$AppliedCoupon {
-  const factory AppliedCoupon({
-    required String couponCode,
-    String? discountName,
-    @Default(true) bool isValid,
-    String? message,
-  }) = _AppliedCoupon;
-
-  factory AppliedCoupon.fromJson(Map<String, dynamic> json) =>
-      _$AppliedCouponFromJson(json);
 }

@@ -23,8 +23,4 @@ abstract interface class CartRepository {
   Future<Cart> moveToWishlist(String itemId);
 
   Future<Cart> clear();
-
-  Future<Cart> applyCoupon(String code);
-
-  Future<Cart> removeCoupon(String code);
 }

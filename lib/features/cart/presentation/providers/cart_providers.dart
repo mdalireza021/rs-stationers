@@ -95,12 +95,6 @@ class CartController extends _$CartController {
 
   Future<void> clear() => _change(_repository.clear);
 
-  Future<void> applyCoupon(String code) =>
-      _change(() => _repository.applyCoupon(code));
-
-  Future<void> removeCoupon(String code) =>
-      _change(() => _repository.removeCoupon(code));
-
   /// Reads the cart again, for example after an order.
   Future<void> reload() => settled(_queue.add(_reread));
 

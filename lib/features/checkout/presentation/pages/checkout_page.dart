@@ -13,6 +13,9 @@ import '../../../../core/widgets/layout.dart';
 import '../../../addresses/domain/entities/address.dart';
 import '../../../addresses/presentation/providers/address_providers.dart';
 import '../../../cart/presentation/providers/cart_providers.dart';
+import '../../../coupons/presentation/coupon_messages.dart';
+import '../../../coupons/presentation/providers/coupon_providers.dart';
+import '../../../coupons/presentation/widgets/coupon_section.dart';
 import '../../../orders/domain/entities/order.dart';
 import '../../../orders/presentation/widgets/order_breakdown.dart';
 import '../../checkout_injection.dart';
@@ -101,12 +104,17 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
         await _handleRefusal(form, failure);
         return;
       }
+      final coupon = isCouponCode(failure.code);
       setState(
         () => _error = PlaceOrder.isOutcomeUnknown(failure)
             ? '${failure.message}\nWe could not confirm your order. Tap '
                   '"Place order" again: it will not be ordered twice.'
+            : coupon
+            ? couponCodeMessage(failure.code!, failure.message)
             : failure.message,
       );
+      // The coupon was refused: show it as the server sees it now.
+      if (coupon) ref.invalidate(appliedCouponProvider);
       // A refusal means something needs another look; an unknown outcome must
       // leave the screen as it is so the same order can be retried.
       if (!PlaceOrder.isOutcomeUnknown(failure)) {
@@ -123,7 +131,12 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     final data = failure.data;
     if (data is! Map<String, dynamic> || data['OrderTotal'] == null) {
       ref.read(cartControllerProvider.notifier).reload();
-      setState(() => _error = failure.message);
+      if (isCouponCode(failure.code)) ref.invalidate(appliedCouponProvider);
+      setState(
+        () => _error = isCouponCode(failure.code)
+            ? couponCodeMessage(failure.code!, failure.message)
+            : failure.message,
+      );
       return;
     }
     final updated = Order.fromJson(data);
@@ -197,12 +210,25 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
       // The saved address was deleted elsewhere: read the address book again.
       ref.listen(checkoutSummaryProvider(form), (_, next) {
         final error = next.error;
-        if (error != null && mapToFailure(error).code == 'ADDRESS_NOT_FOUND') {
+        final code = error == null ? null : mapToFailure(error).code;
+        if (code == 'ADDRESS_NOT_FOUND') {
           ref.invalidate(addressBookControllerProvider);
         }
+        // The server checks the coupon with every total: show what it found.
+        if (isCouponCode(code)) ref.invalidate(appliedCouponProvider);
       });
     }
     final order = summary?.value;
+    // The saved address, when there is one: where delivery is priced for.
+    final shippingAddressId = switch (_shipping?.$1) {
+      SavedAddress(:final id) => id,
+      _ => null,
+    };
+    // The coupon stopped working: the server will not total the order until
+    // it is removed, so say so instead of showing a load error.
+    final couponRefused = summary != null && summary.hasError
+        ? mapToFailure(summary.error!).code
+        : null;
     // The store may not take orders from guests.
     final mustSignIn =
         !ref.watch(isSignedInProvider) &&
@@ -280,6 +306,10 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                     ),
                   ),
                   CheckoutSection(
+                    title: 'Coupon',
+                    child: CouponSection(shippingAddressId: shippingAddressId),
+                  ),
+                  CheckoutSection(
                     title: 'Note for the store',
                     child: TextField(
                       controller: _note,
@@ -293,6 +323,13 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                   ),
                   if (mustSignIn)
                     const _SignInToOrder()
+                  else if (isCouponCode(couponRefused))
+                    NoticeBanner(
+                      message:
+                          '${couponCodeMessage(couponRefused!, 'This coupon no longer applies.')} '
+                          'Remove the coupon to see your total.',
+                      tone: BannerTone.warning,
+                    )
                   else if (summary != null)
                     AsyncView(
                       value: summary,

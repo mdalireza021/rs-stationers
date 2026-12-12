@@ -120,7 +120,6 @@ Map<String, dynamic> cartJson({
 }) => {
   'Items': items,
   'FormattedSubTotal': items.isEmpty ? 'tk 0.00' : 'tk 2,900.00',
-  'AppliedCoupons': <Object>[],
   'TotalShoppingCartProducts': items.fold<int>(
     0,
     (sum, item) => sum + (item['Quantity'] as int),
