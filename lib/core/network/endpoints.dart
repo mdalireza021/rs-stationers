@@ -44,6 +44,14 @@ abstract final class Endpoints {
   static const checkoutSummary = '/checkout/summary';
   static const checkoutConfirm = '/checkout/confirm';
 
+  // Coupons
+  static const availableCoupons = '$_store/coupons/available';
+  static const applyCoupon = '$_store/checkout/apply-coupon';
+  static const validateCoupon = '$_store/checkout/validate-coupon';
+
+  /// `GET` checks the applied coupon again, `DELETE` removes it.
+  static const appliedCoupon = '$_store/checkout/coupon';
+
   // Orders
   static const orderHistory = '/order/history';
   static String order(int id) => '/order/$id';
