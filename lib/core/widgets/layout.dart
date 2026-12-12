@@ -131,3 +131,13 @@ class ContentWidth extends StatelessWidget {
     ),
   );
 }
+
+/// Space at the end of a tab page's scroll view so its last rows can scroll
+/// clear of the floating bottom navigation, which the body extends under.
+EdgeInsets padWithBottomInset(BuildContext context, double all) =>
+    EdgeInsets.fromLTRB(
+      all,
+      all,
+      all,
+      all + MediaQuery.paddingOf(context).bottom,
+    );

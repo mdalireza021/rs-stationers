@@ -74,7 +74,7 @@ class _WishlistPageState extends ConsumerState<WishlistPage> {
                 )
               : ListView.separated(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.all(Space.lg),
+                  padding: padWithBottomInset(context, Space.lg),
                   itemCount: wishlist.items.length,
                   separatorBuilder: (_, _) => const SizedBox(height: Space.md),
                   itemBuilder: (context, index) {

@@ -25,7 +25,7 @@ class AccountPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Account')),
       body: ListView(
-        padding: const EdgeInsets.all(Space.lg),
+        padding: padWithBottomInset(context, Space.lg),
         children: [
           ContentWidth(
             child: Column(

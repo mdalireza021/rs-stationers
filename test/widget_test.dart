@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rs_stationers/features/home/domain/entities/app_settings.dart';
 
@@ -10,7 +9,7 @@ void main() {
     await pumpApp(tester, storeApi());
 
     for (final tab in ['Home', 'Categories', 'Cart', 'Wishlist', 'Account']) {
-      expect(find.widgetWithText(NavigationBar, tab), findsOneWidget);
+      expect(find.byTooltip(tab), findsAtLeastNWidgets(1));
     }
     expect(find.text('Search products'), findsOneWidget);
     expect(find.text('Stationery'), findsOneWidget);

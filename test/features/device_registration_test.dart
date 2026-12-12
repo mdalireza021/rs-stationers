@@ -130,6 +130,8 @@ void main() {
       FakeMessaging(),
       store: MemoryTokenStore('old-token'),
     );
+    // Signing out reloads the cart behind the sign in page; let it finish.
+    await tester.pumpAndSettle();
 
     expect(
       [for (final r in registrations(server)) r.headers['Token']],

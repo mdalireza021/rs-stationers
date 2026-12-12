@@ -51,7 +51,7 @@ class CategoriesPage extends ConsumerWidget {
                       onRefresh: () =>
                           settled(ref.refresh(categoriesProvider.future)),
                       child: ListView.separated(
-                        padding: const EdgeInsets.all(Space.lg),
+                        padding: padWithBottomInset(context, Space.lg),
                         itemCount: categories.length,
                         separatorBuilder: (_, _) =>
                             const SizedBox(height: Space.md),
@@ -73,7 +73,7 @@ class CategoriesPage extends ConsumerWidget {
                       onRefresh: () =>
                           settled(ref.refresh(brandsProvider.future)),
                       child: ListView.separated(
-                        padding: const EdgeInsets.all(Space.lg),
+                        padding: padWithBottomInset(context, Space.lg),
                         itemCount: brands.length,
                         separatorBuilder: (_, _) =>
                             const SizedBox(height: Space.md),

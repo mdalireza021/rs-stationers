@@ -47,75 +47,118 @@ class HomePage extends ConsumerWidget {
       }
     }
 
+    final media = MediaQuery.of(context);
+    final failed = featured.hasError && !featured.isLoading;
+    // The header grows with the text size so large text never clips.
+    final headerHeight = media.textScaler.scale(48) + Space.xl;
+
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Rs Stationers'),
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(64),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md),
-            child: _SearchButton(onTap: () => context.push(Routes.search)),
-          ),
-        ),
-      ),
-      body: featured.hasError && !featured.isLoading
-          ? ErrorView(error: featured.error!, onRetry: refresh)
-          : RefreshIndicator(
-              onRefresh: refresh,
-              child: CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  const SliverToBoxAdapter(child: SizedBox(height: Space.sm)),
-                  if (showSlider)
-                    SliverToBoxAdapter(
-                      child: ContentWidth(
-                        child: HeroSlider(
-                          slider: slider,
-                          onTap: (slide) => _openSlide(context, ref, slide),
-                        ),
-                      ),
+      body: RefreshIndicator(
+        onRefresh: refresh,
+        // Show the spinner under the pinned search bar.
+        edgeOffset: media.padding.top + _searchBarHeight,
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
+            SliverAppBar(
+              pinned: true,
+              automaticallyImplyLeading: false,
+              toolbarHeight: 0,
+              expandedHeight: headerHeight + _searchBarHeight,
+              backgroundColor: context.colors.surface,
+              flexibleSpace: FlexibleSpaceBar(
+                collapseMode: CollapseMode.pin,
+                background: Padding(
+                  padding: EdgeInsets.only(top: media.padding.top),
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    child: SizedBox(
+                      height: headerHeight,
+                      child: const ContentWidth(child: _HomeHeader()),
                     ),
-                  if (highlighted.isNotEmpty) ...[
-                    SliverToBoxAdapter(
-                      child: SectionHeader(
-                        title: 'Shop by category',
-                        actionLabel: 'See all',
-                        onAction: () => context.go(Routes.categories),
-                      ),
+                  ),
+                ),
+              ),
+              bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(_searchBarHeight),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    Space.lg,
+                    0,
+                    Space.lg,
+                    Space.md,
+                  ),
+                  child: ContentWidth(
+                    child: _SearchButton(
+                      onTap: () => context.push(Routes.search),
                     ),
-                    SliverToBoxAdapter(
-                      child: _CategoryStrip(categories: highlighted),
-                    ),
-                  ],
-                  if (settings?.showFeaturedProducts ?? true) ...[
-                    const SliverToBoxAdapter(
-                      child: SectionHeader(title: 'Featured products'),
-                    ),
-                    featured.when(
-                      loading: () => const SliverProductGridSkeleton(),
-                      error: (_, _) => const SliverProductGridSkeleton(),
-                      data: (products) => products.isEmpty
-                          ? const SliverToBoxAdapter(
-                              child: Padding(
-                                padding: EdgeInsets.all(Space.lg),
-                                child: Text('New products are on the way.'),
-                              ),
-                            )
-                          : SliverProductGrid(
-                              products: products,
-                              onTap: (product) =>
-                                  context.push(Routes.product(product.slug)),
-                              onUnavailable: () =>
-                                  ref.invalidate(featuredProductsProvider),
-                            ),
-                    ),
-                  ],
-                  const SliverToBoxAdapter(child: SizedBox(height: Space.xl)),
-                ],
+                  ),
+                ),
               ),
             ),
+            if (failed)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: ErrorView(error: featured.error!, onRetry: refresh),
+              )
+            else ...[
+              const SliverToBoxAdapter(child: SizedBox(height: Space.sm)),
+              if (showSlider)
+                SliverToBoxAdapter(
+                  child: ContentWidth(
+                    child: HeroSlider(
+                      slider: slider,
+                      onTap: (slide) => _openSlide(context, ref, slide),
+                    ),
+                  ),
+                ),
+              if (highlighted.isNotEmpty) ...[
+                SliverToBoxAdapter(
+                  child: SectionHeader(
+                    title: 'Shop by category',
+                    actionLabel: 'See all',
+                    onAction: () => context.go(Routes.categories),
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: _CategoryStrip(categories: highlighted),
+                ),
+              ],
+              if (settings?.showFeaturedProducts ?? true) ...[
+                const SliverToBoxAdapter(
+                  child: SectionHeader(title: 'Featured products'),
+                ),
+                featured.when(
+                  loading: () => const SliverProductGridSkeleton(),
+                  error: (_, _) => const SliverProductGridSkeleton(),
+                  data: (products) => products.isEmpty
+                      ? const SliverToBoxAdapter(
+                          child: Padding(
+                            padding: EdgeInsets.all(Space.lg),
+                            child: Text('New products are on the way.'),
+                          ),
+                        )
+                      : SliverProductGrid(
+                          products: products,
+                          onTap: (product) =>
+                              context.push(Routes.product(product.slug)),
+                          onUnavailable: () =>
+                              ref.invalidate(featuredProductsProvider),
+                        ),
+                ),
+              ],
+              // Lets the last row scroll clear of the floating navigation.
+              SliverToBoxAdapter(
+                child: SizedBox(height: Space.xl + media.padding.bottom),
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
+
+  static const _searchBarHeight = 64.0;
 
   /// The categories the store marked for the home page, or the top level.
   static List<Category> _highlighted(List<Category> tree) {
@@ -151,6 +194,68 @@ class HomePage extends ConsumerWidget {
   }
 }
 
+class _HomeHeader extends StatelessWidget {
+  const _HomeHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(Corner.sm),
+            child: Image.asset(
+              'assets/images/logo.png',
+              width: 44,
+              height: 44,
+              excludeFromSemantics: true,
+            ),
+          ),
+          const SizedBox(width: Space.md),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Rs Stationers',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.texts.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: context.colors.primary,
+                  ),
+                ),
+                Text(
+                  'Everything for your desk',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.texts.bodySmall?.copyWith(
+                    color: context.colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: Space.sm),
+          IconButton.filledTonal(
+            tooltip: 'Account',
+            style: IconButton.styleFrom(
+              fixedSize: const Size.square(48),
+              backgroundColor: context.colors.surfaceContainerHighest,
+              foregroundColor: context.colors.onSurface,
+              side: BorderSide(color: context.colors.outlineVariant),
+            ),
+            onPressed: () => context.go(Routes.account),
+            icon: const Icon(Icons.person_outline_rounded),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _SearchButton extends StatelessWidget {
   const _SearchButton({required this.onTap});
 
@@ -161,10 +266,8 @@ class _SearchButton extends StatelessWidget {
     return Semantics(
       button: true,
       child: Material(
-        color: Theme.of(context).cardTheme.color,
-        shape: StadiumBorder(
-          side: BorderSide(color: context.colors.outlineVariant),
-        ),
+        color: context.colors.surfaceContainerHighest,
+        shape: const StadiumBorder(),
         child: InkWell(
           customBorder: const StadiumBorder(),
           onTap: onTap,

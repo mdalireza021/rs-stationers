@@ -15,7 +15,7 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester, storeApi());
-    await tester.tap(find.text('Account'));
+    await tester.tap(find.byIcon(Icons.person_outline));
     await tester.pumpAndSettle();
     expect(brightness(tester), Brightness.light);
 
