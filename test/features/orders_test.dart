@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/core/utils/date_format.dart';
-import 'package:rs_stationers/features/orders/presentation/widgets/status_chip.dart';
+import 'package:aalokona/core/utils/date_format.dart';
+import 'package:aalokona/features/orders/presentation/widgets/status_chip.dart';
 
 import '../support/fake_api.dart';
 import '../support/fixtures.dart';

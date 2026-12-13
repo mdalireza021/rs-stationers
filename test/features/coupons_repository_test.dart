@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/core/error/failures.dart';
-import 'package:rs_stationers/core/utils/money.dart';
-import 'package:rs_stationers/features/coupons/coupons_injection.dart';
-import 'package:rs_stationers/features/coupons/domain/entities/coupon.dart';
-import 'package:rs_stationers/features/coupons/domain/repositories/coupons_repository.dart';
+import 'package:aalokona/core/error/failures.dart';
+import 'package:aalokona/core/utils/money.dart';
+import 'package:aalokona/features/coupons/coupons_injection.dart';
+import 'package:aalokona/features/coupons/domain/entities/coupon.dart';
+import 'package:aalokona/features/coupons/domain/repositories/coupons_repository.dart';
 
 import '../support/coupon_fixtures.dart';
 import '../support/fake_api.dart';

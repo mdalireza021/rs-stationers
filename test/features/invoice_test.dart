@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:open_filex/open_filex.dart';
-import 'package:rs_stationers/core/files/invoice_files.dart';
-import 'package:rs_stationers/core/session/session.dart';
+import 'package:aalokona/core/files/invoice_files.dart';
+import 'package:aalokona/core/session/session.dart';
 
 import '../support/fake_api.dart';
 import '../support/fake_invoices.dart';

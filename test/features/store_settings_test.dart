@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/core/utils/open_link.dart';
+import 'package:aalokona/core/utils/open_link.dart';
 
 import '../support/fake_api.dart';
 import '../support/fixtures.dart';

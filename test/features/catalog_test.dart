@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/features/catalog/domain/entities/listing_query.dart';
-import 'package:rs_stationers/features/catalog/presentation/providers/listing_providers.dart';
+import 'package:aalokona/features/catalog/domain/entities/listing_query.dart';
+import 'package:aalokona/features/catalog/presentation/providers/listing_providers.dart';
 
 import '../support/fake_api.dart';
 import '../support/fixtures.dart';

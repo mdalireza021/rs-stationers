@@ -4,9 +4,9 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
-import 'package:rs_stationers/core/network/dio_provider.dart';
-import 'package:rs_stationers/core/session/session.dart';
-import 'package:rs_stationers/core/session/token_store.dart';
+import 'package:aalokona/core/network/dio_provider.dart';
+import 'package:aalokona/core/session/session.dart';
+import 'package:aalokona/core/session/token_store.dart';
 
 class FakeReply {
   const FakeReply(

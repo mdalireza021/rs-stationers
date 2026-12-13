@@ -1,9 +1,9 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/core/push/local_notifications.dart';
-import 'package:rs_stationers/core/push/push_handlers.dart';
-import 'package:rs_stationers/core/push/push_log.dart';
+import 'package:aalokona/core/push/local_notifications.dart';
+import 'package:aalokona/core/push/push_handlers.dart';
+import 'package:aalokona/core/push/push_log.dart';
 
 import '../support/fake_invoices.dart';
 import 'device_registration_test.dart' show FakeMessaging;

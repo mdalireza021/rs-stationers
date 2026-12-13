@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/features/home/domain/entities/app_settings.dart';
+import 'package:aalokona/features/home/domain/entities/app_settings.dart';
 
 import 'support/fake_api.dart';
 import 'support/pump_app.dart';

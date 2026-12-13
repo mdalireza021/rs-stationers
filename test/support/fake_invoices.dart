@@ -1,6 +1,6 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:rs_stationers/core/files/invoice_files.dart';
-import 'package:rs_stationers/core/push/local_notifications.dart';
+import 'package:aalokona/core/files/invoice_files.dart';
+import 'package:aalokona/core/push/local_notifications.dart';
 
 /// Keeps invoices in memory: real files do not finish inside a widget test.
 class FakeInvoiceFiles implements InvoiceFiles {

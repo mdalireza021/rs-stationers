@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/core/session/session.dart';
-import 'package:rs_stationers/features/account/account_injection.dart';
-import 'package:rs_stationers/features/home/home_injection.dart';
+import 'package:aalokona/core/session/session.dart';
+import 'package:aalokona/features/account/account_injection.dart';
+import 'package:aalokona/features/home/home_injection.dart';
 
 import '../support/fake_api.dart';
 import '../support/pump_app.dart';

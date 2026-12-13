@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:rs_stationers/features/cart/presentation/providers/cart_providers.dart';
-import 'package:rs_stationers/features/coupons/presentation/providers/coupon_providers.dart';
+import 'package:aalokona/features/cart/presentation/providers/cart_providers.dart';
+import 'package:aalokona/features/coupons/presentation/providers/coupon_providers.dart';
 
 import '../support/coupon_fixtures.dart';
 import '../support/fake_api.dart';

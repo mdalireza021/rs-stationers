@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/core/push/push_messaging.dart';
-import 'package:rs_stationers/features/splash/presentation/pages/splash_page.dart';
+import 'package:aalokona/core/push/push_messaging.dart';
+import 'package:aalokona/features/splash/presentation/pages/splash_page.dart';
 
 import '../support/fake_api.dart';
 import '../support/pump_app.dart';
@@ -60,7 +60,7 @@ void main() {
     final messaging = SlowMessaging();
     await start(tester, server, messaging);
 
-    expect(find.bySemanticsLabel('Rs Stationers'), findsOneWidget);
+    expect(find.bySemanticsLabel('Aalokona'), findsOneWidget);
     expect(server.routes, contains(settings));
     expect(messaging.wasAsked, isTrue);
     expect(

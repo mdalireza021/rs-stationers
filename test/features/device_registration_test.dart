@@ -4,9 +4,9 @@ import 'package:dio/dio.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/app/app.dart';
-import 'package:rs_stationers/core/push/push_messaging.dart';
-import 'package:rs_stationers/core/session/session.dart';
+import 'package:aalokona/app/app.dart';
+import 'package:aalokona/core/push/push_messaging.dart';
+import 'package:aalokona/core/session/session.dart';
 
 import '../support/fake_api.dart';
 import '../support/pump_app.dart';

@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/core/utils/validators.dart';
-import 'package:rs_stationers/features/catalog/domain/entities/listing_query.dart';
-import 'package:rs_stationers/features/catalog/presentation/widgets/filter_sheet.dart';
+import 'package:aalokona/core/utils/validators.dart';
+import 'package:aalokona/features/catalog/domain/entities/listing_query.dart';
+import 'package:aalokona/features/catalog/presentation/widgets/filter_sheet.dart';
 
 import '../support/fixtures.dart';
 import '../support/fake_api.dart';

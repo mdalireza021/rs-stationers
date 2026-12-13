@@ -2,9 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:rs_stationers/app/router/routes.dart';
-import 'package:rs_stationers/core/theme/app_theme.dart';
-import 'package:rs_stationers/features/product/presentation/pages/product_page.dart';
+import 'package:aalokona/app/router/routes.dart';
+import 'package:aalokona/core/theme/app_theme.dart';
+import 'package:aalokona/features/product/presentation/pages/product_page.dart';
 
 import '../support/fake_api.dart';
 import '../support/fixtures.dart';
@@ -60,7 +60,7 @@ void main() {
     final title = tester.widget<Text>(
       find.descendant(
         of: find.byType(SliverAppBar),
-        matching: find.text('Rs Stationers'),
+        matching: find.text('Aalokona'),
       ),
     );
     expect(title.maxLines, 1);

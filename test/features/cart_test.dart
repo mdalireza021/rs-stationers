@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/app/app.dart';
-import 'package:rs_stationers/core/error/failures.dart';
-import 'package:rs_stationers/core/session/session.dart';
-import 'package:rs_stationers/core/widgets/quantity_stepper.dart';
-import 'package:rs_stationers/features/cart/domain/entities/cart.dart';
-import 'package:rs_stationers/features/cart/presentation/providers/cart_providers.dart';
+import 'package:aalokona/app/app.dart';
+import 'package:aalokona/core/error/failures.dart';
+import 'package:aalokona/core/session/session.dart';
+import 'package:aalokona/core/widgets/quantity_stepper.dart';
+import 'package:aalokona/features/cart/domain/entities/cart.dart';
+import 'package:aalokona/features/cart/presentation/providers/cart_providers.dart';
 
 import '../support/fake_api.dart';
 import '../support/fixtures.dart';

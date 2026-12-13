@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/core/error/failures.dart';
-import 'package:rs_stationers/core/network/dio_provider.dart';
-import 'package:rs_stationers/core/session/session.dart';
+import 'package:aalokona/core/error/failures.dart';
+import 'package:aalokona/core/network/dio_provider.dart';
+import 'package:aalokona/core/session/session.dart';
 
 import '../support/fake_api.dart';
 

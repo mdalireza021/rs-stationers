@@ -14,7 +14,7 @@ plugins {
 }
 
 android {
-    namespace = "com.rsstationers.app"
+    namespace = "com.aalokoma.app"
     // flutter_local_notifications needs 37; Flutter's default is still 36.
     compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
@@ -28,7 +28,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.rsstationers.app"
+        applicationId = "com.aalokoma.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

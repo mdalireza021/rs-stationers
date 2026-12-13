@@ -3,10 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/core/files/invoice_files.dart';
-import 'package:rs_stationers/core/push/local_notifications.dart';
-import 'package:rs_stationers/app/app.dart';
-import 'package:rs_stationers/features/home/presentation/providers/home_providers.dart';
+import 'package:aalokona/core/files/invoice_files.dart';
+import 'package:aalokona/core/push/local_notifications.dart';
+import 'package:aalokona/app/app.dart';
+import 'package:aalokona/features/home/presentation/providers/home_providers.dart';
 
 import 'fake_api.dart';
 import 'fake_invoices.dart';

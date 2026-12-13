@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/app/app.dart';
-import 'package:rs_stationers/app/router/session_expired.dart';
-import 'package:rs_stationers/core/error/failures.dart';
-import 'package:rs_stationers/core/network/dio_provider.dart';
-import 'package:rs_stationers/core/session/session.dart';
-import 'package:rs_stationers/features/auth/presentation/pages/login_page.dart';
-import 'package:rs_stationers/features/home/presentation/pages/home_page.dart';
+import 'package:aalokona/app/app.dart';
+import 'package:aalokona/app/router/session_expired.dart';
+import 'package:aalokona/core/error/failures.dart';
+import 'package:aalokona/core/network/dio_provider.dart';
+import 'package:aalokona/core/session/session.dart';
+import 'package:aalokona/features/auth/presentation/pages/login_page.dart';
+import 'package:aalokona/features/home/presentation/pages/home_page.dart';
 
 import '../support/fake_api.dart';
 import '../support/pump_app.dart';

@@ -1,6 +1,6 @@
-# Rs Stationers
+# Aalokona
 
-Shopper app (Android and iOS) for the Rs Stationers store, built with Flutter,
+Shopper app (Android and iOS) for the Aalokona store, built with Flutter,
 Riverpod, go_router and Dio. The API is described in
 [docs/storefront-api](docs/storefront-api/developer-guide.md).
 Addresses follow the newer [address API](docs/storefront-api/mobile-address-api.md), which

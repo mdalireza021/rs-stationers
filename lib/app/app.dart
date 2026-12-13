@@ -45,7 +45,7 @@ class App extends ConsumerWidget {
     final parts = language?.localeParts;
     return MaterialApp.router(
       scaffoldMessengerKey: ref.watch(messengerKeyProvider),
-      title: 'Rs Stationers',
+      title: 'Aalokona',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,

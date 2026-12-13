@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/features/product/presentation/providers/product_providers.dart';
+import 'package:aalokona/features/product/presentation/providers/product_providers.dart';
 
 import '../support/fake_api.dart';
 import '../support/fixtures.dart';

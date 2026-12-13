@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:rs_stationers/core/l10n/english_strings.dart';
-import 'package:rs_stationers/core/l10n/language_provider.dart';
-import 'package:rs_stationers/core/l10n/string_keys.dart';
+import 'package:aalokona/core/l10n/english_strings.dart';
+import 'package:aalokona/core/l10n/language_provider.dart';
+import 'package:aalokona/core/l10n/string_keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/fake_api.dart';

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/features/auth/auth_injection.dart';
-import 'package:rs_stationers/features/auth/domain/entities/customer_form.dart';
-import 'package:rs_stationers/features/cart/presentation/providers/cart_providers.dart';
+import 'package:aalokona/features/auth/auth_injection.dart';
+import 'package:aalokona/features/auth/domain/entities/customer_form.dart';
+import 'package:aalokona/features/cart/presentation/providers/cart_providers.dart';
 
 import '../support/fake_api.dart';
 import '../support/fixtures.dart';

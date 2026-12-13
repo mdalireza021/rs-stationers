@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rs_stationers/core/error/failures.dart';
-import 'package:rs_stationers/features/addresses/domain/entities/address.dart';
-import 'package:rs_stationers/features/checkout/checkout_injection.dart';
-import 'package:rs_stationers/features/checkout/domain/entities/checkout_form.dart';
+import 'package:aalokona/core/error/failures.dart';
+import 'package:aalokona/features/addresses/domain/entities/address.dart';
+import 'package:aalokona/features/checkout/checkout_injection.dart';
+import 'package:aalokona/features/checkout/domain/entities/checkout_form.dart';
 
 import '../support/fake_api.dart';
 import '../support/fixtures.dart';

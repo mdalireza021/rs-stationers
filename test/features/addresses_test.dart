@@ -4,11 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:rs_stationers/app/router/routes.dart';
-import 'package:rs_stationers/features/addresses/domain/entities/address.dart';
-import 'package:rs_stationers/features/addresses/presentation/providers/address_providers.dart';
-import 'package:rs_stationers/features/checkout/domain/entities/checkout_form.dart';
-import 'package:rs_stationers/features/checkout/presentation/widgets/address_section.dart';
+import 'package:aalokona/app/router/routes.dart';
+import 'package:aalokona/features/addresses/domain/entities/address.dart';
+import 'package:aalokona/features/addresses/presentation/providers/address_providers.dart';
+import 'package:aalokona/features/checkout/domain/entities/checkout_form.dart';
+import 'package:aalokona/features/checkout/presentation/widgets/address_section.dart';
 
 import '../support/fake_api.dart';
 import '../support/fixtures.dart';
