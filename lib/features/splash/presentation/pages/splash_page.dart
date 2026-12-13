@@ -77,7 +77,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
     );
     final error = _error;
     return Scaffold(
-      backgroundColor: AppColors.black,
+      backgroundColor: Color(0xFF16120D),
       body: SafeArea(
         child: error == null
             ? Center(child: logo)
