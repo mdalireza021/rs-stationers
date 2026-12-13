@@ -7,7 +7,7 @@ planned or invented.
 
 Machine-readable versions: [`coupon-openapi.json`](coupon-openapi.json) and
 [`rs-stationers-coupons.postman_collection.json`](rs-stationers-coupons.postman_collection.json). The
-general storefront reference is [`../storefront-api/`](../storefront-api/README.md).
+general storefront reference is [``](README.md).
 
 > **Availability.** The coupon routes are live on production since 2026-12-12 (`deploy-2026-12-12`).
 

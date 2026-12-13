@@ -3,7 +3,7 @@
 For the storefront (Flutter) app team. It explains how the app learns which languages exist, how it
 asks for content in one, and what comes back. The admin side is in
 [MULTI_LANGUAGE_ADMIN_API_DOCUMENTATION.md](MULTI_LANGUAGE_ADMIN_API_DOCUMENTATION.md). General app
-setup (headers, envelope, errors) is in [storefront-api/developer-guide.md](storefront-api/developer-guide.md).
+setup (headers, envelope, errors) is in [storefront-api/developer-guide.md](developer-guide.md).
 The examples below are real responses.
 
 ## 1. The short version

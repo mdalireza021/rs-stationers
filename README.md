@@ -3,7 +3,7 @@
 Shopper app (Android and iOS) for the Rs Stationers store, built with Flutter,
 Riverpod, go_router and Dio. The API is described in
 [docs/storefront-api](docs/storefront-api/developer-guide.md).
-Addresses follow the newer [address API](docs/mobile-address-api.md), which
+Addresses follow the newer [address API](docs/storefront-api/mobile-address-api.md), which
 needs the backend release it describes.
 
 ## Run
@@ -56,7 +56,7 @@ Never add the service account key; it belongs to the server.
 
 The splash page registers each phone's push token with `POST /appstart`, and it
 is sent again after sign in, sign out and a token change. See
-[the integration notes](docs/mobile-app-integration.md).
+[the integration notes](docs/storefront-api/mobile-app-integration.md).
 
 iOS does not receive a push token yet. It needs a paid Apple Developer account,
 then:

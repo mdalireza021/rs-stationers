@@ -2,7 +2,7 @@
   "openapi": "3.0.0",
   "info": {
     "title": "Rs Stationers storefront API",
-    "description": "Shopper (storefront) endpoints of the Rs Stationers API. Every request needs the `deviceId` header; `Token` is the signed-in customer.",
+    "description": "Storefront endpoints of the Rs Stationers API. Every request needs the `deviceId` header; `Token` is the signed-in customer.",
     "version": "1.0"
   },
   "servers": [
@@ -24,13 +24,16 @@
       "name": "Catalog"
     },
     {
+      "name": "Shopping cart"
+    },
+    {
       "name": "Topics"
     },
     {
-      "name": "Product"
+      "name": "Storefront"
     },
     {
-      "name": "Shopping cart"
+      "name": "Product"
     },
     {
       "name": "Wishlist"
@@ -40,6 +43,9 @@
     },
     {
       "name": "Order"
+    },
+    {
+      "name": "App start"
     }
   ],
   "paths": {
@@ -655,7 +661,7 @@
     },
     "/api/v1/customer/addresses": {
       "get": {
-        "description": "Requires the `deviceId` header and a valid customer `Token`; addresses belong to the signed-in customer. Returns the saved addresses, oldest first, with the names of their district and city, and how many the address book can hold (10).",
+        "description": "Requires the `deviceId` header and a valid customer `Token`; addresses belong to the signed-in customer. Returns the saved addresses as address models, oldest first, and how many the address book can hold (`MaxAddresses`).",
         "operationId": "CustomerAddressController_list",
         "parameters": [],
         "responses": {
@@ -702,7 +708,7 @@
         ]
       },
       "post": {
-        "description": "Requires the `deviceId` header and a valid customer `Token`; addresses belong to the signed-in customer. `FirstName`, `LastName`, `Phone`, `DistrictId` and `StreetAddress` are required, and `CityId` too when the district has cities. Text is trimmed and blank text counts as missing. The district and city must be published, and the city must belong to the district. The address book holds at most 10 addresses. Returns the saved address with its `Id`.",
+        "description": "Requires the `deviceId` header and a valid customer `Token`; addresses belong to the signed-in customer. `FullName` and `DistrictId` are required, and `AreaId` too when the district has areas; the address settings decide about `Email`, `Phone`, `StreetAddress` and `ZipPostalCode` (see the flags of the model). Text is trimmed and blank text counts as missing. The district and area must be published, and the area must belong to the district. `AddressType` is 1 Home, 2 Office or 3 Other. The address book holds at most `MaxAddresses` addresses. Returns the saved address with its `Id`.",
         "operationId": "CustomerAddressController_add",
         "parameters": [],
         "requestBody": {
@@ -717,13 +723,14 @@
                   "summary": "Delivery address",
                   "value": {
                     "Data": {
-                      "FirstName": "Jane",
-                      "LastName": "Doe",
+                      "IsDefaultAddress": true,
+                      "AddressType": 1,
+                      "FullName": "Jane Doe",
                       "Email": "jane@example.com",
                       "Phone": "+8801700000000",
+                      "CountryId": 19,
                       "DistrictId": 14,
-                      "CityId": 6,
-                      "Area": "Mirpur 10",
+                      "AreaId": 6,
                       "StreetAddress": "House 12, Road 5",
                       "ZipPostalCode": "1216"
                     }
@@ -849,7 +856,7 @@
         ]
       },
       "put": {
-        "description": "Requires the `deviceId` header and a valid customer `Token`; addresses belong to the signed-in customer. Send the whole address. `FirstName`, `LastName`, `Phone`, `DistrictId` and `StreetAddress` are required, and `CityId` too when the district has cities. Text is trimmed and blank text counts as missing. The district and city must be published, and the city must belong to the district. Orders already placed keep the address they were placed with.",
+        "description": "Requires the `deviceId` header and a valid customer `Token`; addresses belong to the signed-in customer. Send the whole address. `FullName` and `DistrictId` are required, and `AreaId` too when the district has areas; the address settings decide about `Email`, `Phone`, `StreetAddress` and `ZipPostalCode` (see the flags of the model). Text is trimmed and blank text counts as missing. The district and area must be published, and the area must belong to the district. `AddressType` is 1 Home, 2 Office or 3 Other. Orders already placed keep the address they were placed with.",
         "operationId": "CustomerAddressController_update",
         "parameters": [
           {
@@ -877,13 +884,14 @@
                   "summary": "Edited address",
                   "value": {
                     "Data": {
-                      "FirstName": "Jane",
-                      "LastName": "Doe",
+                      "IsDefaultAddress": true,
+                      "AddressType": 1,
+                      "FullName": "Jane Doe",
                       "Email": "jane@example.com",
                       "Phone": "+8801700000000",
+                      "CountryId": 19,
                       "DistrictId": 14,
-                      "CityId": 6,
-                      "Area": "Mirpur 10",
+                      "AreaId": 6,
                       "StreetAddress": "House 12, Road 5",
                       "ZipPostalCode": "1216"
                     }
@@ -1257,6 +1265,44 @@
         ]
       }
     },
+    "/api/v1/directory/addressform": {
+      "get": {
+        "description": "Requires the `deviceId` header; no `Token` is needed, so guests can check out. Returns an empty address model with the countries, the districts and which fields the store shows and requires.",
+        "operationId": "DirectoryController_addressForm",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The blank form.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddressFormResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or the district id is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Get a blank address form",
+        "tags": [
+          "Directory"
+        ]
+      }
+    },
     "/api/v1/directory/districts": {
       "get": {
         "description": "Requires the `deviceId` header; no `Token` is needed. Returns every district customers can choose for an address, in display order.",
@@ -1351,6 +1397,67 @@
           }
         ],
         "summary": "List the cities of a district",
+        "tags": [
+          "Directory"
+        ]
+      }
+    },
+    "/api/v1/district/getareasbydistrictid": {
+      "get": {
+        "description": "Requires the `deviceId` header; no `Token` is needed. Returns `AvailableAreas` for the address form when a district is chosen.",
+        "operationId": "DistrictController_areas",
+        "parameters": [
+          {
+            "name": "districtId",
+            "required": true,
+            "in": "query",
+            "description": "The chosen district; 0 gives only \"Select Area\".",
+            "schema": {
+              "minimum": 0,
+              "maximum": 2147483647,
+              "example": 14,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The district's areas.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AreaListResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or `districtId` is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such district, or it is not published.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "List the areas of a district for an address form",
         "tags": [
           "Directory"
         ]
@@ -1936,7 +2043,7 @@
     },
     "/api/v1/home/applandingsettings": {
       "get": {
-        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. Returns the settings the mobile app needs on launch: homepage sections, app versions and force-update flags, store features, and the available currencies and languages. Every property may be null.",
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. Returns the settings the mobile app needs on launch: homepage sections, app versions and force-update flags, country code, store features, the number of items in the caller's shopping cart and wishlist (the customer's with a `Token`, otherwise the guest's of the `deviceId`), and the available currencies and languages. Every property may be null.",
         "operationId": "HomeController_getAppLandingSettings",
         "parameters": [],
         "responses": {
@@ -2087,6 +2194,553 @@
         "summary": "Get the home page slider",
         "tags": [
           "Home"
+        ]
+      }
+    },
+    "/api/v1/shoppingcart": {
+      "get": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A signed-in customer's cart follows the account; a guest's belongs to the `deviceId`. Returns every line priced at today's prices, the subtotal and the number of items. Lines that cannot be bought as they are (the product is no longer sold, its options changed, too little stock, a quantity outside its limits) stay in the cart with `Warnings`; `IsCheckoutAllowed` is false until they are fixed or removed, or while the subtotal is below the store's minimum order.",
+        "operationId": "ShoppingCartController_getCart",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The cart.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Get the shopping cart",
+        "tags": [
+          "Shopping cart"
+        ]
+      },
+      "delete": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A signed-in customer's cart follows the account; a guest's belongs to the `deviceId`. Removes every line. Succeeds when the cart is already empty. Returns the empty cart.",
+        "operationId": "ShoppingCartController_clearCart",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The empty cart.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Empty the shopping cart",
+        "tags": [
+          "Shopping cart"
+        ]
+      }
+    },
+    "/api/v1/shoppingcart/products": {
+      "get": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A signed-in customer's cart follows the account; a guest's belongs to the `deviceId`. For the quantity control on product cards: one entry per product in the cart, with how many it holds, and the number of items for the cart badge. Prices nothing, so it is cheaper than `GET /shoppingcart`.",
+        "operationId": "ShoppingCartController_getProductQuantities",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The products in the cart.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartProductsResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Get the quantity of each product in the cart",
+        "tags": [
+          "Shopping cart"
+        ]
+      }
+    },
+    "/api/v1/shoppingcart/products/{productId}": {
+      "put": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A signed-in customer's cart follows the account; a guest's belongs to the `deviceId`. Sets how many of the product the cart holds: adds it, raises or lowers the quantity, or removes it with 0. Sending the same request again changes nothing. A product with attributes is not changed: `RedirectToProductDetails` is true, so open its details page and add it with `POST /shoppingcart/items`.",
+        "operationId": "ShoppingCartController_setProductQuantity",
+        "parameters": [
+          {
+            "name": "productId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647,
+              "example": 1003
+            },
+            "description": "The product id."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetProductQuantityRequestDto"
+              },
+              "examples": {
+                "add": {
+                  "summary": "The first +",
+                  "value": {
+                    "Data": {
+                      "Quantity": 1
+                    }
+                  }
+                },
+                "remove": {
+                  "summary": "Remove",
+                  "value": {
+                    "Data": {
+                      "Quantity": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The quantity was set, or `RedirectToProductDetails` is true and nothing changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetProductQuantityResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The headers, the product id or the body is invalid, or the product cannot be bought in that quantity. `ErrorList` says why.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such product, or it is not published.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Set the quantity of a product from its card",
+        "tags": [
+          "Shopping cart"
+        ]
+      }
+    },
+    "/api/v1/shoppingcart/items/{itemId}": {
+      "put": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A signed-in customer's cart follows the account; a guest's belongs to the `deviceId`. Sets the line to the new quantity. With the cart's other lines of the product, it must respect the product's minimum and maximum, and with the lines that share its stock, the stock. Returns the whole cart.",
+        "operationId": "ShoppingCartController_updateItem",
+        "parameters": [
+          {
+            "name": "itemId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "example": 42
+            },
+            "description": "The cart line id (`Items[].Id`)."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCartItemRequestDto"
+              },
+              "examples": {
+                "three": {
+                  "summary": "Three items",
+                  "value": {
+                    "Data": {
+                      "Quantity": 3
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The cart after the change.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The headers, the line id or the body is invalid, or the line cannot be bought in that quantity. `ErrorList` says why.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such line in the caller's cart.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Change the quantity of a cart line",
+        "tags": [
+          "Shopping cart"
+        ]
+      },
+      "delete": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A signed-in customer's cart follows the account; a guest's belongs to the `deviceId`. Removes the line, whatever its warnings. Returns the whole cart.",
+        "operationId": "ShoppingCartController_removeItem",
+        "parameters": [
+          {
+            "name": "itemId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "example": 42
+            },
+            "description": "The cart line id (`Items[].Id`)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The cart without the line.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The headers or the line id are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such line in the caller's cart.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Remove a cart line",
+        "tags": [
+          "Shopping cart"
+        ]
+      }
+    },
+    "/api/v1/shoppingcart/items": {
+      "post": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A signed-in customer's cart follows the account; a guest's belongs to the `deviceId`. Send the product, the quantity and the selected value of every required attribute. Adding the same product with the same values again raises that line's quantity. With what the cart already holds of the product, in any line, the quantity must respect the product's minimum and maximum, and with the lines that share its stock, the stock of the selected variant. Returns the line's new quantity and the number of items in the cart.",
+        "operationId": "ShoppingCartController_addToCart",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddToCartRequestDto"
+              },
+              "examples": {
+                "withAttributes": {
+                  "summary": "Sneaker, size L, red",
+                  "value": {
+                    "Data": {
+                      "ProductId": 1001,
+                      "Quantity": 1,
+                      "Attributes": [
+                        {
+                          "AttributeId": 1,
+                          "ValueIds": [
+                            12
+                          ]
+                        },
+                        {
+                          "AttributeId": 2,
+                          "ValueIds": [
+                            21
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "notebook": {
+                  "summary": "Notebook, 200 pages",
+                  "value": {
+                    "Data": {
+                      "ProductId": 1002,
+                      "Quantity": 2,
+                      "Attributes": [
+                        {
+                          "AttributeId": 1,
+                          "ValueIds": [
+                            12
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "withoutAttributes": {
+                  "summary": "Product without attributes (eraser)",
+                  "value": {
+                    "Data": {
+                      "ProductId": 1003,
+                      "Quantity": 3,
+                      "Attributes": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The product was added.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddToCartResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or the body is invalid, or the product cannot be added: an invalid or incomplete selection, a quantity outside the limits, or not enough stock. `ErrorList` says why.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such product, or it is not published.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Add a product to the cart",
+        "tags": [
+          "Shopping cart"
         ]
       }
     },
@@ -2241,6 +2895,1026 @@
         "summary": "Get a topic by its system name",
         "tags": [
           "Topics"
+        ]
+      }
+    },
+    "/api/v1/storefront/products": {
+      "get": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid.",
+        "operationId": "StorefrontProductsController_list",
+        "parameters": [
+          {
+            "name": "PageNumber",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "PageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "Search",
+            "required": false,
+            "in": "query",
+            "description": "Words from the start of the name or tags, or an SKU.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "BrandIds",
+            "required": false,
+            "in": "query",
+            "description": "Brand ids, comma separated or repeated.",
+            "schema": {
+              "example": "1,3",
+              "type": "string"
+            }
+          },
+          {
+            "name": "PriceMin",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "100",
+              "type": "string"
+            }
+          },
+          {
+            "name": "PriceMax",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "500.50",
+              "type": "string"
+            }
+          },
+          {
+            "name": "InStock",
+            "required": false,
+            "in": "query",
+            "description": "Only what can be sent now.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "Attributes",
+            "required": false,
+            "in": "query",
+            "description": "`key:value,value`, one per attribute, repeatable.",
+            "schema": {
+              "example": [
+                "colour:4,5"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "SortBy",
+            "required": false,
+            "in": "query",
+            "description": "Default: `relevance` with `Search`, else `position`.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "position",
+                "relevance",
+                "newest",
+                "priceAsc",
+                "priceDesc",
+                "popularity"
+              ]
+            }
+          },
+          {
+            "name": "CategoryId",
+            "required": false,
+            "in": "query",
+            "description": "Subcategories included.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontProductPageResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or the request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`CATEGORY_NOT_FOUND`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "List, search and filter products",
+        "tags": [
+          "Storefront"
+        ]
+      }
+    },
+    "/api/v1/storefront/products/{slug}": {
+      "get": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A former slug still answers; `Slug` is the current one.",
+        "operationId": "StorefrontProductsController_details",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "VariantId",
+            "required": false,
+            "in": "query",
+            "description": "The variant to preselect.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontProductDetailsResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or the request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`PRODUCT_NOT_FOUND` or `VARIANT_NOT_FOUND`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Product details",
+        "tags": [
+          "Storefront"
+        ]
+      }
+    },
+    "/api/v1/storefront/products/{slug}/related": {
+      "get": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid.",
+        "operationId": "StorefrontProductsController_related",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontRelatedProductsResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or the request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`PRODUCT_NOT_FOUND` or `VARIANT_NOT_FOUND`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Related products",
+        "tags": [
+          "Storefront"
+        ]
+      }
+    },
+    "/api/v1/storefront/collections/featured": {
+      "get": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid.",
+        "operationId": "StorefrontProductsController_featured",
+        "parameters": [
+          {
+            "name": "PageNumber",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "PageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontProductPageResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or the request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Featured products",
+        "tags": [
+          "Storefront"
+        ]
+      }
+    },
+    "/api/v1/storefront/collections/new-arrivals": {
+      "get": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid.",
+        "operationId": "StorefrontProductsController_newArrivals",
+        "parameters": [
+          {
+            "name": "PageNumber",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "PageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontProductPageResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or the request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "New arrivals",
+        "tags": [
+          "Storefront"
+        ]
+      }
+    },
+    "/api/v1/storefront/collections/best-selling": {
+      "get": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. By units dispatched in the last 90 days.",
+        "operationId": "StorefrontProductsController_bestSelling",
+        "parameters": [
+          {
+            "name": "PageNumber",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "PageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontProductPageResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or the request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Best-selling products",
+        "tags": [
+          "Storefront"
+        ]
+      }
+    },
+    "/api/v1/storefront/variants/check": {
+      "post": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. The current price of each line and whether it can be bought. Holds no stock.",
+        "operationId": "StorefrontProductsController_check",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StorefrontVariantCheckRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontVariantCheckResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or the request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Check variants before buying",
+        "tags": [
+          "Storefront"
+        ]
+      }
+    },
+    "/api/v1/storefront/categories": {
+      "get": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid.",
+        "operationId": "StorefrontCatalogController_categories",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontCategoryTreeResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or the request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Category tree",
+        "tags": [
+          "Storefront"
+        ]
+      }
+    },
+    "/api/v1/storefront/categories/{slug}": {
+      "get": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid.",
+        "operationId": "StorefrontCatalogController_category",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontCategoryDetailsResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or the request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`CATEGORY_NOT_FOUND`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Category details",
+        "tags": [
+          "Storefront"
+        ]
+      }
+    },
+    "/api/v1/storefront/categories/{slug}/products": {
+      "get": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid.",
+        "operationId": "StorefrontCatalogController_categoryProducts",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "PageNumber",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "PageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "Search",
+            "required": false,
+            "in": "query",
+            "description": "Words from the start of the name or tags, or an SKU.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "BrandIds",
+            "required": false,
+            "in": "query",
+            "description": "Brand ids, comma separated or repeated.",
+            "schema": {
+              "example": "1,3",
+              "type": "string"
+            }
+          },
+          {
+            "name": "PriceMin",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "100",
+              "type": "string"
+            }
+          },
+          {
+            "name": "PriceMax",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "500.50",
+              "type": "string"
+            }
+          },
+          {
+            "name": "InStock",
+            "required": false,
+            "in": "query",
+            "description": "Only what can be sent now.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "Attributes",
+            "required": false,
+            "in": "query",
+            "description": "`key:value,value`, one per attribute, repeatable.",
+            "schema": {
+              "example": [
+                "colour:4,5"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "SortBy",
+            "required": false,
+            "in": "query",
+            "description": "Default: `relevance` with `Search`, else `position`.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "position",
+                "relevance",
+                "newest",
+                "priceAsc",
+                "priceDesc",
+                "popularity"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontProductPageResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or the request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`CATEGORY_NOT_FOUND`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Products of a category and its subcategories",
+        "tags": [
+          "Storefront"
+        ]
+      }
+    },
+    "/api/v1/storefront/brands": {
+      "get": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid.",
+        "operationId": "StorefrontCatalogController_brands",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontBrandListResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or the request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Brands",
+        "tags": [
+          "Storefront"
+        ]
+      }
+    },
+    "/api/v1/storefront/filters": {
+      "get": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid.",
+        "operationId": "StorefrontCatalogController_filters",
+        "parameters": [
+          {
+            "name": "CategoryId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "Search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontFiltersResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header or the request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`CATEGORY_NOT_FOUND`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Filter choices",
+        "tags": [
+          "Storefront"
         ]
       }
     },
@@ -2442,475 +4116,6 @@
         ]
       }
     },
-    "/api/v1/shoppingcart": {
-      "get": {
-        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A signed-in customer's cart follows the account; a guest's belongs to the `deviceId`. Returns every line priced at today's prices, the subtotal and the number of items. Lines that cannot be bought as they are (the product is no longer sold, its options changed, too little stock, a quantity outside its limits) stay in the cart with `Warnings`; `IsCheckoutAllowed` is false until they are fixed or removed, or while the subtotal is below the store's minimum order.",
-        "operationId": "ShoppingCartController_getCart",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "The cart.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CartResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "The `deviceId` header is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "A `Token` header was sent but is invalid or expired.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "deviceId": [],
-            "token": []
-          },
-          {
-            "deviceId": []
-          }
-        ],
-        "summary": "Get the shopping cart",
-        "tags": [
-          "Shopping cart"
-        ]
-      },
-      "delete": {
-        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A signed-in customer's cart follows the account; a guest's belongs to the `deviceId`. Removes every line. Succeeds when the cart is already empty. Returns the empty cart.",
-        "operationId": "ShoppingCartController_clearCart",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "The empty cart.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CartResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "The `deviceId` header is missing or invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "A `Token` header was sent but is invalid or expired.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "deviceId": [],
-            "token": []
-          },
-          {
-            "deviceId": []
-          }
-        ],
-        "summary": "Empty the shopping cart",
-        "tags": [
-          "Shopping cart"
-        ]
-      }
-    },
-    "/api/v1/shoppingcart/estimateshipping": {
-      "get": {
-        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A signed-in customer's cart follows the account; a guest's belongs to the `deviceId`. Lists every shipping method that delivers to the district and city, with its price for this cart: the city's rate, else the district's, else the method's default. Shipping is free when every product ships free or the subtotal reaches the store's free-shipping amount; `AmountToFreeShipping` says how much is missing. Checkout charges the same prices.",
-        "operationId": "ShoppingCartController_estimateShipping",
-        "parameters": [
-          {
-            "name": "DistrictId",
-            "required": true,
-            "in": "query",
-            "description": "A published district (`GET /directory/districts`).",
-            "schema": {
-              "minimum": 1,
-              "maximum": 2147483647,
-              "example": 14,
-              "type": "number"
-            }
-          },
-          {
-            "name": "CityId",
-            "required": false,
-            "in": "query",
-            "description": "A published city of the district. Required when the district has cities.",
-            "schema": {
-              "minimum": 1,
-              "maximum": 2147483647,
-              "example": 6,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The shipping options.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EstimateShippingResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "The headers or the query are invalid, the district is not published, or the city is missing (for a district with cities), not published or not in the district. `ErrorList` says why.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "A `Token` header was sent but is invalid or expired.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "deviceId": [],
-            "token": []
-          },
-          {
-            "deviceId": []
-          }
-        ],
-        "summary": "Estimate shipping",
-        "tags": [
-          "Shopping cart"
-        ]
-      }
-    },
-    "/api/v1/shoppingcart/items/{itemId}": {
-      "put": {
-        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A signed-in customer's cart follows the account; a guest's belongs to the `deviceId`. Sets the line to the new quantity. With the cart's other lines of the product, it must respect the product's minimum and maximum, and with the lines that share its stock, the stock. Returns the whole cart.",
-        "operationId": "ShoppingCartController_updateItem",
-        "parameters": [
-          {
-            "name": "itemId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string",
-              "pattern": "^[0-9a-fA-F]{24}$",
-              "example": "6750a1b2c3d4e5f601234567"
-            },
-            "description": "The cart line id (`Items[].Id`)."
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCartItemRequestDto"
-              },
-              "examples": {
-                "three": {
-                  "summary": "Three items",
-                  "value": {
-                    "Data": {
-                      "Quantity": 3
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The cart after the change.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CartResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "The headers, the line id or the body is invalid, or the line cannot be bought in that quantity. `ErrorList` says why.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "A `Token` header was sent but is invalid or expired.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "There is no such line in the caller's cart.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "deviceId": [],
-            "token": []
-          },
-          {
-            "deviceId": []
-          }
-        ],
-        "summary": "Change the quantity of a cart line",
-        "tags": [
-          "Shopping cart"
-        ]
-      },
-      "delete": {
-        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A signed-in customer's cart follows the account; a guest's belongs to the `deviceId`. Removes the line, whatever its warnings. Returns the whole cart.",
-        "operationId": "ShoppingCartController_removeItem",
-        "parameters": [
-          {
-            "name": "itemId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string",
-              "pattern": "^[0-9a-fA-F]{24}$",
-              "example": "6750a1b2c3d4e5f601234567"
-            },
-            "description": "The cart line id (`Items[].Id`)."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The cart without the line.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CartResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "The headers or the line id are invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "A `Token` header was sent but is invalid or expired.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "There is no such line in the caller's cart.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "deviceId": [],
-            "token": []
-          },
-          {
-            "deviceId": []
-          }
-        ],
-        "summary": "Remove a cart line",
-        "tags": [
-          "Shopping cart"
-        ]
-      }
-    },
-    "/api/v1/shoppingcart/items": {
-      "post": {
-        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A signed-in customer's cart follows the account; a guest's belongs to the `deviceId`. Send the product, the quantity and the selected value of every required attribute. Adding the same product with the same values again raises that line's quantity. With what the cart already holds of the product, in any line, the quantity must respect the product's minimum and maximum, and with the lines that share its stock, the stock of the selected variant. Returns the line's new quantity and the number of items in the cart.",
-        "operationId": "ShoppingCartController_addToCart",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AddToCartRequestDto"
-              },
-              "examples": {
-                "withAttributes": {
-                  "summary": "Sneaker, size L, red",
-                  "value": {
-                    "Data": {
-                      "ProductId": 1001,
-                      "Quantity": 1,
-                      "Attributes": [
-                        {
-                          "AttributeId": 1,
-                          "ValueIds": [
-                            12
-                          ]
-                        },
-                        {
-                          "AttributeId": 2,
-                          "ValueIds": [
-                            21
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                },
-                "notebook": {
-                  "summary": "Notebook, 200 pages",
-                  "value": {
-                    "Data": {
-                      "ProductId": 1002,
-                      "Quantity": 2,
-                      "Attributes": [
-                        {
-                          "AttributeId": 1,
-                          "ValueIds": [
-                            12
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                },
-                "withoutAttributes": {
-                  "summary": "Product without attributes (eraser)",
-                  "value": {
-                    "Data": {
-                      "ProductId": 1003,
-                      "Quantity": 3,
-                      "Attributes": null
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The product was added.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AddToCartResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "The `deviceId` header or the body is invalid, or the product cannot be added: an invalid or incomplete selection, a quantity outside the limits, or not enough stock. `ErrorList` says why.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "A `Token` header was sent but is invalid or expired.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "There is no such product, or it is not published.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MobileErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "deviceId": [],
-            "token": []
-          },
-          {
-            "deviceId": []
-          }
-        ],
-        "summary": "Add a product to the cart",
-        "tags": [
-          "Shopping cart"
-        ]
-      }
-    },
     "/api/v1/wishlist": {
       "get": {
         "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. A signed-in customer's wishlist follows the account; a guest's belongs to the `deviceId` and moves to the account on sign-in. Returns every line at today's prices, whether each is in stock, and the number of items in the wishlist and the cart. Lines that can no longer be moved to the cart as they are (the product is no longer sold, its options changed, a quantity outside its limits) stay with `Warnings`.",
@@ -3080,9 +4285,9 @@
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string",
-              "pattern": "^[0-9a-fA-F]{24}$",
-              "example": "6750a1b2c3d4e5f601234567"
+              "type": "integer",
+              "minimum": 1,
+              "example": 42
             },
             "description": "The wishlist line id (`Items[].Id`)."
           }
@@ -3154,9 +4359,9 @@
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string",
-              "pattern": "^[0-9a-fA-F]{24}$",
-              "example": "6750a1b2c3d4e5f601234567"
+              "type": "integer",
+              "minimum": 1,
+              "example": 42
             },
             "description": "The wishlist line id (`Items[].Id`)."
           }
@@ -3218,9 +4423,174 @@
         ]
       }
     },
+    "/api/v1/shoppingcart/items/{itemId}/movetowishlist": {
+      "post": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header; a `Token` header, if sent, must be valid. Adds the line to the wishlist with its quantity and values, with every check of adding to the wishlist (stock is not checked), and removes it from the cart, in one transaction. If the wishlist refuses it, the line stays in the cart; of requests racing to move the same line, one moves it and the others get 404. Returns the cart.",
+        "operationId": "CartToWishlistController_moveToWishlist",
+        "parameters": [
+          {
+            "name": "itemId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "example": 42
+            },
+            "description": "The cart line id (`Items[].Id`)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The cart without the line.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The headers or the line id are invalid, or the wishlist refuses the line: the wishlist is off, the product is no longer sold, its options changed, or the wishlist would hold more than the maximum. `ErrorList` says why.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such line in the caller's cart.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Move a cart line to the wishlist",
+        "tags": [
+          "Shopping cart"
+        ]
+      }
+    },
+    "/api/v1/checkout/shipping-quote": {
+      "post": {
+        "description": "Requires the `deviceId` header and a customer `Token`; guests (no Token) may check out only while the store's `anonymousCheckoutAllowed` setting is on, and must send whole addresses. How the delivery address would be delivered, at what charge, with a quote valid 15 minutes. Needs no cart.",
+        "operationId": "CheckoutController_shippingQuote",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShippingQuoteRequestDto"
+              },
+              "examples": {
+                "addressBook": {
+                  "value": {
+                    "Data": {
+                      "ShippingAddressId": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShippingQuoteResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The headers or the form are invalid, the cart is empty, or a cart line cannot be bought as it is. `ErrorList` names each problem.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No `Token` while guest checkout is off, or the `Token` is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`ADDRESS_NOT_FOUND`. A guest sending an address id gets 403 `ADDRESS_ACCESS_DENIED`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`INVALID_DISTRICT_AREA`, `DISTRICT_INACTIVE`, `AREA_INACTIVE`, `SHIPPING_NOT_CONFIGURED` or `SHIPPING_METHOD_INACTIVE`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Shipping quote",
+        "tags": [
+          "Checkout"
+        ]
+      }
+    },
     "/api/v1/checkout/summary": {
       "post": {
-        "description": "Requires the `deviceId` header and a customer `Token`; guests (no Token) may check out only while the store's `anonymousCheckoutAllowed` setting is on, and must send whole addresses. Checks out the caller's cart. Send `ShippingAddressId` (from the address book) or a whole `ShippingAddress`; billing defaults to the delivery address. `ShippingMethodId` must be one of the shipping options for the delivery address (`GET /shoppingcart/estimateshipping`). Every cart line must be buyable as it is (no cart `Warnings`), and the subtotal must reach the store's minimum. Returns what confirming this form would order now: the items at today's prices, the addresses, shipping, the payment method's fee and the total. Changes nothing.",
+        "description": "Requires the `deviceId` header and a customer `Token`; guests (no Token) may check out only while the store's `anonymousCheckoutAllowed` setting is on, and must send whole addresses. Checks out the caller's cart. Send `ShippingAddressId` (from the address book) or a whole `ShippingAddress`; billing defaults to the delivery address. The delivery address's district decides the shipping method and its charge; customers do not choose one (`ShippingMethodId` is ignored). Every cart line must be buyable as it is (no cart `Warnings`), and the subtotal must reach the store's minimum. Returns what confirming this form would order now: the items at today's prices, the addresses, shipping, the payment method's fee and the total. Changes nothing.",
         "operationId": "CheckoutController_summary",
         "parameters": [],
         "requestBody": {
@@ -3236,7 +4606,6 @@
                   "value": {
                     "Data": {
                       "ShippingAddressId": 1,
-                      "ShippingMethodId": 1,
                       "PaymentMethod": "Payments.CashOnDelivery",
                       "CustomerNote": "Please call before delivery"
                     }
@@ -3247,17 +4616,15 @@
                   "value": {
                     "Data": {
                       "ShippingAddress": {
-                        "FirstName": "Jane",
-                        "LastName": "Doe",
+                        "AddressType": 1,
+                        "FullName": "Jane Doe",
                         "Email": "jane@example.com",
                         "Phone": "+8801700000000",
                         "DistrictId": 14,
-                        "CityId": 6,
-                        "Area": "Mirpur 10",
+                        "AreaId": 6,
                         "StreetAddress": "House 12, Road 5",
                         "ZipPostalCode": "1216"
                       },
-                      "ShippingMethodId": 1,
                       "PaymentMethod": "Payments.CashOnDelivery"
                     }
                   }
@@ -3296,6 +4663,26 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "`ADDRESS_NOT_FOUND`. A guest sending an address id gets 403 `ADDRESS_ACCESS_DENIED`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`INVALID_DISTRICT_AREA`, `DISTRICT_INACTIVE`, `AREA_INACTIVE`, `SHIPPING_NOT_CONFIGURED` or `SHIPPING_METHOD_INACTIVE`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -3315,7 +4702,7 @@
     },
     "/api/v1/checkout/confirm": {
       "post": {
-        "description": "Requires the `deviceId` header and a customer `Token`; guests (no Token) may check out only while the store's `anonymousCheckoutAllowed` setting is on, and must send whole addresses. Checks out the caller's cart. Send `ShippingAddressId` (from the address book) or a whole `ShippingAddress`; billing defaults to the delivery address. `ShippingMethodId` must be one of the shipping options for the delivery address (`GET /shoppingcart/estimateshipping`). Every cart line must be buyable as it is (no cart `Warnings`), and the subtotal must reach the store's minimum. Places the order the summary shows: takes the stock, empties the purchased lines from the cart and saves the order, all or nothing. Cash on delivery: the payment stays Pending until delivery. Send a new `Idempotency-Key` for each order and the same one, with the same body, when retrying: a retry returns the order already placed instead of placing another. Send `ExpectedTotal` (the summary's `OrderTotal`) to place it only at that total.",
+        "description": "Requires the `deviceId` header and a customer `Token`; guests (no Token) may check out only while the store's `anonymousCheckoutAllowed` setting is on, and must send whole addresses. Checks out the caller's cart. Send `ShippingAddressId` (from the address book) or a whole `ShippingAddress`; billing defaults to the delivery address. The delivery address's district decides the shipping method and its charge; customers do not choose one (`ShippingMethodId` is ignored). Every cart line must be buyable as it is (no cart `Warnings`), and the subtotal must reach the store's minimum. Places the order the summary shows: takes the stock, empties the purchased lines from the cart and saves the order, all or nothing. Cash on delivery: the payment stays Pending until delivery. Send a new `Idempotency-Key` for each order and the same one, with the same body, when retrying: a retry returns the order already placed instead of placing another. Send `ExpectedTotal` (the summary's `OrderTotal`) to place it only at that total.",
         "operationId": "CheckoutController_confirm",
         "parameters": [
           {
@@ -3342,7 +4729,6 @@
                   "value": {
                     "Data": {
                       "ShippingAddressId": 1,
-                      "ShippingMethodId": 1,
                       "PaymentMethod": "Payments.CashOnDelivery",
                       "CustomerNote": "Please call before delivery"
                     }
@@ -3353,17 +4739,15 @@
                   "value": {
                     "Data": {
                       "ShippingAddress": {
-                        "FirstName": "Jane",
-                        "LastName": "Doe",
+                        "AddressType": 1,
+                        "FullName": "Jane Doe",
                         "Email": "jane@example.com",
                         "Phone": "+8801700000000",
                         "DistrictId": 14,
-                        "CityId": 6,
-                        "Area": "Mirpur 10",
+                        "AreaId": 6,
                         "StreetAddress": "House 12, Road 5",
                         "ZipPostalCode": "1216"
                       },
-                      "ShippingMethodId": 1,
                       "PaymentMethod": "Payments.CashOnDelivery"
                     }
                   }
@@ -3403,8 +4787,18 @@
               }
             }
           },
+          "404": {
+            "description": "`ADDRESS_NOT_FOUND`. A guest sending an address id gets 403 `ADDRESS_ACCESS_DENIED`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
           "409": {
-            "description": "The total is not `ExpectedTotal` any more (`Data` holds the new summary), or stock ran out or the cart changed while the order was being placed. Nothing was ordered.",
+            "description": "The shipping quote expired or the method or charge changed (`ErrorCode`), or the total is not `ExpectedTotal` any more (`Data` holds the new summary for both), or stock ran out or the cart changed while the order was being placed. Nothing was ordered.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3414,7 +4808,7 @@
             }
           },
           "422": {
-            "description": "The `Idempotency-Key` already placed an order with another body. Nothing was ordered.",
+            "description": "The address cannot be delivered to (`ErrorCode`), or the `Idempotency-Key` already placed an order with another body. Nothing was ordered.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3611,6 +5005,79 @@
         ]
       }
     },
+    "/api/v1/order/{orderId}/invoice": {
+      "get": {
+        "description": "Requires the `deviceId` header and a valid customer `Token`: the signed-in customer's own orders only. The response is the file itself, not the JSON envelope; errors keep the envelope.",
+        "operationId": "OrderController_invoice",
+        "parameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647,
+              "example": 1
+            },
+            "description": "The order id (`OrderId`)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The invoice, as `invoice-<order number>.pdf`.",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The order is cancelled.",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The `Token` header is missing, invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The signed-in customer has no such order.",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          }
+        ],
+        "summary": "Download the invoice (PDF)",
+        "tags": [
+          "Order"
+        ]
+      }
+    },
     "/api/v1/order/{orderId}/cancel": {
       "post": {
         "description": "Requires the `deviceId` header and a valid customer `Token`: the signed-in customer's own orders only. Only while the order is Pending: not yet processed, shipped or paid (`IsCancellable`). The products go back into stock. Returns the cancelled order.",
@@ -3764,6 +5231,86 @@
           "Order"
         ]
       }
+    },
+    "/api/v1/appstart": {
+      "post": {
+        "description": "Open to guests and signed-in customers. Requires the `deviceId` header, which identifies the phone; send the same one for the life of the install. Saves the Firebase Cloud Messaging token under that device, as the signed-in customer’s with a `Token` and as a guest’s without one. Calling it again updates the record: the same token or the same device is never saved twice. Call it on every start and whenever the token changes. With an expired `Token` it answers 401: drop the token and call again.",
+        "operationId": "AppStartController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppStartRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppStartResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The `deviceId` header is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A `Token` header was sent but is invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests. At most 60 requests a minute per customer, or IP address for guests; wait `Retry-After` seconds.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the caller may try again.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MobileErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "deviceId": [],
+            "token": []
+          },
+          {
+            "deviceId": []
+          }
+        ],
+        "summary": "Register the device when the app starts",
+        "tags": [
+          "App start"
+        ]
+      }
     }
   },
   "components": {
@@ -3788,7 +5335,14 @@
           "ProductId": {
             "type": "number",
             "minimum": 1,
-            "example": 1001
+            "example": 1001,
+            "description": "Required without `VariantId`."
+          },
+          "VariantId": {
+            "type": "number",
+            "minimum": 1,
+            "example": 5001,
+            "description": "A variant of the new catalog; then leave out `ProductId` and `Attributes`."
           },
           "Quantity": {
             "type": "number",
@@ -3806,7 +5360,6 @@
           }
         },
         "required": [
-          "ProductId",
           "Quantity",
           "Attributes"
         ]
@@ -3861,7 +5414,12 @@
         "properties": {
           "ProductId": {
             "type": "number",
-            "example": 1001
+            "example": 1001,
+            "description": "0 when a variant was added."
+          },
+          "VariantId": {
+            "type": "number",
+            "example": 5001
           },
           "Quantity": {
             "type": "number",
@@ -3884,7 +5442,7 @@
         "type": "object",
         "properties": {
           "Data": {
-            "$ref": "#/components/schemas/AddToCartFormDto"
+            "$ref": "#/components/schemas/ProductSelectionFormDto"
           }
         },
         "required": [
@@ -3939,6 +5497,195 @@
           "ProductId",
           "Quantity",
           "TotalWishlistProducts"
+        ]
+      },
+      "AddressFormResponseDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "$ref": "#/components/schemas/AddressModelDto"
+          },
+          "Message": {
+            "type": "string",
+            "nullable": true,
+            "example": ""
+          },
+          "ErrorList": {
+            "nullable": true,
+            "example": [
+              ""
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Data",
+          "Message",
+          "ErrorList"
+        ]
+      },
+      "AddressModelDto": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "type": "number",
+            "example": 1,
+            "description": "The address id, numbered per customer; 0 in a blank form."
+          },
+          "IsDefaultAddress": {
+            "type": "boolean",
+            "example": true,
+            "description": "One saved address of a customer is the default."
+          },
+          "AddressType": {
+            "type": "number",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "example": 1,
+            "description": "1 Home, 2 Office, 3 Other."
+          },
+          "FullName": {
+            "type": "string",
+            "nullable": true,
+            "example": "Jane Doe"
+          },
+          "Email": {
+            "type": "string",
+            "nullable": true,
+            "example": "jane@example.com"
+          },
+          "EmailEnabled": {
+            "type": "boolean",
+            "example": true
+          },
+          "EmailRequired": {
+            "type": "boolean",
+            "example": false
+          },
+          "Phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "+8801700000000"
+          },
+          "PhoneEnabled": {
+            "type": "boolean",
+            "example": true
+          },
+          "PhoneRequired": {
+            "type": "boolean",
+            "example": true
+          },
+          "CountryId": {
+            "type": "number",
+            "example": 19
+          },
+          "CountryName": {
+            "type": "string",
+            "example": "Bangladesh"
+          },
+          "EnableCountry": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether to show the country."
+          },
+          "AvailableCountries": {
+            "description": "The countries the store delivers to.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomerAddressOptionDto"
+            }
+          },
+          "DistrictId": {
+            "type": "number",
+            "nullable": true,
+            "example": 14
+          },
+          "DistrictName": {
+            "type": "string",
+            "nullable": true,
+            "example": "Dhaka",
+            "description": "Null without a district, or when it is no longer offered."
+          },
+          "AvailableDistricts": {
+            "description": "Every district that can be chosen.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomerAddressOptionDto"
+            }
+          },
+          "AreaId": {
+            "type": "number",
+            "nullable": true,
+            "example": 6
+          },
+          "AreaName": {
+            "type": "string",
+            "nullable": true,
+            "example": "Mirpur",
+            "description": "Null without an area, or when it is no longer offered."
+          },
+          "AvailableAreas": {
+            "description": "The areas of the chosen district (`GET /district/getareasbydistrictid`); only the \"Select Area\" entry without one.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomerAddressOptionDto"
+            }
+          },
+          "StreetAddress": {
+            "type": "string",
+            "nullable": true,
+            "example": "House 12, Road 5"
+          },
+          "StreetAddressRequired": {
+            "type": "boolean",
+            "example": true
+          },
+          "ZipPostalCode": {
+            "type": "string",
+            "nullable": true,
+            "example": "1216"
+          },
+          "ZipPostalCodeEnabled": {
+            "type": "boolean",
+            "example": true
+          },
+          "ZipPostalCodeRequired": {
+            "type": "boolean",
+            "example": false
+          }
+        },
+        "required": [
+          "Id",
+          "IsDefaultAddress",
+          "AddressType",
+          "FullName",
+          "Email",
+          "EmailEnabled",
+          "EmailRequired",
+          "Phone",
+          "PhoneEnabled",
+          "PhoneRequired",
+          "CountryId",
+          "CountryName",
+          "EnableCountry",
+          "AvailableCountries",
+          "DistrictId",
+          "DistrictName",
+          "AvailableDistricts",
+          "AreaId",
+          "AreaName",
+          "AvailableAreas",
+          "StreetAddress",
+          "StreetAddressRequired",
+          "ZipPostalCode",
+          "ZipPostalCodeEnabled",
+          "ZipPostalCodeRequired"
         ]
       },
       "AppLandingSettingsDto": {
@@ -4148,6 +5895,101 @@
           "ErrorList"
         ]
       },
+      "AppStartRequestDto": {
+        "type": "object",
+        "properties": {
+          "deviceType": {
+            "type": "number",
+            "enum": [
+              5,
+              10,
+              20
+            ],
+            "example": 5,
+            "description": "5 Android, 10 iOS, 20 others."
+          },
+          "subscriptionId": {
+            "type": "string",
+            "example": "fGx1c2VyLXRva2Vu:APA91bExampleRegistrationToken",
+            "maxLength": 4096,
+            "description": "The Firebase Cloud Messaging registration token."
+          }
+        },
+        "required": [
+          "deviceType",
+          "subscriptionId"
+        ]
+      },
+      "AppStartResponseDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "type": "boolean",
+            "example": true
+          },
+          "Message": {
+            "type": "string",
+            "example": "Device registered successfully."
+          },
+          "ErrorList": {
+            "example": [
+              ""
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Data",
+          "Message",
+          "ErrorList"
+        ]
+      },
+      "AreaListDto": {
+        "type": "object",
+        "properties": {
+          "AvailableAreas": {
+            "description": "The \"Select Area\" entry, then the areas of the district.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomerAddressOptionDto"
+            }
+          }
+        },
+        "required": [
+          "AvailableAreas"
+        ]
+      },
+      "AreaListResponseDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "$ref": "#/components/schemas/AreaListDto"
+          },
+          "Message": {
+            "type": "string",
+            "nullable": true,
+            "example": ""
+          },
+          "ErrorList": {
+            "nullable": true,
+            "example": [
+              ""
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Data",
+          "Message",
+          "ErrorList"
+        ]
+      },
       "AttributeChangeFormDto": {
         "type": "object",
         "properties": {
@@ -4237,6 +6079,65 @@
             "type": "string",
             "example": "tk 3,100.00"
           },
+          "TotalBeforeShipping": {
+            "type": "number",
+            "example": 3100,
+            "description": "`SubTotal` less `SubTotalDiscount`. Delivery, shipping and order total discounts and the payment fee come at checkout."
+          },
+          "FormattedTotalBeforeShipping": {
+            "type": "string",
+            "example": "tk 3,100.00"
+          },
+          "OrderMinimumSubTotal": {
+            "type": "number",
+            "example": 500,
+            "description": "The store's minimum order, compared with `SubTotal`; 0 when there is none."
+          },
+          "FormattedOrderMinimumSubTotal": {
+            "type": "string",
+            "nullable": true,
+            "example": "tk 500.00",
+            "description": "Null when there is no minimum."
+          },
+          "AmountToOrderMinimum": {
+            "type": "number",
+            "example": 0,
+            "description": "What `SubTotal` still needs to reach the minimum order; 0 when it does."
+          },
+          "FormattedAmountToOrderMinimum": {
+            "type": "string",
+            "nullable": true,
+            "example": null,
+            "description": "Null when nothing more is needed."
+          },
+          "FreeShippingOverAmount": {
+            "type": "number",
+            "nullable": true,
+            "example": 5000,
+            "description": "Delivery is free from this `TotalBeforeShipping` on; null when the store has no such offer."
+          },
+          "FormattedFreeShippingOverAmount": {
+            "type": "string",
+            "nullable": true,
+            "example": "tk 5,000.00"
+          },
+          "AmountToFreeShipping": {
+            "type": "number",
+            "nullable": true,
+            "example": 1900,
+            "description": "What `TotalBeforeShipping` still needs for free delivery; 0 when delivery is already free; null when there is no such offer and it is not."
+          },
+          "FormattedAmountToFreeShipping": {
+            "type": "string",
+            "nullable": true,
+            "example": "tk 1,900.00",
+            "description": "Null when nothing more is needed or there is no offer."
+          },
+          "IsFreeShipping": {
+            "type": "boolean",
+            "example": false,
+            "description": "Delivery is free, as checkout will say: every product ships free, or `TotalBeforeShipping` reaches the store's amount."
+          },
           "TotalShoppingCartProducts": {
             "type": "number",
             "example": 2,
@@ -4260,6 +6161,17 @@
           "Items",
           "SubTotal",
           "FormattedSubTotal",
+          "TotalBeforeShipping",
+          "FormattedTotalBeforeShipping",
+          "OrderMinimumSubTotal",
+          "FormattedOrderMinimumSubTotal",
+          "AmountToOrderMinimum",
+          "FormattedAmountToOrderMinimum",
+          "FreeShippingOverAmount",
+          "FormattedFreeShippingOverAmount",
+          "AmountToFreeShipping",
+          "FormattedAmountToFreeShipping",
+          "IsFreeShipping",
           "TotalShoppingCartProducts",
           "Warnings",
           "IsCheckoutAllowed"
@@ -4269,13 +6181,29 @@
         "type": "object",
         "properties": {
           "Id": {
-            "type": "string",
-            "example": "6750a1b2c3d4e5f601234567",
+            "type": "number",
+            "example": 42,
             "description": "The line id, for changing its quantity or removing it. Changes when the line is removed and added again."
           },
           "ProductId": {
             "type": "number",
-            "example": 1001
+            "example": 1001,
+            "description": "0 on a line of a variant (`VariantId`)."
+          },
+          "VariantId": {
+            "type": "number",
+            "example": 5001,
+            "description": "Only on a line of a new-catalog variant, with `CatalogProductId` and `VariantTitle`."
+          },
+          "CatalogProductId": {
+            "type": "number",
+            "example": 2001,
+            "description": "The variant's product in the new catalog."
+          },
+          "VariantTitle": {
+            "type": "string",
+            "nullable": true,
+            "example": "Red / A4"
           },
           "ProductName": {
             "type": "string",
@@ -4377,6 +6305,77 @@
           "OrderMinimumQuantity",
           "OrderMaximumQuantity",
           "Warnings"
+        ]
+      },
+      "CartProductDto": {
+        "type": "object",
+        "properties": {
+          "ProductId": {
+            "type": "number",
+            "example": 1001
+          },
+          "Quantity": {
+            "type": "number",
+            "example": 2,
+            "description": "How many of the product the cart holds, with any options. 0 when none."
+          },
+          "RedirectToProductDetails": {
+            "type": "boolean",
+            "example": false,
+            "description": "True when the product has attributes: its quantity is not set from a card. Open the product details page, where the customer chooses them."
+          }
+        },
+        "required": [
+          "ProductId",
+          "Quantity",
+          "RedirectToProductDetails"
+        ]
+      },
+      "CartProductsDto": {
+        "type": "object",
+        "properties": {
+          "Items": {
+            "description": "One entry per product, in the order first added.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CartProductDto"
+            }
+          },
+          "TotalShoppingCartProducts": {
+            "type": "number",
+            "example": 5,
+            "description": "All items in the cart: the sum of line quantities."
+          }
+        },
+        "required": [
+          "Items",
+          "TotalShoppingCartProducts"
+        ]
+      },
+      "CartProductsResponseDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "$ref": "#/components/schemas/CartProductsDto"
+          },
+          "Message": {
+            "type": "string",
+            "example": ""
+          },
+          "ErrorList": {
+            "example": [
+              ""
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Data",
+          "Message",
+          "ErrorList"
         ]
       },
       "CartResponseDto": {
@@ -4708,10 +6707,17 @@
           },
           "ShippingMethodId": {
             "type": "number",
+            "nullable": true,
             "minimum": 1,
             "maximum": 2147483647,
             "example": 1,
-            "description": "One of the options of `GET /shoppingcart/estimateshipping` for the delivery address."
+            "deprecated": true,
+            "description": "Ignored: the delivery address's district decides the shipping method."
+          },
+          "ShippingQuote": {
+            "type": "string",
+            "nullable": true,
+            "description": "**Required to confirm** (ignored by the summary): the `ShippingQuote` of the last summary or shipping quote. Valid 15 minutes."
           },
           "PaymentMethod": {
             "type": "string",
@@ -4735,7 +6741,6 @@
           }
         },
         "required": [
-          "ShippingMethodId",
           "PaymentMethod"
         ]
       },
@@ -4851,6 +6856,14 @@
             "type": "string",
             "nullable": true,
             "example": null
+          },
+          "ShippingQuote": {
+            "type": "string",
+            "description": "Send it back to confirm."
+          },
+          "ShippingQuoteExpiresAt": {
+            "format": "date-time",
+            "type": "string"
           }
         },
         "required": [
@@ -4875,7 +6888,9 @@
           "IsFreeShipping",
           "PaymentMethod",
           "PaymentMethodName",
-          "CustomerNote"
+          "CustomerNote",
+          "ShippingQuote",
+          "ShippingQuoteExpiresAt"
         ]
       },
       "CheckoutSummaryResponseDto": {
@@ -4966,23 +6981,30 @@
           "CustomProperties"
         ]
       },
-      "CustomerAddressDto": {
+      "CustomerAddressFormDto": {
         "type": "object",
         "properties": {
-          "Id": {
+          "IsDefaultAddress": {
+            "type": "boolean",
+            "nullable": true,
+            "example": false,
+            "description": "True makes this the default address. False or left out keeps the default as it is."
+          },
+          "AddressType": {
             "type": "number",
+            "nullable": true,
+            "enum": [
+              1,
+              2,
+              3
+            ],
             "example": 1,
-            "minimum": 1,
-            "maximum": 2147483647,
-            "description": "The address id, numbered per customer."
+            "description": "1 Home (when left out), 2 Office, 3 Other."
           },
-          "FirstName": {
+          "FullName": {
             "type": "string",
-            "example": "Jane"
-          },
-          "LastName": {
-            "type": "string",
-            "example": "Doe"
+            "nullable": true,
+            "example": "Jane Doe"
           },
           "Email": {
             "type": "string",
@@ -4991,100 +7013,27 @@
           },
           "Phone": {
             "type": "string",
-            "example": "+8801700000000"
-          },
-          "DistrictId": {
-            "type": "number",
-            "example": 14
-          },
-          "DistrictName": {
-            "type": "string",
-            "nullable": true,
-            "example": "Dhaka",
-            "description": "Null when the district is no longer offered."
-          },
-          "CityId": {
-            "type": "number",
-            "nullable": true,
-            "example": 6
-          },
-          "CityName": {
-            "type": "string",
-            "nullable": true,
-            "example": "Mirpur",
-            "description": "Null without a city, or when the city is no longer offered."
-          },
-          "Area": {
-            "type": "string",
-            "nullable": true,
-            "example": "Mirpur 10"
-          },
-          "StreetAddress": {
-            "type": "string",
-            "example": "House 12, Road 5"
-          },
-          "ZipPostalCode": {
-            "type": "string",
-            "nullable": true,
-            "example": "1216"
-          }
-        },
-        "required": [
-          "Id",
-          "FirstName",
-          "LastName",
-          "Email",
-          "Phone",
-          "DistrictId",
-          "DistrictName",
-          "CityId",
-          "CityName",
-          "Area",
-          "StreetAddress",
-          "ZipPostalCode"
-        ]
-      },
-      "CustomerAddressFormDto": {
-        "type": "object",
-        "properties": {
-          "FirstName": {
-            "type": "string",
-            "nullable": true,
-            "example": "Jane"
-          },
-          "LastName": {
-            "type": "string",
-            "nullable": true,
-            "example": "Doe"
-          },
-          "Email": {
-            "type": "string",
-            "nullable": true,
-            "example": "jane@example.com",
-            "description": "Optional."
-          },
-          "Phone": {
-            "type": "string",
             "nullable": true,
             "example": "+8801700000000",
             "description": "The delivery contact: 7 to 15 digits, optionally starting with +. Spaces, `-`, `(`, `)` and `.` are removed."
+          },
+          "CountryId": {
+            "type": "number",
+            "nullable": true,
+            "example": 19,
+            "description": "`19` (Bangladesh), or left out."
           },
           "DistrictId": {
             "type": "number",
             "nullable": true,
             "example": 14,
-            "description": "A published district (`GET /directory/districts`)."
+            "description": "A district of `AvailableDistricts`."
           },
-          "CityId": {
+          "AreaId": {
             "type": "number",
             "nullable": true,
             "example": 6,
-            "description": "A published city of the district (`GET /directory/districts/{districtId}/cities`). Required when the district has cities."
-          },
-          "Area": {
-            "type": "string",
-            "nullable": true,
-            "example": "Mirpur 10"
+            "description": "An area of the district (`GET /district/getareasbydistrictid`). Required when the district has areas."
           },
           "StreetAddress": {
             "type": "string",
@@ -5096,18 +7045,7 @@
             "nullable": true,
             "example": "1216"
           }
-        },
-        "required": [
-          "FirstName",
-          "LastName",
-          "Email",
-          "Phone",
-          "DistrictId",
-          "CityId",
-          "Area",
-          "StreetAddress",
-          "ZipPostalCode"
-        ]
+        }
       },
       "CustomerAddressListDto": {
         "type": "object",
@@ -5116,7 +7054,7 @@
             "description": "Oldest first.",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/CustomerAddressDto"
+              "$ref": "#/components/schemas/AddressModelDto"
             }
           },
           "MaxAddresses": {
@@ -5211,7 +7149,7 @@
         "type": "object",
         "properties": {
           "Data": {
-            "$ref": "#/components/schemas/CustomerAddressDto"
+            "$ref": "#/components/schemas/AddressModelDto"
           },
           "Message": {
             "type": "string",
@@ -5991,6 +7929,18 @@
           "ErrorList"
         ]
       },
+      "CustomerOrderStatus": {
+        "type": "string",
+        "enum": [
+          "OrderPlaced",
+          "Confirmed",
+          "Processing",
+          "Delivering",
+          "Delivered",
+          "Cancelled"
+        ],
+        "description": "The status to show the customer."
+      },
       "CustomerPasswordRecoveryCheckRequestDto": {
         "type": "object",
         "properties": {
@@ -6463,77 +8413,6 @@
           "ErrorList"
         ]
       },
-      "EstimateShippingDto": {
-        "type": "object",
-        "properties": {
-          "ShippingOptions": {
-            "description": "Every shipping method that delivers to the place, in display order. Empty when none does, or the cart is empty.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ShippingOptionDto"
-            }
-          },
-          "IsFreeShipping": {
-            "type": "boolean",
-            "example": false,
-            "description": "True when every product ships free, or the cart's subtotal reaches the store's free-shipping amount."
-          },
-          "AmountToFreeShipping": {
-            "type": "number",
-            "nullable": true,
-            "example": 550,
-            "description": "How much more to add to the cart to ship free; null when it already does or the store has no free-shipping amount."
-          },
-          "FormattedAmountToFreeShipping": {
-            "type": "string",
-            "nullable": true,
-            "example": "tk 550.00"
-          },
-          "Warnings": {
-            "example": [],
-            "description": "Why there are no options: the cart is empty, or no method delivers to the place.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "ShippingOptions",
-          "IsFreeShipping",
-          "AmountToFreeShipping",
-          "FormattedAmountToFreeShipping",
-          "Warnings"
-        ]
-      },
-      "EstimateShippingResponseDto": {
-        "type": "object",
-        "properties": {
-          "Data": {
-            "$ref": "#/components/schemas/EstimateShippingDto"
-          },
-          "Message": {
-            "type": "string",
-            "nullable": true,
-            "example": ""
-          },
-          "ErrorList": {
-            "nullable": true,
-            "example": [
-              ""
-            ],
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "Data",
-          "Message",
-          "ErrorList"
-        ]
-      },
       "FilterOptionDto": {
         "type": "object",
         "properties": {
@@ -6895,6 +8774,11 @@
             "items": {
               "type": "string"
             }
+          },
+          "ErrorCode": {
+            "type": "string",
+            "example": "SHIPPING_NOT_CONFIGURED",
+            "description": "Only on failures the app branches on, such as shipping."
           }
         },
         "required": [
@@ -6906,13 +8790,14 @@
       "OrderAddressDto": {
         "type": "object",
         "properties": {
-          "FirstName": {
-            "type": "string",
-            "example": "Jane"
+          "AddressType": {
+            "type": "number",
+            "example": 1,
+            "description": "1 Home, 2 Office, 3 Other."
           },
-          "LastName": {
+          "FullName": {
             "type": "string",
-            "example": "Doe"
+            "example": "Jane Doe"
           },
           "Email": {
             "type": "string",
@@ -6921,7 +8806,16 @@
           },
           "Phone": {
             "type": "string",
+            "nullable": true,
             "example": "+8801700000000"
+          },
+          "CountryId": {
+            "type": "number",
+            "example": 19
+          },
+          "CountryName": {
+            "type": "string",
+            "example": "Bangladesh"
           },
           "DistrictId": {
             "type": "number",
@@ -6932,23 +8826,19 @@
             "nullable": true,
             "example": "Dhaka"
           },
-          "CityId": {
+          "AreaId": {
             "type": "number",
             "nullable": true,
             "example": 6
           },
-          "CityName": {
+          "AreaName": {
             "type": "string",
             "nullable": true,
             "example": "Mirpur"
           },
-          "Area": {
-            "type": "string",
-            "nullable": true,
-            "example": "Mirpur 10"
-          },
           "StreetAddress": {
             "type": "string",
+            "nullable": true,
             "example": "House 12, Road 5"
           },
           "ZipPostalCode": {
@@ -6958,15 +8848,16 @@
           }
         },
         "required": [
-          "FirstName",
-          "LastName",
+          "AddressType",
+          "FullName",
           "Email",
           "Phone",
+          "CountryId",
+          "CountryName",
           "DistrictId",
           "DistrictName",
-          "CityId",
-          "CityName",
-          "Area",
+          "AreaId",
+          "AreaName",
           "StreetAddress",
           "ZipPostalCode"
         ]
@@ -7071,6 +8962,27 @@
               }
             ]
           },
+          "Status": {
+            "example": "Processing",
+            "description": "The status to show the customer.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerOrderStatus"
+              }
+            ]
+          },
+          "StatusName": {
+            "type": "string",
+            "example": "Processing",
+            "description": "`Status` as text."
+          },
+          "StatusHistory": {
+            "description": "Every step for an active order; for a cancelled one, the steps it reached, then Cancelled.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderStatusStepDto"
+            }
+          },
           "Items": {
             "type": "array",
             "items": {
@@ -7111,6 +9023,11 @@
             "type": "boolean",
             "example": true,
             "description": "Whether the customer can still cancel it: it is Pending, not shipped and not paid. Always false for a guest's order."
+          },
+          "IsInvoiceAvailable": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether `GET order/{orderId}/invoice` gives a PDF invoice: every order that is not cancelled."
           }
         },
         "required": [
@@ -7133,6 +9050,9 @@
           "OrderStatus",
           "PaymentStatus",
           "ShippingStatus",
+          "Status",
+          "StatusName",
+          "StatusHistory",
           "Items",
           "ShippingAddress",
           "BillingAddress",
@@ -7141,7 +9061,8 @@
           "PaymentMethodName",
           "CustomerNote",
           "Notes",
-          "IsCancellable"
+          "IsCancellable",
+          "IsInvoiceAvailable"
         ]
       },
       "OrderDetailsResponseDto": {
@@ -7198,9 +9119,51 @@
           "FormattedAmount"
         ]
       },
+      "OrderItemAttributeValueDto": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string",
+            "example": "Color"
+          },
+          "Value": {
+            "type": "string",
+            "example": "Red"
+          }
+        },
+        "required": [
+          "Name",
+          "Value"
+        ]
+      },
       "OrderItemDto": {
         "type": "object",
         "properties": {
+          "VariantId": {
+            "type": "number",
+            "example": 5001,
+            "description": "Only on a line of a new-catalog variant, with the four below; `ProductId` is then 0."
+          },
+          "CatalogProductId": {
+            "type": "number",
+            "example": 2001
+          },
+          "VariantTitle": {
+            "type": "string",
+            "nullable": true,
+            "example": "Red / A4"
+          },
+          "SelectedAttributes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderItemAttributeValueDto"
+            }
+          },
+          "RegularPrice": {
+            "type": "number",
+            "example": 120,
+            "description": "The unit price before any sale."
+          },
           "ProductId": {
             "type": "number",
             "example": 1001
@@ -7365,9 +9328,45 @@
         "type": "string",
         "enum": [
           "Pending",
+          "Confirmed",
           "Processing",
           "Complete",
           "Cancelled"
+        ]
+      },
+      "OrderStatusStepDto": {
+        "type": "object",
+        "properties": {
+          "Status": {
+            "example": "Processing",
+            "description": "The status to show the customer.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerOrderStatus"
+              }
+            ]
+          },
+          "StatusName": {
+            "type": "string",
+            "example": "Processing",
+            "description": "`Status` as text."
+          },
+          "Date": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "Null for a step not reached, or reached before its date was recorded."
+          },
+          "IsCompleted": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": [
+          "Status",
+          "StatusName",
+          "Date",
+          "IsCompleted"
         ]
       },
       "OrderSummaryDto": {
@@ -7409,6 +9408,28 @@
               }
             ]
           },
+          "Status": {
+            "example": "Processing",
+            "description": "The status to show the customer.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerOrderStatus"
+              }
+            ]
+          },
+          "StatusName": {
+            "type": "string",
+            "example": "Processing",
+            "description": "`Status` as text."
+          },
+          "PaymentMethod": {
+            "type": "string",
+            "example": "Payments.CashOnDelivery"
+          },
+          "PaymentMethodName": {
+            "type": "string",
+            "example": "Cash on delivery"
+          },
           "ItemCount": {
             "type": "number",
             "example": 3,
@@ -7435,6 +9456,10 @@
           "OrderStatus",
           "PaymentStatus",
           "ShippingStatus",
+          "Status",
+          "StatusName",
+          "PaymentMethod",
+          "PaymentMethodName",
           "ItemCount",
           "OrderTotal",
           "FormattedOrderTotal",
@@ -8019,6 +10044,16 @@
             "type": "boolean",
             "example": false
           },
+          "OrderMinimumQuantity": {
+            "type": "number",
+            "example": 1,
+            "description": "The fewest the cart may hold: what the first + adds."
+          },
+          "OrderMaximumQuantity": {
+            "type": "number",
+            "example": 10,
+            "description": "The most the cart may hold."
+          },
           "RequiresAttributes": {
             "type": "boolean",
             "example": true,
@@ -8044,6 +10079,8 @@
           "MarkAsNew",
           "IsFreeShipping",
           "DisableBuyButton",
+          "OrderMinimumQuantity",
+          "OrderMaximumQuantity",
           "RequiresAttributes"
         ]
       },
@@ -8074,6 +10111,35 @@
           "Data",
           "Message",
           "ErrorList"
+        ]
+      },
+      "ProductSelectionFormDto": {
+        "type": "object",
+        "properties": {
+          "ProductId": {
+            "type": "number",
+            "minimum": 1,
+            "example": 1001
+          },
+          "Quantity": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10000,
+            "example": 2
+          },
+          "Attributes": {
+            "nullable": true,
+            "description": "The selected value of every required attribute. Null or empty for a product without attributes.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SelectedAttributeDto"
+            }
+          }
+        },
+        "required": [
+          "ProductId",
+          "Quantity",
+          "Attributes"
         ]
       },
       "ProductSpecificationDto": {
@@ -8347,38 +10413,190 @@
           "ValueIds"
         ]
       },
-      "ShippingOptionDto": {
+      "SetProductQuantityFormDto": {
         "type": "object",
         "properties": {
+          "Quantity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000,
+            "example": 2,
+            "description": "The new total, not an amount to add. 0 removes the product from the cart."
+          }
+        },
+        "required": [
+          "Quantity"
+        ]
+      },
+      "SetProductQuantityRequestDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "$ref": "#/components/schemas/SetProductQuantityFormDto"
+          }
+        },
+        "required": [
+          "Data"
+        ]
+      },
+      "SetProductQuantityResponseDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "$ref": "#/components/schemas/SetProductQuantityResultDto"
+          },
+          "Message": {
+            "type": "string",
+            "example": "The shopping cart has been updated"
+          },
+          "ErrorList": {
+            "example": [
+              ""
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Data",
+          "Message",
+          "ErrorList"
+        ]
+      },
+      "SetProductQuantityResultDto": {
+        "type": "object",
+        "properties": {
+          "ProductId": {
+            "type": "number",
+            "example": 1001
+          },
+          "Quantity": {
+            "type": "number",
+            "example": 2,
+            "description": "How many of the product the cart holds, with any options. 0 when none."
+          },
+          "RedirectToProductDetails": {
+            "type": "boolean",
+            "example": false,
+            "description": "True when the product has attributes: its quantity is not set from a card. Open the product details page, where the customer chooses them."
+          },
+          "TotalShoppingCartProducts": {
+            "type": "number",
+            "example": 5,
+            "description": "All items in the cart: the sum of line quantities."
+          }
+        },
+        "required": [
+          "ProductId",
+          "Quantity",
+          "RedirectToProductDetails",
+          "TotalShoppingCartProducts"
+        ]
+      },
+      "ShippingQuoteDto": {
+        "type": "object",
+        "properties": {
+          "ShippingQuote": {
+            "type": "string",
+            "description": "Send it as `Data.ShippingQuote` to confirm."
+          },
+          "ExpiresAt": {
+            "format": "date-time",
+            "type": "string"
+          },
           "ShippingMethodId": {
             "type": "number",
             "example": 1
           },
-          "Name": {
+          "ShippingMethodName": {
             "type": "string",
-            "example": "Standard delivery"
+            "example": "Inside Dhaka"
           },
           "Description": {
             "type": "string",
             "nullable": true,
-            "example": "2 to 4 days"
+            "example": "1 to 2 days"
           },
-          "Rate": {
+          "ShippingCharge": {
             "type": "number",
-            "example": 60,
-            "description": "In Taka; 0 when the order ships free."
+            "example": 80,
+            "description": "The method's charge, before free delivery and shipping discounts; the summary's `Shipping` is what the order pays."
           },
-          "FormattedRate": {
+          "FormattedShippingCharge": {
             "type": "string",
-            "example": "tk 60.00"
+            "example": "Tk 80.00"
           }
         },
         "required": [
+          "ShippingQuote",
+          "ExpiresAt",
           "ShippingMethodId",
-          "Name",
+          "ShippingMethodName",
           "Description",
-          "Rate",
-          "FormattedRate"
+          "ShippingCharge",
+          "FormattedShippingCharge"
+        ]
+      },
+      "ShippingQuoteFormDto": {
+        "type": "object",
+        "properties": {
+          "ShippingAddressId": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 1,
+            "description": "From the address book. Send this or `ShippingAddress`."
+          },
+          "ShippingAddress": {
+            "nullable": true,
+            "description": "The whole address, instead of `ShippingAddressId`.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerAddressFormDto"
+              }
+            ]
+          }
+        }
+      },
+      "ShippingQuoteRequestDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "$ref": "#/components/schemas/ShippingQuoteFormDto"
+          }
+        },
+        "required": [
+          "Data"
+        ]
+      },
+      "ShippingQuoteResponseDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "$ref": "#/components/schemas/ShippingQuoteDto"
+          },
+          "Message": {
+            "type": "string",
+            "example": ""
+          },
+          "ErrorList": {
+            "example": [
+              ""
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Data",
+          "Message",
+          "ErrorList"
         ]
       },
       "ShippingStatus": {
@@ -8410,6 +10628,1041 @@
         "required": [
           "Name",
           "Values"
+        ]
+      },
+      "StorefrontAttributeFacetDto": {
+        "type": "object",
+        "properties": {
+          "Key": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Unit": {
+            "type": "string",
+            "nullable": true
+          },
+          "Values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontAttributeValueFacetDto"
+            }
+          }
+        },
+        "required": [
+          "Key",
+          "Name",
+          "Unit",
+          "Values"
+        ]
+      },
+      "StorefrontAttributeValueFacetDto": {
+        "type": "object",
+        "properties": {
+          "Value": {
+            "type": "string"
+          },
+          "Label": {
+            "type": "string"
+          },
+          "SwatchHex": {
+            "type": "string",
+            "nullable": true
+          },
+          "Count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "Value",
+          "Label",
+          "SwatchHex",
+          "Count"
+        ]
+      },
+      "StorefrontBrandFacetDto": {
+        "type": "object",
+        "properties": {
+          "BrandId": {
+            "type": "number"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "BrandId",
+          "Name",
+          "Count"
+        ]
+      },
+      "StorefrontBrandListResponseDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontBrandSummaryDto"
+            }
+          },
+          "Message": {
+            "type": "string"
+          },
+          "ErrorList": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Data",
+          "Message",
+          "ErrorList"
+        ]
+      },
+      "StorefrontBrandSummaryDto": {
+        "type": "object",
+        "properties": {
+          "BrandId": {
+            "type": "number"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Slug": {
+            "type": "string"
+          },
+          "ImageUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "BrandId",
+          "Name",
+          "Slug",
+          "ImageUrl"
+        ]
+      },
+      "StorefrontCategoryDetailsDto": {
+        "type": "object",
+        "properties": {
+          "CategoryId": {
+            "type": "number"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Slug": {
+            "type": "string"
+          },
+          "ImageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "Breadcrumb": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontCategoryLinkDto"
+            }
+          },
+          "Subcategories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontCategoryTreeDto"
+            }
+          },
+          "MetaTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "MetaDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "MetaKeywords": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "CategoryId",
+          "Name",
+          "Slug",
+          "ImageUrl",
+          "Description",
+          "Breadcrumb",
+          "Subcategories",
+          "MetaTitle",
+          "MetaDescription",
+          "MetaKeywords"
+        ]
+      },
+      "StorefrontCategoryDetailsResponseDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "$ref": "#/components/schemas/StorefrontCategoryDetailsDto"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "ErrorList": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Data",
+          "Message",
+          "ErrorList"
+        ]
+      },
+      "StorefrontCategoryLinkDto": {
+        "type": "object",
+        "properties": {
+          "CategoryId": {
+            "type": "number"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "CategoryId",
+          "Name",
+          "Slug"
+        ]
+      },
+      "StorefrontCategoryTreeDto": {
+        "type": "object",
+        "properties": {
+          "CategoryId": {
+            "type": "number"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Slug": {
+            "type": "string"
+          },
+          "ImageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "ShowOnHomepage": {
+            "type": "boolean"
+          },
+          "IncludeInTopMenu": {
+            "type": "boolean"
+          },
+          "Children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontCategoryTreeDto"
+            }
+          }
+        },
+        "required": [
+          "CategoryId",
+          "Name",
+          "Slug",
+          "ImageUrl",
+          "ShowOnHomepage",
+          "IncludeInTopMenu",
+          "Children"
+        ]
+      },
+      "StorefrontCategoryTreeResponseDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontCategoryTreeDto"
+            }
+          },
+          "Message": {
+            "type": "string"
+          },
+          "ErrorList": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Data",
+          "Message",
+          "ErrorList"
+        ]
+      },
+      "StorefrontFiltersDto": {
+        "type": "object",
+        "properties": {
+          "PriceRange": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StorefrontPriceRangeDto"
+              }
+            ]
+          },
+          "Brands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontBrandFacetDto"
+            }
+          },
+          "Attributes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontAttributeFacetDto"
+            }
+          }
+        },
+        "required": [
+          "PriceRange",
+          "Brands",
+          "Attributes"
+        ]
+      },
+      "StorefrontFiltersResponseDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "$ref": "#/components/schemas/StorefrontFiltersDto"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "ErrorList": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Data",
+          "Message",
+          "ErrorList"
+        ]
+      },
+      "StorefrontImageDto": {
+        "type": "object",
+        "properties": {
+          "Url": {
+            "type": "string"
+          },
+          "ThumbUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "FullSizeUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "AltText": {
+            "type": "string",
+            "nullable": true
+          },
+          "Title": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "Url",
+          "ThumbUrl",
+          "FullSizeUrl",
+          "AltText",
+          "Title"
+        ]
+      },
+      "StorefrontOptionDto": {
+        "type": "object",
+        "properties": {
+          "AttributeId": {
+            "type": "number"
+          },
+          "Key": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontOptionValueDto"
+            }
+          }
+        },
+        "required": [
+          "AttributeId",
+          "Key",
+          "Name",
+          "Values"
+        ]
+      },
+      "StorefrontOptionValueDto": {
+        "type": "object",
+        "properties": {
+          "OptionId": {
+            "type": "number"
+          },
+          "Value": {
+            "type": "string"
+          },
+          "SwatchHex": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "OptionId",
+          "Value",
+          "SwatchHex"
+        ]
+      },
+      "StorefrontPriceRangeDto": {
+        "type": "object",
+        "properties": {
+          "Min": {
+            "type": "string"
+          },
+          "Max": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "Min",
+          "Max"
+        ]
+      },
+      "StorefrontProductCardDto": {
+        "type": "object",
+        "properties": {
+          "ProductId": {
+            "type": "number"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Slug": {
+            "type": "string"
+          },
+          "Brand": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StorefrontBrandSummaryDto"
+              }
+            ]
+          },
+          "ImageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "Price": {
+            "type": "string"
+          },
+          "RegularPrice": {
+            "type": "string"
+          },
+          "OnSale": {
+            "type": "boolean"
+          },
+          "Currency": {
+            "type": "string"
+          },
+          "Availability": {
+            "type": "string",
+            "enum": [
+              "IN_STOCK",
+              "BACKORDER",
+              "OUT_OF_STOCK"
+            ]
+          },
+          "MaxPrice": {
+            "type": "string"
+          },
+          "HasOptions": {
+            "type": "boolean"
+          },
+          "DefaultVariantId": {
+            "type": "number",
+            "nullable": true
+          },
+          "IsFreeShipping": {
+            "type": "boolean"
+          },
+          "MarkAsNew": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ProductId",
+          "Name",
+          "Slug",
+          "Brand",
+          "ImageUrl",
+          "Price",
+          "RegularPrice",
+          "OnSale",
+          "Currency",
+          "Availability",
+          "MaxPrice",
+          "HasOptions",
+          "DefaultVariantId",
+          "IsFreeShipping",
+          "MarkAsNew"
+        ]
+      },
+      "StorefrontProductDetailsDto": {
+        "type": "object",
+        "properties": {
+          "ProductId": {
+            "type": "number"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Slug": {
+            "type": "string"
+          },
+          "ShortDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "Brand": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StorefrontBrandSummaryDto"
+              }
+            ]
+          },
+          "Breadcrumb": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontCategoryLinkDto"
+            }
+          },
+          "Images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontImageDto"
+            }
+          },
+          "Specifications": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontSpecificationDto"
+            }
+          },
+          "Options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontOptionDto"
+            }
+          },
+          "Variants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontVariantDto"
+            }
+          },
+          "SelectedVariantId": {
+            "type": "number"
+          },
+          "Price": {
+            "type": "string"
+          },
+          "RegularPrice": {
+            "type": "string"
+          },
+          "OnSale": {
+            "type": "boolean"
+          },
+          "Currency": {
+            "type": "string"
+          },
+          "Availability": {
+            "type": "string",
+            "enum": [
+              "IN_STOCK",
+              "BACKORDER",
+              "OUT_OF_STOCK"
+            ]
+          },
+          "MaxPrice": {
+            "type": "string"
+          },
+          "IsFreeShipping": {
+            "type": "boolean"
+          },
+          "DeliveryEstimate": {
+            "type": "string",
+            "nullable": true
+          },
+          "MarkAsNew": {
+            "type": "boolean"
+          },
+          "Tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "MetaTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "MetaDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "MetaKeywords": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "ProductId",
+          "Name",
+          "Slug",
+          "ShortDescription",
+          "Description",
+          "Brand",
+          "Breadcrumb",
+          "Images",
+          "Specifications",
+          "Options",
+          "Variants",
+          "SelectedVariantId",
+          "Price",
+          "RegularPrice",
+          "OnSale",
+          "Currency",
+          "Availability",
+          "MaxPrice",
+          "IsFreeShipping",
+          "DeliveryEstimate",
+          "MarkAsNew",
+          "Tags",
+          "MetaTitle",
+          "MetaDescription",
+          "MetaKeywords"
+        ]
+      },
+      "StorefrontProductDetailsResponseDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "$ref": "#/components/schemas/StorefrontProductDetailsDto"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "ErrorList": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Data",
+          "Message",
+          "ErrorList"
+        ]
+      },
+      "StorefrontProductPageDto": {
+        "type": "object",
+        "properties": {
+          "Items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontProductCardDto"
+            }
+          },
+          "TotalCount": {
+            "type": "number"
+          },
+          "PageNumber": {
+            "type": "number"
+          },
+          "PageSize": {
+            "type": "number"
+          },
+          "TotalPages": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "Items",
+          "TotalCount",
+          "PageNumber",
+          "PageSize",
+          "TotalPages"
+        ]
+      },
+      "StorefrontProductPageResponseDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "$ref": "#/components/schemas/StorefrontProductPageDto"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "ErrorList": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Data",
+          "Message",
+          "ErrorList"
+        ]
+      },
+      "StorefrontRelatedProductsResponseDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontProductCardDto"
+            }
+          },
+          "Message": {
+            "type": "string"
+          },
+          "ErrorList": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Data",
+          "Message",
+          "ErrorList"
+        ]
+      },
+      "StorefrontSpecificationDto": {
+        "type": "object",
+        "properties": {
+          "Key": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Unit": {
+            "type": "string",
+            "nullable": true
+          },
+          "Values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Key",
+          "Name",
+          "Unit",
+          "Values"
+        ]
+      },
+      "StorefrontVariantAttributeDto": {
+        "type": "object",
+        "properties": {
+          "AttributeId": {
+            "type": "number"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "OptionId": {
+            "type": "number"
+          },
+          "Value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "AttributeId",
+          "Name",
+          "OptionId",
+          "Value"
+        ]
+      },
+      "StorefrontVariantCheckDataDto": {
+        "type": "object",
+        "properties": {
+          "Items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontVariantCheckItemDto"
+            }
+          }
+        },
+        "required": [
+          "Items"
+        ]
+      },
+      "StorefrontVariantCheckDto": {
+        "type": "object",
+        "properties": {
+          "Items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontVariantCheckLineDto"
+            }
+          },
+          "CanPurchaseAll": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "Items",
+          "CanPurchaseAll"
+        ]
+      },
+      "StorefrontVariantCheckItemDto": {
+        "type": "object",
+        "properties": {
+          "VariantId": {
+            "type": "number"
+          },
+          "Quantity": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "VariantId",
+          "Quantity"
+        ]
+      },
+      "StorefrontVariantCheckLineDto": {
+        "type": "object",
+        "properties": {
+          "VariantId": {
+            "type": "number"
+          },
+          "Quantity": {
+            "type": "number"
+          },
+          "CanPurchase": {
+            "type": "boolean"
+          },
+          "Problem": {
+            "type": "string",
+            "nullable": true
+          },
+          "ProductId": {
+            "type": "number",
+            "nullable": true
+          },
+          "ProductSlug": {
+            "type": "string",
+            "nullable": true
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "Sku": {
+            "type": "string",
+            "nullable": true
+          },
+          "Price": {
+            "type": "string",
+            "nullable": true
+          },
+          "RegularPrice": {
+            "type": "string",
+            "nullable": true
+          },
+          "OnSale": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "LineTotal": {
+            "type": "string",
+            "nullable": true
+          },
+          "Currency": {
+            "type": "string",
+            "nullable": true
+          },
+          "Availability": {
+            "type": "string",
+            "enum": [
+              "IN_STOCK",
+              "BACKORDER",
+              "OUT_OF_STOCK"
+            ],
+            "nullable": true
+          }
+        },
+        "required": [
+          "VariantId",
+          "Quantity",
+          "CanPurchase",
+          "Problem",
+          "ProductId",
+          "ProductSlug",
+          "Name",
+          "Sku",
+          "Price",
+          "RegularPrice",
+          "OnSale",
+          "LineTotal",
+          "Currency",
+          "Availability"
+        ]
+      },
+      "StorefrontVariantCheckRequestDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "$ref": "#/components/schemas/StorefrontVariantCheckDataDto"
+          }
+        },
+        "required": [
+          "Data"
+        ]
+      },
+      "StorefrontVariantCheckResponseDto": {
+        "type": "object",
+        "properties": {
+          "Data": {
+            "$ref": "#/components/schemas/StorefrontVariantCheckDto"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "ErrorList": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "Data",
+          "Message",
+          "ErrorList"
+        ]
+      },
+      "StorefrontVariantDto": {
+        "type": "object",
+        "properties": {
+          "VariantId": {
+            "type": "number"
+          },
+          "Sku": {
+            "type": "string"
+          },
+          "IsDefault": {
+            "type": "boolean"
+          },
+          "OptionIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "Attributes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontVariantAttributeDto"
+            }
+          },
+          "Price": {
+            "type": "string"
+          },
+          "RegularPrice": {
+            "type": "string"
+          },
+          "OnSale": {
+            "type": "boolean"
+          },
+          "Currency": {
+            "type": "string"
+          },
+          "Availability": {
+            "type": "string",
+            "enum": [
+              "IN_STOCK",
+              "BACKORDER",
+              "OUT_OF_STOCK"
+            ]
+          },
+          "SaleEndsAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "Images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorefrontImageDto"
+            }
+          },
+          "MinQuantity": {
+            "type": "number"
+          },
+          "MaxQuantity": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "VariantId",
+          "Sku",
+          "IsDefault",
+          "OptionIds",
+          "Attributes",
+          "Price",
+          "RegularPrice",
+          "OnSale",
+          "Currency",
+          "Availability",
+          "SaleEndsAt",
+          "Images",
+          "MinQuantity",
+          "MaxQuantity"
         ]
       },
       "TopicDetailsDto": {
@@ -8614,13 +11867,29 @@
         "type": "object",
         "properties": {
           "Id": {
-            "type": "string",
-            "example": "6750a1b2c3d4e5f601234567",
+            "type": "number",
+            "example": 42,
             "description": "The line id, for changing its quantity or removing it. Changes when the line is removed and added again."
           },
           "ProductId": {
             "type": "number",
-            "example": 1001
+            "example": 1001,
+            "description": "0 on a line of a variant (`VariantId`)."
+          },
+          "VariantId": {
+            "type": "number",
+            "example": 5001,
+            "description": "Only on a line of a new-catalog variant, with `CatalogProductId` and `VariantTitle`."
+          },
+          "CatalogProductId": {
+            "type": "number",
+            "example": 2001,
+            "description": "The variant's product in the new catalog."
+          },
+          "VariantTitle": {
+            "type": "string",
+            "nullable": true,
+            "example": "Red / A4"
           },
           "ProductName": {
             "type": "string",
