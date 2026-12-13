@@ -3,6 +3,10 @@
 abstract final class StringKeys {
   static const accountAddresses = 'account.addresses';
   static const accountAppearance = 'account.appearance';
+  static const accountAvatarAdd = 'account.avatar_add';
+  static const accountAvatarChange = 'account.avatar_change';
+  static const accountAvatarInvalid = 'account.avatar_invalid';
+  static const accountAvatarRemove = 'account.avatar_remove';
   static const accountChangePassword = 'account.change_password';
   static const accountChooseDifferentPassword =
       'account.choose_different_password';
@@ -57,12 +61,11 @@ abstract final class StringKeys {
   static const authDateOfBirth = 'auth.date_of_birth';
   static const authDateOfBirthRequired = 'auth.date_of_birth_required';
   static const authFemale = 'auth.female';
-  static const authFirstName = 'auth.first_name';
   static const authForgotPassword = 'auth.forgot_password';
+  static const authFullName = 'auth.full_name';
   static const authGender = 'auth.gender';
   static const authGenderNone = 'auth.gender_none';
   static const authJoin = 'auth.join';
-  static const authLastName = 'auth.last_name';
   static const authMale = 'auth.male';
   static const authNewsletter = 'auth.newsletter';
   static const authPartOfAccount = 'auth.part_of_account';

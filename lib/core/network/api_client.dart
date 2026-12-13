@@ -48,6 +48,24 @@ class ApiClient {
   Future<ApiResponse> delete(String path, {Json? query}) =>
       _send('DELETE', path, query: query);
 
+  /// Sends [file] as the multipart field `file`.
+  Future<ApiResponse> postFile(
+    String path, {
+    required List<int> bytes,
+    required String filename,
+    required String contentType,
+  }) => _send(
+    'POST',
+    path,
+    rawData: FormData.fromMap({
+      'file': MultipartFile.fromBytes(
+        bytes,
+        filename: filename,
+        contentType: DioMediaType.parse(contentType),
+      ),
+    }),
+  );
+
   /// For a file, which comes without the envelope.
   Future<List<int>> getBytes(String path) async {
     try {
@@ -78,6 +96,7 @@ class ApiClient {
     String path, {
     Json? query,
     Json? data,
+    Object? rawData,
     Map<String, String>? headers,
     bool anonymous = false,
   }) async {
@@ -88,7 +107,7 @@ class ApiClient {
         queryParameters: query == null
             ? null
             : ({...query}..removeWhere((_, value) => value == null)),
-        data: data == null ? null : {'Data': data},
+        data: rawData ?? (data == null ? null : {'Data': data}),
         options: Options(
           method: method,
           headers: headers,

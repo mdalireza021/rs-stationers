@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show MaxLengthEnforcement;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_tokens.dart';
@@ -9,8 +10,7 @@ import '../../../../core/l10n/l10n.dart';
 /// Holds what the shopper types into the profile fields.
 class ProfileFieldsController {
   ProfileFieldsController(this.form)
-    : firstName = TextEditingController(text: form.text('FirstName')),
-      lastName = TextEditingController(text: form.text('LastName')),
+    : fullName = TextEditingController(text: form.text('FullName')),
       email = TextEditingController(text: form.text('Email')),
       phone = TextEditingController(text: form.text('Phone')),
       street = TextEditingController(text: form.text('StreetAddress')),
@@ -21,8 +21,7 @@ class ProfileFieldsController {
       newsletter = form.flag('Newsletter');
 
   final CustomerForm form;
-  final TextEditingController firstName;
-  final TextEditingController lastName;
+  final TextEditingController fullName;
   final TextEditingController email;
   final TextEditingController phone;
   final TextEditingController street;
@@ -39,8 +38,7 @@ class ProfileFieldsController {
   CustomerForm build() {
     String? clean(String value) => value.trim().isEmpty ? null : value.trim();
     return form.copyWith({
-      'FirstName': clean(firstName.text),
-      'LastName': clean(lastName.text),
+      'FullName': clean(fullName.text),
       'Email': clean(email.text),
       'Phone': clean(phone.text),
       'StreetAddress': clean(street.text),
@@ -55,7 +53,7 @@ class ProfileFieldsController {
   }
 
   void dispose() {
-    for (final c in [firstName, lastName, email, phone, street, area, zip]) {
+    for (final c in [fullName, email, phone, street, area, zip]) {
       c.dispose();
     }
   }
@@ -98,13 +96,20 @@ class _ProfileFieldsState extends State<ProfileFields> {
     FormFieldValidator<String>? validator,
     TextInputType? keyboard,
     Iterable<String>? hints,
+    int? maxLength,
   }) => TextFormField(
     controller: controller,
     keyboardType: keyboard,
     autofillHints: hints,
     textInputAction: TextInputAction.next,
     validator: validator,
-    decoration: InputDecoration(labelText: label),
+    maxLength: maxLength,
+    maxLengthEnforcement: MaxLengthEnforcement.enforced,
+    decoration: InputDecoration(
+      labelText: label,
+      // The limit is enforced; the counter would only add noise.
+      counterText: maxLength == null ? null : '',
+    ),
   );
 
   Widget _address(
@@ -143,18 +148,12 @@ class _ProfileFieldsState extends State<ProfileFields> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _text(
-              c.firstName,
-              context.tr(StringKeys.authFirstName),
+              c.fullName,
+              context.tr(StringKeys.authFullName),
               validator: (v) =>
-                  Validators.required(v, context.tr(StringKeys.authFirstName)),
-              hints: const [AutofillHints.givenName],
-            ),
-            _text(
-              c.lastName,
-              context.tr(StringKeys.authLastName),
-              validator: (v) =>
-                  Validators.required(v, context.tr(StringKeys.authLastName)),
-              hints: const [AutofillHints.familyName],
+                  Validators.required(v, context.tr(StringKeys.authFullName)),
+              hints: const [AutofillHints.name],
+              maxLength: 200,
             ),
             _text(
               c.email,

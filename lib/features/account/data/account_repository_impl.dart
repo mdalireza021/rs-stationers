@@ -27,6 +27,26 @@ class AccountRepositoryImpl implements AccountRepository {
   }
 
   @override
+  Future<String?> uploadAvatar(
+    List<int> bytes, {
+    required String filename,
+    required String contentType,
+  }) async {
+    final response = await _api.postFile(
+      Endpoints.customerAvatar,
+      bytes: bytes,
+      filename: filename,
+      contentType: contentType,
+    );
+    return response.object['AvatarUrl'] as String?;
+  }
+
+  @override
+  Future<void> deleteAvatar() async {
+    await _api.delete(Endpoints.customerAvatar);
+  }
+
+  @override
   Future<String> changePassword(String oldPassword, String newPassword) async {
     final response = await _api.post(
       Endpoints.changePassword,

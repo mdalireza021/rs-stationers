@@ -13,6 +13,7 @@ import '../../../auth/presentation/widgets/profile_fields.dart';
 import '../../../auth/presentation/widgets/require_sign_in.dart';
 import '../../account_injection.dart';
 import '../providers/account_providers.dart';
+import '../widgets/avatar_editor.dart';
 import '../../../../core/l10n/l10n.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -101,6 +102,12 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
     return FormBody(
       formKey: _key,
       children: [
+        Center(
+          child: AvatarEditor(
+            name: widget.form.text('FullName'),
+            url: widget.form.avatarUrl,
+          ),
+        ),
         ProfileFields(controller: _fields, showAddress: true),
         if (_emailChanged)
           PasswordField(

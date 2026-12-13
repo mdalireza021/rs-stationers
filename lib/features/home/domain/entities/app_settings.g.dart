@@ -19,6 +19,8 @@ _AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) => _AppSettings(
   storeClosed: json['StoreClosed'] as bool?,
   wishlistEnabled: json['WishlistEnabled'] as bool?,
   shoppingCartEnabled: json['ShoppingCartEnabled'] as bool?,
+  allowCustomersToUploadAvatars: json['AllowCustomersToUploadAvatars'] as bool?,
+  avatarMaximumSizeBytes: (json['AvatarMaximumSizeBytes'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$AppSettingsToJson(_AppSettings instance) =>
@@ -35,4 +37,6 @@ Map<String, dynamic> _$AppSettingsToJson(_AppSettings instance) =>
       'StoreClosed': instance.storeClosed,
       'WishlistEnabled': instance.wishlistEnabled,
       'ShoppingCartEnabled': instance.shoppingCartEnabled,
+      'AllowCustomersToUploadAvatars': instance.allowCustomersToUploadAvatars,
+      'AvatarMaximumSizeBytes': instance.avatarMaximumSizeBytes,
     };

@@ -19,6 +19,7 @@ abstract final class Endpoints {
   static const passwordRecovery = '/customer/passwordrecovery';
   static const customerInfo = '/customer/info';
   static const changePassword = '/customer/changepassword';
+  static const customerAvatar = '/customer/avatar';
 
   // Addresses and directory
   static const addresses = '/customer/addresses';

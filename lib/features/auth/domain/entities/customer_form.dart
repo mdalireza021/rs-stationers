@@ -11,12 +11,9 @@ class CustomerForm {
     'Email',
     'GenderEnabled',
     'Gender',
-    'FirstNameEnabled',
-    'FirstName',
-    'FirstNameRequired',
-    'LastNameEnabled',
-    'LastName',
-    'LastNameRequired',
+    'FullNameEnabled',
+    'FullName',
+    'FullNameRequired',
     'DateOfBirthEnabled',
     'DateOfBirth',
     'DateOfBirthRequired',
@@ -43,6 +40,12 @@ class CustomerForm {
     'NewsletterEnabled',
     'Newsletter',
   ];
+
+  /// Read-only: never sent back, so it is not in [properties].
+  String? get avatarUrl {
+    final value = values['AvatarUrl'];
+    return value is String && value.isNotEmpty ? value : null;
+  }
 
   String text(String property) => values[property] as String? ?? '';
 

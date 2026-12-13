@@ -29,8 +29,7 @@ FakeApi storeApi([
         'GET /wishlist' => FakeReply.ok({'Items': <Object>[]}),
         'GET /topics' => FakeReply.ok(<Object>[]),
         'GET /customer/info' => FakeReply.ok({
-          'FirstName': 'Jane',
-          'LastName': 'Doe',
+          'FullName': 'Jane Doe',
           'Email': 'jane@example.com',
           'Phone': '+8801700000000',
         }),

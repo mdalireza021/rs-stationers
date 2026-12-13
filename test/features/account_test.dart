@@ -96,8 +96,7 @@ void main() {
         if (route == 'POST /customer/info') email = 'new@example.com';
         return route.endsWith('/customer/info')
             ? FakeReply.ok({
-                'FirstName': 'Jane',
-                'LastName': 'Doe',
+                'FullName': 'Jane Doe',
                 'Email': email,
                 'Phone': '+8801700000000',
               })

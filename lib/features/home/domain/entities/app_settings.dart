@@ -20,6 +20,8 @@ abstract class AppSettings with _$AppSettings {
     bool? storeClosed,
     bool? wishlistEnabled,
     bool? shoppingCartEnabled,
+    bool? allowCustomersToUploadAvatars,
+    int? avatarMaximumSizeBytes,
   }) = _AppSettings;
 
   factory AppSettings.fromJson(Map<String, dynamic> json) =>

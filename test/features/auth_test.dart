@@ -43,12 +43,17 @@ void main() {
   });
 
   test('sends back only the documented profile properties', () {
-    const form = CustomerForm({'FirstName': 'A', 'Surprise': true});
+    const form = CustomerForm({
+      'FullName': 'A B',
+      'AvatarUrl': 'x',
+      'Surprise': true,
+    });
 
     final body = form.toBody(password: 'secret1');
 
     expect(body.keys, [...CustomerForm.properties, 'Password']);
-    expect(body['FirstName'], 'A');
+    expect(body['FullName'], 'A B');
+    expect(body, isNot(contains('AvatarUrl')));
   });
 
   testWidgets('shows the server message for a wrong password', (tester) async {

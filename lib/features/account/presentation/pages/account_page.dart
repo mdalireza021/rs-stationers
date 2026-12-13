@@ -12,6 +12,7 @@ import '../../../../core/widgets/feedback.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../../auth/auth_injection.dart';
 import '../providers/account_providers.dart';
+import '../widgets/avatar_editor.dart';
 import '../../../../core/l10n/l10n.dart';
 
 class AccountPage extends ConsumerWidget {
@@ -40,17 +41,11 @@ class AccountPage extends ConsumerWidget {
                   if (profile != null)
                     Card(
                       child: ListTile(
-                        leading: CircleAvatar(
-                          child: Text(
-                            profile.text('FirstName').isEmpty
-                                ? '?'
-                                : profile.text('FirstName')[0].toUpperCase(),
-                          ),
+                        leading: UserAvatar(
+                          name: profile.text('FullName'),
+                          url: profile.avatarUrl,
                         ),
-                        title: Text(
-                          '${profile.text('FirstName')} '
-                          '${profile.text('LastName')}',
-                        ),
+                        title: Text(profile.text('FullName')),
                         subtitle: Text(profile.text('Email')),
                       ),
                     ),
