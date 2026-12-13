@@ -4,13 +4,17 @@ import '../error/failure_mapper.dart';
 import '../error/failures.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_tokens.dart';
+import '../l10n/l10n.dart';
 
 class LoadingView extends StatelessWidget {
   const LoadingView({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const Center(child: CircularProgressIndicator(semanticsLabel: 'Loading'));
+  Widget build(BuildContext context) => Center(
+    child: CircularProgressIndicator(
+      semanticsLabel: context.tr(StringKeys.commonLoading),
+    ),
+  );
 }
 
 /// A centred message that stays scrollable, so it fits small screens and large
@@ -86,12 +90,14 @@ class ErrorView extends StatelessWidget {
     final offline = failure is NetworkFailure;
     return EmptyView(
       icon: offline ? Icons.wifi_off_rounded : Icons.error_outline,
-      title: offline ? 'You are offline' : 'Could not load this',
+      title: offline
+          ? context.tr(StringKeys.commonYouAreOffline)
+          : context.tr(StringKeys.commonCouldNotLoad),
       message: failure.message,
       action: FilledButton.icon(
         onPressed: onRetry,
         icon: const Icon(Icons.refresh),
-        label: const Text('Try again'),
+        label: Text(context.tr(StringKeys.commonTryAgain)),
       ),
     );
   }

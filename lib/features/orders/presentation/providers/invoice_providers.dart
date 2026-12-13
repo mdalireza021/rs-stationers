@@ -8,6 +8,7 @@ import '../../../../core/push/local_notifications.dart';
 import '../../../../core/session/session.dart';
 import '../../../../core/widgets/feedback.dart';
 import '../../orders_injection.dart';
+import '../../../../core/l10n/l10n.dart';
 
 part 'invoice_providers.g.dart';
 
@@ -34,8 +35,8 @@ class Invoices {
             .read(localNotificationsProvider)
             .show(
               id: orderId,
-              title: 'Invoice $number downloaded',
-              body: 'Tap to open.',
+              title: tr(StringKeys.ordersInvoiceReady, {'number': number}),
+              body: tr(StringKeys.ordersTapToOpen),
               payload: name,
             ),
       ),
@@ -51,9 +52,9 @@ class Invoices {
     });
     final problem = switch (result) {
       InvoiceOpenResult.opened => null,
-      InvoiceOpenResult.noViewer => 'No app on this phone can open PDF files',
-      InvoiceOpenResult.missing => 'Download the invoice again from your order',
-      InvoiceOpenResult.failed => 'Could not open the invoice',
+      InvoiceOpenResult.noViewer => tr(StringKeys.ordersNoPdfApp),
+      InvoiceOpenResult.missing => tr(StringKeys.ordersDownloadAgain),
+      InvoiceOpenResult.failed => tr(StringKeys.ordersOpenFailed),
     };
     if (problem == null) return;
     _ref.read(messengerKeyProvider).currentState

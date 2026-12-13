@@ -2,6 +2,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../../core/utils/money.dart';
 import '../../../catalog/domain/entities/brand.dart';
+import '../../../../core/l10n/string_keys.dart';
+import '../../../../core/l10n/app_strings.dart';
 
 part 'product_details.freezed.dart';
 part 'product_details.g.dart';
@@ -59,9 +61,9 @@ abstract class ProductVariant with _$ProductVariant {
   bool get isAvailable => availability != 'OUT_OF_STOCK';
 
   String get availabilityLabel => switch (availability) {
-    'OUT_OF_STOCK' => 'Out of stock',
-    'BACKORDER' => 'Available on backorder',
-    _ => 'In stock',
+    'OUT_OF_STOCK' => tr(StringKeys.commonOutOfStock),
+    'BACKORDER' => tr(StringKeys.productBackorder),
+    _ => tr(StringKeys.commonInStock),
   };
 
   int get minimum => minQuantity < 1 ? 1 : minQuantity;

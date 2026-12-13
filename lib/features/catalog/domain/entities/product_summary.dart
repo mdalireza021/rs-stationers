@@ -2,6 +2,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../../core/utils/money.dart';
 import 'brand.dart';
+import '../../../../core/l10n/string_keys.dart';
+import '../../../../core/l10n/app_strings.dart';
 
 part 'product_summary.freezed.dart';
 part 'product_summary.g.dart';
@@ -35,7 +37,9 @@ abstract class ProductSummary with _$ProductSummary {
   /// "From …" when the variants differ in price.
   String get priceLabel {
     final text = formatMoney(currency, price);
-    return maxPrice.isEmpty || maxPrice == price ? text : 'From $text';
+    return maxPrice.isEmpty || maxPrice == price
+        ? text
+        : tr(StringKeys.catalogFromPrice, {'price': text});
   }
 
   String get regularPriceLabel => formatMoney(currency, regularPrice);

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../error/failure_mapper.dart';
 import '../theme/app_colors.dart';
+import '../l10n/l10n.dart';
 
 /// For messages that do not come from a page, such as a notification tap.
 final messengerKeyProvider = Provider(
@@ -51,7 +52,7 @@ Future<bool> confirmAction(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Keep'),
+          child: Text(context.tr(StringKeys.commonKeep)),
         ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(true),

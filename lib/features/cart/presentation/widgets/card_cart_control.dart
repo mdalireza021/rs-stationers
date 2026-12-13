@@ -12,6 +12,7 @@ import '../../../catalog/domain/entities/product_summary.dart';
 import '../../../home/presentation/providers/home_providers.dart';
 import '../providers/cart_providers.dart';
 import '../providers/quick_cart_providers.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// The cart button of a product card: "+", then "− quantity +".
 ///
@@ -76,8 +77,8 @@ class CardCartControl extends ConsumerWidget {
           : IconButton.filled(
               key: const ValueKey('add'),
               tooltip: hasOptions
-                  ? 'Choose options for $name'
-                  : 'Add $name to cart',
+                  ? context.tr(StringKeys.cartChooseOptionsFor, {'name': name})
+                  : context.tr(StringKeys.cartAddNamed, {'name': name}),
               onPressed: hasOptions
                   ? onOpen
                   : () => _set(context, from: 0, to: minimum),
@@ -86,7 +87,7 @@ class CardCartControl extends ConsumerWidget {
     } else if (hasOptions) {
       control = Tooltip(
         key: const ValueKey('count'),
-        message: 'Choose options for $name',
+        message: context.tr(StringKeys.cartChooseOptionsFor, {'name': name}),
         child: FilledButton.icon(
           style: FilledButton.styleFrom(
             minimumSize: const Size(48, 40),
@@ -95,7 +96,12 @@ class CardCartControl extends ConsumerWidget {
           ),
           onPressed: canBuy ? onOpen : null,
           icon: const Icon(Icons.shopping_cart, size: 18),
-          label: Text('$quantity', semanticsLabel: '$quantity in cart'),
+          label: Text(
+            '$quantity',
+            semanticsLabel: context.tr(StringKeys.cartInCartCount, {
+              'count': quantity,
+            }),
+          ),
         ),
       );
     } else {
@@ -115,8 +121,8 @@ class CardCartControl extends ConsumerWidget {
             IconButton(
               style: style,
               tooltip: quantity <= minimum
-                  ? 'Remove $name from cart'
-                  : 'Decrease quantity of $name',
+                  ? context.tr(StringKeys.cartRemoveNamed, {'name': name})
+                  : context.tr(StringKeys.cartDecreaseNamed, {'name': name}),
               onPressed: () => _set(context, from: quantity, to: below()),
               icon: const Icon(Icons.remove),
             ),
@@ -124,14 +130,16 @@ class CardCartControl extends ConsumerWidget {
               constraints: const BoxConstraints(minWidth: 24),
               child: Text(
                 '$quantity',
-                semanticsLabel: '$quantity in cart',
+                semanticsLabel: context.tr(StringKeys.cartInCartCount, {
+                  'count': quantity,
+                }),
                 textAlign: TextAlign.center,
                 style: context.texts.titleSmall?.copyWith(color: color),
               ),
             ),
             IconButton(
               style: style,
-              tooltip: 'Increase quantity of $name',
+              tooltip: context.tr(StringKeys.cartIncreaseNamed, {'name': name}),
               onPressed: canBuy && (maximum == null || quantity < maximum)
                   ? () => _set(context, from: quantity, to: quantity + 1)
                   : null,
@@ -203,7 +211,7 @@ class _Change {
         action: switch (failure) {
           // Less than the cart holds can still be too many; none never is.
           ValidationFailure() when decrease && quantity > 0 => SnackBarAction(
-            label: 'Remove',
+            label: tr(StringKeys.commonRemove),
             onPressed: () => send(0, decrease: true),
           ),
           ValidationFailure() ||
@@ -211,7 +219,7 @@ class _Change {
           ForbiddenFailure() ||
           NotFoundFailure() => null,
           _ => SnackBarAction(
-            label: 'Retry',
+            label: tr(StringKeys.commonRetry),
             onPressed: () => send(quantity, decrease: decrease),
           ),
         },

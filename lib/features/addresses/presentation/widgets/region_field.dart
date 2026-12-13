@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_tokens.dart';
 import '../../domain/entities/address.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// A form field that opens a searchable list, for the 64 districts and their
 /// cities.
@@ -84,7 +85,9 @@ class _RegionSheetState extends State<_RegionSheet> {
               padding: const EdgeInsets.symmetric(horizontal: Space.lg),
               child: TextField(
                 decoration: InputDecoration(
-                  hintText: 'Search ${widget.label.toLowerCase()}',
+                  hintText: context.tr(StringKeys.commonSearchNamed, {
+                    'name': widget.label.toLowerCase(),
+                  }),
                   prefixIcon: const Icon(Icons.search),
                 ),
                 onChanged: (text) => setState(() => _filter = text.trim()),

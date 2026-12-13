@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../domain/entities/listing_query.dart';
 import '../widgets/listing_view.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -45,8 +46,8 @@ class _SearchPageState extends State<SearchPage> {
           autofocus: true,
           textInputAction: TextInputAction.search,
           inputFormatters: [LengthLimitingTextInputFormatter(200)],
-          decoration: const InputDecoration(
-            hintText: 'Search products',
+          decoration: InputDecoration(
+            hintText: context.tr(StringKeys.commonSearchProducts),
             isDense: true,
           ),
           onChanged: _search,
@@ -54,7 +55,7 @@ class _SearchPageState extends State<SearchPage> {
         ),
         actions: [
           IconButton(
-            tooltip: 'Clear',
+            tooltip: context.tr(StringKeys.commonClear),
             onPressed: () {
               _controller.clear();
               _search('', now: true);
@@ -64,10 +65,10 @@ class _SearchPageState extends State<SearchPage> {
         ],
       ),
       body: _words.length < 2
-          ? const EmptyView(
+          ? EmptyView(
               icon: Icons.search,
-              title: 'What are you looking for?',
-              message: 'Type at least 2 characters.',
+              title: context.tr(StringKeys.catalogSearchTitle),
+              message: context.tr(StringKeys.catalogSearchHint),
             )
           : ListingView(source: ListingSource.search(_words)),
     );

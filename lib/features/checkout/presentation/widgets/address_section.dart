@@ -12,6 +12,7 @@ import '../../../addresses/presentation/providers/address_providers.dart';
 import '../../../addresses/presentation/widgets/address_fields.dart';
 import '../../domain/entities/checkout_form.dart';
 import '../providers/checkout_providers.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// A titled block of the checkout page.
 class CheckoutSection extends StatelessWidget {
@@ -128,13 +129,13 @@ class AddressSection extends ConsumerWidget {
                   TextButton.icon(
                     onPressed: () => edit(current.id!),
                     icon: const Icon(Icons.edit_outlined),
-                    label: const Text('Edit selected'),
+                    label: Text(context.tr(StringKeys.checkoutEditSelected)),
                   ),
                 if (!book.isFull)
                   TextButton.icon(
                     onPressed: addNew,
                     icon: const Icon(Icons.add),
-                    label: const Text('Add new address'),
+                    label: Text(context.tr(StringKeys.checkoutAddNewAddress)),
                   ),
               ],
             ),
@@ -194,7 +195,7 @@ class _GuestAddressState extends ConsumerState<_GuestAddress> {
                 setState(() => _editing = true);
                 widget.onChanged(null);
               },
-              child: const Text('Change'),
+              child: Text(context.tr(StringKeys.commonChange)),
             ),
           ),
         ],
@@ -215,7 +216,7 @@ class _GuestAddressState extends ConsumerState<_GuestAddress> {
             ),
             OutlinedButton(
               onPressed: _use,
-              child: const Text('Use this address'),
+              child: Text(context.tr(StringKeys.checkoutUseAddress)),
             ),
           ],
         ),

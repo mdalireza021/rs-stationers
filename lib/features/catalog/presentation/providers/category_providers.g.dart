@@ -46,4 +46,4 @@ final class CategoriesProvider
   }
 }
 
-String _$categoriesHash() => r'd425bcb6aee4bae1ea20dc295e1d6beda0bb8bd0';
+String _$categoriesHash() => r'7521ff6f63791d1acc94f9bc92219565dbde64fd';

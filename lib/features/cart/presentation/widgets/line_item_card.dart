@@ -5,6 +5,7 @@ import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../../../core/widgets/banners.dart';
 import '../../domain/entities/cart.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// A cart or wishlist line: picture, name, options, price, warnings and the
 /// list's own [actions].
@@ -68,7 +69,9 @@ class LineItemCard extends StatelessWidget {
                           ),
                         const SizedBox(height: Space.xs),
                         Text(
-                          '${item.formattedUnitPrice ?? ''} each',
+                          context.tr(StringKeys.cartUnitEach, {
+                            'price': item.formattedUnitPrice ?? '',
+                          }),
                           style: context.texts.bodySmall,
                         ),
                         Text(

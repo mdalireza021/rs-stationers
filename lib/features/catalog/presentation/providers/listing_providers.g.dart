@@ -46,7 +46,7 @@ final class BrandsProvider
   }
 }
 
-String _$brandsHash() => r'f365f00f95efd0fad4d299276d4ad10f1928b1f0';
+String _$brandsHash() => r'45bc62bba0d2096c9a6a2c19bfe68a75aa3e7a24';
 
 @ProviderFor(ListingQueryController)
 final listingQueryControllerProvider = ListingQueryControllerFamily._();
@@ -188,7 +188,7 @@ final class ListingControllerProvider
   }
 }
 
-String _$listingControllerHash() => r'54fc8adfe3d6c6edc83c9a7352340d182e230d28';
+String _$listingControllerHash() => r'3780f2f4b69dcf246dfd8322c78a1252c2aee231';
 
 final class ListingControllerFamily extends $Family
     with

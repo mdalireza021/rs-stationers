@@ -6,6 +6,7 @@ import '../../../../app/router/routes.dart';
 import '../../../../core/push/device_registration.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../home/presentation/providers/home_providers.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// The first screen: reads the store settings and the push token, registers the
 /// device, then opens Home.
@@ -71,7 +72,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
       'assets/images/logo.png',
       width: 160,
       height: 160,
-      semanticLabel: 'Rs Stationers',
+      semanticLabel: context.tr(StringKeys.appName),
     );
     final error = _error;
     return Scaffold(

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../features/cart/presentation/providers/cart_providers.dart';
+import '../../core/l10n/l10n.dart';
 
 /// Floating bottom navigation around the main tabs. Each tab keeps its own
 /// stack. The body extends under the bar, so tab pages add
@@ -26,29 +27,29 @@ class MainShell extends ConsumerWidget {
         onSelected: (index) =>
             shell.goBranch(index, initialLocation: index == shell.currentIndex),
         items: [
-          const _NavItem(
-            label: 'Home',
+          _NavItem(
+            label: context.tr(StringKeys.navHome),
             icon: Icons.home_outlined,
             selectedIcon: Icons.home_rounded,
           ),
-          const _NavItem(
-            label: 'Categories',
+          _NavItem(
+            label: context.tr(StringKeys.navCategories),
             icon: Icons.grid_view_outlined,
             selectedIcon: Icons.grid_view_rounded,
           ),
           _NavItem(
-            label: 'Cart',
+            label: context.tr(StringKeys.navCart),
             icon: Icons.shopping_cart_outlined,
             selectedIcon: Icons.shopping_cart,
             badgeCount: inCart,
           ),
-          const _NavItem(
-            label: 'Wishlist',
+          _NavItem(
+            label: context.tr(StringKeys.navWishlist),
             icon: Icons.favorite_border,
             selectedIcon: Icons.favorite,
           ),
-          const _NavItem(
-            label: 'Account',
+          _NavItem(
+            label: context.tr(StringKeys.navAccount),
             icon: Icons.person_outline,
             selectedIcon: Icons.person,
           ),

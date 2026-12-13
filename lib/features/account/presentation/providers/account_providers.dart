@@ -4,6 +4,7 @@ import '../../../../core/session/session.dart';
 import '../../../auth/domain/entities/customer_form.dart';
 import '../../account_injection.dart';
 import '../../domain/entities/topic.dart';
+import '../../../../core/l10n/language_provider.dart';
 
 part 'account_providers.g.dart';
 
@@ -14,9 +15,13 @@ Future<CustomerForm> profile(Ref ref) {
 }
 
 @Riverpod(keepAlive: true)
-Future<List<Topic>> topics(Ref ref) =>
-    ref.watch(accountRepositoryProvider).getTopics();
+Future<List<Topic>> topics(Ref ref) {
+  ref.watch(selectedLanguageProvider);
+  return ref.watch(accountRepositoryProvider).getTopics();
+}
 
 @riverpod
-Future<Topic> topic(Ref ref, String seName) =>
-    ref.watch(accountRepositoryProvider).getTopic(seName);
+Future<Topic> topic(Ref ref, String seName) {
+  ref.watch(selectedLanguageProvider);
+  return ref.watch(accountRepositoryProvider).getTopic(seName);
+}

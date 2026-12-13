@@ -95,15 +95,10 @@ Map<String, dynamic> detailsJson({int id = 1001}) => {
 
 Map<String, dynamic> lineJson({String id = 'a1', int quantity = 2}) => {
   'Id': id,
-  'ProductId': 1001,
+  'VariantId': 5001,
+  'CatalogProductId': 1001,
   'ProductName': 'Canvas Sneaker',
   'AttributeInfo': 'Size: M',
-  'Attributes': [
-    {
-      'AttributeId': 1,
-      'ValueIds': [11],
-    },
-  ],
   'FormattedUnitPrice': 'tk 1,450.00',
   'FormattedSubTotal': 'tk 2,900.00',
   'Quantity': quantity,

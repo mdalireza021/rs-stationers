@@ -123,7 +123,7 @@ final class AppliedCouponProvider
   }
 }
 
-String _$appliedCouponHash() => r'340c8c7d9acf7f322c7a401673fdbf0a24bf522a';
+String _$appliedCouponHash() => r'58d6dd112e2e16b4e4bddbf7e7c7a000ad1358b2';
 
 /// The applied coupon, checked again by the server. It is read again when the
 /// cart changes (a product, variant or quantity), when the shopper changes and
@@ -192,7 +192,7 @@ final class CouponActionProvider
   }
 }
 
-String _$couponActionHash() => r'4c03e416c27ad5a8b1837777180713d8093311f3';
+String _$couponActionHash() => r'bff807eeee5ac767dc5d82b68c3ae9d4c9bbe351';
 
 /// Applies and removes the coupon one request at a time, then makes checkout
 /// read its totals again from the server. Nothing is worked out here.

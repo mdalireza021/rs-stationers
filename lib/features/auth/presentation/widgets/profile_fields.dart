@@ -4,6 +4,7 @@ import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/utils/date_format.dart';
 import '../../../../core/utils/validators.dart';
 import '../../domain/entities/customer_form.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Holds what the shopper types into the profile fields.
 class ProfileFieldsController {
@@ -120,7 +121,9 @@ class _ProfileFieldsState extends State<ProfileFields> {
       padding: const EdgeInsets.only(bottom: Space.lg),
       child: _text(
         controller,
-        required ? label : '$label (optional)',
+        required
+            ? label
+            : context.tr(StringKeys.commonOptional, {'label': label}),
         validator: required ? (v) => Validators.required(v, label) : null,
       ),
     );
@@ -141,14 +144,16 @@ class _ProfileFieldsState extends State<ProfileFields> {
           children: [
             _text(
               c.firstName,
-              'First name',
-              validator: (v) => Validators.required(v, 'First name'),
+              context.tr(StringKeys.authFirstName),
+              validator: (v) =>
+                  Validators.required(v, context.tr(StringKeys.authFirstName)),
               hints: const [AutofillHints.givenName],
             ),
             _text(
               c.lastName,
-              'Last name',
-              validator: (v) => Validators.required(v, 'Last name'),
+              context.tr(StringKeys.authLastName),
+              validator: (v) =>
+                  Validators.required(v, context.tr(StringKeys.authLastName)),
               hints: const [AutofillHints.familyName],
             ),
             _text(
@@ -170,11 +175,22 @@ class _ProfileFieldsState extends State<ProfileFields> {
                 initialValue: const ['M', 'F'].contains(c.gender)
                     ? c.gender
                     : '',
-                decoration: const InputDecoration(labelText: 'Gender'),
-                items: const [
-                  DropdownMenuItem(value: '', child: Text('Prefer not to say')),
-                  DropdownMenuItem(value: 'F', child: Text('Female')),
-                  DropdownMenuItem(value: 'M', child: Text('Male')),
+                decoration: InputDecoration(
+                  labelText: context.tr(StringKeys.authGender),
+                ),
+                items: [
+                  DropdownMenuItem(
+                    value: '',
+                    child: Text(context.tr(StringKeys.authGenderNone)),
+                  ),
+                  DropdownMenuItem(
+                    value: 'F',
+                    child: Text(context.tr(StringKeys.authFemale)),
+                  ),
+                  DropdownMenuItem(
+                    value: 'M',
+                    child: Text(context.tr(StringKeys.authMale)),
+                  ),
                 ],
                 onChanged: (value) => c.gender = value ?? '',
               ),
@@ -190,23 +206,33 @@ class _ProfileFieldsState extends State<ProfileFields> {
                         DateTime.utc(dob.year, dob.month, dob.day),
                       ).split(',').first,
                 validator: form.flag('DateOfBirthRequired')
-                    ? (_) => dob == null ? 'Date of birth is required' : null
+                    ? (_) => dob == null
+                          ? context.tr(StringKeys.authDateOfBirthRequired)
+                          : null
                     : null,
-                decoration: const InputDecoration(
-                  labelText: 'Date of birth',
+                decoration: InputDecoration(
+                  labelText: context.tr(StringKeys.authDateOfBirth),
                   suffixIcon: Icon(Icons.calendar_today_outlined),
                 ),
               ),
           ],
         ),
         const SizedBox(height: Space.lg),
-        _address(c.street, 'Street address', 'StreetAddress'),
+        _address(
+          c.street,
+          context.tr(StringKeys.addressesStreet),
+          'StreetAddress',
+        ),
         _address(c.area, 'Area', 'Area'),
-        _address(c.zip, 'Postal code', 'ZipPostalCode'),
+        _address(
+          c.zip,
+          context.tr(StringKeys.addressesPostalCode),
+          'ZipPostalCode',
+        ),
         if (form.flag('NewsletterEnabled'))
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Send me offers by email'),
+            title: Text(context.tr(StringKeys.authNewsletter)),
             value: c.newsletter,
             onChanged: (value) => setState(() => c.newsletter = value),
           ),

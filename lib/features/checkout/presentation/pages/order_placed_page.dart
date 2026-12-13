@@ -9,6 +9,7 @@ import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../../orders/domain/entities/order.dart';
 import '../../../orders/presentation/widgets/order_breakdown.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Shown once after ordering. A guest has no order history, so this is where
 /// they note the order number.
@@ -37,14 +38,16 @@ class OrderPlacedPage extends StatelessWidget {
                   ),
                   const SizedBox(height: Space.lg),
                   Text(
-                    'Thank you for your order',
+                    context.tr(StringKeys.checkoutThanks),
                     textAlign: TextAlign.center,
                     style: context.texts.headlineSmall,
                   ),
                   if (order?.customOrderNumber != null) ...[
                     const SizedBox(height: Space.sm),
                     SelectableText(
-                      'Order ${order!.customOrderNumber}',
+                      context.tr(StringKeys.ordersOrderNumber, {
+                        'number': order!.customOrderNumber,
+                      }),
                       textAlign: TextAlign.center,
                       style: context.texts.titleLarge?.copyWith(
                         color: context.colors.primary,
@@ -52,8 +55,8 @@ class OrderPlacedPage extends StatelessWidget {
                     ),
                   ],
                   const SizedBox(height: Space.sm),
-                  const Text(
-                    'Pay in cash when it is delivered.',
+                  Text(
+                    context.tr(StringKeys.checkoutPayOnDelivery),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: Space.xl),
@@ -75,12 +78,12 @@ class OrderPlacedPage extends StatelessWidget {
               children: [
                 FilledButton(
                   onPressed: () => context.go(Routes.home),
-                  child: const Text('Continue shopping'),
+                  child: Text(context.tr(StringKeys.checkoutContinueShopping)),
                 ),
                 if (id != null && ref.watch(isSignedInProvider))
                   OutlinedButton(
                     onPressed: () => context.pushReplacement(Routes.order(id)),
-                    child: const Text('Track order'),
+                    child: Text(context.tr(StringKeys.checkoutTrackOrder)),
                   ),
               ],
             );

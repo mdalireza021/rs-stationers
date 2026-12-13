@@ -1,4 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import '../../../../core/l10n/string_keys.dart';
+import '../../../../core/l10n/app_strings.dart';
 
 part 'address.freezed.dart';
 part 'address.g.dart';
@@ -28,9 +30,14 @@ abstract class Address with _$Address {
   factory Address.fromJson(Map<String, dynamic> json) =>
       _$AddressFromJson(json);
 
-  static const types = {1: 'Home', 2: 'Office', 3: 'Other'};
+  /// The label key of each address type.
+  static const types = {
+    1: StringKeys.addressesTypeHome,
+    2: StringKeys.addressesTypeOffice,
+    3: StringKeys.addressesTypeOther,
+  };
 
-  String get typeLabel => types[addressType] ?? types[3]!;
+  String get typeLabel => tr(types[addressType] ?? types[3]!);
 
   /// The request body: every writable property, nothing else.
   Map<String, dynamic> toBody() => {

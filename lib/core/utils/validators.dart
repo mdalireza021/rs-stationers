@@ -1,15 +1,21 @@
+import '../l10n/l10n.dart';
+
 /// Client-side checks that mirror the server's rules, so mistakes show next to
 /// the field before anything is sent.
 abstract final class Validators {
-  static String? required(String? value, [String label = 'This field']) =>
-      (value ?? '').trim().isEmpty ? '$label is required' : null;
+  static String? required(String? value, [String? label]) =>
+      (value ?? '').trim().isEmpty
+      ? tr(StringKeys.validationRequired, {
+          'label': label ?? tr(StringKeys.validationThisField),
+        })
+      : null;
 
   static String? email(String? value) {
     final text = (value ?? '').trim();
-    if (text.isEmpty) return 'Email is required';
+    if (text.isEmpty) return tr(StringKeys.validationEmailRequired);
     return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(text)
         ? null
-        : 'Enter a valid email';
+        : tr(StringKeys.validationEmailInvalid);
   }
 
   static String? optionalEmail(String? value) =>
@@ -24,15 +30,15 @@ abstract final class Validators {
 
   static String? phone(String? value) {
     final text = cleanPhone(value ?? '');
-    if (text.isEmpty) return 'Phone is required';
+    if (text.isEmpty) return tr(StringKeys.validationPhoneRequired);
     return RegExp(r'^\+?\d{7,15}$').hasMatch(text)
         ? null
-        : 'Enter 7 to 15 digits';
+        : tr(StringKeys.validationPhoneInvalid);
   }
 
   static String? newPassword(String? value) {
     final length = (value ?? '').length;
-    if (length < 6) return 'Use at least 6 characters';
-    return length > 128 ? 'Use at most 128 characters' : null;
+    if (length < 6) return tr(StringKeys.validationPasswordTooShort);
+    return length > 128 ? tr(StringKeys.validationPasswordTooLong) : null;
   }
 }

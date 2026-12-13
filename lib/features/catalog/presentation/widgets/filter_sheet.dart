@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../domain/entities/listing.dart';
 import '../../domain/entities/listing_query.dart';
+import '../../../../core/l10n/l10n.dart';
 
 Future<ProductSort?> showSortSheet(BuildContext context, ProductSort current) {
   return showModalBottomSheet<ProductSort>(
@@ -87,7 +88,10 @@ class _FilterSheetState extends State<_FilterSheet> {
               controller: controller,
               padding: const EdgeInsets.symmetric(horizontal: Space.lg),
               children: [
-                Text('Filters', style: context.texts.titleLarge),
+                Text(
+                  context.tr(StringKeys.catalogFilters),
+                  style: context.texts.titleLarge,
+                ),
                 if (range != null && max > min) ...[
                   heading('Price'),
                   Builder(
@@ -185,13 +189,13 @@ class _FilterSheetState extends State<_FilterSheet> {
                       onPressed: () => Navigator.of(
                         context,
                       ).pop(ListingQuery(sort: _query.sort)),
-                      child: const Text('Clear all'),
+                      child: Text(context.tr(StringKeys.catalogClearAll)),
                     ),
                   ),
                   Expanded(
                     child: FilledButton(
                       onPressed: () => Navigator.of(context).pop(_query),
-                      child: const Text('Show results'),
+                      child: Text(context.tr(StringKeys.catalogShowResults)),
                     ),
                   ),
                 ],

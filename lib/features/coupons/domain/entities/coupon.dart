@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../orders/domain/entities/order_totals.dart';
+
 part 'coupon.freezed.dart';
 part 'coupon.g.dart';
 
@@ -47,49 +49,19 @@ abstract class CouponError with _$CouponError {
       _$CouponErrorFromJson(json);
 }
 
-/// What the coupon takes off one line of the cart.
-@freezed
-abstract class CouponLine with _$CouponLine {
-  const factory CouponLine({
-    required int variantId,
-    @Default(0) int productId,
-    @Default(1) int quantity,
-    @Default(0) num lineSubTotal,
-    @Default(0) num discountAmount,
-    @Default(false) bool eligible,
-  }) = _CouponLine;
-
-  factory CouponLine.fromJson(Map<String, dynamic> json) =>
-      _$CouponLineFromJson(json);
-}
-
-/// The cart's amounts with a coupon, worked out by the server. The app shows
-/// these and does no arithmetic on them.
+/// The coupon routes' answer: whether a coupon is on, why one stopped working,
+/// and the cart's amounts from the server. The app shows [totals] and does no
+/// arithmetic on them. The coupon's name, type and expiry are in
+/// [AvailableCoupon].
 @freezed
 abstract class CouponBreakdown with _$CouponBreakdown {
   const factory CouponBreakdown({
     @Default(false) bool applied,
     String? couponCode,
-    String? name,
-    String? description,
-    String? discountType,
-    num? discountValue,
-    DateTime? expiresAt,
-    @Default(0) num subTotal,
-    @Default(0) num eligibleSubTotal,
-    @Default(0) num discountAmount,
-    @Default(0) num shippingDiscount,
-
-    /// Null until the cart has an address to price delivery for.
-    num? shippingCharge,
-    @Default(false) bool shippingPending,
-    @Default(0) num taxAmount,
-    @Default(0) num paymentFee,
-    @Default(0) num payableAmount,
-    @Default(<CouponLine>[]) List<CouponLine> items,
 
     /// Set when the applied coupon no longer works for the cart.
     CouponError? couponError,
+    OrderTotals? totals,
   }) = _CouponBreakdown;
 
   factory CouponBreakdown.fromJson(Map<String, dynamic> json) =>

@@ -9,6 +9,7 @@ import '../../../../core/widgets/state_views.dart';
 import '../../domain/entities/coupon.dart';
 import '../coupon_messages.dart';
 import '../providers/coupon_providers.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Opens the coupons the customer may try; completes with the code they chose.
 Future<String?> showAvailableCoupons(BuildContext context) =>
@@ -37,10 +38,10 @@ class AvailableCouponsSheet extends ConsumerWidget {
           onRetry: () => ref.invalidate(availableCouponsProvider),
         ),
         data: (items) => items.isEmpty
-            ? const EmptyView(
+            ? EmptyView(
                 icon: Icons.local_offer_outlined,
-                title: 'No coupons right now',
-                message: 'Have a code? Type it in the coupon box.',
+                title: context.tr(StringKeys.couponsNone),
+                message: context.tr(StringKeys.couponsNoneHint),
               )
             : ListView.separated(
                 controller: scroll,
@@ -69,12 +70,21 @@ class _CouponTile extends StatelessWidget {
     final c = coupon;
     final details = <String>[
       if (c.minimumOrderAmount > 0)
-        'Minimum order ${formatTaka(c.minimumOrderAmount)}',
+        context.tr(StringKeys.couponsMinimumOrder, {
+          'amount': formatTaka(c.minimumOrderAmount),
+        }),
       if (c.maximumDiscountAmount != null)
-        'Up to ${formatTaka(c.maximumDiscountAmount!)} off',
-      if (c.expiresAt != null) 'Expires ${formatDhakaDateTime(c.expiresAt!)}',
-      'Applies to: ${couponScopeLabel(c.applicabilityScope)}',
-      if (c.firstOrderOnly) 'For your first order only',
+        context.tr(StringKeys.couponsUpTo, {
+          'amount': formatTaka(c.maximumDiscountAmount!),
+        }),
+      if (c.expiresAt != null)
+        context.tr(StringKeys.couponsExpires, {
+          'date': formatDhakaDateTime(c.expiresAt!),
+        }),
+      context.tr(StringKeys.couponsAppliesTo, {
+        'scope': couponScopeLabel(c.applicabilityScope),
+      }),
+      if (c.firstOrderOnly) context.tr(StringKeys.couponsFirstOrderOnly),
     ];
     return Card(
       child: Padding(
@@ -106,7 +116,9 @@ class _CouponTile extends StatelessWidget {
               alignment: Alignment.centerRight,
               child: FilledButton(
                 onPressed: () => Navigator.of(context).pop(c.couponCode),
-                child: Text('Use ${c.couponCode}'),
+                child: Text(
+                  context.tr(StringKeys.couponsUseCode, {'code': c.couponCode}),
+                ),
               ),
             ),
           ],

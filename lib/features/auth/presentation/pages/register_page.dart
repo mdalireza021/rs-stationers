@@ -13,6 +13,7 @@ import '../../auth_injection.dart';
 import '../../domain/entities/customer_form.dart';
 import '../providers/auth_providers.dart';
 import '../widgets/profile_fields.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class RegisterPage extends ConsumerWidget {
   const RegisterPage({super.key});
@@ -20,7 +21,7 @@ class RegisterPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Create account')),
+      appBar: AppBar(title: Text(context.tr(StringKeys.authCreateAccount))),
       body: AsyncView(
         value: ref.watch(registerFormProvider),
         onRetry: () => ref.invalidate(registerFormProvider),
@@ -76,25 +77,33 @@ class _RegisterFormState extends ConsumerState<_RegisterForm> {
     return FormBody(
       formKey: _key,
       children: [
-        Text('Join Rs Stationers', style: context.texts.headlineSmall),
+        Text(
+          context.tr(StringKeys.authJoin),
+          style: context.texts.headlineSmall,
+        ),
         ProfileFields(controller: _fields),
         PasswordField(
           controller: _password,
-          label: 'Password',
+          label: context.tr(StringKeys.commonPassword),
           autofillHint: AutofillHints.newPassword,
           validator: Validators.newPassword,
         ),
         PasswordField(
           controller: _confirm,
-          label: 'Confirm password',
+          label: context.tr(StringKeys.authConfirmPassword),
           autofillHint: AutofillHints.newPassword,
-          validator: (value) =>
-              value == _password.text ? null : 'Passwords do not match',
+          validator: (value) => value == _password.text
+              ? null
+              : context.tr(StringKeys.authPasswordsDoNotMatch),
           onSubmitted: _submit,
         ),
         // Next to the button, where the shopper is looking.
         if (_error != null) NoticeBanner(message: _error!),
-        SubmitButton(label: 'Create account', busy: _busy, onPressed: _submit),
+        SubmitButton(
+          label: context.tr(StringKeys.authCreateAccount),
+          busy: _busy,
+          onPressed: _submit,
+        ),
       ],
     );
   }

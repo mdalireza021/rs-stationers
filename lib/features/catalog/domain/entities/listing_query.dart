@@ -1,4 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import '../../../../core/l10n/string_keys.dart';
+import '../../../../core/l10n/app_strings.dart';
 
 part 'listing_query.freezed.dart';
 
@@ -13,16 +15,20 @@ sealed class ListingSource with _$ListingSource {
 /// The server's sort codes. [recommended] sends none: the server then orders a
 /// search by relevance and any other list by its position.
 enum ProductSort {
-  recommended(null, 'Recommended'),
-  newest('newest', 'Newest first'),
-  priceLowToHigh('priceAsc', 'Price: low to high'),
-  priceHighToLow('priceDesc', 'Price: high to low'),
-  popularity('popularity', 'Most popular');
+  recommended(null, StringKeys.catalogSortRecommended),
+  newest('newest', StringKeys.catalogSortNewest),
+  priceLowToHigh('priceAsc', StringKeys.catalogSortPriceLow),
+  priceHighToLow('priceDesc', StringKeys.catalogSortPriceHigh),
+  popularity('popularity', StringKeys.catalogSortPopular);
 
-  const ProductSort(this.code, this.label);
+  const ProductSort(this.code, this.labelKey);
+
+  /// The text, in the language in use.
+  String get label => tr(labelKey);
+
+  final String labelKey;
 
   final String? code;
-  final String label;
 }
 
 /// Sort and filter choices.

@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/session/session.dart';
 import '../../domain/entities/product_details.dart';
 import '../../product_injection.dart';
+import '../../../../core/l10n/language_provider.dart';
 
 part 'product_providers.g.dart';
 
@@ -39,6 +40,8 @@ class ProductController extends _$ProductController {
   @override
   Future<ProductViewState> build(String slug) async {
     ref.watch(sessionProvider);
+    // The server translates this text.
+    ref.watch(selectedLanguageProvider);
     final product = await ref.watch(productRepositoryProvider).getProduct(slug);
     final first =
         product.variants

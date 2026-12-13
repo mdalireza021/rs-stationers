@@ -9,7 +9,10 @@ class ApiInterceptor extends Interceptor {
     required this.userAgent,
     required this.readToken,
     required this.onTokenRejected,
+    this.readLanguage = _noLanguage,
   });
+
+  static String? _noLanguage() => null;
 
   /// Set in `Options.extra` for endpoints that never take a token.
   static const anonymous = 'anonymous';
@@ -19,10 +22,15 @@ class ApiInterceptor extends Interceptor {
   final String? Function() readToken;
   final Future<void> Function() onTokenRejected;
 
+  /// The customer's language code, or null to get the store default.
+  final String? Function() readLanguage;
+
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     options.headers['deviceId'] = deviceId;
     options.headers['User-Agent'] = userAgent;
+    final language = readLanguage();
+    if (language != null) options.headers['Accept-Language'] = language;
     final token = readToken();
     if (token != null && options.extra[anonymous] != true) {
       options.headers['Token'] = token;

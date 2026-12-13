@@ -5,6 +5,8 @@ import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../../../core/widgets/summary_row.dart';
 import '../../domain/entities/order.dart';
+import 'totals_summary.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// The items and totals of a checkout summary or an order.
 class OrderBreakdown extends StatelessWidget {
@@ -15,7 +17,6 @@ class OrderBreakdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final saved = context.store.success;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(Space.lg),
@@ -55,8 +56,10 @@ class OrderBreakdown extends StatelessWidget {
                                 style: context.texts.bodySmall,
                               ),
                             Text(
-                              '${item.quantity} × '
-                              '${item.formattedUnitPrice ?? ''}',
+                              context.tr(StringKeys.ordersQtyTimes, {
+                                'quantity': item.quantity,
+                                'price': item.formattedUnitPrice ?? '',
+                              }),
                               style: context.texts.bodySmall,
                             ),
                           ],
@@ -69,43 +72,70 @@ class OrderBreakdown extends StatelessWidget {
                 ),
               ),
             const Divider(height: Space.xl),
-            SummaryRow(label: 'Subtotal', value: order.formattedSubTotal ?? ''),
-            if ((order.subTotalDiscount ?? 0) > 0)
-              SummaryRow(
-                label: 'Subtotal discount',
-                value: '-${order.formattedSubTotalDiscount ?? ''}',
-                valueColor: saved,
-              ),
-            SummaryRow(label: 'Delivery', value: order.formattedShipping ?? ''),
-            if ((order.paymentMethodAdditionalFee ?? 0) > 0)
-              SummaryRow(
-                label: 'Cash on delivery fee',
-                value: order.formattedPaymentMethodAdditionalFee ?? '',
-              ),
-            if ((order.discount ?? 0) > 0)
-              SummaryRow(
-                label: 'Discount',
-                value: '-${order.formattedDiscount ?? ''}',
-                valueColor: saved,
-              ),
-            for (final discount in order.discounts)
-              Text(
-                [
-                  discount.name,
-                  discount.couponCode,
-                  discount.formattedAmount,
-                ].nonNulls.join(' · '),
-                style: context.texts.bodySmall?.copyWith(color: saved),
-              ),
-            const Divider(height: Space.xl),
-            SummaryRow(
-              label: 'Total',
-              value: order.formattedOrderTotal ?? '',
-              emphasized: true,
-            ),
+            if (order.totals case final totals?)
+              TotalsSummary(totals: totals)
+            else
+              _LegacyRows(order: order),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Amounts of an older server that does not send `Totals`.
+class _LegacyRows extends StatelessWidget {
+  const _LegacyRows({required this.order});
+
+  final Order order;
+
+  @override
+  Widget build(BuildContext context) {
+    final saved = context.store.success;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SummaryRow(
+          label: context.tr(StringKeys.commonSubtotal),
+          value: order.formattedSubTotal ?? '',
+        ),
+        if ((order.subTotalDiscount ?? 0) > 0)
+          SummaryRow(
+            label: context.tr(StringKeys.ordersSubtotalDiscount),
+            value: '-${order.formattedSubTotalDiscount ?? ''}',
+            valueColor: saved,
+          ),
+        SummaryRow(
+          label: context.tr(StringKeys.commonDelivery),
+          value: order.formattedShipping ?? '',
+        ),
+        if ((order.paymentMethodAdditionalFee ?? 0) > 0)
+          SummaryRow(
+            label: context.tr(StringKeys.ordersCodFee),
+            value: order.formattedPaymentMethodAdditionalFee ?? '',
+          ),
+        if ((order.discount ?? 0) > 0)
+          SummaryRow(
+            label: context.tr(StringKeys.commonDiscount),
+            value: '-${order.formattedDiscount ?? ''}',
+            valueColor: saved,
+          ),
+        for (final discount in order.discounts)
+          Text(
+            [
+              discount.name,
+              discount.couponCode,
+              discount.formattedAmount,
+            ].nonNulls.join(' · '),
+            style: context.texts.bodySmall?.copyWith(color: saved),
+          ),
+        const Divider(height: Space.xl),
+        SummaryRow(
+          label: context.tr(StringKeys.commonTotal),
+          value: order.formattedOrderTotal ?? '',
+          emphasized: true,
+        ),
+      ],
     );
   }
 }

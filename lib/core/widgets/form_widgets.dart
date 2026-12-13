@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_tokens.dart';
 import 'layout.dart';
+import '../l10n/l10n.dart';
 
 /// A scrolling form with consistent spacing and a readable width.
 class FormBody extends StatelessWidget {
@@ -73,7 +74,9 @@ class _PasswordFieldState extends State<PasswordField> {
       decoration: InputDecoration(
         labelText: widget.label,
         suffixIcon: IconButton(
-          tooltip: _hidden ? 'Show password' : 'Hide password',
+          tooltip: _hidden
+              ? context.tr(StringKeys.commonShowPassword)
+              : context.tr(StringKeys.commonHidePassword),
           onPressed: () => setState(() => _hidden = !_hidden),
           icon: Icon(_hidden ? Icons.visibility : Icons.visibility_off),
         ),

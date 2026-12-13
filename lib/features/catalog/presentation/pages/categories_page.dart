@@ -14,6 +14,7 @@ import '../../../../core/widgets/state_views.dart';
 import '../../domain/entities/category.dart';
 import '../providers/category_providers.dart';
 import '../providers/listing_providers.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class CategoriesPage extends ConsumerWidget {
   const CategoriesPage({super.key});
@@ -24,18 +25,18 @@ class CategoriesPage extends ConsumerWidget {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Browse'),
+          title: Text(context.tr(StringKeys.catalogBrowse)),
           actions: [
             IconButton(
-              tooltip: 'Search',
+              tooltip: context.tr(StringKeys.commonSearch),
               onPressed: () => context.push(Routes.search),
               icon: const Icon(Icons.search),
             ),
           ],
-          bottom: const TabBar(
+          bottom: TabBar(
             tabs: [
-              Tab(text: 'Categories'),
-              Tab(text: 'Brands'),
+              Tab(text: context.tr(StringKeys.navCategories)),
+              Tab(text: context.tr(StringKeys.catalogBrands)),
             ],
           ),
         ),
@@ -46,7 +47,7 @@ class CategoriesPage extends ConsumerWidget {
               onRetry: () => ref.invalidate(categoriesProvider),
               loading: const ListSkeleton(rowHeight: 64),
               data: (categories) => categories.isEmpty
-                  ? const EmptyView(title: 'No categories yet')
+                  ? EmptyView(title: context.tr(StringKeys.catalogNoCategories))
                   : RefreshIndicator(
                       onRefresh: () =>
                           settled(ref.refresh(categoriesProvider.future)),
@@ -68,7 +69,7 @@ class CategoriesPage extends ConsumerWidget {
               onRetry: () => ref.invalidate(brandsProvider),
               loading: const ListSkeleton(rowHeight: 64),
               data: (brands) => brands.isEmpty
-                  ? const EmptyView(title: 'No brands yet')
+                  ? EmptyView(title: context.tr(StringKeys.catalogNoBrands))
                   : RefreshIndicator(
                       onRefresh: () =>
                           settled(ref.refresh(brandsProvider.future)),
@@ -129,7 +130,9 @@ class _CategoryTile extends StatelessWidget {
       shape: const Border(),
       children: [
         ListTile(
-          title: Text('All ${category.name}'),
+          title: Text(
+            context.tr(StringKeys.catalogAllNamed, {'name': category.name}),
+          ),
           trailing: const Icon(Icons.chevron_right),
           onTap: open,
         ),

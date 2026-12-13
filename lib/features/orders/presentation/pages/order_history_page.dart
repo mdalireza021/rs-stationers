@@ -16,13 +16,16 @@ import '../../../auth/presentation/widgets/require_sign_in.dart';
 import '../../domain/entities/order_history.dart';
 import '../providers/order_providers.dart';
 import '../widgets/status_chip.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class OrderHistoryPage extends StatelessWidget {
   const OrderHistoryPage({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const RequireSignIn(title: 'My orders', child: _History());
+  Widget build(BuildContext context) => RequireSignIn(
+    title: context.tr(StringKeys.accountMyOrders),
+    child: _History(),
+  );
 }
 
 class _History extends ConsumerWidget {
@@ -39,7 +42,7 @@ class _History extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('My orders')),
+      appBar: AppBar(title: Text(context.tr(StringKeys.accountMyOrders))),
       body: AsyncView(
         value: ref.watch(orderHistoryControllerProvider),
         onRetry: () => ref.invalidate(orderHistoryControllerProvider),
@@ -50,10 +53,10 @@ class _History extends ConsumerWidget {
           child: history.orders.isEmpty
               ? EmptyView(
                   icon: Icons.receipt_long_outlined,
-                  title: 'No orders yet',
+                  title: context.tr(StringKeys.ordersNone),
                   action: FilledButton(
                     onPressed: () => context.go(Routes.home),
-                    child: const Text('Start shopping'),
+                    child: Text(context.tr(StringKeys.commonStartShopping)),
                   ),
                 )
               : ListView.separated(
@@ -66,7 +69,7 @@ class _History extends ConsumerWidget {
                       ? Center(
                           child: OutlinedButton(
                             onPressed: loadMore,
-                            child: const Text('Show older orders'),
+                            child: Text(context.tr(StringKeys.ordersShowOlder)),
                           ),
                         )
                       : ContentWidth(
@@ -87,7 +90,9 @@ class _OrderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final created = order.createdOn;
-    final items = order.itemCount == 1 ? '1 item' : '${order.itemCount} items';
+    final items = order.itemCount == 1
+        ? context.tr(StringKeys.ordersOneItem)
+        : context.tr(StringKeys.ordersItemsCount, {'count': order.itemCount});
     return Card(
       child: InkWell(
         onTap: () => context.push(Routes.order(order.orderId)),
@@ -100,7 +105,10 @@ class _OrderCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      order.customOrderNumber ?? 'Order ${order.orderId}',
+                      order.customOrderNumber ??
+                          context.tr(StringKeys.ordersOrderNumber, {
+                            'number': order.orderId,
+                          }),
                       style: context.texts.titleMedium,
                     ),
                   ),

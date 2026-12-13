@@ -90,7 +90,7 @@ void main() {
     await container.read(cartControllerProvider.future);
     final controller = container.read(cartControllerProvider.notifier);
 
-    final added = controller.add(1, 1, const []);
+    final added = controller.addVariant(5001, 1);
     final changed = controller.setQuantity('a1', 5);
     await pumpEventQueue();
     reload.complete();
@@ -366,9 +366,10 @@ void main() {
         (r) => r.method == 'POST' && r.path == '/shoppingcart/items',
       );
       final data = (add.data as Map)['Data'] as Map;
-      expect(data['ProductId'], lineJson()['ProductId']);
+      expect(data['VariantId'], lineJson()['VariantId']);
+      expect(data.containsKey('ProductId'), isFalse);
+      expect(data.containsKey('Attributes'), isFalse);
       expect(data['Quantity'], 2);
-      expect(data['Attributes'], lineJson()['Attributes'] ?? isEmpty);
       // The cart is read again.
       expect(api.routes.last, 'GET /shoppingcart');
       if (refusal != null) expect(find.text(refusal), findsOneWidget);

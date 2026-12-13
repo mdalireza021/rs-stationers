@@ -7,6 +7,7 @@ import '../../../checkout/presentation/providers/checkout_providers.dart';
 import '../../coupons_injection.dart';
 import '../../domain/entities/coupon.dart';
 import '../coupon_messages.dart';
+import '../../../../core/l10n/l10n.dart';
 
 part 'coupon_providers.g.dart';
 
@@ -29,7 +30,7 @@ Future<CouponBreakdown> appliedCoupon(Ref ref, int? shippingAddressId) {
   ref.watch(
     cartControllerProvider.select(
       (cart) => cart.value?.items
-          .map((i) => '${i.id}:${i.variantId ?? i.productId}x${i.quantity}')
+          .map((i) => '${i.id}:${i.variantId}x${i.quantity}')
           .join(','),
     ),
   );
@@ -62,8 +63,8 @@ class CouponAction extends _$CouponAction {
     if (state.busy) return false;
     final trimmed = code.trim();
     if (trimmed.isEmpty) {
-      state = const CouponActionState(
-        message: 'Enter a coupon code.',
+      state = CouponActionState(
+        message: tr(StringKeys.couponsEnterCode),
         isError: true,
       );
       return false;
@@ -76,8 +77,9 @@ class CouponAction extends _$CouponAction {
       if (!ref.mounted) return true;
       _refresh();
       state = CouponActionState(
-        message:
-            'Coupon ${result.couponCode ?? trimmed.toUpperCase()} applied.',
+        message: tr(StringKeys.couponsApplied, {
+          'code': result.couponCode ?? trimmed.toUpperCase(),
+        }),
         isError: false,
       );
       return true;
@@ -100,8 +102,8 @@ class CouponAction extends _$CouponAction {
           .remove(shippingAddressId: shippingAddressId);
       if (!ref.mounted) return true;
       _refresh();
-      state = const CouponActionState(
-        message: 'Coupon removed.',
+      state = CouponActionState(
+        message: tr(StringKeys.couponsRemoved),
         isError: false,
       );
       return true;

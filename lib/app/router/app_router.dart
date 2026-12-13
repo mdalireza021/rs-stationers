@@ -28,6 +28,7 @@ import '../../features/splash/presentation/pages/splash_page.dart';
 import '../../features/wishlist/presentation/pages/wishlist_page.dart';
 import 'main_shell.dart';
 import 'routes.dart';
+import '../../core/l10n/l10n.dart';
 
 part 'app_router.g.dart';
 
@@ -37,7 +38,7 @@ GoRouter appRouter(Ref ref) {
     initialLocation: Routes.splash,
     errorBuilder: (context, state) => Scaffold(
       appBar: AppBar(),
-      body: const EmptyView(title: 'Page not found'),
+      body: EmptyView(title: context.tr(StringKeys.commonPageNotFound)),
     ),
     routes: [
       _page(Routes.splash, const SplashPage()),

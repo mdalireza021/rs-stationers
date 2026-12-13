@@ -23,6 +23,7 @@ import '../providers/order_providers.dart';
 import '../widgets/order_breakdown.dart';
 import '../widgets/status_chip.dart';
 import '../widgets/status_timeline.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class OrderDetailsPage extends StatelessWidget {
   const OrderDetailsPage({super.key, required this.orderId});
@@ -35,11 +36,11 @@ class OrderDetailsPage extends StatelessWidget {
     if (id == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const EmptyView(title: 'Order not found'),
+        body: EmptyView(title: context.tr(StringKeys.ordersNotFound)),
       );
     }
     return RequireSignIn(
-      title: 'Order',
+      title: context.tr(StringKeys.ordersOrder),
       child: _Details(orderId: id),
     );
   }
@@ -74,14 +75,16 @@ class _DetailsState extends ConsumerState<_Details> {
   Future<void> _cancel() async {
     final confirmed = await confirmAction(
       context,
-      title: 'Cancel this order?',
-      message: 'This cannot be undone.',
-      confirmLabel: 'Cancel order',
+      title: context.tr(StringKeys.ordersCancelTitle),
+      message: context.tr(StringKeys.ordersCancelMessage),
+      confirmLabel: context.tr(StringKeys.ordersCancelOrder),
     );
     if (!confirmed || !mounted) return;
     await _run(_Action.cancel, () async {
       await ref.read(orderDetailsProvider(widget.orderId).notifier).cancel();
-      if (mounted) showMessage(context, 'Your order was cancelled');
+      if (mounted) {
+        showMessage(context, context.tr(StringKeys.ordersCancelledDone));
+      }
     });
   }
 
@@ -95,9 +98,9 @@ class _DetailsState extends ConsumerState<_Details> {
       if (name == null || !mounted) return;
       showMessage(
         context,
-        'Invoice downloaded',
+        context.tr(StringKeys.ordersInvoiceDownloaded),
         action: SnackBarAction(
-          label: 'Open',
+          label: context.tr(StringKeys.commonOpen),
           onPressed: () => invoices.open(name),
         ),
       );
@@ -118,12 +121,12 @@ class _DetailsState extends ConsumerState<_Details> {
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Some items were not added'),
+          title: Text(context.tr(StringKeys.ordersReorderPartial)),
           content: Text(result.warnings.join('\n')),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('OK'),
+              child: Text(context.tr(StringKeys.commonOk)),
             ),
           ],
         ),
@@ -133,7 +136,7 @@ class _DetailsState extends ConsumerState<_Details> {
     if (result.addedProducts > 0) {
       context.go(Routes.cart);
     } else if (result.warnings.isEmpty) {
-      showMessage(context, 'No items could be added');
+      showMessage(context, context.tr(StringKeys.ordersReorderNone));
     }
   });
 
@@ -177,13 +180,13 @@ class _DetailsState extends ConsumerState<_Details> {
                                   strokeWidth: 2,
                                 ),
                               )
-                            : const Text('Cancel order'),
+                            : Text(context.tr(StringKeys.ordersCancelOrder)),
                       ),
                     ),
                   if (cartOn)
                     Expanded(
                       child: SubmitButton(
-                        label: 'Order again',
+                        label: context.tr(StringKeys.ordersOrderAgain),
                         busy: _running == _Action.reorder,
                         onPressed: _running == null ? _reorder : null,
                       ),
@@ -220,16 +223,21 @@ class _DetailsState extends ConsumerState<_Details> {
       spacing: Space.md,
       children: [
         card('Status', [
-          if (created != null) Text('Placed ${formatDhakaDateTime(created)}'),
+          if (created != null)
+            Text(
+              context.tr(StringKeys.ordersPlaced, {
+                'date': formatDhakaDateTime(created),
+              }),
+            ),
           const SizedBox(height: Space.sm),
           for (final (label, status) in [
             if (order.statusName != null)
               ('Order', order.statusName)
             else ...[
               ('Order', order.orderStatus),
-              ('Delivery', order.shippingStatus),
+              (context.tr(StringKeys.commonDelivery), order.shippingStatus),
             ],
-            ('Payment', order.paymentStatus),
+            (context.tr(StringKeys.commonPayment), order.paymentStatus),
           ])
             if (status != null)
               Padding(
@@ -247,7 +255,7 @@ class _DetailsState extends ConsumerState<_Details> {
           ],
         ]),
         if (order.notes.isNotEmpty)
-          card('Updates from the store', [
+          card(context.tr(StringKeys.ordersUpdates), [
             for (final note in order.notes)
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -265,7 +273,7 @@ class _DetailsState extends ConsumerState<_Details> {
           },
         ),
         if (order.shippingAddress != null)
-          card('Delivery address', [
+          card(context.tr(StringKeys.checkoutDeliveryAddress), [
             ...address(order.shippingAddress!),
             if (order.shippingMethodName != null) ...[
               const SizedBox(height: Space.sm),
@@ -274,8 +282,16 @@ class _DetailsState extends ConsumerState<_Details> {
           ]),
         if (order.billingAddress != null &&
             order.billingAddress != order.shippingAddress)
-          card('Billing address', address(order.billingAddress!)),
-        card('Payment', [Text(order.paymentMethodName ?? 'Cash on delivery')]),
+          card(
+            context.tr(StringKeys.checkoutBillingAddress),
+            address(order.billingAddress!),
+          ),
+        card(context.tr(StringKeys.commonPayment), [
+          Text(
+            order.paymentMethodName ??
+                context.tr(StringKeys.commonCashOnDelivery),
+          ),
+        ]),
         if (order.isInvoiceAvailable)
           OutlinedButton.icon(
             onPressed: _running == null ? () => _downloadInvoice(order) : null,
@@ -285,10 +301,12 @@ class _DetailsState extends ConsumerState<_Details> {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.download_outlined),
-            label: const Text('Download invoice'),
+            label: Text(context.tr(StringKeys.ordersDownloadInvoice)),
           ),
         if ((order.customerNote ?? '').isNotEmpty)
-          card('Your note', [Text(order.customerNote!)]),
+          card(context.tr(StringKeys.ordersYourNote), [
+            Text(order.customerNote!),
+          ]),
       ],
     );
   }

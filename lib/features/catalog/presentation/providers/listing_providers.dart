@@ -8,12 +8,15 @@ import '../../domain/entities/listing.dart';
 import '../../domain/entities/listing_query.dart';
 import '../../domain/entities/brand.dart';
 import '../../domain/entities/product_summary.dart';
+import '../../../../core/l10n/language_provider.dart';
 
 part 'listing_providers.g.dart';
 
 @Riverpod(keepAlive: true)
 Future<List<Brand>> brands(Ref ref) {
   ref.watch(sessionProvider);
+  // The server translates this text.
+  ref.watch(selectedLanguageProvider);
   return ref.watch(catalogRepositoryProvider).getBrands();
 }
 
@@ -50,6 +53,8 @@ class ListingController extends _$ListingController {
   @override
   Future<ListingState> build(ListingSource source) async {
     ref.watch(sessionProvider);
+    // The server translates this text.
+    ref.watch(selectedLanguageProvider);
     final query = ref.watch(listingQueryControllerProvider(source));
     final listing = await ref
         .watch(catalogRepositoryProvider)

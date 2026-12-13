@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/utils/date_format.dart';
 import '../../domain/entities/order.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// The steps of an order, in the order the server lists them.
 class StatusTimeline extends StatelessWidget {
@@ -20,7 +21,7 @@ class StatusTimeline extends StatelessWidget {
   Widget _row(BuildContext context, OrderStatusStep step) {
     // Older orders have completed steps without a date.
     final date = step.date;
-    final cancelled = step.status == 'Cancelled';
+    final cancelled = step.status == context.tr(StringKeys.ordersCancelled);
     final (icon, color) = cancelled
         ? (Icons.cancel, context.colors.error)
         : step.isCompleted
@@ -37,7 +38,9 @@ class StatusTimeline extends StatelessWidget {
               icon,
               size: 20,
               color: color,
-              semanticLabel: step.isCompleted ? 'Done' : 'Not yet',
+              semanticLabel: step.isCompleted
+                  ? context.tr(StringKeys.commonDone)
+                  : context.tr(StringKeys.ordersNotYet),
             ),
             Expanded(
               child: Column(

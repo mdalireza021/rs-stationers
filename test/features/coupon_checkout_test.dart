@@ -142,20 +142,14 @@ void main() {
     expect(find.byKey(const Key('applied-coupon-code')), findsOneWidget);
     expect(find.text('EID25'), findsOneWidget);
     expect(find.text('Coupon EID25 applied.'), findsOneWidget);
-    for (final label in [
-      'Cart subtotal',
-      'Eligible subtotal',
-      'Coupon discount',
-      'Shipping charge',
-      'Payable',
-    ]) {
-      await tester.ensureVisible(find.text(label));
-      expect(find.text(label), findsOneWidget);
-    }
+    final rows = find.byKey(const Key('coupon-breakdown'));
+    await tester.ensureVisible(rows);
+    expect(
+      find.descendant(of: rows, matching: find.text('Coupon')),
+      findsOneWidget,
+    );
     expect(find.text('-tk 40.00'), findsOneWidget);
     expect(find.text('tk 440.00'), findsOneWidget);
-    // No tax row while the store charges none.
-    expect(find.text('Tax'), findsNothing);
     // Checkout's own totals are read again from the server.
     expect(_count(api, 'POST /checkout/summary'), greaterThan(summariesBefore));
   });
@@ -178,8 +172,8 @@ void main() {
       ),
     );
     await _apply(tester, 'ship');
-    expect(find.text('Shipping discount'), findsOneWidget);
-    expect(find.text('-tk 80.00'), findsOneWidget);
+    // Delivery fully discounted by the coupon: "Free", not a number.
+    expect(find.text('Free'), findsWidgets);
   });
 
   for (final (status, code, shown) in [
@@ -232,41 +226,20 @@ void main() {
   ) async {
     final server = _Server()
       ..code = 'EID25'
-      ..appliedReply = FakeReply.ok(breakdownJson(shipping: null, payable: 360));
-    await _openCheckout(tester, server);
-    await tester.ensureVisible(find.text('Payable (without delivery)'));
-    expect(find.text('Payable (without delivery)'), findsOneWidget);
-    expect(find.text('Choose an address'), findsWidgets);
-  });
-
-  testWidgets('lines the coupon does not cover are marked', (tester) async {
-    Map<String, dynamic> line(int id, bool eligible) => {
-      'VariantId': id,
-      'ProductId': id,
-      'Quantity': 1,
-      'LineSubTotal': 200,
-      'DiscountAmount': eligible ? 40 : 0,
-      'Eligible': eligible,
-    };
-    final server = _Server()
-      ..code = 'EID25'
       ..appliedReply = FakeReply.ok(
-        breakdownJson(items: [line(1, true), line(2, false)]),
+        breakdownJson(shipping: null, payable: 360),
       );
     await _openCheckout(tester, server);
-    await tester.ensureVisible(find.text('Not covered'));
-    expect(find.text('Not covered'), findsOneWidget);
-    expect(find.text('Item 1 × 1'), findsOneWidget);
-    expect(find.text('Item 2 × 1'), findsOneWidget);
+    await tester.ensureVisible(find.text('At checkout').first);
+    // Null delivery is not free, and there is no total yet.
+    expect(find.text('At checkout'), findsWidgets);
   });
 
   testWidgets('an empty cart shows no error in the coupon box', (tester) async {
     final server = _Server()
-      ..appliedReply = FakeReply.error(
-        400,
-        ['Your shopping cart is empty'],
-        message: 'Your shopping cart is empty',
-      );
+      ..appliedReply = FakeReply.error(400, [
+        'Your shopping cart is empty',
+      ], message: 'Your shopping cart is empty');
     await _openCheckout(tester, server);
     expect(find.text('Try again'), findsNothing);
     expect(find.text('Your shopping cart is empty'), findsNothing);

@@ -16,6 +16,7 @@ import '../coupon_messages.dart';
 import '../providers/coupon_providers.dart';
 import 'available_coupons_sheet.dart';
 import 'coupon_breakdown_card.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// The coupon box of the checkout page: enter a code, see the applied coupon
 /// and the server's amounts, remove it. [shippingAddressId] is where delivery
@@ -57,7 +58,7 @@ class _CouponSectionState extends ConsumerState<CouponSection> {
       return ListTile(
         contentPadding: EdgeInsets.zero,
         leading: const Icon(Icons.local_offer_outlined),
-        title: const Text('Sign in to use a coupon'),
+        title: Text(context.tr(StringKeys.couponsSignIn)),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push(Routes.login),
       );
@@ -69,9 +70,11 @@ class _CouponSectionState extends ConsumerState<CouponSection> {
 
     final Widget body = applied.when(
       skipLoadingOnReload: true,
-      loading: () => const Padding(
+      loading: () => Padding(
         padding: EdgeInsets.all(Space.md),
-        child: LinearProgressIndicator(semanticsLabel: 'Checking coupon'),
+        child: LinearProgressIndicator(
+          semanticsLabel: context.tr(StringKeys.couponsChecking),
+        ),
       ),
       error: (error, _) => _isEmptyCart(error)
           ? const SizedBox.shrink()
@@ -120,8 +123,8 @@ class _CouponSectionState extends ConsumerState<CouponSection> {
                   maxLength: 50,
                   textInputAction: TextInputAction.done,
                   onSubmitted: (_) => _apply(),
-                  decoration: const InputDecoration(
-                    labelText: 'Coupon code',
+                  decoration: InputDecoration(
+                    labelText: context.tr(StringKeys.couponsCode),
                     counterText: '',
                   ),
                 ),
@@ -129,7 +132,7 @@ class _CouponSectionState extends ConsumerState<CouponSection> {
               SizedBox(
                 height: 56,
                 child: SubmitButton(
-                  label: 'Apply',
+                  label: context.tr(StringKeys.commonApply),
                   busy: a.busy,
                   onPressed: _apply,
                 ),
@@ -141,7 +144,7 @@ class _CouponSectionState extends ConsumerState<CouponSection> {
             child: TextButton.icon(
               onPressed: a.busy ? null : _choose,
               icon: const Icon(Icons.local_offer_outlined),
-              label: const Text('See available coupons'),
+              label: Text(context.tr(StringKeys.couponsSeeAvailable)),
             ),
           ),
         ],
@@ -149,6 +152,12 @@ class _CouponSectionState extends ConsumerState<CouponSection> {
     }
 
     final stale = b.couponError;
+    // Name and type are not in the coupon routes: read them from the list.
+    final info = ref
+        .watch(availableCouponsProvider)
+        .value
+        ?.where((c) => c.couponCode == b.couponCode)
+        .firstOrNull;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Space.md,
@@ -166,11 +175,11 @@ class _CouponSectionState extends ConsumerState<CouponSection> {
                     key: const Key('applied-coupon-code'),
                     style: context.texts.titleMedium,
                   ),
-                  if ((b.name ?? '').isNotEmpty)
-                    Text(b.name!, style: context.texts.bodySmall),
-                  if (stale == null)
+                  if (info != null && (info.name).isNotEmpty)
+                    Text(info.name, style: context.texts.bodySmall),
+                  if (stale == null && info != null)
                     Text(
-                      couponValueLabel(b.discountType, b.discountValue),
+                      couponValueLabel(info.discountType, info.discountValue),
                       style: context.texts.bodySmall,
                     ),
                 ],
@@ -183,20 +192,22 @@ class _CouponSectionState extends ConsumerState<CouponSection> {
                         .read(couponActionProvider.notifier)
                         .remove(shippingAddressId: widget.shippingAddressId),
               child: a.busy
-                  ? const SizedBox.square(
+                  ? SizedBox.square(
                       dimension: 18,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        semanticsLabel: 'Removing',
+                        semanticsLabel: context.tr(StringKeys.couponsRemoving),
                       ),
                     )
-                  : const Text('Remove'),
+                  : Text(context.tr(StringKeys.commonRemove)),
             ),
           ],
         ),
         if (stale != null)
           NoticeBanner(
-            message: '${couponErrorMessage(stale)} Remove it to continue.',
+            message: context.tr(StringKeys.couponsRemoveToContinue, {
+              'message': couponErrorMessage(stale),
+            }),
             tone: BannerTone.warning,
           ),
         CouponBreakdownCard(breakdown: b),

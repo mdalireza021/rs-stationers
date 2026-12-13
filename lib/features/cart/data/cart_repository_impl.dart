@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import '../../../core/error/failures.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/endpoints.dart';
-import '../../product/domain/entities/attribute_selection.dart';
 import '../domain/entities/cart.dart';
 import '../domain/repositories/cart_repository.dart';
 
@@ -25,23 +24,6 @@ class CartRepositoryImpl implements CartRepository {
 
   @override
   Future<Cart> getCart() async => _cart(await _api.get(Endpoints.cart));
-
-  @override
-  Future<String> add(
-    int productId,
-    int quantity,
-    List<AttributeSelection> attributes,
-  ) async {
-    final response = await _api.post(
-      Endpoints.cartItems,
-      data: {
-        'ProductId': productId,
-        'Quantity': quantity,
-        'Attributes': attributes.map((a) => a.toJson()).toList(),
-      },
-    );
-    return response.message;
-  }
 
   @override
   Future<String> addVariant(int variantId, int quantity) async {

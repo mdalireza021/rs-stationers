@@ -15,6 +15,7 @@ import '../../domain/entities/product_details.dart';
 import '../providers/product_providers.dart';
 import '../widgets/attribute_picker.dart';
 import '../widgets/product_gallery.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// One product. The whole page scrolls, app bar included; the add to cart bar
 /// stays at the bottom.
@@ -73,7 +74,7 @@ class _StoreAppBar extends ConsumerWidget {
       snap: true,
       titleSpacing: 0,
       title: Text(
-        'Rs Stationers',
+        context.tr(StringKeys.appName),
         maxLines: 1,
         softWrap: false,
         overflow: TextOverflow.ellipsis,
@@ -85,7 +86,7 @@ class _StoreAppBar extends ConsumerWidget {
       actions: [
         if (showCart)
           IconButton(
-            tooltip: 'Cart',
+            tooltip: context.tr(StringKeys.navCart),
             onPressed: () => context.go(Routes.cart),
             icon: Badge(
               isLabelVisible: inCart > 0,
@@ -128,7 +129,7 @@ abstract final class _ProductSlivers {
         Semantics(
           header: true,
           child: Text(
-            'Product details',
+            context.tr(StringKeys.productDetails),
             style: context.texts.labelLarge?.copyWith(
               color: context.colors.onSurfaceVariant,
               letterSpacing: 0.4,
@@ -153,7 +154,7 @@ abstract final class _ProductSlivers {
       if (product.options.isNotEmpty)
         block(
           _SectionCard(
-            title: 'Choose options',
+            title: context.tr(StringKeys.productChooseOptions),
             icon: Icons.tune_rounded,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -176,7 +177,7 @@ abstract final class _ProductSlivers {
       if (description != null && description.isNotEmpty)
         block(
           _SectionCard(
-            title: 'Description',
+            title: context.tr(StringKeys.productDescription),
             icon: Icons.notes_rounded,
             child: _Expandable(child: StoreHtml(description)),
           ),
@@ -184,7 +185,7 @@ abstract final class _ProductSlivers {
       if (product.specifications.isNotEmpty)
         block(
           _SectionCard(
-            title: 'Specifications',
+            title: context.tr(StringKeys.productSpecifications),
             icon: Icons.list_alt_rounded,
             child: _Specifications(specs: product.specifications),
           ),
@@ -340,7 +341,7 @@ class _PriceCard extends StatelessWidget {
             children: [
               Icon(Icons.info_outline, color: context.colors.onSurfaceVariant),
               const SizedBox(width: Space.md),
-              const Expanded(child: Text('This product cannot be bought now.')),
+              Expanded(child: Text(context.tr(StringKeys.productCannotBuy))),
             ],
           ),
         ),
@@ -414,7 +415,7 @@ class _PriceCard extends StatelessWidget {
                             ),
                             const SizedBox(width: Space.xs),
                             Text(
-                              'Sale',
+                              context.tr(StringKeys.productSale),
                               style: context.texts.labelMedium?.copyWith(
                                 color: context.store.onOffer,
                                 fontWeight: FontWeight.w700,
@@ -429,7 +430,7 @@ class _PriceCard extends StatelessWidget {
                     Flexible(
                       flex: 4,
                       child: Text(
-                        'SKU: ${variant.sku}',
+                        context.tr(StringKeys.productSku, {'sku': variant.sku}),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.texts.bodySmall?.copyWith(
@@ -457,15 +458,15 @@ class _Benefits extends StatelessWidget {
   Widget build(BuildContext context) {
     final tiles = [
       if (product.isFreeShipping)
-        const _BenefitTile(
+        _BenefitTile(
           icon: Icons.local_shipping_outlined,
-          title: 'Free delivery',
+          title: context.tr(StringKeys.commonFreeDelivery),
         ),
       if (product.deliveryEstimate != null)
         _BenefitTile(icon: Icons.schedule, title: product.deliveryEstimate!),
-      const _BenefitTile(
+      _BenefitTile(
         icon: Icons.payments_outlined,
-        title: 'Cash on delivery',
+        title: context.tr(StringKeys.commonCashOnDelivery),
       ),
     ];
     return IntrinsicHeight(
@@ -667,7 +668,11 @@ class _ExpandableState extends State<_Expandable> {
                     ? Icons.keyboard_arrow_up_rounded
                     : Icons.keyboard_arrow_down_rounded,
               ),
-              label: Text(_expanded ? 'Show less' : 'Read more'),
+              label: Text(
+                _expanded
+                    ? context.tr(StringKeys.productShowLess)
+                    : context.tr(StringKeys.productReadMore),
+              ),
             ),
           ),
       ],

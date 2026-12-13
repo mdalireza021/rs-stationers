@@ -17,16 +17,20 @@ void main() {
     expect(formatTaka(1234567), 'tk 1,234,567.00');
   });
 
-  test('a breakdown is read as the server sends it', () {
+  test('formatAmount groups the digits of a server string', () {
+    expect(formatAmount('BDT', '2400.00'), 'tk 2,400.00');
+    expect(formatAmount('BDT', '1234567.50'), 'tk 1,234,567.50');
+    expect(formatAmount('BDT', '-260.00'), 'tk -260.00');
+  });
+
+  test('a coupon answer is read as the server sends it', () {
     final b = CouponBreakdown.fromJson(breakdownJson());
     expect(b.applied, isTrue);
     expect(b.couponCode, 'EID25');
-    expect(b.discountType, CouponDiscountType.percentage);
-    expect(b.eligibleSubTotal, 400);
-    expect(b.discountAmount, 40);
-    expect(b.shippingCharge, 80);
-    expect(b.payableAmount, 440);
-    expect(b.items.single.eligible, isTrue);
+    expect(b.totals?.couponDiscountTotal, '40.00');
+    expect(b.totals?.shippingTotal, '80.00');
+    expect(b.totals?.grandTotal, '440.00');
+    expect(b.totals?.isFinal, isTrue);
     expect(b.couponError, isNull);
 
     final stale = CouponBreakdown.fromJson(
@@ -37,8 +41,9 @@ void main() {
       ),
     );
     expect(stale.applied, isFalse);
-    expect(stale.shippingCharge, isNull);
-    expect(stale.shippingPending, isTrue);
+    expect(stale.totals?.shippingTotal, isNull);
+    expect(stale.totals?.grandTotal, isNull);
+    expect(stale.totals?.isFinal, isFalse);
     expect(stale.couponError?.code, 'COUPON_EXPIRED');
   });
 
@@ -115,7 +120,7 @@ void main() {
       expect(api.requests[0].queryParameters, {'ShippingAddressId': 7});
       expect(api.requests[1].queryParameters, {'ShippingAddressId': 7});
       expect(after?.applied, isFalse);
-      expect(after?.payableAmount, 480);
+      expect(after?.totals?.grandTotal, '480.00');
     });
 
     test('removing is fine when the cart cannot be priced', () async {

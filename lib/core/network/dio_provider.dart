@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../config/env.dart';
+import '../l10n/language_provider.dart';
 import '../session/session.dart';
 import 'api_client.dart';
 import 'api_interceptor.dart';
@@ -34,6 +35,8 @@ Dio dio(Ref ref) {
       userAgent: Env.userAgent,
       readToken: () => ref.read(sessionProvider),
       onTokenRejected: () => ref.read(sessionProvider.notifier).expire(),
+      // Read at send time, so the client is not rebuilt when it changes.
+      readLanguage: () => ref.read(selectedLanguageProvider),
     ),
   );
   if (kDebugMode && adapter == null) {

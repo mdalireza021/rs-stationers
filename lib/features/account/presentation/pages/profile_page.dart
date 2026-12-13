@@ -13,15 +13,16 @@ import '../../../auth/presentation/widgets/profile_fields.dart';
 import '../../../auth/presentation/widgets/require_sign_in.dart';
 import '../../account_injection.dart';
 import '../providers/account_providers.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) => RequireSignIn(
-    title: 'Profile',
+    title: context.tr(StringKeys.accountProfile),
     child: Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
+      appBar: AppBar(title: Text(context.tr(StringKeys.accountProfile))),
       body: Consumer(
         builder: (context, ref, _) => AsyncView(
           value: ref.watch(profileProvider),
@@ -86,7 +87,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
           );
       if (!mounted) return;
       _password.clear();
-      showMessage(context, 'Your profile was saved');
+      showMessage(context, context.tr(StringKeys.accountProfileSaved));
       ref.invalidate(profileProvider);
     } catch (error) {
       if (mounted) setState(() => _error = mapToFailure(error).message);
@@ -104,11 +105,18 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
         if (_emailChanged)
           PasswordField(
             controller: _password,
-            label: 'Current password (to change email)',
-            validator: (v) => Validators.required(v, 'Current password'),
+            label: context.tr(StringKeys.accountCurrentPasswordForEmail),
+            validator: (v) => Validators.required(
+              v,
+              context.tr(StringKeys.accountCurrentPassword),
+            ),
           ),
         if (_error != null) NoticeBanner(message: _error!),
-        SubmitButton(label: 'Save changes', busy: _busy, onPressed: _save),
+        SubmitButton(
+          label: context.tr(StringKeys.accountSaveChanges),
+          busy: _busy,
+          onPressed: _save,
+        ),
       ],
     );
   }

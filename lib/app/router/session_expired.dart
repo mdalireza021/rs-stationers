@@ -4,8 +4,9 @@ import '../../core/push/device_registration.dart';
 import '../../core/widgets/feedback.dart';
 import 'app_router.dart';
 import 'routes.dart';
+import '../../core/l10n/l10n.dart';
 
-const sessionExpiredMessage = 'Your session expired. Please sign in again.';
+String get sessionExpiredMessage => tr(StringKeys.authSessionExpired);
 
 /// After the server ended the session: shows why and opens the sign in page
 /// over Home. Pushed, not replaced, so signing in returns to Home.

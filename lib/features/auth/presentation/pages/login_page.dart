@@ -10,6 +10,7 @@ import '../../../../core/widgets/banners.dart';
 import '../../../../core/widgets/form_widgets.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../auth_injection.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -60,8 +61,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       body: FormBody(
         formKey: _form,
         children: [
-          Text('Welcome back', style: context.texts.headlineSmall),
-          const Text('Sign in to see your orders and saved addresses.'),
+          Text(
+            context.tr(StringKeys.authWelcomeBack),
+            style: context.texts.headlineSmall,
+          ),
+          Text(context.tr(StringKeys.authWelcomeSubtitle)),
           if (_error != null) NoticeBanner(message: _error!),
           TextFormField(
             controller: _email,
@@ -70,11 +74,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             autocorrect: false,
             textInputAction: TextInputAction.next,
             validator: Validators.email,
-            decoration: const InputDecoration(labelText: 'Email'),
+            decoration: InputDecoration(
+              labelText: context.tr(StringKeys.commonEmail),
+            ),
           ),
           PasswordField(
             controller: _password,
-            label: 'Password',
+            label: context.tr(StringKeys.commonPassword),
             validator: (v) => Validators.required(v, 'Password'),
             onSubmitted: _submit,
           ),
@@ -82,13 +88,17 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             alignment: Alignment.centerRight,
             child: TextButton(
               onPressed: () => context.push(Routes.forgotPassword),
-              child: const Text('Forgot password?'),
+              child: Text(context.tr(StringKeys.authForgotPassword)),
             ),
           ),
-          SubmitButton(label: 'Sign in', busy: _busy, onPressed: _submit),
+          SubmitButton(
+            label: context.tr(StringKeys.authSignIn),
+            busy: _busy,
+            onPressed: _submit,
+          ),
           OutlinedButton(
             onPressed: _busy ? null : _register,
-            child: const Text('Create an account'),
+            child: Text(context.tr(StringKeys.authCreateAnAccount)),
           ),
         ],
       ),

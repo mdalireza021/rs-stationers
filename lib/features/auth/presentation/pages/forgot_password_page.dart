@@ -8,6 +8,7 @@ import '../../../../core/widgets/banners.dart';
 import '../../../../core/widgets/form_widgets.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../auth_injection.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class ForgotPasswordPage extends ConsumerStatefulWidget {
   const ForgotPasswordPage({super.key});
@@ -55,15 +56,16 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
       body: FormBody(
         formKey: _form,
         children: [
-          Text('Reset your password', style: context.texts.headlineSmall),
-          const Text('We will email you a link that opens our website.'),
+          Text(
+            context.tr(StringKeys.authResetTitle),
+            style: context.texts.headlineSmall,
+          ),
+          Text(context.tr(StringKeys.authResetSubtitle)),
           // The server answers the same for unknown emails, so word it so.
           if (_sent)
-            const NoticeBanner(
+            NoticeBanner(
               tone: BannerTone.success,
-              message:
-                  'If that email has an account, a reset link is on its way. '
-                  'It works for 60 minutes.',
+              message: context.tr(StringKeys.authResetSent),
             ),
           if (_error != null) NoticeBanner(message: _error!),
           TextFormField(
@@ -73,9 +75,15 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
             autocorrect: false,
             validator: Validators.email,
             onFieldSubmitted: (_) => _submit(),
-            decoration: const InputDecoration(labelText: 'Email'),
+            decoration: InputDecoration(
+              labelText: context.tr(StringKeys.commonEmail),
+            ),
           ),
-          SubmitButton(label: 'Send link', busy: _busy, onPressed: _submit),
+          SubmitButton(
+            label: context.tr(StringKeys.authSendLink),
+            busy: _busy,
+            onPressed: _submit,
+          ),
         ],
       ),
     );

@@ -85,7 +85,7 @@ final class TopicsProvider
   }
 }
 
-String _$topicsHash() => r'ee5270a09c84fd5c814b4e2a5b322ab25a8184d0';
+String _$topicsHash() => r'b27b59607647db8b0da908c974481bbcba0bf6e2';
 
 @ProviderFor(topic)
 final topicProvider = TopicFamily._();
@@ -136,7 +136,7 @@ final class TopicProvider
   }
 }
 
-String _$topicHash() => r'c5ff0b614ada994851946740eb1afd1b9e849ecf';
+String _$topicHash() => r'd9041efea47e9445859a4627ed45b39ec78e26f8';
 
 final class TopicFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<Topic>, String> {

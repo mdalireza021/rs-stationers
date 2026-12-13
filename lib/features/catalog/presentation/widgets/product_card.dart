@@ -5,6 +5,7 @@ import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../../cart/presentation/widgets/card_cart_control.dart';
 import '../../domain/entities/product_summary.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({
@@ -48,13 +49,13 @@ class ProductCard extends StatelessWidget {
                         children: [
                           if (product.onSale)
                             _Badge(
-                              label: 'SALE',
+                              label: context.tr(StringKeys.catalogBadgeSale),
                               color: context.store.offer,
                               textColor: context.store.onOffer,
                             ),
                           if (product.markAsNew)
                             _Badge(
-                              label: 'NEW',
+                              label: context.tr(StringKeys.catalogBadgeNew),
                               color: context.colors.primary,
                               textColor: context.colors.onPrimary,
                             ),
@@ -110,10 +111,10 @@ class ProductCard extends StatelessWidget {
                       ),
                       Text(
                         !product.inStock
-                            ? 'Out of stock'
+                            ? context.tr(StringKeys.commonOutOfStock)
                             : product.isFreeShipping
-                            ? 'Free delivery'
-                            : 'In stock',
+                            ? context.tr(StringKeys.commonFreeDelivery)
+                            : context.tr(StringKeys.commonInStock),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.texts.labelSmall?.copyWith(

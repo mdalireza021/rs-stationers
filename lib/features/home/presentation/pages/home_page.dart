@@ -17,6 +17,7 @@ import '../../../catalog/presentation/widgets/product_grid.dart';
 import '../../domain/entities/home_slider.dart';
 import '../providers/home_providers.dart';
 import '../widgets/hero_slider.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -116,8 +117,8 @@ class HomePage extends ConsumerWidget {
               if (highlighted.isNotEmpty) ...[
                 SliverToBoxAdapter(
                   child: SectionHeader(
-                    title: 'Shop by category',
-                    actionLabel: 'See all',
+                    title: context.tr(StringKeys.homeShopByCategory),
+                    actionLabel: context.tr(StringKeys.homeSeeAll),
                     onAction: () => context.go(Routes.categories),
                   ),
                 ),
@@ -126,17 +127,19 @@ class HomePage extends ConsumerWidget {
                 ),
               ],
               if (settings?.showFeaturedProducts ?? true) ...[
-                const SliverToBoxAdapter(
-                  child: SectionHeader(title: 'Featured products'),
+                SliverToBoxAdapter(
+                  child: SectionHeader(
+                    title: context.tr(StringKeys.homeFeatured),
+                  ),
                 ),
                 featured.when(
                   loading: () => const SliverProductGridSkeleton(),
                   error: (_, _) => const SliverProductGridSkeleton(),
                   data: (products) => products.isEmpty
-                      ? const SliverToBoxAdapter(
+                      ? SliverToBoxAdapter(
                           child: Padding(
                             padding: EdgeInsets.all(Space.lg),
-                            child: Text('New products are on the way.'),
+                            child: Text(context.tr(StringKeys.homeNoFeatured)),
                           ),
                         )
                       : SliverProductGrid(
@@ -227,7 +230,7 @@ class _HomeHeader extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Rs Stationers',
+                  context.tr(StringKeys.appName),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: context.texts.titleLarge?.copyWith(
@@ -236,7 +239,7 @@ class _HomeHeader extends ConsumerWidget {
                   ),
                 ),
                 Text(
-                  'Everything for your desk',
+                  context.tr(StringKeys.homeTagline),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: context.texts.bodySmall?.copyWith(
@@ -248,7 +251,7 @@ class _HomeHeader extends ConsumerWidget {
           ),
           const SizedBox(width: Space.sm),
           IconButton.filledTonal(
-            tooltip: 'Account',
+            tooltip: context.tr(StringKeys.navAccount),
             style: IconButton.styleFrom(
               fixedSize: const Size.square(48),
               backgroundColor: context.colors.surfaceContainerHighest,
@@ -300,7 +303,7 @@ class _SearchButton extends StatelessWidget {
                 const SizedBox(width: Space.sm),
                 Expanded(
                   child: Text(
-                    'Search products',
+                    context.tr(StringKeys.commonSearchProducts),
                     overflow: TextOverflow.ellipsis,
                     style: context.texts.bodyLarge?.copyWith(
                       color: context.colors.onSurfaceVariant,

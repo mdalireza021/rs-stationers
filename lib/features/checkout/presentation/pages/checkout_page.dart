@@ -16,13 +16,16 @@ import '../../../cart/presentation/providers/cart_providers.dart';
 import '../../../coupons/presentation/coupon_messages.dart';
 import '../../../coupons/presentation/providers/coupon_providers.dart';
 import '../../../coupons/presentation/widgets/coupon_section.dart';
+import '../../../../core/utils/money.dart';
 import '../../../orders/domain/entities/order.dart';
+import '../../../orders/domain/entities/order_totals.dart';
 import '../../../orders/presentation/widgets/order_breakdown.dart';
 import '../../checkout_injection.dart';
 import '../../domain/entities/checkout_form.dart';
 import '../../domain/usecases/place_order.dart';
 import '../providers/checkout_providers.dart';
 import '../widgets/address_section.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class CheckoutPage extends ConsumerStatefulWidget {
   const CheckoutPage({super.key});
@@ -90,7 +93,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
             .copyWith(customerNote: _note.text)
             .toBody(
               shippingQuote: summary.shippingQuote,
-              expectedTotal: summary.orderTotal,
+              expectedTotal: _expectedTotal(summary),
             ),
       );
       cart.reload();
@@ -107,8 +110,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
       final coupon = isCouponCode(failure.code);
       setState(
         () => _error = PlaceOrder.isOutcomeUnknown(failure)
-            ? '${failure.message}\nWe could not confirm your order. Tap '
-                  '"Place order" again: it will not be ordered twice.'
+            ? tr(StringKeys.checkoutUnconfirmed, {'message': failure.message})
             : coupon
             ? couponCodeMessage(failure.code!, failure.message)
             : failure.message,
@@ -125,11 +127,51 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     if (mounted) setState(() => _placing = false);
   }
 
+  /// The `ExpectedTotal` to send: the grand total of the summary the customer
+  /// saw, as a number. Read for sending only; no arithmetic.
+  num _expectedTotal(Order summary) {
+    final grand = summary.totals?.grandTotal;
+    return (grand == null ? null : num.tryParse(grand)) ?? summary.orderTotal;
+  }
+
+  /// The grand total as the server wrote it.
+  String _totalLabel(Order order) {
+    final t = order.totals;
+    final grand = t?.grandTotal;
+    return t != null && grand != null
+        ? formatAmount(t.currency, grand)
+        : order.formattedOrderTotal ?? '';
+  }
+
+  String _refusalSummary(Order updated) {
+    final t = updated.totals;
+    if (t == null) {
+      return tr(StringKeys.checkoutDeliveryAndTotal, {
+        'delivery': updated.isFreeShipping
+            ? tr(StringKeys.checkoutDeliveryFree)
+            : updated.formattedShipping,
+        'total': updated.formattedOrderTotal,
+      });
+    }
+    final delivery = t.shippingTotal == null
+        ? tr(StringKeys.checkoutDeliveryUnknown)
+        : t.isShippingFree
+        ? tr(StringKeys.checkoutDeliveryFree)
+        : formatAmount(t.currency, t.shippingTotal!);
+    return t.grandTotal == null
+        ? tr(StringKeys.checkoutDeliveryOnly, {'delivery': delivery})
+        : tr(StringKeys.checkoutDeliveryAndTotal, {
+            'delivery': delivery,
+            'total': formatAmount(t.currency, t.grandTotal!),
+          });
+  }
+
   /// The total or the delivery changed, or stock ran out. Nothing was ordered.
   Future<void> _handleRefusal(CheckoutForm form, Failure failure) async {
     ref.invalidate(checkoutSummaryProvider);
     final data = failure.data;
-    if (data is! Map<String, dynamic> || data['OrderTotal'] == null) {
+    if (data is! Map<String, dynamic> ||
+        data['Totals'] == null && data['OrderTotal'] == null) {
       ref.read(cartControllerProvider.notifier).reload();
       if (isCouponCode(failure.code)) ref.invalidate(appliedCouponProvider);
       setState(
@@ -142,39 +184,42 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     final updated = Order.fromJson(data);
     final (title, reason) = switch (failure.code) {
       'SHIPPING_PRICE_CHANGED' => (
-        'The delivery charge has changed',
-        'The delivery charge changed.',
+        context.tr(StringKeys.checkoutRefusedPriceTitle),
+        context.tr(StringKeys.checkoutRefusedPriceMessage),
       ),
       'SHIPPING_METHOD_CHANGED' => (
-        'Delivery has changed',
-        'The delivery for this address changed.',
+        context.tr(StringKeys.checkoutRefusedMethodTitle),
+        context.tr(StringKeys.checkoutRefusedMethodMessage),
       ),
       'SHIPPING_QUOTE_EXPIRED' ||
       'SHIPPING_QUOTE_REQUIRED' ||
       'SHIPPING_QUOTE_INVALID' => (
-        'Please confirm again',
-        'The delivery charge was checked again.',
+        context.tr(StringKeys.checkoutRefusedQuoteTitle),
+        context.tr(StringKeys.checkoutRefusedQuoteMessage),
       ),
-      _ => ('The total has changed', 'Prices or delivery changed.'),
+      _ => (
+        context.tr(StringKeys.checkoutRefusedTotalTitle),
+        context.tr(StringKeys.checkoutRefusedTotalMessage),
+      ),
     };
     final accepted = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(title),
         content: Text(
-          '$reason Delivery is '
-          '${updated.isFreeShipping ? 'free' : updated.formattedShipping} and '
-          'the total is ${updated.formattedOrderTotal}. Nothing has been '
-          'ordered yet.',
+          tr(StringKeys.checkoutRefusedDialog, {
+            'reason': reason,
+            'summary': _refusalSummary(updated),
+          }),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Review'),
+            child: Text(context.tr(StringKeys.checkoutReview)),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Place order'),
+            child: Text(context.tr(StringKeys.checkoutPlaceOrder)),
           ),
         ],
       ),
@@ -245,7 +290,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     return PopScope(
       canPop: !_placing,
       child: Scaffold(
-        appBar: AppBar(title: const Text('Checkout')),
+        appBar: AppBar(title: Text(context.tr(StringKeys.cartCheckout))),
         body: ListView(
           scrollCacheExtent: ScrollCacheExtent.pixels(4000),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -260,14 +305,16 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                     Card(
                       child: ListTile(
                         leading: const Icon(Icons.person_outline),
-                        title: const Text('Have an account?'),
-                        subtitle: const Text('Sign in to use saved addresses.'),
+                        title: Text(context.tr(StringKeys.checkoutHaveAccount)),
+                        subtitle: Text(
+                          context.tr(StringKeys.checkoutSignInAddresses),
+                        ),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => context.push(Routes.login),
                       ),
                     ),
                   CheckoutSection(
-                    title: 'Delivery address',
+                    title: context.tr(StringKeys.checkoutDeliveryAddress),
                     child: AddressSection(
                       value: _shipping,
                       onChanged: (value) => setState(() {
@@ -278,7 +325,9 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                   ),
                   Card(
                     child: SwitchListTile(
-                      title: const Text('Bill to the delivery address'),
+                      title: Text(
+                        context.tr(StringKeys.checkoutBillToDelivery),
+                      ),
                       value: _billToDelivery,
                       onChanged: (value) => setState(() {
                         _billToDelivery = value;
@@ -288,36 +337,40 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                   ),
                   if (!_billToDelivery)
                     CheckoutSection(
-                      title: 'Billing address',
+                      title: context.tr(StringKeys.checkoutBillingAddress),
                       child: AddressSection(
                         value: _billing,
                         onChanged: (value) => setState(() => _billing = value),
                       ),
                     ),
-                  const CheckoutSection(
-                    title: 'Payment',
+                  CheckoutSection(
+                    title: context.tr(StringKeys.commonPayment),
                     child: Row(
                       children: [
                         Icon(Icons.payments_outlined),
                         SizedBox(width: Space.md),
-                        Expanded(child: Text('Cash on delivery')),
+                        Expanded(
+                          child: Text(
+                            context.tr(StringKeys.commonCashOnDelivery),
+                          ),
+                        ),
                         Icon(Icons.check_circle),
                       ],
                     ),
                   ),
                   CheckoutSection(
-                    title: 'Coupon',
+                    title: context.tr(StringKeys.checkoutCoupon),
                     child: CouponSection(shippingAddressId: shippingAddressId),
                   ),
                   CheckoutSection(
-                    title: 'Note for the store',
+                    title: context.tr(StringKeys.checkoutNote),
                     child: TextField(
                       controller: _note,
                       maxLength: 1000,
                       minLines: 2,
                       maxLines: 4,
-                      decoration: const InputDecoration(
-                        hintText: 'For example: please call before delivery',
+                      decoration: InputDecoration(
+                        hintText: context.tr(StringKeys.checkoutNoteHint),
                       ),
                     ),
                   ),
@@ -326,8 +379,8 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                   else if (isCouponCode(couponRefused))
                     NoticeBanner(
                       message:
-                          '${couponCodeMessage(couponRefused!, 'This coupon no longer applies.')} '
-                          'Remove the coupon to see your total.',
+                          '${couponCodeMessage(couponRefused!, context.tr(StringKeys.couponsNoLongerApplies))} '
+                          '${context.tr(StringKeys.checkoutRemoveCouponHint)}',
                       tone: BannerTone.warning,
                     )
                   else if (summary != null)
@@ -346,8 +399,10 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
         bottomNavigationBar: BottomActionBar(
           child: SubmitButton(
             label: ready
-                ? 'Place order · ${order.formattedOrderTotal ?? ''}'
-                : 'Place order',
+                ? context.tr(StringKeys.checkoutPlaceOrderTotal, {
+                    'total': _totalLabel(order),
+                  })
+                : context.tr(StringKeys.checkoutPlaceOrder),
             busy: _placing,
             onPressed: ready ? () => _place(form, order) : null,
           ),
@@ -362,10 +417,10 @@ class _SignInToOrder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => CheckoutSection(
-    title: 'Sign in to place your order',
+    title: context.tr(StringKeys.checkoutSignInToOrder),
     child: FilledButton(
       onPressed: () => context.push(Routes.login),
-      child: const Text('Sign in'),
+      child: Text(context.tr(StringKeys.authSignIn)),
     ),
   );
 }

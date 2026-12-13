@@ -13,13 +13,16 @@ import '../../../../core/widgets/state_views.dart';
 import '../../../auth/presentation/widgets/require_sign_in.dart';
 import '../../domain/entities/address.dart';
 import '../providers/address_providers.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class AddressBookPage extends StatelessWidget {
   const AddressBookPage({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const RequireSignIn(title: 'Addresses', child: _AddressBook());
+  Widget build(BuildContext context) => RequireSignIn(
+    title: context.tr(StringKeys.accountAddresses),
+    child: _AddressBook(),
+  );
 }
 
 class _AddressBook extends ConsumerWidget {
@@ -33,9 +36,9 @@ class _AddressBook extends ConsumerWidget {
     final controller = ref.read(addressBookControllerProvider.notifier);
     final confirmed = await confirmAction(
       context,
-      title: 'Delete this address?',
-      message: 'Orders already placed keep their copy.',
-      confirmLabel: 'Delete',
+      title: context.tr(StringKeys.addressesDeleteTitle),
+      message: context.tr(StringKeys.addressesDeleteMessage),
+      confirmLabel: context.tr(StringKeys.commonDelete),
     );
     if (!confirmed) return;
     try {
@@ -50,16 +53,16 @@ class _AddressBook extends ConsumerWidget {
     final value = ref.watch(addressBookControllerProvider);
     final book = value.value;
     return Scaffold(
-      appBar: AppBar(title: const Text('Addresses')),
+      appBar: AppBar(title: Text(context.tr(StringKeys.accountAddresses))),
       body: AsyncView(
         value: value,
         onRetry: () => ref.invalidate(addressBookControllerProvider),
         loading: const ListSkeleton(rows: 3, rowHeight: 120),
         data: (book) => book.addresses.isEmpty
-            ? const EmptyView(
+            ? EmptyView(
                 icon: Icons.location_on_outlined,
-                title: 'No saved addresses',
-                message: 'Add one for a faster checkout.',
+                title: context.tr(StringKeys.addressesEmptyTitle),
+                message: context.tr(StringKeys.addressesEmptyMessage),
               )
             : ListView.separated(
                 padding: const EdgeInsets.all(Space.lg),
@@ -81,7 +84,10 @@ class _AddressBook extends ConsumerWidget {
                           children: [
                             Text(
                               address.isDefaultAddress
-                                  ? '${address.typeLabel} · Default'
+                                  ? context.tr(
+                                      StringKeys.addressesTypeDefault,
+                                      {'type': address.typeLabel},
+                                    )
                                   : address.typeLabel,
                               style: context.texts.labelMedium,
                             ),
@@ -98,12 +104,16 @@ class _AddressBook extends ConsumerWidget {
                                 TextButton(
                                   onPressed: () =>
                                       context.push(Routes.address(address.id!)),
-                                  child: const Text('Edit'),
+                                  child: Text(
+                                    context.tr(StringKeys.commonEdit),
+                                  ),
                                 ),
                                 TextButton(
                                   onPressed: () =>
                                       _delete(context, ref, address),
-                                  child: const Text('Delete'),
+                                  child: Text(
+                                    context.tr(StringKeys.commonDelete),
+                                  ),
                                 ),
                               ],
                             ),
@@ -125,8 +135,10 @@ class _AddressBook extends ConsumerWidget {
                 icon: const Icon(Icons.add),
                 label: Text(
                   book.isFull
-                      ? 'Address book is full (${book.maxAddresses})'
-                      : 'Add address',
+                      ? context.tr(StringKeys.addressesBookFull, {
+                          'max': book.maxAddresses,
+                        })
+                      : context.tr(StringKeys.addressesAdd),
                 ),
               ),
             ),

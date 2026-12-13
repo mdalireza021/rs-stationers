@@ -10,13 +10,16 @@ import '../../../../core/widgets/form_widgets.dart';
 import '../../../../core/widgets/layout.dart';
 import '../../../auth/presentation/widgets/require_sign_in.dart';
 import '../../account_injection.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class ChangePasswordPage extends StatelessWidget {
   const ChangePasswordPage({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const RequireSignIn(title: 'Change password', child: _ChangePassword());
+  Widget build(BuildContext context) => RequireSignIn(
+    title: context.tr(StringKeys.accountChangePassword),
+    child: _ChangePassword(),
+  );
 }
 
 class _ChangePassword extends ConsumerStatefulWidget {
@@ -51,7 +54,7 @@ class _ChangePasswordState extends ConsumerState<_ChangePassword> {
     try {
       await ref.read(changePasswordProvider)(_old.text, _new.text);
       if (!mounted) return;
-      showMessage(context, 'Password changed. Other devices were signed out.');
+      showMessage(context, context.tr(StringKeys.accountPasswordChanged));
       context.pop();
     } catch (error) {
       if (mounted) setState(() => _error = mapToFailure(error).message);
@@ -63,34 +66,38 @@ class _ChangePasswordState extends ConsumerState<_ChangePassword> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Change password')),
+      appBar: AppBar(title: Text(context.tr(StringKeys.accountChangePassword))),
       body: FormBody(
         formKey: _key,
         children: [
           PasswordField(
             controller: _old,
-            label: 'Current password',
-            validator: (v) => Validators.required(v, 'Current password'),
+            label: context.tr(StringKeys.accountCurrentPassword),
+            validator: (v) => Validators.required(
+              v,
+              context.tr(StringKeys.accountCurrentPassword),
+            ),
           ),
           PasswordField(
             controller: _new,
-            label: 'New password',
+            label: context.tr(StringKeys.accountNewPassword),
             autofillHint: AutofillHints.newPassword,
             validator: (value) => value == _old.text
-                ? 'Choose a different password'
+                ? context.tr(StringKeys.accountChooseDifferentPassword)
                 : Validators.newPassword(value),
           ),
           PasswordField(
             controller: _confirm,
-            label: 'Confirm new password',
+            label: context.tr(StringKeys.accountConfirmNewPassword),
             autofillHint: AutofillHints.newPassword,
-            validator: (value) =>
-                value == _new.text ? null : 'Passwords do not match',
+            validator: (value) => value == _new.text
+                ? null
+                : context.tr(StringKeys.authPasswordsDoNotMatch),
             onSubmitted: _submit,
           ),
           if (_error != null) NoticeBanner(message: _error!),
           SubmitButton(
-            label: 'Change password',
+            label: context.tr(StringKeys.accountChangePassword),
             busy: _busy,
             onPressed: _submit,
           ),

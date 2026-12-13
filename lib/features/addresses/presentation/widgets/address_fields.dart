@@ -8,6 +8,7 @@ import '../../../../core/utils/validators.dart';
 import '../../domain/entities/address.dart';
 import '../providers/address_providers.dart';
 import 'region_field.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Holds what is typed into [AddressFields].
 class AddressFieldsController {
@@ -107,7 +108,9 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
     textInputAction: TextInputAction.next,
     validator: validator,
     decoration: InputDecoration(
-      labelText: optional ? '$label (optional)' : label,
+      labelText: optional
+          ? context.tr(StringKeys.commonOptional, {'label': label})
+          : label,
     ),
   );
 
@@ -138,7 +141,10 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
         SegmentedButton<int>(
           segments: [
             for (final type in Address.types.entries)
-              ButtonSegment(value: type.key, label: Text(type.value)),
+              ButtonSegment(
+                value: type.key,
+                label: Text(context.tr(type.value)),
+              ),
           ],
           selected: {c.addressType},
           onSelectionChanged: (value) =>
@@ -146,8 +152,9 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
         ),
         _text(
           c.fullName,
-          'Full name',
-          validator: (v) => Validators.required(v, 'Full name'),
+          context.tr(StringKeys.addressesFullName),
+          validator: (v) =>
+              Validators.required(v, context.tr(StringKeys.addressesFullName)),
           hints: const [AutofillHints.name],
           maxLength: 200,
         ),
@@ -174,10 +181,12 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
             hints: const [AutofillHints.email],
           ),
         RegionField(
-          label: 'District',
+          label: context.tr(StringKeys.addressesDistrict),
           regions: form.districts,
           value: c.districtId,
-          validator: () => district == null ? 'District is required' : null,
+          validator: () => district == null
+              ? context.tr(StringKeys.addressesDistrictRequired)
+              : null,
           onChanged: (id) {
             if (id == c.districtId) return;
             setState(() {
@@ -194,16 +203,18 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
         if (areas != null &&
             (areas.isLoading || areas.hasError || areaList.isNotEmpty))
           RegionField(
-            label: 'Area',
+            label: context.tr(StringKeys.addressesArea),
             regions: areaList,
             value: c.areaId,
             enabled: areaList.isNotEmpty,
-            helper: areas.isLoading ? 'Loading areas…' : null,
+            helper: areas.isLoading
+                ? context.tr(StringKeys.addressesLoadingAreas)
+                : null,
             validator: () => areaList.any((a) => a.id == c.areaId)
                 ? null
                 : areas.hasError
-                ? 'Areas did not load. Retry below.'
-                : 'Area is required',
+                ? context.tr(StringKeys.addressesAreasFailed)
+                : context.tr(StringKeys.addressesAreaRequired),
             onChanged: (id) => setState(() {
               c.areaId = id;
               c.areaName = areaList.firstWhere((a) => a.id == id).name;
@@ -217,10 +228,13 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
           ),
         _text(
           c.street,
-          'Street address',
+          context.tr(StringKeys.addressesStreet),
           optional: !form.streetAddressRequired,
           validator: form.streetAddressRequired
-              ? (v) => Validators.required(v, 'Street address')
+              ? (v) => Validators.required(
+                  v,
+                  context.tr(StringKeys.addressesStreet),
+                )
               : null,
           hints: const [AutofillHints.streetAddressLine1],
           maxLines: null,
@@ -229,10 +243,13 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
         if (form.zipEnabled)
           _text(
             c.zip,
-            'Postal code',
+            context.tr(StringKeys.addressesPostalCode),
             optional: !form.zipRequired,
             validator: form.zipRequired
-                ? (v) => Validators.required(v, 'Postal code')
+                ? (v) => Validators.required(
+                    v,
+                    context.tr(StringKeys.addressesPostalCode),
+                  )
                 : null,
             keyboard: TextInputType.number,
             hints: const [AutofillHints.postalCode],
@@ -241,9 +258,9 @@ class _AddressFieldsState extends ConsumerState<AddressFields> {
         if (widget.showDefault)
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Default address'),
+            title: Text(context.tr(StringKeys.addressesDefault)),
             subtitle: _wasDefault
-                ? const Text('Make another address the default to change this.')
+                ? Text(context.tr(StringKeys.addressesDefaultHint))
                 : null,
             value: c.isDefaultAddress,
             onChanged: _wasDefault

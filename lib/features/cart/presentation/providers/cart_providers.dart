@@ -5,7 +5,6 @@ import '../../../../core/utils/settled.dart';
 import '../../../../core/session/session.dart';
 import '../../../../core/utils/serial_queue.dart';
 import '../../../../core/widgets/async_view.dart';
-import '../../../product/domain/entities/attribute_selection.dart';
 import '../../../wishlist/presentation/providers/wishlist_providers.dart';
 import '../../cart_injection.dart';
 import '../../domain/entities/cart.dart';
@@ -31,16 +30,6 @@ class CartController extends _$CartController {
   }
 
   /// Returns the server's confirmation message.
-  Future<String> add(
-    int productId,
-    int quantity,
-    List<AttributeSelection> attributes,
-  ) => _queue.add(
-    () => _repository.add(productId, quantity, attributes),
-    // Adding answers with a count only, so read the cart again.
-    hold: _reread,
-  );
-
   Future<String> addVariant(int variantId, int quantity) => _queue.add(
     () => _repository.addVariant(variantId, quantity),
     hold: _reread,

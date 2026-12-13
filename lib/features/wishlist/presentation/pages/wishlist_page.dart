@@ -13,6 +13,7 @@ import '../../../../core/widgets/state_views.dart';
 import '../../../cart/presentation/widgets/line_item_card.dart';
 import '../../../home/presentation/providers/home_providers.dart';
 import '../providers/wishlist_providers.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class WishlistPage extends ConsumerStatefulWidget {
   const WishlistPage({super.key});
@@ -44,18 +45,18 @@ class _WishlistPageState extends ConsumerState<WishlistPage> {
   Widget build(BuildContext context) {
     if (!ref.watch(wishlistOnProvider)) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Wishlist')),
-        body: const EmptyView(
+        appBar: AppBar(title: Text(context.tr(StringKeys.navWishlist))),
+        body: EmptyView(
           icon: Icons.favorite_border,
-          title: 'The wishlist is not available',
-          message: 'The store has switched it off for now.',
+          title: context.tr(StringKeys.wishlistOff),
+          message: context.tr(StringKeys.commonStoreSwitchedOff),
         ),
       );
     }
     final cartOn = ref.watch(cartOnProvider);
     final controller = ref.read(wishlistControllerProvider.notifier);
     return Scaffold(
-      appBar: AppBar(title: const Text('Wishlist')),
+      appBar: AppBar(title: Text(context.tr(StringKeys.navWishlist))),
       body: AsyncView(
         value: ref.watch(wishlistControllerProvider),
         onRetry: () => ref.invalidate(wishlistControllerProvider),
@@ -65,11 +66,11 @@ class _WishlistPageState extends ConsumerState<WishlistPage> {
           child: wishlist.items.isEmpty
               ? EmptyView(
                   icon: Icons.favorite_border,
-                  title: 'Your wishlist is empty',
-                  message: 'Tap the heart on a product to save it here.',
+                  title: context.tr(StringKeys.wishlistEmptyTitle),
+                  message: context.tr(StringKeys.wishlistEmptyMessage),
                   action: FilledButton(
                     onPressed: () => context.go(Routes.home),
-                    child: const Text('Browse products'),
+                    child: Text(context.tr(StringKeys.wishlistBrowseProducts)),
                   ),
                 )
               : ListView.separated(
@@ -95,20 +96,23 @@ class _WishlistPageState extends ConsumerState<WishlistPage> {
                           children: [
                             if (!item.inStock)
                               Text(
-                                'Out of stock',
+                                context.tr(StringKeys.commonOutOfStock),
                                 style: context.texts.labelLarge?.copyWith(
                                   color: context.colors.error,
                                 ),
                               ),
                             const Spacer(),
                             IconButton(
-                              tooltip: 'Remove ${item.productName}',
+                              tooltip: context.tr(
+                                StringKeys.wishlistRemoveNamed,
+                                {'name': item.productName},
+                              ),
                               onPressed: busy
                                   ? null
                                   : () => _change(
                                       item.id,
                                       () => controller.remove(item.id),
-                                      'Removed from your wishlist',
+                                      context.tr(StringKeys.wishlistRemoved),
                                     ),
                               icon: const Icon(Icons.delete_outline),
                             ),
@@ -120,10 +124,14 @@ class _WishlistPageState extends ConsumerState<WishlistPage> {
                                     : () => _change(
                                         item.id,
                                         () => controller.moveToCart(item.id),
-                                        'Moved to your cart',
+                                        context.tr(
+                                          StringKeys.wishlistMovedToCart,
+                                        ),
                                       ),
                                 icon: const Icon(Icons.add_shopping_cart),
-                                label: const Text('Move to cart'),
+                                label: Text(
+                                  context.tr(StringKeys.wishlistMoveToCart),
+                                ),
                               ),
                           ],
                         ),

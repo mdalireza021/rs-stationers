@@ -22,6 +22,9 @@ _Order _$OrderFromJson(Map<String, dynamic> json) => _Order(
   orderStatus: json['OrderStatus'] as String?,
   paymentStatus: json['PaymentStatus'] as String?,
   shippingStatus: json['ShippingStatus'] as String?,
+  totals: json['Totals'] == null
+      ? null
+      : OrderTotals.fromJson(json['Totals'] as Map<String, dynamic>),
   formattedSubTotal: json['FormattedSubTotal'] as String?,
   subTotalDiscount: json['SubTotalDiscount'] as num?,
   formattedSubTotalDiscount: json['FormattedSubTotalDiscount'] as String?,
@@ -76,6 +79,7 @@ Map<String, dynamic> _$OrderToJson(_Order instance) => <String, dynamic>{
   'OrderStatus': instance.orderStatus,
   'PaymentStatus': instance.paymentStatus,
   'ShippingStatus': instance.shippingStatus,
+  'Totals': instance.totals?.toJson(),
   'FormattedSubTotal': instance.formattedSubTotal,
   'SubTotalDiscount': instance.subTotalDiscount,
   'FormattedSubTotalDiscount': instance.formattedSubTotalDiscount,
@@ -121,7 +125,10 @@ Map<String, dynamic> _$OrderStatusStepToJson(_OrderStatusStep instance) =>
     };
 
 _OrderItem _$OrderItemFromJson(Map<String, dynamic> json) => _OrderItem(
-  productId: (json['ProductId'] as num).toInt(),
+  variantId: (json['VariantId'] as num?)?.toInt(),
+  catalogProductId: (json['CatalogProductId'] as num?)?.toInt(),
+  variantTitle: json['VariantTitle'] as String?,
+  sku: json['Sku'] as String?,
   productSeName: json['ProductSeName'] as String?,
   productName: json['ProductName'] as String,
   pictureUrl: json['PictureUrl'] as String?,
@@ -133,7 +140,10 @@ _OrderItem _$OrderItemFromJson(Map<String, dynamic> json) => _OrderItem(
 
 Map<String, dynamic> _$OrderItemToJson(_OrderItem instance) =>
     <String, dynamic>{
-      'ProductId': instance.productId,
+      'VariantId': instance.variantId,
+      'CatalogProductId': instance.catalogProductId,
+      'VariantTitle': instance.variantTitle,
+      'Sku': instance.sku,
       'ProductSeName': instance.productSeName,
       'ProductName': instance.productName,
       'PictureUrl': instance.pictureUrl,

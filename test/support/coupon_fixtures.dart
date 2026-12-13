@@ -19,6 +19,10 @@ Map<String, dynamic> availableCouponJson({
   'ApplicabilityScope': scope,
 };
 
+String _money(num value) => value.toStringAsFixed(2);
+
+/// A coupon route's answer: the flag, the code, the error and the server's
+/// `Totals`. The numbers are test data, written as the server would.
 Map<String, dynamic> breakdownJson({
   bool applied = true,
   String? code = 'EID25',
@@ -27,33 +31,26 @@ Map<String, dynamic> breakdownJson({
   num? shipping = 80,
   num payable = 440,
   Map<String, dynamic>? error,
-  List<Map<String, dynamic>>? items,
 }) => {
   'Applied': applied,
   'CouponCode': code,
-  'Name': applied || code != null ? 'Eid sale' : null,
-  'Description': null,
-  'DiscountType': applied ? 'PERCENTAGE' : null,
-  'DiscountValue': applied ? 10 : null,
-  'ExpiresAt': null,
-  'SubTotal': 400,
-  'EligibleSubTotal': applied ? 400 : 0,
-  'DiscountAmount': applied ? discount : 0,
-  'ShippingDiscount': shippingDiscount,
-  'ShippingCharge': shipping,
-  'ShippingPending': shipping == null,
-  'TaxAmount': 0,
-  'PaymentFee': 0,
-  'PayableAmount': payable,
-  'Items': items ?? [
-    {
-      'VariantId': 5,
-      'ProductId': 3,
-      'Quantity': 2,
-      'LineSubTotal': 400,
-      'DiscountAmount': applied ? discount : 0,
-      'Eligible': applied,
-    },
-  ],
   'CouponError': error,
+  'Totals': {
+    'currency': 'BDT',
+    'itemsSubtotal': _money(400),
+    'productDiscountTotal': '0.00',
+    'couponDiscountTotal': _money(applied ? discount : 0),
+    'itemsTotal': _money(400 - (applied ? discount : 0)),
+    'shippingSubtotal': shipping == null
+        ? null
+        : _money(shipping + shippingDiscount),
+    'shippingDiscountTotal': shipping == null ? null : _money(shippingDiscount),
+    'shippingTotal': shipping == null ? null : _money(shipping),
+    'feeTotal': '0.00',
+    'discountTotal': shipping == null
+        ? null
+        : _money((applied ? discount : 0) + shippingDiscount),
+    'grandTotal': shipping == null ? null : _money(payable),
+    'isFinal': shipping != null,
+  },
 };

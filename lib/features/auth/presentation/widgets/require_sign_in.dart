@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router/routes.dart';
 import '../../../../core/session/session.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Shows [child] to a signed-in customer, and a sign-in prompt to a guest.
 /// A session that expires while a page is open ends up here too.
@@ -21,11 +22,11 @@ class RequireSignIn extends ConsumerWidget {
       appBar: AppBar(title: Text(title)),
       body: EmptyView(
         icon: Icons.lock_outline,
-        title: 'Please sign in',
-        message: 'This is part of your account.',
+        title: context.tr(StringKeys.authPleaseSignIn),
+        message: context.tr(StringKeys.authPartOfAccount),
         action: FilledButton(
           onPressed: () => context.push(Routes.login),
-          child: const Text('Sign in'),
+          child: Text(context.tr(StringKeys.authSignIn)),
         ),
       ),
     );

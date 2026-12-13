@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_tokens.dart';
+import '../l10n/l10n.dart';
 
 /// A button that shows progress and ignores taps while work is under way.
 class SubmitButton extends StatelessWidget {
@@ -23,11 +24,11 @@ class SubmitButton extends StatelessWidget {
     return FilledButton(
       onPressed: busy ? null : onPressed,
       child: busy
-          ? const SizedBox.square(
+          ? SizedBox.square(
               dimension: 22,
               child: CircularProgressIndicator(
                 strokeWidth: 2.5,
-                semanticsLabel: 'Working',
+                semanticsLabel: context.tr(StringKeys.commonWorking),
               ),
             )
           : Row(

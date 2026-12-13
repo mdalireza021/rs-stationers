@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_tokens.dart';
+import '../l10n/l10n.dart';
 
 class QuantityStepper extends StatelessWidget {
   const QuantityStepper({
@@ -36,7 +37,7 @@ class QuantityStepper extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           IconButton(
-            tooltip: 'Decrease quantity',
+            tooltip: context.tr(StringKeys.commonDecreaseQuantity),
             onPressed: enabled && value > min
                 ? () => onChanged(within(value - 1))
                 : null,
@@ -55,7 +56,7 @@ class QuantityStepper extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'Increase quantity',
+            tooltip: context.tr(StringKeys.commonIncreaseQuantity),
             onPressed: enabled && (max == null || value < max)
                 ? () => onChanged(within(value + 1))
                 : null,

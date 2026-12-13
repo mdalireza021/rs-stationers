@@ -79,7 +79,7 @@ final class AppSettingsProvider
   }
 }
 
-String _$appSettingsHash() => r'6908a44710133fc361805f8581dba28e71995bbd';
+String _$appSettingsHash() => r'6ec6d024c92f777864a149404369645465e68d8a';
 
 @ProviderFor(homeSlider)
 final homeSliderProvider = HomeSliderProvider._();
@@ -117,7 +117,7 @@ final class HomeSliderProvider
   }
 }
 
-String _$homeSliderHash() => r'71af73a98a9c288f16d56846b3d196b428a9f42e';
+String _$homeSliderHash() => r'ecfeb5b89dc279aa780d694d35fe82c9aa23575f';
 
 @ProviderFor(featuredProducts)
 final featuredProductsProvider = FeaturedProductsProvider._();
@@ -158,7 +158,7 @@ final class FeaturedProductsProvider
   }
 }
 
-String _$featuredProductsHash() => r'51f0ee5e1b016035e33876ac5659d5de91b6bf9b';
+String _$featuredProductsHash() => r'cf90c5c192b7bff632bd82aa85609f8c4777e55b';
 
 /// The store can switch these off. On until it says otherwise.
 

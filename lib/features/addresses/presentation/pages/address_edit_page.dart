@@ -11,6 +11,7 @@ import '../../../auth/presentation/widgets/require_sign_in.dart';
 import '../../domain/entities/address.dart';
 import '../providers/address_providers.dart';
 import '../widgets/address_fields.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Adds an address, or edits the one with [addressId]. Pops with the saved
 /// address.
@@ -22,7 +23,9 @@ class AddressEditPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final id = addressId;
-    final title = id == null ? 'New address' : 'Edit address';
+    final title = id == null
+        ? context.tr(StringKeys.addressesNew)
+        : context.tr(StringKeys.addressesEdit);
     return RequireSignIn(
       title: title,
       child: Scaffold(
@@ -93,7 +96,11 @@ class _AddressFormState extends ConsumerState<_AddressForm> {
           showDefault: true,
         ),
         if (_error != null) NoticeBanner(message: _error!),
-        SubmitButton(label: 'Save address', busy: _busy, onPressed: _save),
+        SubmitButton(
+          label: context.tr(StringKeys.addressesSave),
+          busy: _busy,
+          onPressed: _save,
+        ),
       ],
     );
   }

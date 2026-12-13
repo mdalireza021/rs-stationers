@@ -7,6 +7,7 @@ import '../../../../core/widgets/state_views.dart';
 import '../../domain/entities/listing_query.dart';
 import '../providers/listing_providers.dart';
 import '../widgets/listing_view.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// A category or brand.
 class ListingPage extends ConsumerWidget {
@@ -20,7 +21,7 @@ class ListingPage extends ConsumerWidget {
     if (source == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const EmptyView(title: 'Page not found'),
+        body: EmptyView(title: context.tr(StringKeys.commonPageNotFound)),
       );
     }
     final name = ref
@@ -33,7 +34,7 @@ class ListingPage extends ConsumerWidget {
         title: Text(name ?? ''),
         actions: [
           IconButton(
-            tooltip: 'Search',
+            tooltip: context.tr(StringKeys.commonSearch),
             onPressed: () => context.push(Routes.search),
             icon: const Icon(Icons.search),
           ),

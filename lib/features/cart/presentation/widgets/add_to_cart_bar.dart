@@ -12,6 +12,7 @@ import '../../../home/presentation/providers/home_providers.dart';
 import '../../../product/domain/entities/product_details.dart';
 import '../../../product/presentation/providers/product_providers.dart';
 import '../providers/cart_providers.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Quantity and "Add to cart" at the bottom of the product page.
 class AddToCartBar extends ConsumerStatefulWidget {
@@ -40,9 +41,9 @@ class _AddToCartBarState extends ConsumerState<AddToCartBar> {
       if (!mounted) return;
       showMessage(
         context,
-        message.isEmpty ? 'Added to your cart' : message,
+        message.isEmpty ? context.tr(StringKeys.cartAdded) : message,
         action: SnackBarAction(
-          label: 'View cart',
+          label: context.tr(StringKeys.cartView),
           onPressed: () => router.go(Routes.cart),
         ),
       );
@@ -113,7 +114,9 @@ class _AddToCartBarState extends ConsumerState<AddToCartBar> {
       const SizedBox(width: Space.md),
       Expanded(
         child: SubmitButton(
-          label: state.canBuy ? 'Add to cart' : 'Out of stock',
+          label: state.canBuy
+              ? context.tr(StringKeys.cartAdd)
+              : context.tr(StringKeys.commonOutOfStock),
           icon: Icons.add_shopping_cart,
           busy: _busy,
           onPressed: state.canBuy ? _add : null,

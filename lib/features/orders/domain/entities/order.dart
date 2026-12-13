@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../addresses/domain/entities/address.dart';
+import 'order_totals.dart';
 
 part 'order.freezed.dart';
 part 'order.g.dart';
@@ -18,6 +19,9 @@ abstract class Order with _$Order {
     String? orderStatus,
     String? paymentStatus,
     String? shippingStatus,
+
+    /// The amounts as the server worked them out. Null from an older server.
+    OrderTotals? totals,
     String? formattedSubTotal,
     num? subTotalDiscount,
     String? formattedSubTotalDiscount,
@@ -64,7 +68,10 @@ abstract class OrderStatusStep with _$OrderStatusStep {
 @freezed
 abstract class OrderItem with _$OrderItem {
   const factory OrderItem({
-    required int productId,
+    int? variantId,
+    int? catalogProductId,
+    String? variantTitle,
+    String? sku,
     String? productSeName,
     required String productName,
     String? pictureUrl,

@@ -3,6 +3,10 @@ abstract final class Endpoints {
   // App start
   static const appStart = '/appstart';
 
+  // Languages
+  static const languages = '/storefront/languages';
+  static const languageResources = '/storefront/language-resources';
+
   // Home
   static const appLandingSettings = '/home/applandingsettings';
   static const sliders = '/home/sliders';

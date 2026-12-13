@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
+import 'core/l10n/language_provider.dart';
 import 'core/push/push_handlers.dart';
 import 'core/session/device_id.dart';
 import 'core/session/session.dart';
@@ -32,6 +33,9 @@ Future<void> main() async {
         deviceIdProvider.overrideWithValue(session.deviceId),
         initialTokenProvider.overrideWithValue(session.token),
         initialThemeModeProvider.overrideWithValue(readThemeMode(preferences)),
+        initialLanguageCodeProvider.overrideWithValue(
+          readLanguageCode(preferences),
+        ),
       ],
       child: const App(),
     ),

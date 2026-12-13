@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../domain/entities/product_details.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Swipeable pictures with a counter and thumbnails; tap to zoom.
 class ProductGallery extends StatefulWidget {
@@ -79,8 +80,13 @@ class _ProductGalleryState extends State<ProductGallery> {
                             right: Space.md,
                             child: _Pill(
                               text: '${_page + 1} / ${pictures.length}',
-                              semantics:
-                                  'Picture ${_page + 1} of ${pictures.length}',
+                              semantics: context.tr(
+                                StringKeys.productPictureOf,
+                                {
+                                  'current': _page + 1,
+                                  'total': pictures.length,
+                                },
+                              ),
                             ),
                           ),
                         Positioned(
@@ -100,7 +106,9 @@ class _ProductGalleryState extends State<ProductGallery> {
                                   Icons.zoom_out_map_rounded,
                                   size: 18,
                                   color: context.colors.onSurfaceVariant,
-                                  semanticLabel: 'Tap the picture to zoom',
+                                  semanticLabel: context.tr(
+                                    StringKeys.productZoomHint,
+                                  ),
                                 ),
                               ),
                             ),
@@ -152,7 +160,7 @@ class _Thumbnail extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: 'Show picture ${index + 1}',
+      label: context.tr(StringKeys.productShowPicture, {'number': index + 1}),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         width: 64,
@@ -255,7 +263,12 @@ class _ZoomViewState extends State<_ZoomView> {
               onPressed: () => Navigator.of(context).pop(_page),
             ),
             title: pictures.length > 1
-                ? Text('${_page + 1} of ${pictures.length}')
+                ? Text(
+                    context.tr(StringKeys.productPageOf, {
+                      'current': _page + 1,
+                      'total': pictures.length,
+                    }),
+                  )
                 : null,
           ),
           body: PageView.builder(

@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../catalog/domain/entities/picture.dart';
-import '../../../product/domain/entities/attribute_selection.dart';
+import '../../../orders/domain/entities/order_totals.dart';
 
 part 'cart.freezed.dart';
 part 'cart.g.dart';
@@ -15,6 +15,9 @@ abstract class Cart with _$Cart {
   const factory Cart({
     @JsonKey(fromJson: _lines) @Default(<LineItem>[]) List<LineItem> items,
     String? formattedSubTotal,
+
+    /// Null from a server that does not send `Totals` yet.
+    @JsonKey(fromJson: _totals) OrderTotals? totals,
     // Null from a server that does not send these yet.
     num? totalBeforeShipping,
     String? formattedTotalBeforeShipping,
@@ -45,18 +48,20 @@ abstract class Cart with _$Cart {
 abstract class LineItem with _$LineItem {
   const factory LineItem({
     @JsonKey(fromJson: _text) required String id,
-    @JsonKey(fromJson: _number) @Default(0) int productId,
-
-    /// Set on the line of a variant, whose [productId] is 0.
-    int? variantId,
+    @JsonKey(fromJson: _number) @Default(0) int variantId,
     int? catalogProductId,
+    String? variantTitle,
+    String? sku,
+    num? unitPrice,
     String? productSeName,
     @JsonKey(fromJson: _text) @Default('') String productName,
     Picture? picture,
     String? attributeInfo,
-    List<AttributeSelection>? attributes,
     String? formattedUnitPrice,
     String? formattedSubTotal,
+    String? lineSubtotal,
+    String? lineDiscountTotal,
+    String? lineTotal,
     @Default(1) int quantity,
     @Default(1) int orderMinimumQuantity,
     int? orderMaximumQuantity,
@@ -75,6 +80,16 @@ String _text(Object? value) => value?.toString() ?? '';
 int _number(Object? value) =>
     value is num ? value.toInt() : int.tryParse('$value') ?? 0;
 
+OrderTotals? _totals(Object? value) {
+  if (value is! Map<String, dynamic>) return null;
+  try {
+    return OrderTotals.fromJson(value);
+  } catch (error) {
+    debugPrint('Cart totals skipped: $error');
+    return null;
+  }
+}
+
 List<String> _texts(Object? value) => [
   if (value is List)
     for (final item in value)
@@ -84,8 +99,7 @@ List<String> _texts(Object? value) => [
 /// A line that cannot be read is left out; the server still prices the cart.
 List<LineItem> _lines(Object? value) => [
   if (value is List)
-    for (final item in value)
-      ?_line(item),
+    for (final item in value) ?_line(item),
 ];
 
 LineItem? _line(Object? json) {

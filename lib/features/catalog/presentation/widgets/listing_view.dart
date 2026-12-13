@@ -12,6 +12,7 @@ import '../../domain/entities/listing_query.dart';
 import '../providers/listing_providers.dart';
 import 'filter_sheet.dart';
 import 'product_grid.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Sort and filter bar over an endlessly scrolling product grid.
 class ListingView extends ConsumerWidget {
@@ -110,7 +111,11 @@ class ListingView extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            total == 1 ? '1 product' : '$total products',
+                            total == 1
+                                ? context.tr(StringKeys.catalogOneProduct)
+                                : context.tr(StringKeys.catalogProductsCount, {
+                                    'count': total,
+                                  }),
                             style: context.texts.labelLarge,
                           ),
                         ),
@@ -127,7 +132,7 @@ class ListingView extends ConsumerWidget {
                             }
                           },
                           icon: const Icon(Icons.swap_vert),
-                          label: const Text('Sort'),
+                          label: Text(context.tr(StringKeys.catalogSort)),
                         ),
                         if (filters != null)
                           TextButton.icon(
@@ -144,8 +149,10 @@ class ListingView extends ConsumerWidget {
                             icon: const Icon(Icons.tune),
                             label: Text(
                               query.filterCount == 0
-                                  ? 'Filter'
-                                  : 'Filter (${query.filterCount})',
+                                  ? context.tr(StringKeys.catalogFilter)
+                                  : context.tr(StringKeys.catalogFilterCount, {
+                                      'count': query.filterCount,
+                                    }),
                             ),
                           ),
                       ],
@@ -157,16 +164,18 @@ class ListingView extends ConsumerWidget {
                     hasScrollBody: false,
                     child: EmptyView(
                       icon: Icons.search_off,
-                      title: 'No products found',
+                      title: context.tr(StringKeys.catalogNoProducts),
                       message: query.filterCount > 0
-                          ? 'Try removing some filters.'
+                          ? context.tr(StringKeys.catalogNoProductsHint)
                           : null,
                       action: query.filterCount > 0
                           ? OutlinedButton(
                               onPressed: () => ref
                                   .read(queryProvider.notifier)
                                   .apply(ListingQuery(sort: query.sort)),
-                              child: const Text('Clear filters'),
+                              child: Text(
+                                context.tr(StringKeys.catalogClearFilters),
+                              ),
                             )
                           : null,
                     ),
@@ -189,7 +198,9 @@ class ListingView extends ConsumerWidget {
                               onPressed: () =>
                                   ref.read(provider.notifier).loadMore(),
                               icon: const Icon(Icons.refresh),
-                              label: const Text('Could not load more. Retry'),
+                              label: Text(
+                                context.tr(StringKeys.catalogLoadMoreFailed),
+                              ),
                             ),
                           )
                         : null,
