@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:rs_stationers/core/theme/app_colors.dart';
 
 import '../../../../app/router/routes.dart';
 import '../../../../core/push/device_registration.dart';
@@ -76,6 +77,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
     );
     final error = _error;
     return Scaffold(
+      backgroundColor: AppColors.black,
       body: SafeArea(
         child: error == null
             ? Center(child: logo)

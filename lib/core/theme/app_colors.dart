@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 /// Brand colours. Change [seed] to restyle the whole app.
 abstract final class AppColors {
   static const seed = Color(0xFF1F4E8C);
+  static const black = Color(0xff000000);
 }
 
 /// Meanings Material's scheme has no slot for.
