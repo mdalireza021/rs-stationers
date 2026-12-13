@@ -214,52 +214,14 @@ class _HomeHeader extends ConsumerWidget {
                 ? const _BundledLogo()
                 : CachedNetworkImage(
                     imageUrl: logoUrl.toString(),
-                    width: 44,
+                    width: 120,
                     height: 44,
-                    fit: BoxFit.contain,
+                    fit: BoxFit.fitWidth,
                     // The bundled logo shows while the store's loads or if it
                     // cannot be read.
                     placeholder: (_, _) => const _BundledLogo(),
                     errorWidget: (_, _, _) => const _BundledLogo(),
                   ),
-          ),
-          const SizedBox(width: Space.md),
-          Expanded(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  context.tr(StringKeys.appName),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.texts.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: context.colors.primary,
-                  ),
-                ),
-                Text(
-                  context.tr(StringKeys.homeTagline),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.texts.bodySmall?.copyWith(
-                    color: context.colors.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: Space.sm),
-          IconButton.filledTonal(
-            tooltip: context.tr(StringKeys.navAccount),
-            style: IconButton.styleFrom(
-              fixedSize: const Size.square(48),
-              backgroundColor: context.colors.surfaceContainerHighest,
-              foregroundColor: context.colors.onSurface,
-              side: BorderSide(color: context.colors.outlineVariant),
-            ),
-            onPressed: () => context.go(Routes.account),
-            icon: const Icon(Icons.person_outline_rounded),
           ),
         ],
       ),
@@ -273,8 +235,9 @@ class _BundledLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Image.asset(
     'assets/images/logo.png',
-    width: 44,
+    width: 120,
     height: 44,
+    fit: BoxFit.fitWidth,
     excludeFromSemantics: true,
   );
 }
