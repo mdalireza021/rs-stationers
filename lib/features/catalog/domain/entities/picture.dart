@@ -6,7 +6,7 @@ part 'picture.g.dart';
 @freezed
 abstract class Picture with _$Picture {
   const factory Picture({
-    int? id,
+    @JsonKey(fromJson: _id) int? id,
     String? imageUrl,
     String? thumbImageUrl,
     String? fullSizeImageUrl,
@@ -17,3 +17,6 @@ abstract class Picture with _$Picture {
   factory Picture.fromJson(Map<String, dynamic> json) =>
       _$PictureFromJson(json);
 }
+
+int? _id(Object? value) =>
+    value is num ? value.toInt() : int.tryParse('$value');

@@ -7,6 +7,7 @@ import 'package:rs_stationers/app/app.dart';
 import 'package:rs_stationers/core/error/failures.dart';
 import 'package:rs_stationers/core/session/session.dart';
 import 'package:rs_stationers/core/widgets/quantity_stepper.dart';
+import 'package:rs_stationers/features/cart/domain/entities/cart.dart';
 import 'package:rs_stationers/features/cart/presentation/providers/cart_providers.dart';
 
 import '../support/fake_api.dart';
@@ -14,6 +15,30 @@ import '../support/fixtures.dart';
 import '../support/pump_app.dart';
 
 void main() {
+  test('odd values in a 200 answer do not hide the cart', () {
+    final odd = {
+      ...lineJson(id: 'odd'),
+      'ProductName': null,
+      'Warnings': [null, '', 'Low stock'],
+      'Picture': {'Id': '7'},
+    };
+    final cart = Cart.fromJson(
+      cartJson(
+        items: [
+          lineJson(),
+          {...lineJson(id: 'num'), 'Id': 42},
+          odd,
+          {'Id': 'broken', 'Quantity': 1, 'Picture': 'not a map'},
+        ],
+      ),
+    );
+
+    expect(cart.items.map((i) => i.id), ['a1', '42', 'odd']);
+    expect(cart.items.last.productName, '');
+    expect(cart.items.last.warnings, ['Low stock']);
+    expect(cart.items.last.picture?.id, 7);
+  });
+
   test('replaces the cart with each answer and reloads on failure', () async {
     var refuse = false;
     final api = FakeApi((route, _) {

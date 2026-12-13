@@ -7,11 +7,7 @@ part of 'cart.dart';
 // **************************************************************************
 
 _Cart _$CartFromJson(Map<String, dynamic> json) => _Cart(
-  items:
-      (json['Items'] as List<dynamic>?)
-          ?.map((e) => LineItem.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const <LineItem>[],
+  items: json['Items'] == null ? const <LineItem>[] : _lines(json['Items']),
   formattedSubTotal: json['FormattedSubTotal'] as String?,
   totalBeforeShipping: json['TotalBeforeShipping'] as num?,
   formattedTotalBeforeShipping: json['FormattedTotalBeforeShipping'] as String?,
@@ -25,9 +21,9 @@ _Cart _$CartFromJson(Map<String, dynamic> json) => _Cart(
   isFreeShipping: json['IsFreeShipping'] as bool? ?? false,
   totalShoppingCartProducts:
       (json['TotalShoppingCartProducts'] as num?)?.toInt() ?? 0,
-  warnings:
-      (json['Warnings'] as List<dynamic>?)?.map((e) => e as String).toList() ??
-      const <String>[],
+  warnings: json['Warnings'] == null
+      ? const <String>[]
+      : _texts(json['Warnings']),
   isCheckoutAllowed: json['IsCheckoutAllowed'] as bool? ?? false,
 );
 
@@ -48,12 +44,12 @@ Map<String, dynamic> _$CartToJson(_Cart instance) => <String, dynamic>{
 };
 
 _LineItem _$LineItemFromJson(Map<String, dynamic> json) => _LineItem(
-  id: json['Id'] as String,
-  productId: (json['ProductId'] as num).toInt(),
+  id: _text(json['Id']),
+  productId: json['ProductId'] == null ? 0 : _number(json['ProductId']),
   variantId: (json['VariantId'] as num?)?.toInt(),
   catalogProductId: (json['CatalogProductId'] as num?)?.toInt(),
   productSeName: json['ProductSeName'] as String?,
-  productName: json['ProductName'] as String,
+  productName: json['ProductName'] == null ? '' : _text(json['ProductName']),
   picture: json['Picture'] == null
       ? null
       : Picture.fromJson(json['Picture'] as Map<String, dynamic>),
@@ -66,9 +62,9 @@ _LineItem _$LineItemFromJson(Map<String, dynamic> json) => _LineItem(
   quantity: (json['Quantity'] as num?)?.toInt() ?? 1,
   orderMinimumQuantity: (json['OrderMinimumQuantity'] as num?)?.toInt() ?? 1,
   orderMaximumQuantity: (json['OrderMaximumQuantity'] as num?)?.toInt(),
-  warnings:
-      (json['Warnings'] as List<dynamic>?)?.map((e) => e as String).toList() ??
-      const <String>[],
+  warnings: json['Warnings'] == null
+      ? const <String>[]
+      : _texts(json['Warnings']),
   inStock: json['InStock'] as bool? ?? true,
 );
 

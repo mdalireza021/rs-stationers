@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Picture {
 
- int? get id; String? get imageUrl; String? get thumbImageUrl; String? get fullSizeImageUrl; String? get title; String? get alternateText;
+@JsonKey(fromJson: _id) int? get id; String? get imageUrl; String? get thumbImageUrl; String? get fullSizeImageUrl; String? get title; String? get alternateText;
 /// Create a copy of Picture
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $PictureCopyWith<$Res>  {
   factory $PictureCopyWith(Picture value, $Res Function(Picture) _then) = _$PictureCopyWithImpl;
 @useResult
 $Res call({
- int? id, String? imageUrl, String? thumbImageUrl, String? fullSizeImageUrl, String? title, String? alternateText
+@JsonKey(fromJson: _id) int? id, String? imageUrl, String? thumbImageUrl, String? fullSizeImageUrl, String? title, String? alternateText
 });
 
 
@@ -164,7 +164,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String? imageUrl,  String? thumbImageUrl,  String? fullSizeImageUrl,  String? title,  String? alternateText)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _id)  int? id,  String? imageUrl,  String? thumbImageUrl,  String? fullSizeImageUrl,  String? title,  String? alternateText)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Picture() when $default != null:
 return $default(_that.id,_that.imageUrl,_that.thumbImageUrl,_that.fullSizeImageUrl,_that.title,_that.alternateText);case _:
@@ -185,7 +185,7 @@ return $default(_that.id,_that.imageUrl,_that.thumbImageUrl,_that.fullSizeImageU
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String? imageUrl,  String? thumbImageUrl,  String? fullSizeImageUrl,  String? title,  String? alternateText)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _id)  int? id,  String? imageUrl,  String? thumbImageUrl,  String? fullSizeImageUrl,  String? title,  String? alternateText)  $default,) {final _that = this;
 switch (_that) {
 case _Picture():
 return $default(_that.id,_that.imageUrl,_that.thumbImageUrl,_that.fullSizeImageUrl,_that.title,_that.alternateText);case _:
@@ -205,7 +205,7 @@ return $default(_that.id,_that.imageUrl,_that.thumbImageUrl,_that.fullSizeImageU
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String? imageUrl,  String? thumbImageUrl,  String? fullSizeImageUrl,  String? title,  String? alternateText)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: _id)  int? id,  String? imageUrl,  String? thumbImageUrl,  String? fullSizeImageUrl,  String? title,  String? alternateText)?  $default,) {final _that = this;
 switch (_that) {
 case _Picture() when $default != null:
 return $default(_that.id,_that.imageUrl,_that.thumbImageUrl,_that.fullSizeImageUrl,_that.title,_that.alternateText);case _:
@@ -220,10 +220,10 @@ return $default(_that.id,_that.imageUrl,_that.thumbImageUrl,_that.fullSizeImageU
 @JsonSerializable()
 
 class _Picture implements Picture {
-  const _Picture({this.id, this.imageUrl, this.thumbImageUrl, this.fullSizeImageUrl, this.title, this.alternateText});
+  const _Picture({@JsonKey(fromJson: _id) this.id, this.imageUrl, this.thumbImageUrl, this.fullSizeImageUrl, this.title, this.alternateText});
   factory _Picture.fromJson(Map<String, dynamic> json) => _$PictureFromJson(json);
 
-@override final  int? id;
+@override@JsonKey(fromJson: _id) final  int? id;
 @override final  String? imageUrl;
 @override final  String? thumbImageUrl;
 @override final  String? fullSizeImageUrl;
@@ -265,7 +265,7 @@ abstract mixin class _$PictureCopyWith<$Res> implements $PictureCopyWith<$Res> {
   factory _$PictureCopyWith(_Picture value, $Res Function(_Picture) _then) = __$PictureCopyWithImpl;
 @override @useResult
 $Res call({
- int? id, String? imageUrl, String? thumbImageUrl, String? fullSizeImageUrl, String? title, String? alternateText
+@JsonKey(fromJson: _id) int? id, String? imageUrl, String? thumbImageUrl, String? fullSizeImageUrl, String? title, String? alternateText
 });
 
 

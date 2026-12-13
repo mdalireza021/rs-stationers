@@ -14,9 +14,9 @@ part of 'cart.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
-mixin _$Cart {
+mixin _$Cart implements DiagnosticableTreeMixin {
 
- List<LineItem> get items; String? get formattedSubTotal; num? get totalBeforeShipping; String? get formattedTotalBeforeShipping; num? get amountToOrderMinimum; String? get formattedAmountToOrderMinimum; num? get freeShippingOverAmount; num? get amountToFreeShipping; String? get formattedAmountToFreeShipping; bool get isFreeShipping; int get totalShoppingCartProducts; List<String> get warnings; bool get isCheckoutAllowed;
+@JsonKey(fromJson: _lines) List<LineItem> get items; String? get formattedSubTotal; num? get totalBeforeShipping; String? get formattedTotalBeforeShipping; num? get amountToOrderMinimum; String? get formattedAmountToOrderMinimum; num? get freeShippingOverAmount; num? get amountToFreeShipping; String? get formattedAmountToFreeShipping; bool get isFreeShipping; int get totalShoppingCartProducts;@JsonKey(fromJson: _texts) List<String> get warnings; bool get isCheckoutAllowed;
 /// Create a copy of Cart
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,6 +26,13 @@ $CartCopyWith<Cart> get copyWith => _$CartCopyWithImpl<Cart>(this as Cart, _$ide
   /// Serializes this Cart to a JSON map.
   Map<String, dynamic> toJson();
 
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  final _this = this as Cart;
+  properties
+    ..add(DiagnosticsProperty('type', 'Cart'))
+    ..add(DiagnosticsProperty('items', _this.items))..add(DiagnosticsProperty('formattedSubTotal', _this.formattedSubTotal))..add(DiagnosticsProperty('totalBeforeShipping', _this.totalBeforeShipping))..add(DiagnosticsProperty('formattedTotalBeforeShipping', _this.formattedTotalBeforeShipping))..add(DiagnosticsProperty('amountToOrderMinimum', _this.amountToOrderMinimum))..add(DiagnosticsProperty('formattedAmountToOrderMinimum', _this.formattedAmountToOrderMinimum))..add(DiagnosticsProperty('freeShippingOverAmount', _this.freeShippingOverAmount))..add(DiagnosticsProperty('amountToFreeShipping', _this.amountToFreeShipping))..add(DiagnosticsProperty('formattedAmountToFreeShipping', _this.formattedAmountToFreeShipping))..add(DiagnosticsProperty('isFreeShipping', _this.isFreeShipping))..add(DiagnosticsProperty('totalShoppingCartProducts', _this.totalShoppingCartProducts))..add(DiagnosticsProperty('warnings', _this.warnings))..add(DiagnosticsProperty('isCheckoutAllowed', _this.isCheckoutAllowed));
+}
 
 @override
 bool operator ==(Object other) {
@@ -41,7 +48,7 @@ int get hashCode {
 }
 
 @override
-String toString() {
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   final _this = this as Cart;
   return 'Cart(items: ${_this.items}, formattedSubTotal: ${_this.formattedSubTotal}, totalBeforeShipping: ${_this.totalBeforeShipping}, formattedTotalBeforeShipping: ${_this.formattedTotalBeforeShipping}, amountToOrderMinimum: ${_this.amountToOrderMinimum}, formattedAmountToOrderMinimum: ${_this.formattedAmountToOrderMinimum}, freeShippingOverAmount: ${_this.freeShippingOverAmount}, amountToFreeShipping: ${_this.amountToFreeShipping}, formattedAmountToFreeShipping: ${_this.formattedAmountToFreeShipping}, isFreeShipping: ${_this.isFreeShipping}, totalShoppingCartProducts: ${_this.totalShoppingCartProducts}, warnings: ${_this.warnings}, isCheckoutAllowed: ${_this.isCheckoutAllowed})';
 }
@@ -54,7 +61,7 @@ abstract mixin class $CartCopyWith<$Res>  {
   factory $CartCopyWith(Cart value, $Res Function(Cart) _then) = _$CartCopyWithImpl;
 @useResult
 $Res call({
- List<LineItem> items, String? formattedSubTotal, num? totalBeforeShipping, String? formattedTotalBeforeShipping, num? amountToOrderMinimum, String? formattedAmountToOrderMinimum, num? freeShippingOverAmount, num? amountToFreeShipping, String? formattedAmountToFreeShipping, bool isFreeShipping, int totalShoppingCartProducts, List<String> warnings, bool isCheckoutAllowed
+@JsonKey(fromJson: _lines) List<LineItem> items, String? formattedSubTotal, num? totalBeforeShipping, String? formattedTotalBeforeShipping, num? amountToOrderMinimum, String? formattedAmountToOrderMinimum, num? freeShippingOverAmount, num? amountToFreeShipping, String? formattedAmountToFreeShipping, bool isFreeShipping, int totalShoppingCartProducts,@JsonKey(fromJson: _texts) List<String> warnings, bool isCheckoutAllowed
 });
 
 
@@ -171,7 +178,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<LineItem> items,  String? formattedSubTotal,  num? totalBeforeShipping,  String? formattedTotalBeforeShipping,  num? amountToOrderMinimum,  String? formattedAmountToOrderMinimum,  num? freeShippingOverAmount,  num? amountToFreeShipping,  String? formattedAmountToFreeShipping,  bool isFreeShipping,  int totalShoppingCartProducts,  List<String> warnings,  bool isCheckoutAllowed)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _lines)  List<LineItem> items,  String? formattedSubTotal,  num? totalBeforeShipping,  String? formattedTotalBeforeShipping,  num? amountToOrderMinimum,  String? formattedAmountToOrderMinimum,  num? freeShippingOverAmount,  num? amountToFreeShipping,  String? formattedAmountToFreeShipping,  bool isFreeShipping,  int totalShoppingCartProducts, @JsonKey(fromJson: _texts)  List<String> warnings,  bool isCheckoutAllowed)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Cart() when $default != null:
 return $default(_that.items,_that.formattedSubTotal,_that.totalBeforeShipping,_that.formattedTotalBeforeShipping,_that.amountToOrderMinimum,_that.formattedAmountToOrderMinimum,_that.freeShippingOverAmount,_that.amountToFreeShipping,_that.formattedAmountToFreeShipping,_that.isFreeShipping,_that.totalShoppingCartProducts,_that.warnings,_that.isCheckoutAllowed);case _:
@@ -192,7 +199,7 @@ return $default(_that.items,_that.formattedSubTotal,_that.totalBeforeShipping,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<LineItem> items,  String? formattedSubTotal,  num? totalBeforeShipping,  String? formattedTotalBeforeShipping,  num? amountToOrderMinimum,  String? formattedAmountToOrderMinimum,  num? freeShippingOverAmount,  num? amountToFreeShipping,  String? formattedAmountToFreeShipping,  bool isFreeShipping,  int totalShoppingCartProducts,  List<String> warnings,  bool isCheckoutAllowed)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _lines)  List<LineItem> items,  String? formattedSubTotal,  num? totalBeforeShipping,  String? formattedTotalBeforeShipping,  num? amountToOrderMinimum,  String? formattedAmountToOrderMinimum,  num? freeShippingOverAmount,  num? amountToFreeShipping,  String? formattedAmountToFreeShipping,  bool isFreeShipping,  int totalShoppingCartProducts, @JsonKey(fromJson: _texts)  List<String> warnings,  bool isCheckoutAllowed)  $default,) {final _that = this;
 switch (_that) {
 case _Cart():
 return $default(_that.items,_that.formattedSubTotal,_that.totalBeforeShipping,_that.formattedTotalBeforeShipping,_that.amountToOrderMinimum,_that.formattedAmountToOrderMinimum,_that.freeShippingOverAmount,_that.amountToFreeShipping,_that.formattedAmountToFreeShipping,_that.isFreeShipping,_that.totalShoppingCartProducts,_that.warnings,_that.isCheckoutAllowed);case _:
@@ -212,7 +219,7 @@ return $default(_that.items,_that.formattedSubTotal,_that.totalBeforeShipping,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<LineItem> items,  String? formattedSubTotal,  num? totalBeforeShipping,  String? formattedTotalBeforeShipping,  num? amountToOrderMinimum,  String? formattedAmountToOrderMinimum,  num? freeShippingOverAmount,  num? amountToFreeShipping,  String? formattedAmountToFreeShipping,  bool isFreeShipping,  int totalShoppingCartProducts,  List<String> warnings,  bool isCheckoutAllowed)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: _lines)  List<LineItem> items,  String? formattedSubTotal,  num? totalBeforeShipping,  String? formattedTotalBeforeShipping,  num? amountToOrderMinimum,  String? formattedAmountToOrderMinimum,  num? freeShippingOverAmount,  num? amountToFreeShipping,  String? formattedAmountToFreeShipping,  bool isFreeShipping,  int totalShoppingCartProducts, @JsonKey(fromJson: _texts)  List<String> warnings,  bool isCheckoutAllowed)?  $default,) {final _that = this;
 switch (_that) {
 case _Cart() when $default != null:
 return $default(_that.items,_that.formattedSubTotal,_that.totalBeforeShipping,_that.formattedTotalBeforeShipping,_that.amountToOrderMinimum,_that.formattedAmountToOrderMinimum,_that.freeShippingOverAmount,_that.amountToFreeShipping,_that.formattedAmountToFreeShipping,_that.isFreeShipping,_that.totalShoppingCartProducts,_that.warnings,_that.isCheckoutAllowed);case _:
@@ -226,12 +233,12 @@ return $default(_that.items,_that.formattedSubTotal,_that.totalBeforeShipping,_t
 /// @nodoc
 @JsonSerializable()
 
-class _Cart extends Cart {
-  const _Cart({ List<LineItem> items = const <LineItem>[], this.formattedSubTotal, this.totalBeforeShipping, this.formattedTotalBeforeShipping, this.amountToOrderMinimum, this.formattedAmountToOrderMinimum, this.freeShippingOverAmount, this.amountToFreeShipping, this.formattedAmountToFreeShipping, this.isFreeShipping = false, this.totalShoppingCartProducts = 0,  List<String> warnings = const <String>[], this.isCheckoutAllowed = false}): _items = items,_warnings = warnings,super._();
+class _Cart extends Cart with DiagnosticableTreeMixin {
+  const _Cart({@JsonKey(fromJson: _lines)  List<LineItem> items = const <LineItem>[], this.formattedSubTotal, this.totalBeforeShipping, this.formattedTotalBeforeShipping, this.amountToOrderMinimum, this.formattedAmountToOrderMinimum, this.freeShippingOverAmount, this.amountToFreeShipping, this.formattedAmountToFreeShipping, this.isFreeShipping = false, this.totalShoppingCartProducts = 0, @JsonKey(fromJson: _texts)  List<String> warnings = const <String>[], this.isCheckoutAllowed = false}): _items = items,_warnings = warnings,super._();
   factory _Cart.fromJson(Map<String, dynamic> json) => _$CartFromJson(json);
 
  final  List<LineItem> _items;
-@override@JsonKey() List<LineItem> get items {
+@override@JsonKey(fromJson: _lines) List<LineItem> get items {
   if (_items is EqualUnmodifiableListView) return _items;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_items);
@@ -248,7 +255,7 @@ class _Cart extends Cart {
 @override@JsonKey() final  bool isFreeShipping;
 @override@JsonKey() final  int totalShoppingCartProducts;
  final  List<String> _warnings;
-@override@JsonKey() List<String> get warnings {
+@override@JsonKey(fromJson: _texts) List<String> get warnings {
   if (_warnings is EqualUnmodifiableListView) return _warnings;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_warnings);
@@ -266,6 +273,12 @@ _$CartCopyWith<_Cart> get copyWith => __$CartCopyWithImpl<_Cart>(this, _$identit
 Map<String, dynamic> toJson() {
   return _$CartToJson(this, );
 }
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    properties
+    ..add(DiagnosticsProperty('type', 'Cart'))
+    ..add(DiagnosticsProperty('items', items))..add(DiagnosticsProperty('formattedSubTotal', formattedSubTotal))..add(DiagnosticsProperty('totalBeforeShipping', totalBeforeShipping))..add(DiagnosticsProperty('formattedTotalBeforeShipping', formattedTotalBeforeShipping))..add(DiagnosticsProperty('amountToOrderMinimum', amountToOrderMinimum))..add(DiagnosticsProperty('formattedAmountToOrderMinimum', formattedAmountToOrderMinimum))..add(DiagnosticsProperty('freeShippingOverAmount', freeShippingOverAmount))..add(DiagnosticsProperty('amountToFreeShipping', amountToFreeShipping))..add(DiagnosticsProperty('formattedAmountToFreeShipping', formattedAmountToFreeShipping))..add(DiagnosticsProperty('isFreeShipping', isFreeShipping))..add(DiagnosticsProperty('totalShoppingCartProducts', totalShoppingCartProducts))..add(DiagnosticsProperty('warnings', warnings))..add(DiagnosticsProperty('isCheckoutAllowed', isCheckoutAllowed));
+}
 
 @override
 bool operator ==(Object other) {
@@ -279,7 +292,7 @@ int get hashCode {
 }
 
 @override
-String toString() {
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
     return 'Cart(items: $items, formattedSubTotal: $formattedSubTotal, totalBeforeShipping: $totalBeforeShipping, formattedTotalBeforeShipping: $formattedTotalBeforeShipping, amountToOrderMinimum: $amountToOrderMinimum, formattedAmountToOrderMinimum: $formattedAmountToOrderMinimum, freeShippingOverAmount: $freeShippingOverAmount, amountToFreeShipping: $amountToFreeShipping, formattedAmountToFreeShipping: $formattedAmountToFreeShipping, isFreeShipping: $isFreeShipping, totalShoppingCartProducts: $totalShoppingCartProducts, warnings: $warnings, isCheckoutAllowed: $isCheckoutAllowed)';
 }
 
@@ -291,7 +304,7 @@ abstract mixin class _$CartCopyWith<$Res> implements $CartCopyWith<$Res> {
   factory _$CartCopyWith(_Cart value, $Res Function(_Cart) _then) = __$CartCopyWithImpl;
 @override @useResult
 $Res call({
- List<LineItem> items, String? formattedSubTotal, num? totalBeforeShipping, String? formattedTotalBeforeShipping, num? amountToOrderMinimum, String? formattedAmountToOrderMinimum, num? freeShippingOverAmount, num? amountToFreeShipping, String? formattedAmountToFreeShipping, bool isFreeShipping, int totalShoppingCartProducts, List<String> warnings, bool isCheckoutAllowed
+@JsonKey(fromJson: _lines) List<LineItem> items, String? formattedSubTotal, num? totalBeforeShipping, String? formattedTotalBeforeShipping, num? amountToOrderMinimum, String? formattedAmountToOrderMinimum, num? freeShippingOverAmount, num? amountToFreeShipping, String? formattedAmountToFreeShipping, bool isFreeShipping, int totalShoppingCartProducts,@JsonKey(fromJson: _texts) List<String> warnings, bool isCheckoutAllowed
 });
 
 
@@ -332,10 +345,10 @@ as bool,
 
 
 /// @nodoc
-mixin _$LineItem {
+mixin _$LineItem implements DiagnosticableTreeMixin {
 
- String get id; int get productId;/// Set on the line of a variant, whose [productId] is 0.
- int? get variantId; int? get catalogProductId; String? get productSeName; String get productName; Picture? get picture; String? get attributeInfo; List<AttributeSelection>? get attributes; String? get formattedUnitPrice; String? get formattedSubTotal; int get quantity; int get orderMinimumQuantity; int? get orderMaximumQuantity; List<String> get warnings; bool get inStock;
+@JsonKey(fromJson: _text) String get id;@JsonKey(fromJson: _number) int get productId;/// Set on the line of a variant, whose [productId] is 0.
+ int? get variantId; int? get catalogProductId; String? get productSeName;@JsonKey(fromJson: _text) String get productName; Picture? get picture; String? get attributeInfo; List<AttributeSelection>? get attributes; String? get formattedUnitPrice; String? get formattedSubTotal; int get quantity; int get orderMinimumQuantity; int? get orderMaximumQuantity;@JsonKey(fromJson: _texts) List<String> get warnings; bool get inStock;
 /// Create a copy of LineItem
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -345,6 +358,13 @@ $LineItemCopyWith<LineItem> get copyWith => _$LineItemCopyWithImpl<LineItem>(thi
   /// Serializes this LineItem to a JSON map.
   Map<String, dynamic> toJson();
 
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  final _this = this as LineItem;
+  properties
+    ..add(DiagnosticsProperty('type', 'LineItem'))
+    ..add(DiagnosticsProperty('id', _this.id))..add(DiagnosticsProperty('productId', _this.productId))..add(DiagnosticsProperty('variantId', _this.variantId))..add(DiagnosticsProperty('catalogProductId', _this.catalogProductId))..add(DiagnosticsProperty('productSeName', _this.productSeName))..add(DiagnosticsProperty('productName', _this.productName))..add(DiagnosticsProperty('picture', _this.picture))..add(DiagnosticsProperty('attributeInfo', _this.attributeInfo))..add(DiagnosticsProperty('attributes', _this.attributes))..add(DiagnosticsProperty('formattedUnitPrice', _this.formattedUnitPrice))..add(DiagnosticsProperty('formattedSubTotal', _this.formattedSubTotal))..add(DiagnosticsProperty('quantity', _this.quantity))..add(DiagnosticsProperty('orderMinimumQuantity', _this.orderMinimumQuantity))..add(DiagnosticsProperty('orderMaximumQuantity', _this.orderMaximumQuantity))..add(DiagnosticsProperty('warnings', _this.warnings))..add(DiagnosticsProperty('inStock', _this.inStock));
+}
 
 @override
 bool operator ==(Object other) {
@@ -360,7 +380,7 @@ int get hashCode {
 }
 
 @override
-String toString() {
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   final _this = this as LineItem;
   return 'LineItem(id: ${_this.id}, productId: ${_this.productId}, variantId: ${_this.variantId}, catalogProductId: ${_this.catalogProductId}, productSeName: ${_this.productSeName}, productName: ${_this.productName}, picture: ${_this.picture}, attributeInfo: ${_this.attributeInfo}, attributes: ${_this.attributes}, formattedUnitPrice: ${_this.formattedUnitPrice}, formattedSubTotal: ${_this.formattedSubTotal}, quantity: ${_this.quantity}, orderMinimumQuantity: ${_this.orderMinimumQuantity}, orderMaximumQuantity: ${_this.orderMaximumQuantity}, warnings: ${_this.warnings}, inStock: ${_this.inStock})';
 }
@@ -373,7 +393,7 @@ abstract mixin class $LineItemCopyWith<$Res>  {
   factory $LineItemCopyWith(LineItem value, $Res Function(LineItem) _then) = _$LineItemCopyWithImpl;
 @useResult
 $Res call({
- String id, int productId, int? variantId, int? catalogProductId, String? productSeName, String productName, Picture? picture, String? attributeInfo, List<AttributeSelection>? attributes, String? formattedUnitPrice, String? formattedSubTotal, int quantity, int orderMinimumQuantity, int? orderMaximumQuantity, List<String> warnings, bool inStock
+@JsonKey(fromJson: _text) String id,@JsonKey(fromJson: _number) int productId, int? variantId, int? catalogProductId, String? productSeName,@JsonKey(fromJson: _text) String productName, Picture? picture, String? attributeInfo, List<AttributeSelection>? attributes, String? formattedUnitPrice, String? formattedSubTotal, int quantity, int orderMinimumQuantity, int? orderMaximumQuantity,@JsonKey(fromJson: _texts) List<String> warnings, bool inStock
 });
 
 
@@ -505,7 +525,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int productId,  int? variantId,  int? catalogProductId,  String? productSeName,  String productName,  Picture? picture,  String? attributeInfo,  List<AttributeSelection>? attributes,  String? formattedUnitPrice,  String? formattedSubTotal,  int quantity,  int orderMinimumQuantity,  int? orderMaximumQuantity,  List<String> warnings,  bool inStock)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _text)  String id, @JsonKey(fromJson: _number)  int productId,  int? variantId,  int? catalogProductId,  String? productSeName, @JsonKey(fromJson: _text)  String productName,  Picture? picture,  String? attributeInfo,  List<AttributeSelection>? attributes,  String? formattedUnitPrice,  String? formattedSubTotal,  int quantity,  int orderMinimumQuantity,  int? orderMaximumQuantity, @JsonKey(fromJson: _texts)  List<String> warnings,  bool inStock)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LineItem() when $default != null:
 return $default(_that.id,_that.productId,_that.variantId,_that.catalogProductId,_that.productSeName,_that.productName,_that.picture,_that.attributeInfo,_that.attributes,_that.formattedUnitPrice,_that.formattedSubTotal,_that.quantity,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.warnings,_that.inStock);case _:
@@ -526,7 +546,7 @@ return $default(_that.id,_that.productId,_that.variantId,_that.catalogProductId,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int productId,  int? variantId,  int? catalogProductId,  String? productSeName,  String productName,  Picture? picture,  String? attributeInfo,  List<AttributeSelection>? attributes,  String? formattedUnitPrice,  String? formattedSubTotal,  int quantity,  int orderMinimumQuantity,  int? orderMaximumQuantity,  List<String> warnings,  bool inStock)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _text)  String id, @JsonKey(fromJson: _number)  int productId,  int? variantId,  int? catalogProductId,  String? productSeName, @JsonKey(fromJson: _text)  String productName,  Picture? picture,  String? attributeInfo,  List<AttributeSelection>? attributes,  String? formattedUnitPrice,  String? formattedSubTotal,  int quantity,  int orderMinimumQuantity,  int? orderMaximumQuantity, @JsonKey(fromJson: _texts)  List<String> warnings,  bool inStock)  $default,) {final _that = this;
 switch (_that) {
 case _LineItem():
 return $default(_that.id,_that.productId,_that.variantId,_that.catalogProductId,_that.productSeName,_that.productName,_that.picture,_that.attributeInfo,_that.attributes,_that.formattedUnitPrice,_that.formattedSubTotal,_that.quantity,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.warnings,_that.inStock);case _:
@@ -546,7 +566,7 @@ return $default(_that.id,_that.productId,_that.variantId,_that.catalogProductId,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int productId,  int? variantId,  int? catalogProductId,  String? productSeName,  String productName,  Picture? picture,  String? attributeInfo,  List<AttributeSelection>? attributes,  String? formattedUnitPrice,  String? formattedSubTotal,  int quantity,  int orderMinimumQuantity,  int? orderMaximumQuantity,  List<String> warnings,  bool inStock)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: _text)  String id, @JsonKey(fromJson: _number)  int productId,  int? variantId,  int? catalogProductId,  String? productSeName, @JsonKey(fromJson: _text)  String productName,  Picture? picture,  String? attributeInfo,  List<AttributeSelection>? attributes,  String? formattedUnitPrice,  String? formattedSubTotal,  int quantity,  int orderMinimumQuantity,  int? orderMaximumQuantity, @JsonKey(fromJson: _texts)  List<String> warnings,  bool inStock)?  $default,) {final _that = this;
 switch (_that) {
 case _LineItem() when $default != null:
 return $default(_that.id,_that.productId,_that.variantId,_that.catalogProductId,_that.productSeName,_that.productName,_that.picture,_that.attributeInfo,_that.attributes,_that.formattedUnitPrice,_that.formattedSubTotal,_that.quantity,_that.orderMinimumQuantity,_that.orderMaximumQuantity,_that.warnings,_that.inStock);case _:
@@ -560,17 +580,17 @@ return $default(_that.id,_that.productId,_that.variantId,_that.catalogProductId,
 /// @nodoc
 @JsonSerializable()
 
-class _LineItem implements LineItem {
-  const _LineItem({required this.id, required this.productId, this.variantId, this.catalogProductId, this.productSeName, required this.productName, this.picture, this.attributeInfo,  List<AttributeSelection>? attributes, this.formattedUnitPrice, this.formattedSubTotal, this.quantity = 1, this.orderMinimumQuantity = 1, this.orderMaximumQuantity,  List<String> warnings = const <String>[], this.inStock = true}): _attributes = attributes,_warnings = warnings;
+class _LineItem with DiagnosticableTreeMixin implements LineItem {
+  const _LineItem({@JsonKey(fromJson: _text) required this.id, @JsonKey(fromJson: _number) this.productId = 0, this.variantId, this.catalogProductId, this.productSeName, @JsonKey(fromJson: _text) this.productName = '', this.picture, this.attributeInfo,  List<AttributeSelection>? attributes, this.formattedUnitPrice, this.formattedSubTotal, this.quantity = 1, this.orderMinimumQuantity = 1, this.orderMaximumQuantity, @JsonKey(fromJson: _texts)  List<String> warnings = const <String>[], this.inStock = true}): _attributes = attributes,_warnings = warnings;
   factory _LineItem.fromJson(Map<String, dynamic> json) => _$LineItemFromJson(json);
 
-@override final  String id;
-@override final  int productId;
+@override@JsonKey(fromJson: _text) final  String id;
+@override@JsonKey(fromJson: _number) final  int productId;
 /// Set on the line of a variant, whose [productId] is 0.
 @override final  int? variantId;
 @override final  int? catalogProductId;
 @override final  String? productSeName;
-@override final  String productName;
+@override@JsonKey(fromJson: _text) final  String productName;
 @override final  Picture? picture;
 @override final  String? attributeInfo;
  final  List<AttributeSelection>? _attributes;
@@ -588,7 +608,7 @@ class _LineItem implements LineItem {
 @override@JsonKey() final  int orderMinimumQuantity;
 @override final  int? orderMaximumQuantity;
  final  List<String> _warnings;
-@override@JsonKey() List<String> get warnings {
+@override@JsonKey(fromJson: _texts) List<String> get warnings {
   if (_warnings is EqualUnmodifiableListView) return _warnings;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_warnings);
@@ -606,6 +626,12 @@ _$LineItemCopyWith<_LineItem> get copyWith => __$LineItemCopyWithImpl<_LineItem>
 Map<String, dynamic> toJson() {
   return _$LineItemToJson(this, );
 }
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    properties
+    ..add(DiagnosticsProperty('type', 'LineItem'))
+    ..add(DiagnosticsProperty('id', id))..add(DiagnosticsProperty('productId', productId))..add(DiagnosticsProperty('variantId', variantId))..add(DiagnosticsProperty('catalogProductId', catalogProductId))..add(DiagnosticsProperty('productSeName', productSeName))..add(DiagnosticsProperty('productName', productName))..add(DiagnosticsProperty('picture', picture))..add(DiagnosticsProperty('attributeInfo', attributeInfo))..add(DiagnosticsProperty('attributes', attributes))..add(DiagnosticsProperty('formattedUnitPrice', formattedUnitPrice))..add(DiagnosticsProperty('formattedSubTotal', formattedSubTotal))..add(DiagnosticsProperty('quantity', quantity))..add(DiagnosticsProperty('orderMinimumQuantity', orderMinimumQuantity))..add(DiagnosticsProperty('orderMaximumQuantity', orderMaximumQuantity))..add(DiagnosticsProperty('warnings', warnings))..add(DiagnosticsProperty('inStock', inStock));
+}
 
 @override
 bool operator ==(Object other) {
@@ -619,7 +645,7 @@ int get hashCode {
 }
 
 @override
-String toString() {
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
     return 'LineItem(id: $id, productId: $productId, variantId: $variantId, catalogProductId: $catalogProductId, productSeName: $productSeName, productName: $productName, picture: $picture, attributeInfo: $attributeInfo, attributes: $attributes, formattedUnitPrice: $formattedUnitPrice, formattedSubTotal: $formattedSubTotal, quantity: $quantity, orderMinimumQuantity: $orderMinimumQuantity, orderMaximumQuantity: $orderMaximumQuantity, warnings: $warnings, inStock: $inStock)';
 }
 
@@ -631,7 +657,7 @@ abstract mixin class _$LineItemCopyWith<$Res> implements $LineItemCopyWith<$Res>
   factory _$LineItemCopyWith(_LineItem value, $Res Function(_LineItem) _then) = __$LineItemCopyWithImpl;
 @override @useResult
 $Res call({
- String id, int productId, int? variantId, int? catalogProductId, String? productSeName, String productName, Picture? picture, String? attributeInfo, List<AttributeSelection>? attributes, String? formattedUnitPrice, String? formattedSubTotal, int quantity, int orderMinimumQuantity, int? orderMaximumQuantity, List<String> warnings, bool inStock
+@JsonKey(fromJson: _text) String id,@JsonKey(fromJson: _number) int productId, int? variantId, int? catalogProductId, String? productSeName,@JsonKey(fromJson: _text) String productName, Picture? picture, String? attributeInfo, List<AttributeSelection>? attributes, String? formattedUnitPrice, String? formattedSubTotal, int quantity, int orderMinimumQuantity, int? orderMaximumQuantity,@JsonKey(fromJson: _texts) List<String> warnings, bool inStock
 });
 
 

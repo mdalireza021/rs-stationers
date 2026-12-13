@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../core/error/failures.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/endpoints.dart';
 import '../../product/domain/entities/attribute_selection.dart';
@@ -9,7 +12,16 @@ class CartRepositoryImpl implements CartRepository {
 
   final ApiClient _api;
 
-  static Cart _cart(ApiResponse response) => Cart.fromJson(response.object);
+  static Cart _cart(ApiResponse response) {
+    try {
+      return Cart.fromJson(response.object);
+    } on Failure {
+      rethrow;
+    } catch (error, stackTrace) {
+      debugPrint('Cart could not be read: $error\n$stackTrace');
+      throw const UnknownFailure('The cart could not be read.');
+    }
+  }
 
   @override
   Future<Cart> getCart() async => _cart(await _api.get(Endpoints.cart));

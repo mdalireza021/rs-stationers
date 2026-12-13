@@ -7,7 +7,7 @@ part of 'picture.dart';
 // **************************************************************************
 
 _Picture _$PictureFromJson(Map<String, dynamic> json) => _Picture(
-  id: (json['Id'] as num?)?.toInt(),
+  id: _id(json['Id']),
   imageUrl: json['ImageUrl'] as String?,
   thumbImageUrl: json['ThumbImageUrl'] as String?,
   fullSizeImageUrl: json['FullSizeImageUrl'] as String?,
