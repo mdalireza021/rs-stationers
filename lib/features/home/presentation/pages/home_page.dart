@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -194,23 +195,30 @@ class HomePage extends ConsumerWidget {
   }
 }
 
-class _HomeHeader extends StatelessWidget {
+class _HomeHeader extends ConsumerWidget {
   const _HomeHeader();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final logoUrl = webLink(ref.watch(appSettingsProvider).value?.logoUrl);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Space.lg),
       child: Row(
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(Corner.sm),
-            child: Image.asset(
-              'assets/images/logo.png',
-              width: 44,
-              height: 44,
-              excludeFromSemantics: true,
-            ),
+            child: logoUrl == null
+                ? const _BundledLogo()
+                : CachedNetworkImage(
+                    imageUrl: logoUrl.toString(),
+                    width: 44,
+                    height: 44,
+                    fit: BoxFit.contain,
+                    // The bundled logo shows while the store's loads or if it
+                    // cannot be read.
+                    placeholder: (_, _) => const _BundledLogo(),
+                    errorWidget: (_, _, _) => const _BundledLogo(),
+                  ),
           ),
           const SizedBox(width: Space.md),
           Expanded(
@@ -254,6 +262,18 @@ class _HomeHeader extends StatelessWidget {
       ),
     );
   }
+}
+
+class _BundledLogo extends StatelessWidget {
+  const _BundledLogo();
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    'assets/images/logo.png',
+    width: 44,
+    height: 44,
+    excludeFromSemantics: true,
+  );
 }
 
 class _SearchButton extends StatelessWidget {

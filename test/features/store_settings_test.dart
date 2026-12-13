@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rs_stationers/core/utils/open_link.dart';
@@ -102,6 +103,47 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(opened, [Uri.parse('https://example.com/us')]);
+  });
+
+  testWidgets('the header shows the store logo when it sends one', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      storeApi(
+        (route, _) => route == 'GET /home/applandingsettings'
+            ? FakeReply.ok({'LogoUrl': 'https://example.com/logo.png'})
+            : null,
+      ),
+    );
+
+    final logo = tester.widget<CachedNetworkImage>(
+      find.byType(CachedNetworkImage).first,
+    );
+    expect(logo.imageUrl, 'https://example.com/logo.png');
+  });
+
+  testWidgets('the header keeps the bundled logo without a logo address', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      storeApi(
+        (route, _) => route == 'GET /home/applandingsettings'
+            ? FakeReply.ok({'LogoUrl': ''})
+            : null,
+      ),
+    );
+
+    expect(
+      find.byWidgetPredicate(
+        (w) =>
+            w is Image &&
+            w.image is AssetImage &&
+            (w.image as AssetImage).assetName == 'assets/images/logo.png',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('hides what the store has switched off', (tester) async {

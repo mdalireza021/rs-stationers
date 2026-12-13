@@ -16,6 +16,7 @@ abstract class AppSettings with _$AppSettings {
     @JsonKey(name: 'IOSVersion') String? iosVersion,
     @JsonKey(name: 'IOSForceUpdate') bool? iosForceUpdate,
     String? appStoreUrl,
+    String? logoUrl,
     bool? storeClosed,
     bool? wishlistEnabled,
     bool? shoppingCartEnabled,
